@@ -1,19 +1,17 @@
-import {ColorValue} from 'react-native';
-
 export type BackgroundColors = {
-  default: ColorValue;
+  default: string;
 };
 
 export type BorderColors = {
-  default: ColorValue;
+  default: string;
 };
 
 export type TextColors = {
-  default: ColorValue;
+  default: string;
 };
 
 export type IconColors = {
-  default: ColorValue;
+  default: string;
 };
 
 export type Palette = {

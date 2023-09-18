@@ -27,7 +27,7 @@ const Empty = () => (
 export const AppNavigator = () => {
   const {pallete} = useTheme();
 
-  console.log('loren ipsum')
+  console.log('loren ipsum');
 
   return (
     <NavigationContainer
@@ -36,8 +36,8 @@ export const AppNavigator = () => {
         ...DefaultTheme,
         colors: {
           ...DefaultTheme.colors,
-          background: pallete.background.default as string,
-          text: pallete.text.default as string,
+          background: pallete.background.default,
+          text: pallete.text.default,
         },
       }}>
       <AppStack.Navigator
