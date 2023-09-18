@@ -12,7 +12,7 @@ import {AppNavigator} from '@/navigation';
 import {StatusBarProvider} from './contexts';
 import {Initializer} from './initializer';
 
-export const App = () => {
+const App = () => {
   return (
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
@@ -27,3 +27,5 @@ export const App = () => {
     </Provider>
   );
 };
+
+export default App;
