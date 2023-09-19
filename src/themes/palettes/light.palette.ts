@@ -1,6 +1,6 @@
 import type {Palette} from './types';
 
-const pallete: Palette = {
+const palette: Palette = {
   background: {
     default: '#FFFFFF',
   },
@@ -16,4 +16,4 @@ const pallete: Palette = {
   },
 };
 
-export default pallete;
+export default palette;
