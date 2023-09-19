@@ -47,7 +47,8 @@ try {
 
 const getStories = () => {
   return {
-    './.storybook/stories/Button/Button.stories.js': require('./stories/Button/Button.stories.js'),
+    './.storybook/stories/Button/Button.stories.js': require('../src/components/Button/Button.stories.js'),
+    './.storybook/stories/Typography/Typography.stories.tsx': require('../src/components/Typography/Typography.stories.tsx'),
   };
 };
 
