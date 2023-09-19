@@ -1,19 +1,20 @@
 import {Fonts} from '@/themes';
 import pallete from '@/themes/palettes/light.palette';
 import React from 'react';
-import {Text, StyleSheet, StyleProp, TextStyle} from 'react-native';
+import {Text, StyleSheet, TextProps} from 'react-native';
 
-interface Props extends Partial<Text> {
-  type?:
-    | 'title'
-    | 'headline'
-    | 'subheadline'
-    | 'body'
-    | 'footnote'
-    | 'caption'
-    | 'button';
+type TypographyTypes =
+  | 'title'
+  | 'headline'
+  | 'subheadline'
+  | 'body'
+  | 'footnote'
+  | 'caption'
+  | 'button';
+
+interface Props extends TextProps {
+  type?: TypographyTypes;
   children: React.ReactNode;
-  style?: StyleProp<TextStyle>;
 }
 
 export const Typography = ({
