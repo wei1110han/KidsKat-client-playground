@@ -1,5 +1,5 @@
 import {Fonts} from '@/themes';
-import pallete from '@/themes/palettes/light.palette';
+import palette from '@/themes/palettes/light.palette';
 import React from 'react';
 import {Text, StyleSheet, TextProps} from 'react-native';
 
@@ -33,7 +33,7 @@ export const Typography = ({
 const styles = StyleSheet.create({
   base: {
     fontFamily: Fonts.regular,
-    color: pallete.text.default,
+    color: palette.text.default,
     paddingBottom: 8, // TODO remove
   },
   title: {
