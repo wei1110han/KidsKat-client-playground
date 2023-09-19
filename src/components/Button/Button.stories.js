@@ -1,10 +1,10 @@
 import React from 'react';
 import {View} from 'react-native';
-import {MyButton} from './Button';
+import {Button} from './Button';
 
-const MyButtonMeta = {
-  title: 'MyButton',
-  component: MyButton,
+const ButtonMeta = {
+  title: 'Button',
+  component: Button,
   argTypes: {
     onPress: {action: 'pressed the button'},
   },
@@ -20,7 +20,7 @@ const MyButtonMeta = {
   ],
 };
 
-export default MyButtonMeta;
+export default ButtonMeta;
 
 export const Basic = {};
 

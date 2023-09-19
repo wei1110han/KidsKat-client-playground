@@ -1,7 +1,7 @@
 import React from 'react';
 import {TouchableOpacity, Text, StyleSheet} from 'react-native';
 
-export const MyButton = ({onPress, text}: any) => {
+export const Button = ({onPress, text}: any) => {
   return (
     <TouchableOpacity
       style={styles.container}
