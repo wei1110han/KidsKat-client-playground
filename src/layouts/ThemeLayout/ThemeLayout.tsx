@@ -19,10 +19,10 @@ export const ThemeLayout: React.FC<PropTypes> = (props: PropTypes) => {
 };
 
 const ThemeLayoutContent: React.FC<PropTypes> = ({children}) => {
-  const {pallete} = useTheme();
+  const {palette} = useTheme();
 
   return (
-    <View style={{height: '100%', backgroundColor: pallete.background.default}}>
+    <View style={{height: '100%', backgroundColor: palette.background.default}}>
       <View
         style={{
           flex: 1,

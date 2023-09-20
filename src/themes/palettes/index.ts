@@ -1,12 +1,5 @@
-import light from './light.palette';
-import {
-  Palette,
-  BackgroundColors,
-  BorderColors,
-  IconColors,
-  TextColors,
-} from './types';
+import light, { Palette } from './light.palette';
 
 export {light};
 
-export type {Palette, BackgroundColors, BorderColors, IconColors, TextColors};
+export type {Palette};

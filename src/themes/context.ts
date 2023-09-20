@@ -20,7 +20,7 @@ export enum Fonts {
 }
 
 type ThemesItem = {
-  pallete: Palette;
+  palette: Palette;
   fonts: typeof Fonts;
 };
 
@@ -30,7 +30,7 @@ type Themes = {
 
 export const themes: Themes = {
   light: {
-    pallete: palletes[ThemesName.LIGHT],
+    palette: palletes[ThemesName.LIGHT],
     fonts: Fonts,
   },
 };

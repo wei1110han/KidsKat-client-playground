@@ -25,7 +25,7 @@ const Empty = () => (
 );
 
 export const AppNavigator = () => {
-  const {pallete} = useTheme();
+  const {palette} = useTheme();
 
   console.log('loren ipsum');
 
@@ -36,8 +36,8 @@ export const AppNavigator = () => {
         ...DefaultTheme,
         colors: {
           ...DefaultTheme.colors,
-          background: pallete.background.default,
-          text: pallete.text.default,
+          background: palette.background.default,
+          text: palette.text.default,
         },
       }}>
       <AppStack.Navigator
