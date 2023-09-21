@@ -1,15 +1,14 @@
 import React from 'react';
-import {View} from 'react-native';
+import {View, Text} from 'react-native';
 import {Button} from './Button';
 
+import TickIcon from '@/assets/icons/tick.svg';
+
 const ButtonMeta = {
-  title: 'Button',
+  title: 'components/Button',
   component: Button,
-  argTypes: {
-    onPress: {action: 'pressed the button'},
-  },
   args: {
-    text: 'Hello world',
+    children: 'Coming',
   },
   decorators: [
     Story => (
@@ -24,8 +23,14 @@ export default ButtonMeta;
 
 export const Basic = {};
 
-export const AnotherExample = {
+export const WithIcon = {
   args: {
-    text: 'Text example',
+    rightIcon: TickIcon,
+  },
+};
+
+export const Disabled = {
+  args: {
+    disabled: true,
   },
 };
