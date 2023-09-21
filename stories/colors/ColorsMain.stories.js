@@ -31,19 +31,19 @@ const ColorsMeta = {
           <View style={styles.section}>
             <ColorPreview
               name="For events & avatars"
-              code={palette.background.blue}
+              code={palette.colors.blue}
             />
             <ColorPreview
               name="For events & avatars"
-              code={palette.background.yellow}
+              code={palette.colors.yellow}
             />
             <ColorPreview
               name="For events & avatars"
-              code={palette.background.orange}
+              code={palette.colors.orange}
             />
             <ColorPreview
               name="For events & avatars"
-              code={palette.background.pink}
+              code={palette.colors.pink}
             />
           </View>
         </View>
