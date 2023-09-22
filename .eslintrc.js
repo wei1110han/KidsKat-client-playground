@@ -2,7 +2,7 @@ module.exports = {
   root: true,
   extends: '@react-native-community',
   parser: '@typescript-eslint/parser',
-  plugins: ['@typescript-eslint'],
+  plugins: ['@typescript-eslint', 'simple-import-sort'],
   overrides: [
     {
       files: ['*.ts', '*.tsx', '*.js'],
@@ -13,7 +13,18 @@ module.exports = {
         '@typescript-eslint/no-unused-vars': 'off',
         'react-native/no-inline-styles': 'off',
         'react-hooks/exhaustive-deps': 'off',
-        'prettier/prettier': 'off',
+
+        'simple-import-sort/imports': [
+          'error',
+          {
+            groups: [
+              ['^react', '^@?\\w'],
+              ['^react-native', '^@?\\w'],
+              ['^(@|components)(/.*|$)'],
+            ],
+          },
+        ],
+        'simple-import-sort/exports': 'error',
       },
     },
   ],

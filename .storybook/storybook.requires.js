@@ -51,6 +51,7 @@ const getStories = () => {
     './.storybook/stories/Typography/Typography.stories.tsx': require('../src/components/Typography/Typography.stories.tsx'),
     './.storybook/stories/colors/ColorsSystem.stories.tsx': require('../stories/colors/ColorsSystem.stories'),
     './.storybook/stories/colors/ColorsMain.stories.tsx': require('../stories/colors/ColorsMain.stories'),
+    './.storybook/stories/Input/Input.stories.js': require('../src/components/Input/Input.stories.js'),
   };
 };
 
