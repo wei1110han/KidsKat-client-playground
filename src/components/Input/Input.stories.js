@@ -1,8 +1,6 @@
 import React from 'react';
-import {View, Text} from 'react-native';
-import {Input} from './Input';
-
-import TickIcon from '@/assets/icons/tick.svg';
+import { View, Text } from 'react-native';
+import { Input } from './Input';
 
 const InputMeta = {
   title: 'components/Input',

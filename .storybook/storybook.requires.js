@@ -21,9 +21,9 @@ global.STORIES = [
 import '@storybook/addon-ondevice-controls/register';
 import '@storybook/addon-ondevice-actions/register';
 
-import {argsEnhancers} from '@storybook/addon-actions/dist/modern/preset/addArgs';
+import { argsEnhancers } from '@storybook/addon-actions/dist/modern/preset/addArgs';
 
-import {decorators, parameters} from './preview';
+import { decorators, parameters } from './preview';
 
 if (decorators) {
   if (__DEV__) {
@@ -52,6 +52,7 @@ const getStories = () => {
     './.storybook/stories/colors/ColorsSystem.stories.tsx': require('../stories/colors/ColorsSystem.stories'),
     './.storybook/stories/colors/ColorsMain.stories.tsx': require('../stories/colors/ColorsMain.stories'),
     './.storybook/stories/Input/Input.stories.js': require('../src/components/Input/Input.stories.js'),
+    './.storybook/stories/Checkbox/Checkbox.stories.js': require('../src/components/Checkbox/Checkbox.stories.js'),
   };
 };
 
