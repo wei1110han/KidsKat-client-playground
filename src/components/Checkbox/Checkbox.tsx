@@ -1,4 +1,4 @@
-import { TouchableOpacity } from 'react-native';
+import { TouchableOpacity, TouchableOpacityProps } from 'react-native';
 import { getStyles } from './styles';
 
 import CheckMark from '@/assets/icons/check-mark.svg';
@@ -10,15 +10,16 @@ export interface Props {
   checked: boolean;
   onChange: (value: boolean) => void;
   disabled?: boolean;
+  style?: TouchableOpacityProps['style'];
 }
 
-export const Checkbox = ({ checked, disabled, onChange }: Props) => {
+export const Checkbox = ({ checked, disabled, onChange, style }: Props) => {
   const styles = getStyles({ checked, disabled });
 
   return (
     <TouchableOpacity
       disabled={disabled}
-      style={styles.wrapper}
+      style={[styles.wrapper, style]}
       onPress={() => onChange(!checked)}
       activeOpacity={0.6}>
       {disabled ? (
