@@ -1,0 +1,44 @@
+import { ReactNode } from 'react';
+import { Text, TouchableOpacity, TouchableOpacityProps } from 'react-native';
+import { getStyles } from './styles';
+
+type PaddingKeys = 'big' | 'small';
+type Paddings = {
+  [key in PaddingKeys]: [number, number];
+};
+
+export interface Props extends TouchableOpacityProps {
+  onPress: () => void;
+  size?: PaddingKeys;
+  pressable?: boolean;
+  isActive?: boolean;
+}
+
+const PADDINGS: Paddings = {
+  big: [8, 16],
+  small: [2, 4],
+};
+
+export const Tag = ({
+  size = 'small',
+  isActive,
+  children,
+  pressable,
+  style,
+  disabled,
+  ...rest
+}: Props) => {
+  const styles = getStyles({ isActive, disabled });
+
+  const [paddingVertical, paddingHorizontal] = PADDINGS[size];
+
+  return (
+    <TouchableOpacity
+      {...rest}
+      disabled={disabled}
+      style={[styles.wrapper, { paddingVertical, paddingHorizontal }, style]}
+      activeOpacity={pressable ? 0.6 : 1}>
+      <Text style={styles.text}>{children}</Text>
+    </TouchableOpacity>
+  );
+};
