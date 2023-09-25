@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
   base: {
     fontFamily: Fonts.regular,
     color: palette.text.default,
-    paddingBottom: 8, // TODO remove
   },
   title: {
     fontSize: 32,

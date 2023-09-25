@@ -56,6 +56,8 @@ const getStories = () => {
     './.storybook/stories/Tag/Tag.stories.js': require('../src/components/Tag/Tag.stories.js'),
     './.storybook/stories/PhoneInput/PhoneInput.stories.js': require('../src/components/PhoneInput/PhoneInput.stories.js'),
     './.storybook/stories/IconButton/IconButton.stories.js': require('../src/components/IconButton/IconButton.stories.js'),
+    './.storybook/stories/Header/Header.stories.js': require('../src/components/Header/Header.stories.js'),
+    './.storybook/stories/Container/Container.stories.js': require('../src/components/Container/Container.stories.js'),
   };
 };
 
