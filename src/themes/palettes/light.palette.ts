@@ -13,6 +13,7 @@ const palette = {
     default: '#FAFAFA',
     disabled: '#979797',
     dark: '#F5F5F5',
+    light: '#FAFAFA',
   },
   text: {
     default: '#2C2C2C',

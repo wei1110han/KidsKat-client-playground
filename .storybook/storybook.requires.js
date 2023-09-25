@@ -54,6 +54,8 @@ const getStories = () => {
     './.storybook/stories/Input/Input.stories.js': require('../src/components/Input/Input.stories.js'),
     './.storybook/stories/Checkbox/Checkbox.stories.js': require('../src/components/Checkbox/Checkbox.stories.js'),
     './.storybook/stories/Tag/Tag.stories.js': require('../src/components/Tag/Tag.stories.js'),
+    './.storybook/stories/PhoneInput/PhoneInput.stories.js': require('../src/components/PhoneInput/PhoneInput.stories.js'),
+    './.storybook/stories/IconButton/IconButton.stories.js': require('../src/components/IconButton/IconButton.stories.js'),
   };
 };
 
