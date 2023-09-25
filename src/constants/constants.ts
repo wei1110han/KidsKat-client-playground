@@ -1,14 +1,47 @@
 type CountryCode = {
   name: string;
   code: string;
+  id: number;
+  placeholder: string;
+  regex: RegExp;
 };
 
 export const COUNTRY_CODES: CountryCode[] = [
-  { name: 'United states', code: '+1' },
-  { name: 'Canada', code: '+1' },
-  { name: 'China', code: '+86' },
-  { name: 'France', code: '+33' },
-  { name: 'Ukraine', code: '+38' },
+  {
+    name: 'United States',
+    code: '+1',
+    id: 0,
+    placeholder: '(999)9999',
+    regex: /^\(\d{3}\)\d{4}$/,
+  },
+  {
+    name: 'Canada',
+    code: '+1',
+    id: 1,
+    placeholder: '(999)9999',
+    regex: /^\(\d{3}\)\d{4}$/,
+  },
+  {
+    name: 'China',
+    code: '+86',
+    id: 2,
+    placeholder: '9999999',
+    regex: /^\d{7}$/,
+  },
+  {
+    name: 'France',
+    code: '+33',
+    id: 3,
+    placeholder: '99 99 99 99 99',
+    regex: /^\d{2} \d{2} \d{2} \d{2} \d{2}$/,
+  },
+  {
+    name: 'Ukraine',
+    code: '+38',
+    id: 4,
+    placeholder: '999 999 9999',
+    regex: /^\d{3} \d{3} \d{4}$/,
+  },
 ];
 
 // export const COUNTRY_CODES = [

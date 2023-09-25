@@ -18,9 +18,6 @@ export const getStyles = (props: Partial<Props>) => {
   const borderColor = getBorderColor(props);
 
   return StyleSheet.create({
-    root: {
-      width: '100%',
-    },
     inputContainer: {
       paddingHorizontal: 16,
       paddingVertical: 12,
