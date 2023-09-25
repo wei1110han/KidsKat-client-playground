@@ -1,0 +1,28 @@
+import { Animated, ViewProps } from 'react-native';
+import { getStyles } from './styles';
+
+type GapKeys = 'large' | 'small';
+type Gaps = {
+  [key in GapKeys]: number;
+};
+
+interface Props extends ViewProps {
+  gap?: GapKeys;
+  isMargin?: boolean;
+}
+
+const GAPS: Gaps = {
+  large: 24,
+  small: 16,
+};
+
+export const Container = ({
+  gap: key = 'large',
+  children,
+  isMargin,
+}: Props) => {
+  const gap = GAPS[key];
+  const styles = getStyles({ gap, isMargin });
+
+  return <Animated.View style={styles.wrapper}>{children}</Animated.View>;
+};

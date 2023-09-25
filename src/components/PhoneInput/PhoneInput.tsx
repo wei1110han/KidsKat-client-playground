@@ -1,6 +1,5 @@
 import {
   Animated,
-  Pressable,
   Text,
   TextInputProps,
   TouchableOpacity,
@@ -16,6 +15,7 @@ import palette from '@/themes/palettes/light.palette';
 import { useAnimation } from './useAnimation';
 import { COUNTRY_CODES } from '@/constants';
 import { useMemo } from 'react';
+import { Typography } from '../Typography';
 
 type Value = {
   number: string;
@@ -49,7 +49,7 @@ export const PhoneInput = ({ onChange, value, error, ...rest }: Props) => {
           activeOpacity={0.6}
           style={styles.countryCode}
           onPress={() => setIsOpened(!isOpened)}>
-          <Text>{currentCode?.code}</Text>
+          <Typography type="footnote">{currentCode?.code}</Typography>
           <Animated.View style={[{ transform: [{ rotate }] }]}>
             <ArrowIcon color={palette.text.default} />
           </Animated.View>
@@ -76,9 +76,9 @@ export const PhoneInput = ({ onChange, value, error, ...rest }: Props) => {
                 activeOpacity={0.6}
                 style={styles.touchable}
                 onPress={onChangeCountryCode(id)}>
-                <Text>
+                <Typography type="subheadline">
                   {name} {code}
-                </Text>
+                </Typography>
 
                 {currentCode?.id === id && (
                   <View style={styles.checkbox}>
