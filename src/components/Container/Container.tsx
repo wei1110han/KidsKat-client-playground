@@ -20,9 +20,14 @@ export const Container = ({
   gap: key = 'large',
   children,
   isMargin,
+  ...rest
 }: Props) => {
   const gap = GAPS[key];
   const styles = getStyles({ gap, isMargin });
 
-  return <Animated.View style={styles.wrapper}>{children}</Animated.View>;
+  return (
+    <Animated.View {...rest} style={[styles.wrapper, rest.style]}>
+      {children}
+    </Animated.View>
+  );
 };

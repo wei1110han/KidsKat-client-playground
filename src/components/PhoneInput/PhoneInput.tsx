@@ -5,7 +5,6 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Input } from '../Input';
 import { getStyles } from './styles';
 
 import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
@@ -17,8 +16,10 @@ import { COUNTRY_CODES } from '@/constants';
 import { useMemo } from 'react';
 import { Typography } from '../Typography';
 
+import Input, { MaskInputProps } from 'react-native-mask-input';
+
 type Value = {
-  number: string;
+  number?: string;
   id: number;
 };
 
@@ -42,6 +43,10 @@ export const PhoneInput = ({ onChange, value, error, ...rest }: Props) => {
     setIsOpened(false);
   };
 
+  const onChangeCountryNumber: MaskInputProps['onChangeText'] = formatted => {
+    onChange({ ...value, number: formatted });
+  };
+
   return (
     <View>
       <View style={styles.wrapper}>
@@ -56,10 +61,12 @@ export const PhoneInput = ({ onChange, value, error, ...rest }: Props) => {
         </TouchableOpacity>
         <Input
           {...rest}
-          wrapperStyle={styles.input}
-          value={value.number}
-          shouldNotDisplayError
+          style={styles.input}
+          value={value?.number || ''}
+          onChangeText={onChangeCountryNumber}
           placeholder={currentCode?.placeholder}
+          mask={currentCode?.mask}
+          keyboardType="phone-pad"
         />
       </View>
       <Text style={styles.error}>{error}</Text>

@@ -1,20 +1,27 @@
 import React from 'react';
 
-import {DefaultTheme, Route} from '@react-navigation/native';
+import { DefaultTheme, Route } from '@react-navigation/native';
 
-import {NavigationContainer} from '@react-navigation/native';
-import {useTheme} from '@/hooks';
-import {navigationRef} from './RootNavigator';
-import {Routes} from './Routes';
-import {createStackNavigator, StackScreenProps} from '@react-navigation/stack';
-import {SafeAreaView, Text} from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { useTheme } from '@/hooks';
+import { navigationRef } from './RootNavigator';
+import { Routes } from './Routes';
+import {
+  createStackNavigator,
+  StackScreenProps,
+} from '@react-navigation/stack';
+import { SafeAreaView, Text } from 'react-native';
+import { WelcomeScreen } from '@/screens';
+import { OPTIONS } from './options';
+import { AuthNavigator } from './AuthNavigator';
 
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;
+  [Routes.AUTH_NAVIGATOR]: undefined;
 };
 
-export type AppScreenProps<Route extends keyof AppStackParamList> =
-  StackScreenProps<AppStackParamList, Route>;
+export interface AppScreenProps<Route extends keyof AppStackParamList>
+  extends StackScreenProps<AppStackParamList, Route> {}
 
 const AppStack = createStackNavigator<AppStackParamList>();
 
@@ -25,9 +32,7 @@ const Empty = () => (
 );
 
 export const AppNavigator = () => {
-  const {palette} = useTheme();
-
-  console.log('loren ipsum');
+  const { palette } = useTheme();
 
   return (
     <NavigationContainer
@@ -40,10 +45,7 @@ export const AppNavigator = () => {
           text: palette.text.default,
         },
       }}>
-      <AppStack.Navigator
-        screenOptions={{
-          headerShown: false,
-        }}>
+      <AppStack.Navigator screenOptions={OPTIONS}>
         {/* {!wasOnBoarded && !logged && (
           <AppStack.Screen
             name={Routes.ONBOARDING}
@@ -53,7 +55,10 @@ export const AppNavigator = () => {
         {!!logged && (
           <AppStack.Screen name={Routes.MAIN} component={MainNavigator} />
         )} */}
-        <AppStack.Screen name={Routes.EMPTY} component={Empty} />
+        <AppStack.Screen
+          name={Routes.AUTH_NAVIGATOR}
+          component={AuthNavigator}
+        />
       </AppStack.Navigator>
     </NavigationContainer>
   );

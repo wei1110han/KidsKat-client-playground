@@ -39,6 +39,13 @@ export const getStyles = (props: Partial<Props>) => {
     },
     input: {
       flex: 1,
+
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      backgroundColor: palette.background.default,
+      borderRadius: 50,
+      borderWidth: 1,
+      borderColor,
     },
     error: {
       marginHorizontal: 16,

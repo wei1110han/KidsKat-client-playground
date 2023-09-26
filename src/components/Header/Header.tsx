@@ -4,14 +4,14 @@ import { Typography } from '../Typography';
 import { styles } from './styles';
 
 interface Props extends PropsWithChildren {
-  leftIcon: ReactNode;
+  leftIcon?: ReactNode;
 }
 
 export const Header = ({ leftIcon, children }: Props) => {
   return (
     <View style={styles.wrapper}>
       {leftIcon}
-      <Typography type="headline" style={styles.title}>
+      <Typography type="subTitle" style={styles.title}>
         {children}
       </Typography>
     </View>

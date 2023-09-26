@@ -1,0 +1,1 @@
+export { isPhoneError } from './isPhoneError';

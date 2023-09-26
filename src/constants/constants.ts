@@ -1,9 +1,14 @@
-type CountryCode = {
+import { Platform } from 'react-native';
+
+export const BEHAVIOR = Platform.OS === 'ios' ? 'padding' : 'height';
+
+export type CountryCode = {
   name: string;
   code: string;
   id: number;
   placeholder: string;
   regex: RegExp;
+  mask: (RegExp | string)[];
 };
 
 export const COUNTRY_CODES: CountryCode[] = [
@@ -13,6 +18,7 @@ export const COUNTRY_CODES: CountryCode[] = [
     id: 0,
     placeholder: '(999)9999',
     regex: /^\(\d{3}\)\d{4}$/,
+    mask: ['(', /\d/, /\d/, /\d/, ')', /\d/, /\d/, /\d/, /\d/],
   },
   {
     name: 'Canada',
@@ -20,6 +26,7 @@ export const COUNTRY_CODES: CountryCode[] = [
     id: 1,
     placeholder: '(999)9999',
     regex: /^\(\d{3}\)\d{4}$/,
+    mask: ['(', /\d/, /\d/, /\d/, ')', /\d/, /\d/, /\d/, /\d/],
   },
   {
     name: 'China',
@@ -27,6 +34,7 @@ export const COUNTRY_CODES: CountryCode[] = [
     id: 2,
     placeholder: '9999999',
     regex: /^\d{7}$/,
+    mask: [/\d/, /\d/, /\d/, /\d/, /\d/, /\d/, /\d/],
   },
   {
     name: 'France',
@@ -34,6 +42,22 @@ export const COUNTRY_CODES: CountryCode[] = [
     id: 3,
     placeholder: '99 99 99 99 99',
     regex: /^\d{2} \d{2} \d{2} \d{2} \d{2}$/,
+    mask: [
+      /\d/,
+      /\d/,
+      ' ',
+      /\d/,
+      /\d/,
+      ' ',
+      /\d/,
+      /\d/,
+      ' ',
+      /\d/,
+      /\d/,
+      ' ',
+      /\d/,
+      /\d/,
+    ],
   },
   {
     name: 'Ukraine',
@@ -41,6 +65,20 @@ export const COUNTRY_CODES: CountryCode[] = [
     id: 4,
     placeholder: '999 999 9999',
     regex: /^\d{3} \d{3} \d{4}$/,
+    mask: [
+      /\d/,
+      /\d/,
+      /\d/,
+      ' ',
+      /\d/,
+      /\d/,
+      /\d/,
+      ' ',
+      /\d/,
+      /\d/,
+      /\d/,
+      /\d/,
+    ],
   },
 ];
 
