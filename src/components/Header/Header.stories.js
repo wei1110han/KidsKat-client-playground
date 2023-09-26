@@ -5,7 +5,7 @@ import BackArrow from '@/assets/icons/back-arrow.svg';
 
 import { Header } from './Header';
 import palette from '@/themes/palettes/light.palette';
-import { IconButton } from '../IconButton';
+import { IconButton } from '../buttons/IconButton';
 
 const HeaderMeta = {
   title: 'components/Header',

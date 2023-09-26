@@ -1,18 +1,7 @@
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 import { Props } from './PhoneInput';
-
-const getBorderColor = (props: Partial<Props>) => {
-  if (props.editable === false) {
-    return palette.icon.stroke;
-  }
-
-  if (props.error) {
-    return palette.system.error;
-  }
-
-  return palette.text.hints;
-};
+import { getBorderColor } from '../helpers';
 
 export const getStyles = (props: Partial<Props>) => {
   const borderColor = getBorderColor(props);
