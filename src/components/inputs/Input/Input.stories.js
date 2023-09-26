@@ -3,7 +3,7 @@ import { View, Text } from 'react-native';
 import { Input } from './Input';
 
 const InputMeta = {
-  title: 'components/Input',
+  title: 'components/inputs/Input',
   component: Input,
   decorators: [
     Story => (
