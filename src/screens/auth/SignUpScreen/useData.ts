@@ -58,5 +58,11 @@ export const useData = () => {
     });
   };
 
-  return { isDirty, isValid, control, onSubmit: handleSubmit(onSubmit) };
+  return {
+    isDirty,
+    isValid,
+    control,
+    onSubmit: handleSubmit(onSubmit),
+    isLoading,
+  };
 };

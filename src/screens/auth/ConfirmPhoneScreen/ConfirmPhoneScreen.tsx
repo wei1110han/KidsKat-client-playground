@@ -3,6 +3,7 @@ import {
   Container,
   Header,
   IconButton,
+  Loader,
   Typography,
 } from '@/components';
 import { SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
@@ -19,7 +20,7 @@ export const ConfirmPhoneScreen = ({
   route,
 }: AuthScreenProps<Routes.CONFIRM_PHONE>) => {
   const { phone } = route.params;
-  const { canResend, onResend, onConfirm } = useData(route.params);
+  const { canResend, onResend, onConfirm, isLoading } = useData(route.params);
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -46,6 +47,8 @@ export const ConfirmPhoneScreen = ({
           </TouchableOpacity>
         </ScrollView>
       </Container>
+
+      {isLoading && <Loader />}
     </SafeAreaView>
   );
 };

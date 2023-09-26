@@ -4,7 +4,7 @@ import { Auth } from '../namespace';
 import { apiAuth } from '../api';
 
 export const signUp = createAsyncThunk(
-  'auth/signIn',
+  'auth/signUp',
   async (payload: Auth.ReqSignUp, { dispatch }) => {
     try {
       dispatch(uiActions.toggleLoader({ name: 'sign_up', loading: true }));

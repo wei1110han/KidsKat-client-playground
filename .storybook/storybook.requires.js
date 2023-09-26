@@ -62,6 +62,7 @@ const getStories = () => {
     './.storybook/stories/IconButton/IconButton.stories.js': require('../src/components/buttons/IconButton/IconButton.stories.js'),
     './.storybook/stories/Header/Header.stories.js': require('../src/components/Header/Header.stories.js'),
     './.storybook/stories/Container/Container.stories.js': require('../src/components/Container/Container.stories.js'),
+    './.storybook/stories/Loader/Loader.stories.js': require('../src/components/Loader/Loader.stories.js'),
   };
 };
 

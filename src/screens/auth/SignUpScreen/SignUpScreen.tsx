@@ -4,6 +4,7 @@ import {
   Header,
   IconButton,
   Input,
+  Loader,
   PhoneInput,
   PrimaryButton,
   Typography,
@@ -31,7 +32,7 @@ import { Routes } from '@/navigation';
 export const SignUpScreen = ({
   navigation,
 }: AuthScreenProps<Routes.SIGN_UP>) => {
-  const { control, isDirty, isValid, onSubmit } = useData();
+  const { control, isDirty, isValid, onSubmit, isLoading } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -128,6 +129,8 @@ export const SignUpScreen = ({
           </PrimaryButton>
         </Container>
       </KeyboardAvoidingView>
+
+      {isLoading && <Loader />}
     </SafeAreaView>
   );
 };
