@@ -6,3 +6,4 @@ export * from './Typography';
 export * from './Header';
 export * from './Container';
 export * from './inputs';
+export * from './Loader';

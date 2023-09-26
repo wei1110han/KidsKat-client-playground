@@ -9,6 +9,13 @@ export const apiAuth = {
       data,
     }),
 
+  signIn: (data: Auth.ReqSignIn) =>
+    axios({
+      method: 'post',
+      url: '',
+      data,
+    }),
+
   resendCode: (data: Auth.ReqResendCode) =>
     axios({
       method: 'post',

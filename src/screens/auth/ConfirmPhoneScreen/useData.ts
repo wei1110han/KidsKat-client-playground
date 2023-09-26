@@ -10,9 +10,9 @@ const MINUTE = 60000;
 export const useData = ({ phone }: AuthStackParamList['CONFIRM_PHONE']) => {
   const dispatch = useAppDispatch();
 
-  const isLoading = useSelector(uiSelectors.getLoading('validate_code'));
-
   const [canResend, setCanResend] = useState(false);
+
+  const isLoading = useSelector(uiSelectors.getLoading('validate_code'));
 
   const timer = useRef<ReturnType<typeof setTimeout>>();
 
@@ -36,5 +36,5 @@ export const useData = ({ phone }: AuthStackParamList['CONFIRM_PHONE']) => {
     dispatch(authActions.validateCodeAsync({ code, phone }));
   };
 
-  return { canResend, onResend, onConfirm };
+  return { canResend, onResend, onConfirm, isLoading };
 };
