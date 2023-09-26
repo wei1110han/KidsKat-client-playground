@@ -47,7 +47,9 @@ try {
 
 const getStories = () => {
   return {
-    './.storybook/stories/Button/Button.stories.js': require('../src/components/Button/Button.stories.js'),
+    './.storybook/stories/buttons/PrimaryButton/PrimaryButton.stories.js': require('../src/components/buttons/PrimaryButton/PrimaryButton.stories.js'),
+    './.storybook/stories/buttons/SecondaryButton/SecondaryButton.stories.js': require('../src/components/buttons/SecondaryButton/SecondaryButton.stories.js'),
+
     './.storybook/stories/Typography/Typography.stories.tsx': require('../src/components/Typography/Typography.stories.tsx'),
     './.storybook/stories/colors/ColorsSystem.stories.tsx': require('../stories/colors/ColorsSystem.stories'),
     './.storybook/stories/colors/ColorsMain.stories.tsx': require('../stories/colors/ColorsMain.stories'),

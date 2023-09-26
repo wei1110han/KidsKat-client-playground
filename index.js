@@ -2,11 +2,11 @@
 //  * @format
 //  */
 
-import {AppRegistry} from 'react-native';
+import { AppRegistry } from 'react-native';
 
-import {name as appName} from './app.json';
+import { name as appName } from './app.json';
 
-// import App from '@/App';
-import Storybook from './.storybook';
+import { App } from '@/App';
+// import App from './.storybook';
 
-AppRegistry.registerComponent(appName, () => Storybook);
+AppRegistry.registerComponent(appName, () => App);

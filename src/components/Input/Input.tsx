@@ -23,9 +23,9 @@ export const Input = ({
     <View style={wrapperStyle}>
       <View style={styles.inputContainer}>
         <TextInput
+          {...rest}
           style={[styles.input, style]}
           editable={editable}
-          {...rest}
         />
       </View>
       {!shouldNotDisplayError && <Text style={styles.error}>{error}</Text>}

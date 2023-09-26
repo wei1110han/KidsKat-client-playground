@@ -1,3 +1,10 @@
 export enum Routes {
   EMPTY = 'EMPTY',
+  AUTH_NAVIGATOR = 'AUTH_NAVIGATOR',
+
+  //AUTH
+  WELCOME = 'WELCOME',
+  SIGN_IN = 'SIGN_IN',
+  SIGN_UP = 'SIGN_UP',
+  CONFIRM_PHONE = 'CONFIRM_PHONE',
 }

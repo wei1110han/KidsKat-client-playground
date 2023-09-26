@@ -6,12 +6,23 @@ import { getStyles } from './styles';
 
 type IconRenderer = (props: SvgProps) => React.ReactNode;
 
+type SizeKeys = 'default' | 'small';
+type Sizes = {
+  [key in SizeKeys]: number;
+};
+
 export interface Props extends ViewProps {
   pressed: boolean;
   disabled?: boolean;
   leftIcon?: IconRenderer;
   rightIcon?: IconRenderer;
+  size?: SizeKeys;
 }
+
+const SIZES: Sizes = {
+  small: 40,
+  default: 48,
+};
 
 const Component = ({
   style,
@@ -20,9 +31,11 @@ const Component = ({
   pressed,
   leftIcon,
   rightIcon,
+  size = 'default',
   ...rest
 }: Props) => {
-  const styles = getStyles({ pressed, disabled });
+  const height = SIZES[size];
+  const styles = getStyles({ pressed, disabled, height });
 
   return (
     <View style={[styles.container, style]} {...rest}>
@@ -35,4 +48,4 @@ const Component = ({
   );
 };
 
-export const Button = pressable(Component);
+export const SecondaryButton = pressable<Omit<Props, 'pressed'>>(Component);

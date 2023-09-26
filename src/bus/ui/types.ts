@@ -1,0 +1,6 @@
+import type { Ui } from './namespace';
+
+export type UiState = {
+  loaders: Ui.Loader[];
+  forms: Ui.Form[];
+};
