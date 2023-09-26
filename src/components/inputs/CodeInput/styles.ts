@@ -14,6 +14,7 @@ export const getStyles = (props: Props) => {
   return StyleSheet.create({
     wrapper: {
       flexDirection: 'row',
+      justifyContent: 'space-around',
       gap: 8,
     },
     cell: {
@@ -33,6 +34,14 @@ export const getStyles = (props: Props) => {
       fontSize: 20,
       fontFamily: Fonts.regular,
       fontWeight: '600',
+    },
+
+    error: {
+      marginHorizontal: 16,
+      marginVertical: 4,
+      color: palette.system.error,
+      fontSize: 11,
+      lineHeight: 16,
     },
   });
 };
