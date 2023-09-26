@@ -17,4 +17,13 @@ export namespace Auth {
       number: string;
     };
   };
+
+  export type ReqResendCode = {
+    phone: string;
+  };
+
+  export type ReqValidateCode = {
+    phone: string;
+    code: string;
+  };
 }

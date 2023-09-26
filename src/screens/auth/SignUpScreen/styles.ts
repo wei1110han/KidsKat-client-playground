@@ -4,11 +4,15 @@ export const styles = StyleSheet.create({
   wrapper: {
     flex: 1,
   },
+  avoiding: {
+    height: '100%',
+  },
   container: {
     flex: 1,
+
+    paddingBottom: 16,
   },
   form: {
-    flex: 1,
     marginTop: 16,
   },
   scroll: {

@@ -25,23 +25,27 @@ import { styles } from './styles';
 import { Controller } from 'react-hook-form';
 import { isPhoneError } from '@/guards';
 import { BEHAVIOR } from '@/constants';
+import { AuthScreenProps } from '@/navigation/AuthNavigator';
+import { Routes } from '@/navigation';
 
-export const SignUpScreen = () => {
+export const SignUpScreen = ({
+  navigation,
+}: AuthScreenProps<Routes.SIGN_UP>) => {
   const { control, isDirty, isValid, onSubmit } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
-      <Container gap="small" style={styles.container}>
-        <Header
-          leftIcon={
-            <IconButton size={24}>
-              <BackArrowIcon color={palette.text.default} />
-            </IconButton>
-          }>
-          Create family’s account
-        </Header>
+      <KeyboardAvoidingView behavior={BEHAVIOR} style={styles.avoiding}>
+        <Container gap="small" style={styles.container}>
+          <Header
+            leftIcon={
+              <IconButton size={24} onPress={navigation.goBack}>
+                <BackArrowIcon color={palette.text.default} />
+              </IconButton>
+            }>
+            Create family’s account
+          </Header>
 
-        <KeyboardAvoidingView behavior={BEHAVIOR} style={{ flex: 1 }}>
           <ScrollView style={styles.form} contentContainerStyle={styles.scroll}>
             <Controller
               name="nickname"
@@ -115,15 +119,15 @@ export const SignUpScreen = () => {
           </ScrollView>
 
           <PrimaryButton
-            disabled={isDirty || !isValid}
+            disabled={!isDirty || !isValid}
             onPress={onSubmit}
             rightIcon={props => (
               <CheckMark {...props} height={16} width={16} />
             )}>
             Confirm
           </PrimaryButton>
-        </KeyboardAvoidingView>
-      </Container>
+        </Container>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

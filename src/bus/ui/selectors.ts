@@ -10,13 +10,6 @@ export const getLoading = (name: Ui.FormName) =>
     loaders => loaders.find(loader => loader.name === name)?.loading,
   );
 
-export const getProjects = (state: RootState) => state.project.items;
-
-export const getCurrentProject = (id: Ui.ProjectId) =>
-  createSelector([getProjects], projects =>
-    projects.find(project => project.id === id),
-  );
-
 export const getForms = (state: RootState) => state.ui.forms;
 
 export const getForm = (name: Ui.FormName) =>
@@ -24,5 +17,3 @@ export const getForm = (name: Ui.FormName) =>
     [getForms],
     forms => forms.find(form => form.name === name)?.command,
   );
-
-export const getOpenLink = (state: RootState) => state.ui.link;

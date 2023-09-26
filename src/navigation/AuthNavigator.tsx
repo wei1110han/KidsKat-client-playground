@@ -4,7 +4,7 @@ import {
 } from '@react-navigation/stack';
 import { Routes } from './Routes';
 import { OPTIONS } from './options';
-import { SignUpScreen, WelcomeScreen } from '@/screens';
+import { ConfirmPhoneScreen, SignUpScreen, WelcomeScreen } from '@/screens';
 
 export type AuthStackParamList = {
   [Routes.WELCOME]: undefined;
@@ -24,6 +24,10 @@ export const AuthNavigator = () => {
     <AuthStack.Navigator screenOptions={OPTIONS}>
       <AuthStack.Screen name={Routes.WELCOME} component={WelcomeScreen} />
       <AuthStack.Screen name={Routes.SIGN_UP} component={SignUpScreen} />
+      <AuthStack.Screen
+        name={Routes.CONFIRM_PHONE}
+        component={ConfirmPhoneScreen}
+      />
     </AuthStack.Navigator>
   );
 };

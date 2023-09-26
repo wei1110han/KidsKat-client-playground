@@ -58,8 +58,8 @@ export const CodeInput = ({ error, editable, onChange, ...rest }: Props) => {
   };
 
   return (
-    <View>
-      <View {...rest} style={[styles.wrapper, rest.style]}>
+    <View {...rest} style={rest.style}>
+      <View style={styles.wrapper}>
         {CELLS.map(item => (
           <Pressable onPress={onPress} style={styles.cell} key={item}>
             <TextInput
@@ -75,7 +75,7 @@ export const CodeInput = ({ error, editable, onChange, ...rest }: Props) => {
           </Pressable>
         ))}
       </View>
-      <Text></Text>
+      <Text style={styles.error}>{error}</Text>
     </View>
   );
 };

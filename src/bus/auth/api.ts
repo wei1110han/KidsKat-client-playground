@@ -8,4 +8,18 @@ export const apiAuth = {
       url: '',
       data,
     }),
+
+  resendCode: (data: Auth.ReqResendCode) =>
+    axios({
+      method: 'post',
+      url: '',
+      data,
+    }),
+
+  validateCode: (data: Auth.ReqValidateCode) =>
+    axios({
+      method: 'post',
+      url: '',
+      data,
+    }),
 };
