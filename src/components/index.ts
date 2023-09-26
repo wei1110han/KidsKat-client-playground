@@ -3,7 +3,6 @@ export * from './Checkbox';
 export * from './inputs/Input';
 export * from './Tag';
 export * from './Typography';
-export * from './IconButton';
 export * from './Header';
 export * from './Container';
 export * from './inputs';

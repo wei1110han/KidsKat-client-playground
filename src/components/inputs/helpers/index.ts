@@ -1,0 +1,1 @@
+export { getBorderColor } from './getBorderColor';
