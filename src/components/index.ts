@@ -7,3 +7,4 @@ export * from './Header';
 export * from './Container';
 export * from './inputs';
 export * from './Loader';
+export * from './layouts';

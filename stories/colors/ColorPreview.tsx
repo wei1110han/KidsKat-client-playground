@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text, StyleSheet} from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import palette from '../../src/themes/palettes/light.palette';
 
 interface Props {
@@ -8,11 +8,11 @@ interface Props {
   darkText?: boolean;
 }
 
-export const ColorPreview = ({name, code, darkText}: Props) => {
-  const textStyle = darkText && {color: palette.text.default};
+export const ColorPreview = ({ name, code, darkText }: Props) => {
+  const textStyle = darkText && { color: palette.text.default };
 
   return (
-    <View style={[styles.container, {backgroundColor: code}]}>
+    <View style={[styles.container, { backgroundColor: code }]}>
       <Text style={[styles.name, textStyle]}>{name}</Text>
       <Text style={[styles.code, textStyle]}>{code}</Text>
     </View>
@@ -22,7 +22,7 @@ export const ColorPreview = ({name, code, darkText}: Props) => {
 const styles = StyleSheet.create({
   container: {
     height: 172,
-    width: 172,
+    width: '48%',
     borderRadius: 24,
     display: 'flex',
     flexDirection: 'column',
