@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { getBorderColor } from '../helpers';
+import { getBorderColor } from '../../helpers';
 import { Fonts } from '@/themes';
 import palette from '@/themes/palettes/light.palette';
 
