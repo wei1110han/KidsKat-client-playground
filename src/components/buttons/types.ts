@@ -1,4 +1,4 @@
-import { ViewProps } from 'react-native';
+import { PressableProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
 import { SvgProps } from 'react-native-svg';
 
 type IconRenderer = (props: SvgProps) => React.ReactNode;
@@ -10,8 +10,14 @@ export type Sizes = {
 
 export interface BaseProps extends ViewProps {
   pressed: boolean;
+  onPress: PressableProps['onPress'];
   disabled?: boolean;
   leftIcon?: IconRenderer;
   rightIcon?: IconRenderer;
   size?: SizeKeys;
+}
+
+export interface Styles {
+  container: ViewStyle;
+  text: TextStyle;
 }

@@ -1,25 +1,10 @@
-import { pressable } from '@/hoc/pressable';
-import { View, ViewProps } from 'react-native';
+import { getStyles } from './styles';
 import { BaseProps } from '../types';
-import { SIZES } from '../constants';
 
-export interface Props extends BaseProps {}
+import { BaseButton } from '../BaseButton';
 
-const Component = ({
-  style,
-  children,
-  disabled,
-  pressed,
-  leftIcon,
-  rightIcon,
-  size = 'default',
-  ...rest
-}: Props) => {
-  const height = SIZES[size];
+interface Props extends Omit<BaseProps, 'pressed'> {}
 
-  const styles = getStyles({ pressed, disabled, height });
-
-  return <View></View>;
+export const TertiaryButton = (props: Props) => {
+  return <BaseButton {...props} getStyles={getStyles} />;
 };
-
-export const TertiaryButton = pressable(Component);

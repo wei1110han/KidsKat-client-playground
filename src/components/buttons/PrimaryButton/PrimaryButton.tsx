@@ -1,36 +1,10 @@
-import React from 'react';
-import { Text, View, ViewProps } from 'react-native';
-import { SvgProps } from 'react-native-svg';
-import { pressable } from '@/hoc/pressable';
 import { getStyles } from './styles';
 import { BaseProps } from '../types';
-import { SIZES } from '../constants';
 
-export interface Props extends BaseProps {}
+import { BaseButton } from '../BaseButton';
 
-const Component = ({
-  style,
-  children,
-  disabled,
-  pressed,
-  leftIcon,
-  rightIcon,
-  size = 'default',
-  ...rest
-}: Props) => {
-  const height = SIZES[size];
+interface Props extends Omit<BaseProps, 'pressed'> {}
 
-  const styles = getStyles({ pressed, disabled, height });
-
-  return (
-    <View style={[styles.container, style]} {...rest}>
-      <View style={styles.content}>
-        {leftIcon?.({ color: styles.text.color })}
-        <Text style={[styles.text]}>{children}</Text>
-        {rightIcon?.({ color: styles.text.color })}
-      </View>
-    </View>
-  );
+export const PrimaryButton = (props: Props) => {
+  return <BaseButton {...props} getStyles={getStyles} />;
 };
-
-export const PrimaryButton = pressable<Omit<Props, 'pressed'>>(Component);
