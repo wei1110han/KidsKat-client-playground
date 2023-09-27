@@ -3,26 +3,10 @@ import { Text, View, ViewProps } from 'react-native';
 import { SvgProps } from 'react-native-svg';
 import { pressable } from '@/hoc/pressable';
 import { getStyles } from './styles';
+import { BaseProps } from '../types';
+import { SIZES } from '../constants';
 
-type IconRenderer = (props: SvgProps) => React.ReactNode;
-
-type SizeKeys = 'default' | 'small';
-type Sizes = {
-  [key in SizeKeys]: number;
-};
-
-export interface Props extends ViewProps {
-  pressed: boolean;
-  disabled?: boolean;
-  leftIcon?: IconRenderer;
-  rightIcon?: IconRenderer;
-  size?: SizeKeys;
-}
-
-const SIZES: Sizes = {
-  small: 40,
-  default: 48,
-};
+export interface Props extends BaseProps {}
 
 const Component = ({
   style,
