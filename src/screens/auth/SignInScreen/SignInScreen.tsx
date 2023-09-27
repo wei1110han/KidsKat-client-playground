@@ -9,7 +9,12 @@ import {
 import { Routes } from '@/navigation';
 import { AuthScreenProps } from '@/navigation/AuthNavigator';
 import palette from '@/themes/palettes/light.palette';
-import { KeyboardAvoidingView, SafeAreaView, ScrollView } from 'react-native';
+import {
+  Animated,
+  KeyboardAvoidingView,
+  SafeAreaView,
+  ScrollView,
+} from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import { useData } from './useData';
@@ -17,11 +22,13 @@ import { Controller } from 'react-hook-form';
 import { isPhoneError } from '@/guards';
 import { styles } from './styles';
 import { BEHAVIOR } from '@/constants';
+import { useAnimation } from './useAnimation';
 
 export const SignInScreen = ({
   navigation,
 }: AuthScreenProps<Routes.SIGN_IN>) => {
   const { control, onSubmit, isDirty, isValid, isLoading } = useData();
+  const { opacity, setIsOpened } = useAnimation();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -48,6 +55,7 @@ export const SignInScreen = ({
                 <PhoneInput
                   value={value}
                   onChange={onChange}
+                  setIsOpened={setIsOpened}
                   error={
                     isPhoneError(error) ? error?.number?.message : undefined
                   }
@@ -55,9 +63,11 @@ export const SignInScreen = ({
               )}
             />
 
-            <PrimaryButton onPress={onSubmit} disabled={!isDirty || !isValid}>
-              Sign in
-            </PrimaryButton>
+            <Animated.View style={{ opacity }}>
+              <PrimaryButton onPress={onSubmit} disabled={!isDirty || !isValid}>
+                Sign in
+              </PrimaryButton>
+            </Animated.View>
           </ScrollView>
         </Container>
       </KeyboardAvoidingView>

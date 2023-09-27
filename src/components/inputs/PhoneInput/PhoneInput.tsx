@@ -13,7 +13,7 @@ import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useAnimation } from './useAnimation';
 import { COUNTRY_CODES } from '@/constants';
-import { useMemo } from 'react';
+import { Dispatch, SetStateAction, useEffect, useMemo } from 'react';
 import { Typography } from '../../Typography';
 
 import Input, { MaskInputProps } from 'react-native-mask-input';
@@ -27,9 +27,16 @@ export interface Props extends Omit<TextInputProps, 'onChange' | 'value'> {
   error?: string;
   onChange: (value: Value) => void;
   value: Value;
+  setIsOpened?: Dispatch<SetStateAction<boolean>>;
 }
 
-export const PhoneInput = ({ onChange, value, error, ...rest }: Props) => {
+export const PhoneInput = ({
+  setIsOpened: _setIsOpened = () => {},
+  onChange,
+  value,
+  error,
+  ...rest
+}: Props) => {
   const styles = getStyles({ error, ...rest });
   const { isOpened, setIsOpened, height, rotate } = useAnimation();
 
@@ -47,6 +54,10 @@ export const PhoneInput = ({ onChange, value, error, ...rest }: Props) => {
     onChange({ ...value, number: formatted });
   };
 
+  useEffect(() => {
+    _setIsOpened(isOpened);
+  }, [isOpened]);
+
   return (
     <View>
       <View style={styles.wrapper}>
@@ -55,6 +66,7 @@ export const PhoneInput = ({ onChange, value, error, ...rest }: Props) => {
           style={styles.countryCode}
           onPress={() => setIsOpened(!isOpened)}>
           <Typography type="footnote">{currentCode?.code}</Typography>
+
           <Animated.View style={[{ transform: [{ rotate }] }]}>
             <ArrowIcon color={palette.text.default} />
           </Animated.View>
