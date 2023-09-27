@@ -18,12 +18,10 @@ export const styles = StyleSheet.create({
   },
   input: {
     paddingHorizontal: 8,
-    marginVertical: 16,
+    marginTop: 16,
+    marginBottom: 8,
   },
   button: {
     alignSelf: 'center',
-  },
-  disabled: {
-    opacity: 0.6,
   },
 });

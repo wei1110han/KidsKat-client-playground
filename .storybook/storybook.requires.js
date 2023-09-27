@@ -49,6 +49,7 @@ const getStories = () => {
   return {
     './.storybook/stories/buttons/PrimaryButton/PrimaryButton.stories.js': require('../src/components/buttons/PrimaryButton/PrimaryButton.stories.js'),
     './.storybook/stories/buttons/SecondaryButton/SecondaryButton.stories.js': require('../src/components/buttons/SecondaryButton/SecondaryButton.stories.js'),
+    './.storybook/stories/buttons/TertiaryButton/TertiaryButton.stories.js': require('../src/components/buttons/TertiaryButton/TertiaryButton.stories.js'),
 
     './.storybook/stories/inputs/Input/Input.stories.js': require('../src/components/inputs/Input/Input.stories.js'),
     './.storybook/stories/inputs/PhoneInput/PhoneInput.stories.js': require('../src/components/inputs/PhoneInput/PhoneInput.stories.js'),

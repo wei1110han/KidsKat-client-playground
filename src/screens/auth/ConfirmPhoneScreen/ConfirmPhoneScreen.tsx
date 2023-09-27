@@ -4,6 +4,7 @@ import {
   Header,
   IconButton,
   Loader,
+  TertiaryButton,
   Typography,
 } from '@/components';
 import { SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
@@ -38,13 +39,14 @@ export const ConfirmPhoneScreen = ({
             Code is sent to {phone}
           </Typography>
           <CodeInput style={styles.input} onChange={onConfirm} />
-          <TouchableOpacity
-            activeOpacity={0.6}
+
+          <TertiaryButton
+            size="small"
             disabled={!canResend}
             onPress={onResend}
-            style={[styles.button, !canResend && styles.disabled]}>
-            <Typography type="button">I haven’t received my code</Typography>
-          </TouchableOpacity>
+            style={styles.button}>
+            I haven’t received my code
+          </TertiaryButton>
         </ScrollView>
       </Container>
 
