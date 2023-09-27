@@ -3,7 +3,7 @@ import { View, Text, TextInput } from 'react-native';
 import { ActionSheetLayout } from './ActionSheetLayout';
 
 import ChevronIcon from '@/assets/icons/chevron.svg';
-import { Container } from '@/components/Container';
+import { Container } from '@/components';
 
 const ActionSheetLayoutMeta = {
   title: 'components/layouts/ActionSheetLayout',
@@ -24,7 +24,7 @@ export default ActionSheetLayoutMeta;
 
 export const Basic = {
   args: {
-    visible: true,
+    visible: false,
     title: 'Test',
     children: (
       <Container gap="small">

@@ -1,6 +1,6 @@
 import { PropsWithChildren, ReactNode } from 'react';
 import { View } from 'react-native';
-import { Typography } from '../Typography';
+import { Typography } from '@/components';
 import { styles } from './styles';
 
 interface Props extends PropsWithChildren {

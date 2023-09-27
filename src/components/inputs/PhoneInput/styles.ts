@@ -1,7 +1,7 @@
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 import { Props } from './PhoneInput';
-import { getBorderColor } from '../helpers';
+import { getBorderColor } from '../../helpers';
 
 export const getStyles = (props: Partial<Props>) => {
   const borderColor = getBorderColor(props);
