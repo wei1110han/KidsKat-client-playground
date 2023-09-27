@@ -47,23 +47,33 @@ try {
 
 const getStories = () => {
   return {
+    //Buttons
     './.storybook/stories/buttons/PrimaryButton/PrimaryButton.stories.js': require('../src/components/buttons/PrimaryButton/PrimaryButton.stories.js'),
     './.storybook/stories/buttons/SecondaryButton/SecondaryButton.stories.js': require('../src/components/buttons/SecondaryButton/SecondaryButton.stories.js'),
     './.storybook/stories/buttons/TertiaryButton/TertiaryButton.stories.js': require('../src/components/buttons/TertiaryButton/TertiaryButton.stories.js'),
+    './.storybook/stories/IconButton/IconButton.stories.js': require('../src/components/buttons/IconButton/IconButton.stories.js'),
 
+    //Inputs
     './.storybook/stories/inputs/Input/Input.stories.js': require('../src/components/inputs/Input/Input.stories.js'),
     './.storybook/stories/inputs/PhoneInput/PhoneInput.stories.js': require('../src/components/inputs/PhoneInput/PhoneInput.stories.js'),
     './.storybook/stories/inputs/CodeInput/CodeInput.stories.js': require('../src/components/inputs/CodeInput/CodeInput.stories.js'),
 
+    //Base
     './.storybook/stories/Typography/Typography.stories.tsx': require('../src/components/Typography/Typography.stories.tsx'),
-    './.storybook/stories/colors/ColorsSystem.stories.tsx': require('../stories/colors/ColorsSystem.stories'),
-    './.storybook/stories/colors/ColorsMain.stories.tsx': require('../stories/colors/ColorsMain.stories'),
     './.storybook/stories/Checkbox/Checkbox.stories.js': require('../src/components/Checkbox/Checkbox.stories.js'),
-    './.storybook/stories/Tag/Tag.stories.js': require('../src/components/Tag/Tag.stories.js'),
-    './.storybook/stories/IconButton/IconButton.stories.js': require('../src/components/buttons/IconButton/IconButton.stories.js'),
-    './.storybook/stories/Header/Header.stories.js': require('../src/components/Header/Header.stories.js'),
     './.storybook/stories/Container/Container.stories.js': require('../src/components/Container/Container.stories.js'),
     './.storybook/stories/Loader/Loader.stories.js': require('../src/components/Loader/Loader.stories.js'),
+    './.storybook/stories/ActionSheetLayout/ActionSheetLayout.stories.js': require('../src/components/layouts/ActionSheetLayout/ActionSheetLayout.stories.js'),
+
+    //layouts
+    './.storybook/stories/Tag/Tag.stories.js': require('../src/components/Tag/Tag.stories.js'),
+
+    //Complex
+    './.storybook/stories/colors/ColorsSystem.stories.tsx': require('../stories/colors/ColorsSystem.stories'),
+    './.storybook/stories/colors/ColorsMain.stories.tsx': require('../stories/colors/ColorsMain.stories'),
+
+    //Colors
+    './.storybook/stories/Header/Header.stories.js': require('../src/components/Header/Header.stories.js'),
   };
 };
 

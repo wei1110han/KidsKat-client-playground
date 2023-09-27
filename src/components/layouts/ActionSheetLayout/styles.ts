@@ -1,0 +1,38 @@
+import palette from '@/themes/palettes/light.palette';
+import { StyleSheet } from 'react-native';
+
+interface Props {
+  bottom: number;
+}
+
+export const getStyles = ({ bottom }: Props) =>
+  StyleSheet.create({
+    wrapper: {
+      flex: 1,
+
+      justifyContent: 'flex-end',
+    },
+    avoiding: {
+      flex: 1,
+    },
+    overlay: {
+      flex: 1,
+      width: '100%',
+    },
+    content: {
+      backgroundColor: palette.background.default,
+
+      borderTopLeftRadius: 30,
+      borderTopRightRadius: 30,
+
+      paddingBottom: bottom,
+      paddingTop: 16,
+    },
+    header: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+
+      marginBottom: 16,
+    },
+  });

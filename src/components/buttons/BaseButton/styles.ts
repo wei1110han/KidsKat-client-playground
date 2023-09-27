@@ -1,0 +1,41 @@
+import { StyleSheet } from 'react-native';
+import { Props } from './BaseButton';
+import palette from '@/themes/palettes/light.palette';
+
+interface Args extends Partial<Props> {
+  height: number;
+  getStyles: Props['getStyles'];
+}
+
+export const getStyles = (props: Args) => {
+  const styles = props.getStyles(props);
+
+  return StyleSheet.create({
+    container: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+      borderRadius: 50,
+      borderWidth: 1,
+
+      opacity: props.disabled ? 0.5 : 1,
+      height: props.height,
+      ...styles.container,
+    },
+    content: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      color: 'red',
+      gap: 8,
+    },
+    text: {
+      fontSize: 14,
+      fontWeight: '600',
+
+      opacity: props.disabled ? 0.8 : 1,
+      color: props.pressed ? palette.text.white : palette.text.default,
+      ...styles.text,
+    },
+  });
+};
