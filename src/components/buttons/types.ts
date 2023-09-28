@@ -15,6 +15,7 @@ export interface BaseProps extends ViewProps {
   leftIcon?: IconRenderer;
   rightIcon?: IconRenderer;
   size?: SizeKeys;
+  wrapperStyle?: PressableProps['style'];
 }
 
 export interface Styles {

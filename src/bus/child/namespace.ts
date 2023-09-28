@@ -1,5 +1,3 @@
-import { Avatars } from '@/assets/icons/avatars';
-
 export namespace Child {
   export type Type = 'kid' | 'pet';
   export type TypeItem = {
@@ -12,12 +10,20 @@ export namespace Child {
     age: number;
     avatar: number;
     type: Type;
+    id: number;
   };
+  export type Detail = Item;
 
   export type Form = {
     type: TypeItem | null;
     name: string;
     avatar: number;
     age: number;
+  };
+
+  export type ReqFetchItems = {};
+
+  export type ReqFetchDetail = {
+    id: number;
   };
 }
