@@ -4,15 +4,12 @@ import { DefaultTheme, Route } from '@react-navigation/native';
 
 import { NavigationContainer } from '@react-navigation/native';
 import { useTheme } from '@/hooks';
-import { navigationRef } from './RootNavigator';
-import { Routes } from './Routes';
+import { Routes, OPTIONS, navigationRef } from '../helpers';
 import {
   createStackNavigator,
   StackScreenProps,
 } from '@react-navigation/stack';
 import { SafeAreaView, Text } from 'react-native';
-import { WelcomeScreen } from '@/screens';
-import { OPTIONS } from './options';
 import { AuthNavigator } from './AuthNavigator';
 
 export type AppStackParamList = {

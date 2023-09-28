@@ -1,5 +1,2 @@
-export {Routes} from './Routes';
-
-export * from './RootNavigator';
-
-export {AppNavigator} from './AppNavigator';
+export * from './helpers';
+export * from './navigators';
