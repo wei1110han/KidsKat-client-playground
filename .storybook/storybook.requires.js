@@ -61,6 +61,9 @@ const getStories = () => {
     //Selects
     './.storybook/stories/selects/PrimarySelect/PrimarySelect.stories.js': require('../src/components/selects/PrimarySelect/PrimarySelect.stories.js'),
 
+    //modals
+    './.storybook/stories/modals/AvatarPickerModal/AvatarPickerModal.stories.js': require('../src/components/modals/AvatarPickerModal/AvatarPickerModal.stories.js'),
+
     //Base
     './.storybook/stories/base/Typography/Typography.stories.tsx': require('../src/components/base/Typography/Typography.stories.tsx'),
     './.storybook/stories/base/Checkbox/Checkbox.stories.js': require('../src/components/base/Checkbox/Checkbox.stories.js'),
