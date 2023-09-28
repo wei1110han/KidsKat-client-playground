@@ -5,19 +5,22 @@ import { UiState } from '@/bus/ui/types';
 import { uiReducer } from '@/bus/ui';
 import { authReducer } from '@/bus/auth';
 import { AuthState } from '@/bus/auth/types';
-
-const appReducer = createSlice({ name: 'app', initialState: {}, reducers: {} });
+import { appReducer } from '@/bus/app';
+import { childReducer } from '@/bus/child';
+import { ChildState } from '@/bus/child/types';
 
 const rootReducer = combineReducers({
-  app: createPersistReducer(appReducer.reducer, 'APP'),
+  app: createPersistReducer(appReducer, 'APP'),
+  auth: createPersistReducer(authReducer, 'AUTH'),
   ui: uiReducer,
-  auth: authReducer,
+  child: createPersistReducer(childReducer, 'CHILD'),
 });
 
 export type RootState = {
   app: AppState;
   ui: UiState;
   auth: AuthState;
+  child: ChildState;
 };
 
 export default rootReducer;
