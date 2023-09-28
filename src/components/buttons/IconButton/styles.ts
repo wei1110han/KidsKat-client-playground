@@ -1,8 +1,15 @@
 import { StyleSheet } from 'react-native';
 
-export const getStyles = (size: number) =>
+interface Args {
+  size: number;
+  disabled?: boolean;
+}
+
+export const getStyles = ({ size, disabled }: Args) =>
   StyleSheet.create({
     wrapper: {
+      opacity: disabled ? 0.5 : 1,
+
       height: size,
       width: size,
 
