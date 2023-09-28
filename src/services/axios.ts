@@ -4,12 +4,11 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { store } from '@/store';
 // import {authActions} from '@/bus/auth';
 
+console.log(ENV.BASE_URL);
+
 const axios: AxiosInstance = _axios.create({
-  headers: {
-    'Content-Type': 'application/json',
-  },
   timeout: 8000,
-  baseURL: `${ENV.BASE_URL}`,
+  baseURL: ENV.BASE_URL,
 });
 
 axios.interceptors.request.use(
@@ -21,6 +20,8 @@ axios.interceptors.request.use(
         config.headers.Authorization = `${token}`;
       }
     }
+
+    console.log(config);
 
     return config;
   },

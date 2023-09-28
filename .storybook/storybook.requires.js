@@ -67,9 +67,13 @@ const getStories = () => {
     './.storybook/stories/base/Container/Container.stories.js': require('../src/components/base/Container/Container.stories.js'),
     './.storybook/stories/base/Loader/Loader.stories.js': require('../src/components/base/Loader/Loader.stories.js'),
     './.storybook/stories/base/Tag/Tag.stories.js': require('../src/components/base/Tag/Tag.stories.js'),
+    './.storybook/stories/base/Avatar/Avatar.stories.js': require('../src/components/base/Avatar/Avatar.stories.js'),
 
     //layouts
     './.storybook/stories/ActionSheetLayout/ActionSheetLayout.stories.js': require('../src/components/layouts/ActionSheetLayout/ActionSheetLayout.stories.js'),
+
+    //Cards
+    './.storybook/stories.cards/ChildCard/ChildCard.stories.js': require('../src/components/cards/ChildCard/ChildCard.stories.js'),
 
     //Complex
     './.storybook/stories/colors/ColorsSystem.stories.tsx': require('../stories/colors/ColorsSystem.stories'),

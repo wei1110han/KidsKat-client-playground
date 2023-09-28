@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { Tag } from './Tag';
 
 const TagMeta = {
-  title: 'components/Tag',
+  title: 'components/base/Tag',
   component: Tag,
   decorators: [
     Story => (

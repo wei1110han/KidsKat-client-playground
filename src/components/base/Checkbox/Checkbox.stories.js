@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { Checkbox } from './Checkbox';
 
 const CheckboxMeta = {
-  title: 'components/Checkbox',
+  title: 'components/base/Checkbox',
   component: Checkbox,
   decorators: [
     Story => (

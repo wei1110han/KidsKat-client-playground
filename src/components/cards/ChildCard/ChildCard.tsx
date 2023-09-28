@@ -1,0 +1,30 @@
+import { View } from 'react-native';
+import { styles } from './styles';
+
+import EditIcon from '@/assets/icons/edit.svg';
+import { Avatar, Typography } from '@/components/base';
+import { IconButton } from '@/components/buttons';
+import palette from '@/themes/palettes/light.palette';
+import { Child } from '@/bus/child';
+
+interface Props {
+  child: Child.Item;
+  onPressEdit: () => void;
+}
+
+export const ChildCard = ({ child, onPressEdit }: Props) => {
+  return (
+    <View style={styles.wrapper}>
+      <Avatar size={40} type={child.avatar} />
+      <View style={styles.content}>
+        <Typography type="subHeadline">{child.name}</Typography>
+        <Typography color="tertiary" type="footnote">
+          {child.age} y.o
+        </Typography>
+      </View>
+      <IconButton size={32} onPress={onPressEdit}>
+        <EditIcon color={palette.text.hints} />
+      </IconButton>
+    </View>
+  );
+};
