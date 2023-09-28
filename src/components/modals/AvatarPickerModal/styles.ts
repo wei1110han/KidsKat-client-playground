@@ -18,4 +18,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  pets: {
+    justifyContent: 'flex-start',
+    gap: 24,
+  },
 });

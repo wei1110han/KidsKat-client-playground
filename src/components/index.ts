@@ -5,3 +5,4 @@ export * from './inputs';
 export * from './layouts';
 export * from './base';
 export * from './cards';
+export * from './modals';
