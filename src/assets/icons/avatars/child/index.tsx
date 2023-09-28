@@ -7,4 +7,13 @@ import Icon5 from './avatar-5.svg';
 import Icon6 from './avatar-6.svg';
 import Icon7 from './avatar-7.svg';
 
-export const Avatars = [Icon0, Icon1, Icon2, Icon3, Icon4, Icon5, Icon6, Icon7];
+export const ChildAvatars = [
+  Icon0,
+  Icon1,
+  Icon2,
+  Icon3,
+  Icon4,
+  Icon5,
+  Icon6,
+  Icon7,
+];

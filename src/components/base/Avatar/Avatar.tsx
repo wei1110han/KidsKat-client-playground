@@ -4,14 +4,23 @@ import { Avatars } from '@/assets/icons/avatars';
 import { FC } from 'react';
 import { SvgProps } from 'react-native-svg';
 import { getStyles } from './styles';
+import { Child } from '@/bus/child';
 
 interface Props extends ViewProps {
-  type?: keyof typeof Avatars;
+  variation?: number;
   size?: number;
+  type?: Child.Type;
 }
 
-export const Avatar = ({ type = 0, size = 48, ...rest }: Props) => {
-  const Icon = (Avatars[type] || Avatars[0]) as FC<SvgProps>;
+export const Avatar = ({
+  type = 'child',
+  variation = 0,
+  size = 48,
+  ...rest
+}: Props) => {
+  const Variations = Avatars[type];
+
+  const Icon = (Variations[variation] || Variations[0]) as FC<SvgProps>;
   const styles = getStyles(size);
 
   return (

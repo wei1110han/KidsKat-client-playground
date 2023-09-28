@@ -78,12 +78,13 @@ const getStories = () => {
     //Cards
     './.storybook/stories.cards/ChildCard/ChildCard.stories.js': require('../src/components/cards/ChildCard/ChildCard.stories.js'),
 
-    //Complex
+    //Colors
     './.storybook/stories/colors/ColorsSystem.stories.tsx': require('../stories/colors/ColorsSystem.stories'),
     './.storybook/stories/colors/ColorsMain.stories.tsx': require('../stories/colors/ColorsMain.stories'),
 
-    //Colors
+    //Complex
     './.storybook/stories/Header/Header.stories.js': require('../src/components/Header/Header.stories.js'),
+    './.storybook/stories/AvatarPicker/AvatarPicker.stories.js': require('../src/components/AvatarPicker/AvatarPicker.stories.js'),
   };
 };
 

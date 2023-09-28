@@ -26,5 +26,6 @@ export const Basic = {
     onChange: value => {},
     value: 0,
     onClose: () => {},
+    visible: false,
   },
 };
