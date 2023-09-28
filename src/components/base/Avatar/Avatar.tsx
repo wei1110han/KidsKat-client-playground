@@ -16,7 +16,7 @@ export const Avatar = ({ type = 0, size = 48, ...rest }: Props) => {
 
   return (
     <View {...rest} style={[styles.wrapper, rest.style]}>
-      <Icon />
+      <Icon height={size} width={size} />
     </View>
   );
 };
