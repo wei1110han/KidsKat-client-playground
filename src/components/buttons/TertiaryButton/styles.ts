@@ -6,7 +6,6 @@ import { BaseProps } from '../types';
 export const getStyles = (props: Partial<BaseProps>) =>
   StyleSheet.create({
     container: {
-      backgroundColor: props.pressed ? palette.colors.black : 'transparent',
       borderWidth: 0,
     },
 

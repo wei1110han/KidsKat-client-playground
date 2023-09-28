@@ -1,18 +1,25 @@
-import { TouchableOpacity, TouchableOpacityProps } from 'react-native';
+import { Animated, View } from 'react-native';
 import { getStyles } from './styles';
+import { pressable } from '@/hoc/pressable';
+import { ViewProps } from 'react-native-svg/lib/typescript/fabric/utils';
+import { useAnimation } from './useAnimation';
 
-interface Props extends TouchableOpacityProps {
+interface Props extends ViewProps {
   size: number;
+  pressed: boolean;
 }
 
-export const IconButton = ({ size, children, ...rest }: Props) => {
+export const Component = ({ size, children, pressed, ...rest }: Props) => {
   const styles = getStyles(size);
+  const { backgroundColor } = useAnimation(pressed);
+
   return (
-    <TouchableOpacity
+    <Animated.View
       {...rest}
-      style={[styles.wrapper, rest.style]}
-      activeOpacity={0.6}>
+      style={[styles.wrapper, { backgroundColor }, rest.style]}>
       {children}
-    </TouchableOpacity>
+    </Animated.View>
   );
 };
+
+export const IconButton = pressable<Omit<Props, 'pressed'>>(Component);
