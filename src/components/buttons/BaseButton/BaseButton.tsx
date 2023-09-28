@@ -1,11 +1,14 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, Text, View } from 'react-native';
 import { BaseProps, Styles } from '../types';
 import { SIZES } from '../constants';
 import { getStyles } from './styles';
 import { pressable } from '@/hoc/pressable';
+import { useAnimation } from './useAnimation';
 
 export interface Props extends BaseProps {
   getStyles: (props: Partial<BaseProps>) => Styles;
+  pressedBackground: string;
+  defaultBackground: string;
 }
 
 export const Component = ({
@@ -16,9 +19,16 @@ export const Component = ({
   leftIcon,
   rightIcon,
   size = 'default',
+  defaultBackground,
+  pressedBackground,
   getStyles: _getStyles,
   ...rest
 }: Props) => {
+  const { backgroundColor } = useAnimation({
+    defaultBackground,
+    pressed,
+    pressedBackground,
+  });
   const height = SIZES[size];
 
   const styles = getStyles({
@@ -29,13 +39,15 @@ export const Component = ({
   });
 
   return (
-    <View style={[styles.container, style]} {...rest}>
+    <Animated.View
+      style={[styles.container, { backgroundColor }, style]}
+      {...rest}>
       <View style={styles.content}>
         {leftIcon?.({ color: styles.text.color })}
         <Text style={[styles.text]}>{children}</Text>
         {rightIcon?.({ color: styles.text.color })}
       </View>
-    </View>
+    </Animated.View>
   );
 };
 

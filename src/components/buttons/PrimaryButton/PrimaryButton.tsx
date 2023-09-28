@@ -2,9 +2,17 @@ import { getStyles } from './styles';
 import { BaseProps } from '../types';
 
 import { BaseButton } from '../BaseButton';
+import palette from '@/themes/palettes/light.palette';
 
 interface Props extends Omit<BaseProps, 'pressed'> {}
 
 export const PrimaryButton = (props: Props) => {
-  return <BaseButton {...props} getStyles={getStyles} />;
+  return (
+    <BaseButton
+      {...props}
+      defaultBackground="transparent"
+      pressedBackground={palette.colors.black}
+      getStyles={getStyles}
+    />
+  );
 };

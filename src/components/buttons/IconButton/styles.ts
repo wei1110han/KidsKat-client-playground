@@ -8,5 +8,7 @@ export const getStyles = (size: number) =>
 
       justifyContent: 'center',
       alignItems: 'center',
+
+      borderRadius: 16,
     },
   });
