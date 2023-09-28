@@ -109,7 +109,9 @@ export const SignUpScreen = ({
                 <View style={styles.checkbox}>
                   <Checkbox checked={!!value} onChange={onChange} />
 
-                  <Typography type="footnote" error={!!error?.message}>
+                  <Typography
+                    type="footnote"
+                    color={!!error?.message ? 'error' : 'default'}>
                     I accept{' '}
                     <Text style={styles.highlight}>Privacy Policy</Text> and{' '}
                     <Text style={styles.highlight}>Term & Conditions</Text>

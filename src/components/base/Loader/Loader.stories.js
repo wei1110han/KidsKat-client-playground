@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { Loader } from './Loader';
 
 const LoaderMeta = {
-  title: 'components/Loader',
+  title: 'components/base/Loader',
   component: Loader,
   decorators: [
     Story => (

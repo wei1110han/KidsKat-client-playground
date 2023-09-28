@@ -7,7 +7,7 @@ import { IconButton } from './IconButton';
 import palette from '@/themes/palettes/light.palette';
 
 const IconButtonMeta = {
-  title: 'components/IconButton',
+  title: 'components/buttons/IconButton',
   component: IconButton,
   decorators: [
     Story => (

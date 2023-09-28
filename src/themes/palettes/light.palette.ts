@@ -24,6 +24,7 @@ const palette = {
     white: '#FAFAFA',
     disabled: '#D5D5D5',
     hints: '#AAAAAA',
+    error: '#FF003D',
   },
   border: {
     default: '#3C3C435C',

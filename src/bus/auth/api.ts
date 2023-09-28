@@ -5,7 +5,7 @@ export const apiAuth = {
   signUp: (data: Auth.ReqSignUp) =>
     axios({
       method: 'post',
-      url: '',
+      url: '/',
       data,
     }),
 

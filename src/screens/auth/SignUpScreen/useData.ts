@@ -51,7 +51,7 @@ export const useData = () => {
       },
     };
 
-    // dispatch(authActions.signUpAsync(data));
+    dispatch(authActions.signUpAsync(data));
 
     navigation.navigate(Routes.CONFIRM_PHONE, {
       phone: `${data.phone.code}${data.phone.number}`,

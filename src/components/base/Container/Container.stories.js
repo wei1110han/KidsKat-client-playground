@@ -6,7 +6,7 @@ import palette from '@/themes/palettes/light.palette';
 import { Typography } from '../Typography';
 
 const ContainerMeta = {
-  title: 'components/Container',
+  title: 'components/base/Container',
   component: Container,
   decorators: [
     Story => (

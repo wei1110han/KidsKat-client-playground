@@ -6,7 +6,7 @@ import palette from '@/themes/palettes/light.palette';
 type TypographyTypes =
   | 'title'
   | 'headline'
-  | 'subheadline'
+  | 'subHeadline'
   | 'body'
   | 'footnote'
   | 'caption'
@@ -17,23 +17,19 @@ interface Props extends TextProps {
   type?: TypographyTypes;
   children: React.ReactNode;
   error?: boolean;
+  color?: keyof typeof palette.text;
 }
 
 export const Typography = ({
   type = 'body',
   children,
   style,
-  error,
+  color = 'default',
   ...rest
 }: Props) => {
   return (
     <Text
-      style={[
-        styles.base,
-        styles[type],
-        error && { color: palette.system.error },
-        style,
-      ]}
+      style={[styles.base, styles[type], { color: palette.text[color] }, style]}
       {...rest}>
       {children}
     </Text>
