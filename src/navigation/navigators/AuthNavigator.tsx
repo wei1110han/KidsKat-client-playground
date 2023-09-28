@@ -2,27 +2,26 @@ import {
   StackScreenProps,
   createStackNavigator,
 } from '@react-navigation/stack';
-import { Routes } from './Routes';
-import { OPTIONS } from './options';
+import { Routes, OPTIONS } from '../helpers';
 import {
   ConfirmPhoneScreen,
   SignInScreen,
   SignUpScreen,
   WelcomeScreen,
 } from '@/screens';
+import { ChildNavigator } from './ChildNavigator';
 
 export type AuthStackParamList = {
   [Routes.WELCOME]: undefined;
   [Routes.SIGN_IN]: undefined;
   [Routes.SIGN_UP]: undefined;
   [Routes.CONFIRM_PHONE]: { phone: string };
+  [Routes.CHILD_NAVIGATOR]: { screen: typeof Routes.CHILD_FORM };
 };
 export interface AuthScreenProps<Route extends keyof AuthStackParamList>
   extends StackScreenProps<AuthStackParamList, Route> {}
 
 const AuthStack = createStackNavigator<AuthStackParamList>();
-
-// SignUpScreen
 
 export const AuthNavigator = () => {
   return (
@@ -33,6 +32,10 @@ export const AuthNavigator = () => {
       <AuthStack.Screen
         name={Routes.CONFIRM_PHONE}
         component={ConfirmPhoneScreen}
+      />
+      <AuthStack.Screen
+        name={Routes.CHILD_NAVIGATOR}
+        component={ChildNavigator}
       />
     </AuthStack.Navigator>
   );
