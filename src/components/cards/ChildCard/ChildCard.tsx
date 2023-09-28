@@ -15,7 +15,7 @@ interface Props {
 export const ChildCard = ({ child, onPressEdit }: Props) => {
   return (
     <View style={styles.wrapper}>
-      <Avatar size={40} type={child.avatar} />
+      <Avatar variation={child.avatar} size={40} type={child.type} />
       <View style={styles.content}>
         <Typography type="subHeadline">{child.name}</Typography>
         <Typography color="tertiary" type="footnote">

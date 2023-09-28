@@ -27,6 +27,7 @@ export const Basic = {
       name: 'Test',
       age: 8,
       avatar: 7,
+      type: 'child',
     },
   },
 };

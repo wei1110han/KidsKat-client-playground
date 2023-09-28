@@ -18,6 +18,7 @@ export const styles = StyleSheet.create({
   },
   headline: { fontSize: 17, fontWeight: '500' },
   subHeadline: { fontSize: 15, fontWeight: '600' },
+  subHeadlineSemiBold: { fontSize: 15, fontWeight: '500' },
   body: { fontSize: 16 },
   footnote: { fontSize: 13 },
   caption: { fontSize: 12, fontWeight: '500' },
