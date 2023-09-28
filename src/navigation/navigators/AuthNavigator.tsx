@@ -26,16 +26,16 @@ const AuthStack = createStackNavigator<AuthStackParamList>();
 export const AuthNavigator = () => {
   return (
     <AuthStack.Navigator screenOptions={OPTIONS}>
+      <AuthStack.Screen
+        name={Routes.CHILD_NAVIGATOR}
+        component={ChildNavigator}
+      />
       <AuthStack.Screen name={Routes.WELCOME} component={WelcomeScreen} />
       <AuthStack.Screen name={Routes.SIGN_UP} component={SignUpScreen} />
       <AuthStack.Screen name={Routes.SIGN_IN} component={SignInScreen} />
       <AuthStack.Screen
         name={Routes.CONFIRM_PHONE}
         component={ConfirmPhoneScreen}
-      />
-      <AuthStack.Screen
-        name={Routes.CHILD_NAVIGATOR}
-        component={ChildNavigator}
       />
     </AuthStack.Navigator>
   );

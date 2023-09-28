@@ -6,3 +6,5 @@ export * from './layouts';
 export * from './base';
 export * from './cards';
 export * from './modals';
+export * from './AvatarPicker';
+export * from './selects';

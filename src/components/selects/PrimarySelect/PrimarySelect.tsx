@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { Dispatch, ReactNode, SetStateAction, useEffect } from 'react';
 import {
   Animated,
   Pressable,
@@ -21,7 +21,7 @@ export interface Props<Item extends Object> extends ViewProps {
   data: Item[];
 
   idKey: keyof Item;
-  selectedId: number;
+  selectedId?: number | string;
 
   renderTitle: ReactNode;
   renderItem: (item: Item) => ReactNode;
@@ -29,6 +29,8 @@ export interface Props<Item extends Object> extends ViewProps {
   editable?: boolean;
   error?: string;
   maxHeight?: number;
+
+  setIsOpened?: Dispatch<SetStateAction<boolean>>;
 }
 
 export const PrimarySelect = <Item extends Object>({
@@ -41,6 +43,7 @@ export const PrimarySelect = <Item extends Object>({
   editable,
   error,
   maxHeight,
+  setIsOpened: _setIsOpened = () => {},
   ...rest
 }: Props<Item>) => {
   const styles = getStyles({ editable, error });
@@ -48,6 +51,15 @@ export const PrimarySelect = <Item extends Object>({
     length: data.length,
     maxHeight,
   });
+
+  useEffect(() => {
+    _setIsOpened(isOpened);
+  }, [isOpened]);
+
+  const onSelect = (item: Item) => () => {
+    onChange(item);
+    setIsOpened(false);
+  };
 
   return (
     <View {...rest} style={rest.style}>
@@ -71,7 +83,10 @@ export const PrimarySelect = <Item extends Object>({
                 data.length - 1 === index && styles.lastOption,
               ]}
               key={item[idKey] as string}>
-              <TouchableOpacity activeOpacity={0.6} style={styles.button}>
+              <TouchableOpacity
+                activeOpacity={0.6}
+                style={styles.button}
+                onPress={onSelect(item)}>
                 {renderItem(item)}
 
                 <View

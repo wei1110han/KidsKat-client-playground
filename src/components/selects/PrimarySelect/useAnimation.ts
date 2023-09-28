@@ -36,7 +36,7 @@ export const useAnimation = ({ length, maxHeight }: Args) => {
   useEffect(() => {
     Animated.timing(animation, {
       toValue: !isOpened ? 0 : 1,
-      duration: 200,
+      duration: 150,
       useNativeDriver: false,
     }).start();
   }, [isOpened]);
