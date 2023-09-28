@@ -6,7 +6,7 @@ export namespace Child {
   export type Item = {
     name: string;
     age: number;
-    avatar: keyof typeof Avatars;
+    avatar: number;
     type: Type;
   };
 }

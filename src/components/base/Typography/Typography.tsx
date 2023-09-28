@@ -11,7 +11,8 @@ type TypographyTypes =
   | 'footnote'
   | 'caption'
   | 'button'
-  | 'subTitle';
+  | 'subTitle'
+  | 'subHeadlineSemiBold';
 
 interface Props extends TextProps {
   type?: TypographyTypes;
