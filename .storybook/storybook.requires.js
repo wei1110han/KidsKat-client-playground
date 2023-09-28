@@ -71,6 +71,7 @@ const getStories = () => {
     './.storybook/stories/base/Loader/Loader.stories.js': require('../src/components/base/Loader/Loader.stories.js'),
     './.storybook/stories/base/Tag/Tag.stories.js': require('../src/components/base/Tag/Tag.stories.js'),
     './.storybook/stories/base/Avatar/Avatar.stories.js': require('../src/components/base/Avatar/Avatar.stories.js'),
+    './.storybook/stories/base/Switch/Switch.stories.js': require('../src/components/base/Switch/Switch.stories.js'),
 
     //layouts
     './.storybook/stories/ActionSheetLayout/ActionSheetLayout.stories.js': require('../src/components/layouts/ActionSheetLayout/ActionSheetLayout.stories.js'),
