@@ -41,8 +41,8 @@ export const ActionSheetLayout = ({
           <View style={styles.content}>
             <Container gap="small" style={styles.header}>
               <Typography type="subTitle">{title}</Typography>
-              <IconButton size={24} onPress={onClose}>
-                <CloseIcon width={16} height={16} color={palette.text.hints} />
+              <IconButton size={32} onPress={onClose}>
+                <CloseIcon width={14} height={14} color={palette.text.hints} />
               </IconButton>
             </Container>
             {children}
