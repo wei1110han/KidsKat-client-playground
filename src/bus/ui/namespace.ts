@@ -4,7 +4,9 @@ export namespace Ui {
     | 'sign_up'
     | 'logout'
     | 'resend_code'
-    | 'validate_code';
+    | 'validate_code'
+    | 'kid'
+    | 'kid_actions';
 
   export type Loader = {
     name: FormName;

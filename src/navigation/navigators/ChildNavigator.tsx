@@ -17,11 +17,12 @@ const ChildStack = createStackNavigator<ChildStackParamList>();
 export const ChildNavigator = () => {
   return (
     <ChildStack.Navigator screenOptions={OPTIONS}>
+      <ChildStack.Screen name={Routes.CHILD_FORM} component={ChildFormScreen} />
+
       <ChildStack.Screen
         name={Routes.CHILDREN_LIST}
         component={ChildrenListScreen}
       />
-      <ChildStack.Screen name={Routes.CHILD_FORM} component={ChildFormScreen} />
     </ChildStack.Navigator>
   );
 };
