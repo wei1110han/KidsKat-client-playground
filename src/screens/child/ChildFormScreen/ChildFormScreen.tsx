@@ -132,9 +132,7 @@ export const ChildFormScreen = ({
             Save
           </PrimaryButton>
           <TertiaryButton
-            onPress={() => {
-              //todo: skip
-            }}>
+            onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
             I’ll do this later
           </TertiaryButton>
         </Container>
