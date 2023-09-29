@@ -21,6 +21,8 @@ export const styles = StyleSheet.create({
     lineHeight: 22,
   },
   headline: { fontSize: 17, fontWeight: '500' },
+  headlineMedium: { fontSize: 17, fontWeight: '400' },
+
   subHeadline: { fontSize: 15, fontWeight: '600' },
   subHeadlineSemiBold: { fontSize: 15, fontWeight: '500' },
   body: { fontSize: 16 },
@@ -29,6 +31,8 @@ export const styles = StyleSheet.create({
   bodySmall: { fontSize: 14 },
 
   footnote: { fontSize: 13 },
+  footnoteMedium: { fontSize: 13, fontWeight: '500' },
+
   caption: { fontSize: 12, fontWeight: '500' },
   button: { fontSize: 14, fontWeight: '600' },
 });

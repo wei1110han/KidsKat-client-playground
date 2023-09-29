@@ -31,6 +31,7 @@ const palette = {
   },
   icon: {
     stroke: '#EAEAEA',
+    strokeLight: '#ECECEC',
   },
 };
 
