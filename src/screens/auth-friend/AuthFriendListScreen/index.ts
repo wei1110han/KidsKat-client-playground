@@ -1,0 +1,1 @@
+export { AuthFriendListScreen } from './AuthFriendListScreen';

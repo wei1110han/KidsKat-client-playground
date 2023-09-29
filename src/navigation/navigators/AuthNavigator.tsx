@@ -10,6 +10,7 @@ import {
   WelcomeScreen,
 } from '@/screens';
 import { ChildNavigator } from './ChildNavigator';
+import { AuthFriendNavigator } from './AuthFriendNavigator';
 
 export type AuthStackParamList = {
   [Routes.WELCOME]: undefined;
@@ -17,6 +18,7 @@ export type AuthStackParamList = {
   [Routes.SIGN_UP]: undefined;
   [Routes.CONFIRM_PHONE]: { phone: string; isSignUp?: true };
   [Routes.CHILD_NAVIGATOR]: { screen: typeof Routes.CHILD_FORM };
+  [Routes.AUTH_FRIEND_NAVIGATOR]: undefined;
 };
 export interface AuthScreenProps<Route extends keyof AuthStackParamList>
   extends StackScreenProps<AuthStackParamList, Route> {}
@@ -36,6 +38,10 @@ export const AuthNavigator = () => {
       <AuthStack.Screen
         name={Routes.CHILD_NAVIGATOR}
         component={ChildNavigator}
+      />
+      <AuthStack.Screen
+        name={Routes.AUTH_FRIEND_NAVIGATOR}
+        component={AuthFriendNavigator}
       />
     </AuthStack.Navigator>
   );

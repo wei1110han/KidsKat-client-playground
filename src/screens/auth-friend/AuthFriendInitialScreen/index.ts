@@ -1,0 +1,1 @@
+export { AuthFriendInitialScreen } from './AuthFriendInitialScreen';
