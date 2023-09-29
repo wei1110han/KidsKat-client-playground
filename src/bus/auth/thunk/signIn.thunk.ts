@@ -2,6 +2,7 @@ import { uiActions } from '@/bus/ui';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { apiAuth } from '../api';
 import { Auth } from '../namespace';
+import { getTypedError } from '@/helpers';
 
 export const signIn = createAsyncThunk(
   'auth/signIn',
@@ -14,6 +15,8 @@ export const signIn = createAsyncThunk(
       console.log(response.data);
     } catch (e) {
       console.log('error sign in thunk', e);
+
+      return getTypedError(e);
     } finally {
       dispatch(uiActions.toggleLoader({ name: 'sign_in', loading: false }));
     }

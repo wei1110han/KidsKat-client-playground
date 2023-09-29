@@ -1,3 +1,5 @@
+import { User } from '../user';
+
 export namespace Auth {
   export type SignInForm = {
     phone: {
@@ -21,7 +23,7 @@ export namespace Auth {
   };
 
   export type ReqSignIn = {
-    phone: Phone;
+    phoneNumber: string;
   };
 
   export type ReqResendCode = {
@@ -29,7 +31,11 @@ export namespace Auth {
   };
 
   export type ReqValidateCode = {
-    phone: string;
-    code: string;
+    phoneNumber: string;
+    verificationCode: number;
+  };
+  export type ResValidateCode = {
+    token: string;
+    user: User.Detail;
   };
 }

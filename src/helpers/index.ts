@@ -1,0 +1,1 @@
+export { getTypedError } from './getTypedError';

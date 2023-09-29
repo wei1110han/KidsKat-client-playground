@@ -6,7 +6,9 @@ export namespace Ui {
     | 'resend_code'
     | 'validate_code'
     | 'kid'
-    | 'kid_actions';
+    | 'kid_actions'
+    | 'user'
+    | 'user_actions';
 
   export type Loader = {
     name: FormName;

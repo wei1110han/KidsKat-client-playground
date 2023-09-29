@@ -6,10 +6,15 @@ import { useAppDispatch } from '@/store';
 import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
 import { COUNTRY_CODES } from '@/constants';
+import { useNavigation } from '@react-navigation/native';
+import { AuthScreenProps, Routes } from '@/navigation';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
   const isLoading = useSelector(uiSelectors.getLoading('sign_in'));
+
+  const navigation =
+    useNavigation<AuthScreenProps<Routes.SIGN_IN>['navigation']>();
 
   const {
     control,
@@ -26,19 +31,26 @@ export const useData = () => {
     mode: 'onChange',
   });
 
-  const onSubmit = ({ phone }: Auth.SignInForm) => {
+  const onSubmit = async ({ phone }: Auth.SignInForm) => {
     const country = COUNTRY_CODES.find(({ id }) => id === phone.id);
 
     if (!country) return;
 
-    const data = {
-      phone: {
-        number: phone.number || '',
-        code: country.code,
-      },
-    };
+    const phoneNumber = `${country.code}${phone.number}`;
 
-    dispatch(authActions.signInAsync(data));
+    const response = await dispatch(
+      authActions.signInAsync({
+        phoneNumber,
+      }),
+    ).unwrap();
+
+    if (!response) {
+      return navigation.navigate(Routes.CONFIRM_PHONE, {
+        phone: phoneNumber,
+      });
+    }
+
+    //Todo add error
   };
 
   return {

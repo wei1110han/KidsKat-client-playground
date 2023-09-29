@@ -15,7 +15,7 @@ export type AuthStackParamList = {
   [Routes.WELCOME]: undefined;
   [Routes.SIGN_IN]: undefined;
   [Routes.SIGN_UP]: undefined;
-  [Routes.CONFIRM_PHONE]: { phone: string };
+  [Routes.CONFIRM_PHONE]: { phone: string; isSignUp?: true };
   [Routes.CHILD_NAVIGATOR]: { screen: typeof Routes.CHILD_FORM };
 };
 export interface AuthScreenProps<Route extends keyof AuthStackParamList>
@@ -26,16 +26,16 @@ const AuthStack = createStackNavigator<AuthStackParamList>();
 export const AuthNavigator = () => {
   return (
     <AuthStack.Navigator screenOptions={OPTIONS}>
-      <AuthStack.Screen
-        name={Routes.CHILD_NAVIGATOR}
-        component={ChildNavigator}
-      />
       <AuthStack.Screen name={Routes.WELCOME} component={WelcomeScreen} />
       <AuthStack.Screen name={Routes.SIGN_UP} component={SignUpScreen} />
       <AuthStack.Screen name={Routes.SIGN_IN} component={SignInScreen} />
       <AuthStack.Screen
         name={Routes.CONFIRM_PHONE}
         component={ConfirmPhoneScreen}
+      />
+      <AuthStack.Screen
+        name={Routes.CHILD_NAVIGATOR}
+        component={ChildNavigator}
       />
     </AuthStack.Navigator>
   );

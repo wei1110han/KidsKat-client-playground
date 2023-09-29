@@ -2,25 +2,23 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
 import type { AppState } from './types';
+import { bootstrap } from './thunk';
 
 const initialState: AppState = {
   initialize: false,
-  wasOnBoarded: false,
 };
 
 const slice = createSlice({
   name: 'App',
   initialState,
-  reducers: {
-    saveInitialize: (state: AppState, action: PayloadAction<boolean>) => {
-      state.initialize = action.payload;
-    },
-    toggleWasOnBoarded: (state: AppState, action: PayloadAction<boolean>) => {
-      state.wasOnBoarded = action.payload;
-    },
+  reducers: {},
+  extraReducers: builder => {
+    builder.addCase(bootstrap.fulfilled, state => {
+      state.initialize = true;
+    });
   },
 });
 
 export default slice.reducer;
 
-export const appActions = slice.actions;
+export const appActions = { ...slice.actions, bootstrapAsync: bootstrap };
