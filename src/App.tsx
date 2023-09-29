@@ -1,6 +1,6 @@
 import 'react-native-gesture-handler';
 
-import { ThemeLayout } from '@/layouts';
+import { ThemeLayout, ToastLayout } from '@/layouts';
 
 import { Provider } from 'react-redux';
 import { store, persistor } from './store';
@@ -18,6 +18,7 @@ export const App = () => {
           <ThemeLayout>
             <StatusBarProvider>
               <AppNavigator />
+              <ToastLayout />
             </StatusBarProvider>
           </ThemeLayout>
         </Initializer>

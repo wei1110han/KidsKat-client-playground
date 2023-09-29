@@ -25,7 +25,7 @@ export const ChildrenListScreen = ({
       <Container gap="small">
         <Header
           leftIcon={
-            <IconButton size={24} onPress={navigation.goBack}>
+            <IconButton onPress={navigation.goBack}>
               <ArrowBackIcon color={palette.text.default} />
             </IconButton>
           }>

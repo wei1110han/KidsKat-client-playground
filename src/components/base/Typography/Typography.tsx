@@ -13,7 +13,8 @@ type TypographyTypes =
   | 'caption'
   | 'button'
   | 'subTitle'
-  | 'subHeadlineSemiBold';
+  | 'subHeadlineSemiBold'
+  | 'smallTitle';
 
 interface Props extends TextProps {
   type?: TypographyTypes;

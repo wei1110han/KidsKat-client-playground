@@ -28,7 +28,7 @@ export default HeaderMeta;
 export const Basic = {
   args: {
     leftIcon: (
-      <IconButton size={24}>
+      <IconButton>
         <BackArrow color={palette.text.default} />
       </IconButton>
     ),

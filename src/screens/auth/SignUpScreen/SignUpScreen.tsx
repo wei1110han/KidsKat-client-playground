@@ -26,7 +26,7 @@ import { styles } from './styles';
 import { Controller } from 'react-hook-form';
 import { isPhoneError } from '@/guards';
 import { BEHAVIOR } from '@/constants';
-import { AuthScreenProps } from '@/navigation/AuthNavigator';
+import { AuthScreenProps } from '@/navigation';
 import { Routes } from '@/navigation';
 
 export const SignUpScreen = ({
@@ -40,7 +40,7 @@ export const SignUpScreen = ({
         <Container gap="small" style={styles.container}>
           <Header
             leftIcon={
-              <IconButton size={24} onPress={navigation.goBack}>
+              <IconButton onPress={navigation.goBack}>
                 <BackArrowIcon color={palette.text.default} />
               </IconButton>
             }>

@@ -24,7 +24,7 @@ const getCount = (count: number, word: string) =>
 export const FamilyCard = ({ family, onAdd }: Props) => {
   const Icons: Icon = {
     new: (
-      <IconButton size={24} onPress={onAdd}>
+      <IconButton onPress={onAdd}>
         <PlusIcon color={palette.text.default} />
       </IconButton>
     ),
