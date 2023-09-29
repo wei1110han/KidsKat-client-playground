@@ -1,14 +1,23 @@
 import { authActions } from '@/bus/auth';
 import { uiSelectors } from '@/bus/ui';
-import { AuthStackParamList } from '@/navigation/AuthNavigator';
+import { isApiError } from '@/guards';
+import { AuthScreenProps, AuthStackParamList, Routes } from '@/navigation';
 import { useAppDispatch } from '@/store';
+import { useNavigation } from '@react-navigation/native';
 import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 const MINUTE = 60000;
 
-export const useData = ({ phone }: AuthStackParamList['CONFIRM_PHONE']) => {
+export const useData = ({
+  phone,
+  isSignUp,
+}: AuthStackParamList[Routes.CONFIRM_PHONE]) => {
   const dispatch = useAppDispatch();
+  const [error, setError] = useState('');
+
+  const navigation =
+    useNavigation<AuthScreenProps<Routes.CONFIRM_PHONE>['navigation']>();
 
   const [canResend, setCanResend] = useState(false);
 
@@ -32,9 +41,28 @@ export const useData = ({ phone }: AuthStackParamList['CONFIRM_PHONE']) => {
     setCanResend(false);
     dispatch(authActions.resendCodeAsync({ phone }));
   };
-  const onConfirm = async (code: string) => {
-    dispatch(authActions.validateCodeAsync({ code, phone }));
+  const onConfirm = async (verificationCode: string) => {
+    const response = await dispatch(
+      authActions.validateCodeAsync({
+        verificationCode: +verificationCode,
+        phoneNumber: phone,
+      }),
+    ).unwrap();
+
+    if (isApiError(response)) {
+      return setError(response.error.message);
+    }
+
+    // if(isSignUp) {
+
+    return navigation.navigate(Routes.CHILD_NAVIGATOR, {
+      screen: Routes.CHILD_FORM,
+    });
+    // }
+
+    //todo: client navigator
+    // navigation.navigate()
   };
 
-  return { canResend, onResend, onConfirm, isLoading };
+  return { canResend, onResend, onConfirm, isLoading, error, setError };
 };

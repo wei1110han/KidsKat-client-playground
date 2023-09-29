@@ -7,7 +7,7 @@ import {
   PrimaryButton,
 } from '@/components';
 import { Routes } from '@/navigation';
-import { AuthScreenProps } from '@/navigation/AuthNavigator';
+import { AuthScreenProps } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
 import {
   Animated,

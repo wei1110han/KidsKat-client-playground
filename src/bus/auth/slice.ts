@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { AuthState } from './types';
-import { resendCode, signIn, signUp, validateCode } from './thunk';
+import { resendCode, signIn, signOut, signUp, validateCode } from './thunk';
+import { isApiError } from '@/guards';
 
 const initialState: AuthState = {
   token: '',
@@ -11,12 +12,15 @@ const slice = createSlice({
   name: 'Auth',
   reducers: {},
   extraReducers: builder => {
-    builder.addCase(signUp.fulfilled, (state, action) => {});
-    builder.addCase(resendCode.fulfilled, (state, action) => {});
-    builder.addCase(validateCode.fulfilled, (state, action) => {
-      console.info(action);
+    builder.addCase(signOut.fulfilled, state => {
+      state.token = '';
     });
-    builder.addCase(signIn.fulfilled, (state, action) => {});
+    builder.addCase(validateCode.fulfilled, (state, action) => {
+      const payload = action.payload;
+      if (!isApiError(payload)) {
+        state.token = payload.token;
+      }
+    });
   },
 });
 
@@ -28,4 +32,5 @@ export const authActions = {
   signUpAsync: signUp,
   resendCodeAsync: resendCode,
   validateCodeAsync: validateCode,
+  signOutAsync: signOut,
 };

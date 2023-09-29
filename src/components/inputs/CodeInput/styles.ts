@@ -42,6 +42,7 @@ export const getStyles = (props: Props) => {
       color: palette.system.error,
       fontSize: 11,
       lineHeight: 16,
+      textAlign: 'center',
     },
   });
 };

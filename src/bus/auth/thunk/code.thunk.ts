@@ -2,6 +2,8 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Auth } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiAuth } from '../api';
+import { getTypedError } from '@/helpers';
+import { userActions } from '@/bus/user';
 
 export const resendCode = createAsyncThunk(
   'auth/resendCode',
@@ -30,9 +32,12 @@ export const validateCode = createAsyncThunk(
 
       const response = await apiAuth.validateCode(payload);
 
-      console.log(response.data);
+      dispatch(userActions.saveMe(response.data.user));
+      return response.data;
     } catch (e) {
       console.log('error validate code thunk', e);
+
+      return getTypedError(e);
     } finally {
       dispatch(
         uiActions.toggleLoader({ name: 'validate_code', loading: false }),

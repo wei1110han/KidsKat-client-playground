@@ -7,10 +7,10 @@ import { useSelector } from 'react-redux';
 
 import { yupResolver } from '@hookform/resolvers/yup';
 import { schema } from './validate';
-import { Schema } from 'yup';
+
 import { COUNTRY_CODES } from '@/constants';
 import { useNavigation } from '@react-navigation/native';
-import { AuthScreenProps } from '@/navigation/AuthNavigator';
+import { AuthScreenProps } from '@/navigation';
 import { Routes } from '@/navigation';
 
 export const useData = () => {
@@ -38,7 +38,7 @@ export const useData = () => {
     mode: 'onChange',
   });
 
-  const onSubmit = ({ phone, accepted, ...rest }: Auth.SignUpForm) => {
+  const onSubmit = async ({ phone, accepted, ...rest }: Auth.SignUpForm) => {
     const country = COUNTRY_CODES.find(({ id }) => id === phone.id);
 
     if (!country) return;
@@ -51,11 +51,18 @@ export const useData = () => {
       },
     };
 
-    dispatch(authActions.signUpAsync(data));
+    const response = await dispatch(authActions.signUpAsync(data)).unwrap();
 
-    navigation.navigate(Routes.CONFIRM_PHONE, {
-      phone: `${data.phone.code}${data.phone.number}`,
-    });
+    if (!response) {
+      return navigation.navigate(Routes.CONFIRM_PHONE, {
+        phone: `${data.phone.code}${data.phone.number}`,
+        isSignUp: true,
+      });
+    }
+
+    console.log(response);
+
+    //Todo add error message
   };
 
   return {
