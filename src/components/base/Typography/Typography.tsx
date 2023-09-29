@@ -6,11 +6,13 @@ import palette from '@/themes/palettes/light.palette';
 type TypographyTypes =
   | 'title'
   | 'headline'
+  | 'headlineMedium'
   | 'subHeadline'
   | 'body'
   | 'bodySemiBold'
   | 'bodySmall'
   | 'footnote'
+  | 'footnoteMedium'
   | 'caption'
   | 'button'
   | 'subTitle'
