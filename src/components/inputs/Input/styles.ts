@@ -14,10 +14,15 @@ export const getStyles = (props: Partial<Props>) => {
       borderRadius: 50,
       borderWidth: 1,
       borderColor,
+
+      flexDirection: 'row',
+      gap: 8,
     },
     input: {
       fontSize: 14,
       color: palette.text.default,
+
+      flex: 1,
     },
     error: {
       marginHorizontal: 16,

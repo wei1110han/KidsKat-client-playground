@@ -1,1 +1,1 @@
-export { PersonCard } from './FamilyCard';
+export { FamilyCard } from './FamilyCard';

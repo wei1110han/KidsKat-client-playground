@@ -64,6 +64,7 @@ const getStories = () => {
     //modals
     './.storybook/stories/modals/AvatarPickerModal/AvatarPickerModal.stories.js': require('../src/components/modals/AvatarPickerModal/AvatarPickerModal.stories.js'),
     './.storybook/stories/modals/ConfirmModal/ConfirmModal.stories.js': require('../src/components/modals/ConfirmModal/ConfirmModal.stories.js'),
+    './.storybook/stories/modals/InviteFriendModal/InviteFriendModal.stories.js': require('../src/components/modals/InviteFriendModal/InviteFriendModal.stories.js'),
 
     //Base
     './.storybook/stories/base/Typography/Typography.stories.tsx': require('../src/components/base/Typography/Typography.stories.tsx'),
