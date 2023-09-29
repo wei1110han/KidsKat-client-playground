@@ -12,6 +12,7 @@ import { COUNTRY_CODES } from '@/constants';
 import { useNavigation } from '@react-navigation/native';
 import { AuthScreenProps } from '@/navigation';
 import { Routes } from '@/navigation';
+import { showToast } from '@/layouts';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -28,6 +29,7 @@ export const useData = () => {
     defaultValues: {
       name: '',
       nickname: '',
+      accepted: false,
       phone: {
         id: 1,
         number: '',
@@ -60,9 +62,11 @@ export const useData = () => {
       });
     }
 
-    console.log(response);
-
-    //Todo add error message
+    showToast({
+      title: response.error.message,
+      bottomOffset: 112,
+      type: 'error',
+    });
   };
 
   return {

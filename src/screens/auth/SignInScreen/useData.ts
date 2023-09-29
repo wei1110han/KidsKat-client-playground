@@ -8,6 +8,7 @@ import { uiSelectors } from '@/bus/ui';
 import { COUNTRY_CODES } from '@/constants';
 import { useNavigation } from '@react-navigation/native';
 import { AuthScreenProps, Routes } from '@/navigation';
+import { showToast } from '@/layouts';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -50,7 +51,7 @@ export const useData = () => {
       });
     }
 
-    //Todo add error
+    showToast({ title: response.error.message, type: 'error' });
   };
 
   return {

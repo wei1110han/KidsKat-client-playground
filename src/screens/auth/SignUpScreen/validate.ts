@@ -4,7 +4,8 @@ import { boolean, number, object, string } from 'yup';
 export const schema = object({
   name: string().required('Name is required'),
   nickname: string().required('Nickname is required'),
-  accepted: boolean().isTrue(
+  accepted: boolean().oneOf(
+    [true],
     'You should agree with terms and Conditions and Privacy Policy',
   ),
   phone: object().shape({
