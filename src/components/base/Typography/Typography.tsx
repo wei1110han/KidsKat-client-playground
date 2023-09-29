@@ -8,6 +8,7 @@ type TypographyTypes =
   | 'headline'
   | 'subHeadline'
   | 'body'
+  | 'bodySemiBold'
   | 'bodySmall'
   | 'footnote'
   | 'caption'

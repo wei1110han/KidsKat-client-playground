@@ -24,6 +24,8 @@ export const styles = StyleSheet.create({
   subHeadline: { fontSize: 15, fontWeight: '600' },
   subHeadlineSemiBold: { fontSize: 15, fontWeight: '500' },
   body: { fontSize: 16 },
+  bodySemiBold: { fontSize: 16, fontWeight: '500' },
+
   bodySmall: { fontSize: 14 },
 
   footnote: { fontSize: 13 },

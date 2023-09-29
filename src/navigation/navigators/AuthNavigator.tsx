@@ -5,6 +5,7 @@ import {
 import { Routes, OPTIONS } from '../helpers';
 import {
   ConfirmPhoneScreen,
+  FinishSignUpScreen,
   SignInScreen,
   SignUpScreen,
   WelcomeScreen,
@@ -19,6 +20,7 @@ export type AuthStackParamList = {
   [Routes.CONFIRM_PHONE]: { phone: string; isSignUp?: true };
   [Routes.CHILD_NAVIGATOR]: { screen: typeof Routes.CHILD_FORM };
   [Routes.AUTH_FRIEND_NAVIGATOR]: undefined;
+  [Routes.FINISH_SIGN_UP]: undefined;
 };
 export interface AuthScreenProps<Route extends keyof AuthStackParamList>
   extends StackScreenProps<AuthStackParamList, Route> {}
@@ -42,6 +44,10 @@ export const AuthNavigator = () => {
       <AuthStack.Screen
         name={Routes.AUTH_FRIEND_NAVIGATOR}
         component={AuthFriendNavigator}
+      />
+      <AuthStack.Screen
+        name={Routes.FINISH_SIGN_UP}
+        component={FinishSignUpScreen}
       />
     </AuthStack.Navigator>
   );

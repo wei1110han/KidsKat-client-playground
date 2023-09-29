@@ -1,0 +1,45 @@
+import { SafeAreaView, View } from 'react-native';
+
+import Icon from './assets/icon.svg';
+import CheckMarkIcon from '@/assets/icons/check-mark.svg';
+import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
+
+import { Container, PrimaryButton, Typography } from '@/components';
+import { styles } from './styles';
+import palette from '@/themes/palettes/light.palette';
+
+export const FinishSignUpScreen = () => {
+  return (
+    <SafeAreaView style={styles.wrapper}>
+      <Container gap="small" style={styles.container}>
+        <View style={styles.content}>
+          <Typography type="title">Your account is ready!</Typography>
+          <Icon style={styles.icon} />
+
+          <View style={styles.subscription}>
+            <Typography type="bodySemiBold">$9.99 / year</Typography>
+            <Typography type="caption" color="tertiary">
+              You’re on a{' '}
+              <Typography type="caption">6-month free trial</Typography> until
+              November 28th
+            </Typography>
+          </View>
+        </View>
+        <View style={styles.select}>
+          <Typography type="button">Subscription Policy</Typography>
+
+          <ArrowIcon color={palette.text.default} />
+        </View>
+        <View style={styles.footer}>
+          <PrimaryButton
+            onPress={() => {}}
+            rightIcon={props => (
+              <CheckMarkIcon {...props} height={16} width={16} />
+            )}>
+            Got it
+          </PrimaryButton>
+        </View>
+      </Container>
+    </SafeAreaView>
+  );
+};

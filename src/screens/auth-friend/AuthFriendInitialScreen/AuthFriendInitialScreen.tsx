@@ -30,7 +30,10 @@ export const AuthFriendInitialScreen = ({
             Add friends
           </PrimaryButton>
 
-          <TertiaryButton onPress={() => {}}>I’ll do this later</TertiaryButton>
+          <TertiaryButton
+            onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
+            I’ll do this later
+          </TertiaryButton>
         </View>
       </Container>
     </SafeAreaView>

@@ -8,6 +8,7 @@ import { AuthFriendInitialScreen, AuthFriendListScreen } from '@/screens';
 export type AuthFriendStackParamList = {
   [Routes.AUTH_FRIEND_LIST]: undefined;
   [Routes.AUTH_FRIEND_INITIAL]: undefined;
+  [Routes.FINISH_SIGN_UP]: undefined;
 };
 
 export interface AuthFriendScreenProps<
