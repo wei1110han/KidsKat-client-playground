@@ -1,7 +1,7 @@
 import { Family } from '@/bus/family';
 import { View } from 'react-native';
 import { styles } from './styles';
-import { Typography } from '@/components/base';
+import { Container, Typography } from '@/components/base';
 import { ReactNode, useMemo } from 'react';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
@@ -24,7 +24,7 @@ const getCount = (count: number, word: string) =>
 export const FamilyCard = ({ family, onAdd }: Props) => {
   const Icons: Icon = {
     new: (
-      <IconButton onPress={onAdd}>
+      <IconButton onPress={onAdd} padding={1}>
         <PlusIcon color={palette.text.default} />
       </IconButton>
     ),
@@ -38,6 +38,8 @@ export const FamilyCard = ({ family, onAdd }: Props) => {
 
   const children = useMemo(() => {
     if (!family.childrenCount && !family.petsCount) return;
+
+    console.log(!family.childrenCount && !family.petsCount);
 
     const children = getCount(family.childrenCount, 'kids');
     const pets = getCount(family.petsCount, 'adults');
@@ -54,7 +56,7 @@ export const FamilyCard = ({ family, onAdd }: Props) => {
   const icon = Icons[family.status];
 
   return (
-    <View style={styles.wrapper}>
+    <Container gap="small" isMargin style={styles.wrapper}>
       <View style={styles.content}>
         <Typography numberOfLines={1} type="subHeadlineSemiBold">
           {family.nickname}
@@ -63,6 +65,6 @@ export const FamilyCard = ({ family, onAdd }: Props) => {
       </View>
 
       {icon}
-    </View>
+    </Container>
   );
 };

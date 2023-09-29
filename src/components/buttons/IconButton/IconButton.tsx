@@ -7,10 +7,17 @@ import { useAnimation } from './useAnimation';
 interface Props extends ViewProps {
   pressed: boolean;
   disabled?: boolean;
+  padding?: number;
 }
 
-export const Component = ({ children, pressed, disabled, ...rest }: Props) => {
-  const styles = getStyles({ disabled });
+export const Component = ({
+  children,
+  pressed,
+  disabled,
+  padding,
+  ...rest
+}: Props) => {
+  const styles = getStyles({ disabled, padding });
   const { backgroundColor } = useAnimation(pressed);
 
   return (
