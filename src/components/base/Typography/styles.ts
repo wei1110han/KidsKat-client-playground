@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   },
   title: {
     fontSize: 32,
-    fontWeight: '600',
+    fontWeight: '500',
   },
   smallTitle: {
     fontSize: 20,

@@ -5,6 +5,7 @@ import {
   IconButton,
   Input,
   InviteFriendModal,
+  Loader,
   PrimaryButton,
   TertiaryButton,
 } from '@/components';
@@ -22,7 +23,8 @@ import { useData } from './useData';
 export const AuthFriendListScreen = ({
   navigation,
 }: AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST>) => {
-  const { value, setValue, family, setFamily, onShare } = useData();
+  const { value, setValue, family, setFamily, onShare, items, isLoading } =
+    useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -75,6 +77,7 @@ export const AuthFriendListScreen = ({
       </Container>
 
       <InviteFriendModal family={family} onClose={() => setFamily(null)} />
+      {isLoading && <Loader />}
     </SafeAreaView>
   );
 };

@@ -10,6 +10,8 @@ import { childReducer } from '@/bus/child';
 import { ChildState } from '@/bus/child/types';
 import { userReducer } from '@/bus/user';
 import { UserState } from '@/bus/user/types';
+import { familyReducer } from '@/bus/family';
+import { FamilyState } from '@/bus/family/types';
 
 const rootReducer = combineReducers({
   app: appReducer,
@@ -17,6 +19,7 @@ const rootReducer = combineReducers({
   ui: uiReducer,
   child: createPersistReducer(childReducer, 'CHILD'),
   user: createPersistReducer(userReducer, 'USER'),
+  family: createPersistReducer(familyReducer, 'FAMILY'),
 });
 
 export type RootState = {
@@ -25,6 +28,7 @@ export type RootState = {
   auth: AuthState;
   child: ChildState;
   user: UserState;
+  family: FamilyState;
 };
 
 export default rootReducer;
