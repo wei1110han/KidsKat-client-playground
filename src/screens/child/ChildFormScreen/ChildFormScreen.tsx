@@ -42,7 +42,7 @@ export const ChildFormScreen = ({
         <Header
           leftIcon={
             !!children.length && (
-              <IconButton size={24} onPress={navigation.goBack}>
+              <IconButton onPress={navigation.goBack}>
                 <ArrowBackIcon color={palette.text.default} />
               </IconButton>
             )

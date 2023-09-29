@@ -1,0 +1,22 @@
+import palette from '@/themes/palettes/light.palette';
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  wrapper: {
+    width: '100%',
+  },
+  content: {
+    backgroundColor: palette.text.disabled,
+
+    padding: 16,
+
+    borderRadius: 24,
+
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  text: {
+    flex: 1,
+  },
+});

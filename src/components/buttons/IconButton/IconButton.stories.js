@@ -28,7 +28,6 @@ export default IconButtonMeta;
 
 export const Basic = {
   args: {
-    size: 32,
     children: <CloseIcon color={palette.text.default} height={16} width={16} />,
   },
 };

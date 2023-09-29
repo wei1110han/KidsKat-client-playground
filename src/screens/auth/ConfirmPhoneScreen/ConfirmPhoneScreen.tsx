@@ -29,7 +29,7 @@ export const ConfirmPhoneScreen = ({
       <Container gap="small" style={styles.container}>
         <Header
           leftIcon={
-            <IconButton size={24} onPress={navigation.goBack}>
+            <IconButton onPress={navigation.goBack}>
               <BackArrowIcon color={palette.text.default} />
             </IconButton>
           }>

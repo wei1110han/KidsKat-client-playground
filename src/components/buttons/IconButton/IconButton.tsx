@@ -5,19 +5,12 @@ import { ViewProps } from 'react-native-svg/lib/typescript/fabric/utils';
 import { useAnimation } from './useAnimation';
 
 interface Props extends ViewProps {
-  size: number;
   pressed: boolean;
   disabled?: boolean;
 }
 
-export const Component = ({
-  size,
-  children,
-  pressed,
-  disabled,
-  ...rest
-}: Props) => {
-  const styles = getStyles({ size, disabled });
+export const Component = ({ children, pressed, disabled, ...rest }: Props) => {
+  const styles = getStyles({ disabled });
   const { backgroundColor } = useAnimation(pressed);
 
   return (
