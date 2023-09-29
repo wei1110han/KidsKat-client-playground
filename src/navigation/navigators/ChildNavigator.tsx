@@ -8,6 +8,7 @@ import { ChildFormScreen, ChildrenListScreen } from '@/screens';
 export type ChildStackParamList = {
   [Routes.CHILDREN_LIST]: undefined;
   [Routes.CHILD_FORM]: { id?: number };
+  [Routes.AUTH_FRIEND_NAVIGATOR]: undefined;
 };
 export interface ChildScreenProps<Route extends keyof ChildStackParamList>
   extends StackScreenProps<ChildStackParamList, Route> {}
