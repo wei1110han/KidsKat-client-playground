@@ -1,8 +1,8 @@
-import {createContext} from 'react';
-import {StatusBarStyle} from 'react-native';
+import { createContext } from 'react';
+import { StatusBarStyle } from 'react-native';
 
 //themes
-import {Palette} from './palettes';
+import { Palette } from './palettes';
 import * as palletes from './palettes';
 
 export enum ThemesName {
@@ -10,13 +10,13 @@ export enum ThemesName {
 }
 
 export enum Fonts {
-  black = 'PlusJakartaSans-ExtraBlack',
-  bold = 'PlusJakartaSans-Bold',
-  light = 'PlusJakartaSans-Light',
-  extraLight = 'PlusJakartaSans-ExtraLight',
-  medium = 'PlusJakartaSans-Medium',
-  regular = 'PlusJakartaSans-Regular',
-  semiBold = 'PlusJakartaSans-SemiBold',
+  black = 'Poppins-ExtraBlack',
+  bold = 'Poppins-Bold',
+  light = 'Poppins-Light',
+  extraLight = 'Poppins-ExtraLight',
+  medium = 'Poppins-Medium',
+  regular = 'Poppins-Regular',
+  semiBold = 'Poppins-SemiBold',
 }
 
 type ThemesItem = {

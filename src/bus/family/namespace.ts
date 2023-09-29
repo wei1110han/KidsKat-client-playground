@@ -6,4 +6,9 @@ export namespace Family {
     petsCount: number;
     status: Statuses;
   };
+
+  export type ReqFetchItems = {};
+  export type ResFetchItems = {};
+
+  export type ReqInviteItem = {};
 }
