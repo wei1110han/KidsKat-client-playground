@@ -54,10 +54,12 @@ export const useData = ({
     }
 
     // if(isSignUp) {
-
-    return navigation.navigate(Routes.CHILD_NAVIGATOR, {
-      screen: Routes.CHILD_FORM,
+    navigation.reset({
+      routes: [
+        { name: Routes.CHILD_NAVIGATOR, params: { screen: Routes.CHILD_FORM } },
+      ],
     });
+
     // }
 
     //todo: client navigator

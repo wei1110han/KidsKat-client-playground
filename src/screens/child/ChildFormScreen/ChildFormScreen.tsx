@@ -32,7 +32,7 @@ export const ChildFormScreen = ({
   navigation,
 }: ChildScreenProps<Routes.CHILD_FORM>) => {
   const { opacity, setIsOpened } = useAnimation();
-  const { control, isDirty, isLoading, isValid, onSubmit } = useData({
+  const { control, isDirty, isLoading, isValid, onSubmit, children } = useData({
     id: route.params?.id,
   });
 
@@ -41,9 +41,11 @@ export const ChildFormScreen = ({
       <Container gap="small">
         <Header
           leftIcon={
-            <IconButton size={24} onPress={navigation.goBack}>
-              <ArrowBackIcon color={palette.text.default} />
-            </IconButton>
+            !!children.length && (
+              <IconButton size={24} onPress={navigation.goBack}>
+                <ArrowBackIcon color={palette.text.default} />
+              </IconButton>
+            )
           }>
           {route.params?.id ? 'Edit' : 'Add'} kid
         </Header>

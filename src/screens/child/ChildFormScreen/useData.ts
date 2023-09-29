@@ -1,4 +1,4 @@
-import { Child } from '@/bus/child';
+import { Child, childSelectors } from '@/bus/child';
 import { useForm } from 'react-hook-form';
 import { useCreate } from './useCreate';
 import { useSelector } from 'react-redux';
@@ -14,6 +14,7 @@ interface Args {
 export const useData = ({ id }: Args) => {
   const { onCreate } = useCreate();
 
+  const children = useSelector(childSelectors.getItems);
   const isLoading = useSelector(uiSelectors.getLoading('kid'));
 
   const {
@@ -37,5 +38,6 @@ export const useData = ({ id }: Args) => {
     isLoading,
     isDirty,
     isValid,
+    children,
   };
 };
