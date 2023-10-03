@@ -39,7 +39,7 @@ export const useData = ({
 
   const onResend = async () => {
     setCanResend(false);
-    dispatch(authActions.resendCodeAsync({ phone }));
+    dispatch(authActions.resendCodeAsync({ phoneNumber: phone }));
   };
   const onConfirm = async (verificationCode: string) => {
     const response = await dispatch(
@@ -53,16 +53,20 @@ export const useData = ({
       return setError(response.error.message);
     }
 
-    // if(isSignUp) {
-    return navigation.reset({
-      routes: [
-        { name: Routes.CHILD_NAVIGATOR, params: { screen: Routes.CHILD_FORM } },
-      ],
-    });
-    // }
+    if (isSignUp) {
+      return navigation.reset({
+        routes: [
+          {
+            name: Routes.CHILD_NAVIGATOR,
+            params: { screen: Routes.CHILD_FORM },
+          },
+        ],
+      });
+    }
 
-    //todo: client navigator
-    // navigation.navigate()
+    navigation.reset({
+      routes: [{ name: Routes.CLIENT_NAVIGATOR }],
+    });
   };
 
   return { canResend, onResend, onConfirm, isLoading, error, setError };

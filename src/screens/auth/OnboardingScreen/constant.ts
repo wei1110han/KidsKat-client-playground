@@ -11,9 +11,10 @@ export const SLIDES: Slide[] = [
     description:
       'Let your friends know when they can come by for a casual playdate.\nNo formal invite and no pressure!',
     event: {
+      id: 1,
       creator: {
         name: 'Katy',
-        type: 'kid',
+        type: 'KID',
         avatar: 1,
       },
       location: 'Garden st, 1235',
@@ -27,9 +28,10 @@ export const SLIDES: Slide[] = [
     description:
       'Heading to a playground or museum? Let your friends know! They might  join you:-)',
     event: {
+      id: 2,
       creator: {
         name: 'Marko',
-        type: 'kid',
+        type: 'KID',
         avatar: 1,
       },
       location: 'Garden st, 1235',
@@ -43,9 +45,10 @@ export const SLIDES: Slide[] = [
     title: 'Invite',
     description: 'Want to add a touch of formality? Send out an invite!',
     event: {
+      id: 3,
       creator: {
         name: 'Jake’s',
-        type: 'kid',
+        type: 'KID',
         avatar: 1,
       },
       location: 'Garden st, 1235',

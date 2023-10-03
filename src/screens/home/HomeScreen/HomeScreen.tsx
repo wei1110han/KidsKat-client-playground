@@ -10,7 +10,7 @@ import { FlatList, SafeAreaView, View } from 'react-native';
 
 import { HomeScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation';
-import { Slider } from './components';
+import { ProfileMenuModal, Slider } from './components';
 import { useData } from './useData';
 
 import { styles } from './styles';
@@ -22,14 +22,14 @@ import DropdownIcon from '@/assets/icons/dropdown-arrow.svg';
 import palette from '@/themes/palettes/light.palette';
 
 export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
-  const { active, setActive } = useData();
+  const { active, setActive, isOpenedMenu, setIsOpenedMenu } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
         <Header
           nearTitleRightIcon={
-            <IconButton>
+            <IconButton onPress={() => setIsOpenedMenu(true)}>
               <DropdownIcon color={palette.text.default} />
             </IconButton>
           }
@@ -71,6 +71,13 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             wrapperStyle={index % 2 ? styles.secondColumn : {}}
           />
         )}
+      />
+
+      <ProfileMenuModal
+        onOpenProfile={() => {}}
+        onOpenSettings={() => {}}
+        isOpened={isOpenedMenu}
+        onClose={() => setIsOpenedMenu(false)}
       />
     </SafeAreaView>
   );

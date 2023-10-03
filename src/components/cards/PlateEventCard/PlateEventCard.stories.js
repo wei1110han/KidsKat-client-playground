@@ -13,7 +13,7 @@ prevDate.setHours(prevDate.getHours() - 2);
 const BASE = {
   creator: {
     name: 'Max',
-    type: 'kid',
+    type: 'KID',
     avatar: 1,
   },
   startTimestamp: prevDate.toISOString(),

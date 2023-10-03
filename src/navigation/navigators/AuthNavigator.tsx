@@ -22,6 +22,7 @@ export type AuthStackParamList = {
   [Routes.AUTH_FRIEND_NAVIGATOR]: undefined;
   [Routes.FINISH_SIGN_UP]: undefined;
   [Routes.ONBOARDING]: undefined;
+  [Routes.CLIENT_NAVIGATOR]: undefined;
 };
 export interface AuthScreenProps<Route extends keyof AuthStackParamList>
   extends StackScreenProps<AuthStackParamList, Route> {}
