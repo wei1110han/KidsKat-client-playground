@@ -1,5 +1,5 @@
 export namespace Child {
-  export type Type = 'kid' | 'pet';
+  export type Type = 'KID' | 'PET';
   export type TypeItem = {
     id: Type;
     value: string;

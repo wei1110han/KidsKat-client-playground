@@ -1,5 +1,5 @@
 export namespace Family {
-  export type Statuses = 'added' | 'pending' | 'new';
+  export type Statuses = 'ACCEPTED' | 'PENDING' | 'null';
   export type Item = {
     nickname: string;
     childrenCount: number;

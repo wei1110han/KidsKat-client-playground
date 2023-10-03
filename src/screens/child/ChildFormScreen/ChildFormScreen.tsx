@@ -67,7 +67,7 @@ export const ChildFormScreen = ({
                       <AvatarPicker
                         onChange={onChange}
                         value={value}
-                        type={type?.id || 'kid'}
+                        type={type?.id || 'KID'}
                       />
                     </View>
 

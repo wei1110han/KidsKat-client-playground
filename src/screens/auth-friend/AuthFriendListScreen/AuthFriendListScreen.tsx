@@ -14,6 +14,7 @@ import { FlatList, SafeAreaView, View } from 'react-native';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import MessageIcon from '@/assets/icons/message.svg';
 import SearchIcon from '@/assets/icons/search.svg';
+import EmptyIcon from './assets/empty-state.svg';
 
 import { AuthFriendScreenProps, Routes } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
@@ -48,24 +49,37 @@ export const AuthFriendListScreen = ({
           />
         </Container>
 
-        <FamilyCard
+        {/* <FamilyCard
           onAdd={() =>
             setFamily({
               childrenCount: 0,
               petsCount: 0,
               nickname: 'Test',
-              status: 'new',
+              status: 'ACCEPTED',
             })
           }
           family={{
             childrenCount: 0,
             petsCount: 0,
             nickname: 'Test',
-            status: 'new',
+            status: 'ACCEPTED',
           }}
-        />
+        /> */}
 
-        <FlatList style={styles.list} data={[]} renderItem={() => <></>} />
+        <FlatList
+          ListEmptyComponent={
+            value ? (
+              <View>
+                <EmptyIcon />
+              </View>
+            ) : (
+              <></>
+            )
+          }
+          style={styles.list}
+          data={[]}
+          renderItem={() => <></>}
+        />
       </View>
 
       <Container gap="small" style={styles.footer}>

@@ -27,7 +27,7 @@ export namespace Auth {
   };
 
   export type ReqResendCode = {
-    phone: string;
+    phoneNumber: string;
   };
 
   export type ReqValidateCode = {

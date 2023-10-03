@@ -13,7 +13,7 @@ interface Props extends ViewProps {
 }
 
 export const Avatar = ({
-  type = 'kid',
+  type = 'KID',
   variation = 0,
   size = 48,
   ...rest

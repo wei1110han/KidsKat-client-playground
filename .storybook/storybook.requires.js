@@ -83,6 +83,8 @@ const getStories = () => {
     './.storybook/stories/cards/FamilyCard/FamilyCard.stories.js': require('../src/components/cards/FamilyCard/FamilyCard.stories.js'),
     './.storybook/stories/cards/EventCard/EventCard.stories.js': require('../src/components/cards/EventCard/EventCard.stories.js'),
     './.storybook/stories/cards/PlateEventCard/PlateEventCard.stories.js': require('../src/components/cards/PlateEventCard/PlateEventCard.stories.js'),
+    './.storybook/stories/cards/MenuCard/MenuCard.stories.js': require('../src/components/cards/MenuCard/MenuCard.stories.js'),
+    './.storybook/stories/cards/PersonCard/PersonCard.stories.js': require('../src/components/cards/PersonCard/PersonCard.stories.js'),
 
     //Colors
     './.storybook/stories/colors/ColorsSystem.stories.tsx': require('../stories/colors/ColorsSystem.stories'),

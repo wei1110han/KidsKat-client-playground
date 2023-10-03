@@ -23,17 +23,17 @@ const getCount = (count: number, word: string) =>
 
 export const FamilyCard = ({ family, onAdd }: Props) => {
   const Icons: Icon = {
-    new: (
+    null: (
       <IconButton onPress={onAdd} padding={1}>
         <PlusIcon color={palette.text.default} />
       </IconButton>
     ),
-    added: (
+    ACCEPTED: (
       <View style={styles.circle}>
         <CheckMarkIcon width={20} height={20} color={palette.text.white} />
       </View>
     ),
-    pending: <TimerIcon color={palette.text.default} />,
+    PENDING: <TimerIcon color={palette.text.default} />,
   };
 
   const children = useMemo(() => {
