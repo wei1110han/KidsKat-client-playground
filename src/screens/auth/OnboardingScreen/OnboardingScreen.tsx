@@ -18,7 +18,7 @@ import ChevronIcon from '@/assets/icons/chevron.svg';
 import { getStyles } from './styles';
 
 export const OnboardingScreen = () => {
-  const { active, setActive, ref, onNext } = useData();
+  const { active, ref, onNext } = useData();
 
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });

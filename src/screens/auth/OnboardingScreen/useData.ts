@@ -1,6 +1,8 @@
 import { appActions } from '@/bus/app';
 import { userSelectors } from '@/bus/user';
+import { AppScreenProps, Routes } from '@/navigation';
 import { useAppDispatch } from '@/store';
+import { useNavigation } from '@react-navigation/native';
 import { useRef, useState } from 'react';
 import { ScrollView, useWindowDimensions } from 'react-native';
 import { useSelector } from 'react-redux';
@@ -16,6 +18,8 @@ export const useData = () => {
   const ref = useRef<ScrollView>(null);
 
   const { width } = useWindowDimensions();
+  const navigation =
+    useNavigation<AppScreenProps<Routes.ONBOARDING>['navigation']>();
 
   const onNext = () => {
     if (!user) return;
@@ -23,6 +27,10 @@ export const useData = () => {
       const nextActive = active + 1;
 
       if (nextActive === LAST_SLIDE_INDEX) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: Routes.CLIENT_NAVIGATOR }],
+        });
         dispatch(appActions.updateOnBoarded(user.id));
         return active;
       }
@@ -35,5 +43,5 @@ export const useData = () => {
     });
   };
 
-  return { active, setActive, ref, onNext };
+  return { active, ref, onNext };
 };
