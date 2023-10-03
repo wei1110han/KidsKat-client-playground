@@ -7,8 +7,11 @@ import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
 import { Container, PrimaryButton, Typography } from '@/components';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
+import { AuthScreenProps, Routes } from '@/navigation';
 
-export const FinishSignUpScreen = () => {
+export const FinishSignUpScreen = ({
+  navigation,
+}: AuthScreenProps<Routes.FINISH_SIGN_UP>) => {
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small" style={styles.container}>
@@ -32,7 +35,7 @@ export const FinishSignUpScreen = () => {
         </View>
         <View style={styles.footer}>
           <PrimaryButton
-            onPress={() => {}}
+            onPress={() => navigation.navigate(Routes.ONBOARDING)}
             rightIcon={props => (
               <CheckMarkIcon {...props} height={16} width={16} />
             )}>

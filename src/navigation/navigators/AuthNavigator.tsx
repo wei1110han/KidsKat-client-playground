@@ -21,6 +21,7 @@ export type AuthStackParamList = {
   [Routes.CHILD_NAVIGATOR]: { screen: typeof Routes.CHILD_FORM };
   [Routes.AUTH_FRIEND_NAVIGATOR]: undefined;
   [Routes.FINISH_SIGN_UP]: undefined;
+  [Routes.ONBOARDING]: undefined;
 };
 export interface AuthScreenProps<Route extends keyof AuthStackParamList>
   extends StackScreenProps<AuthStackParamList, Route> {}
