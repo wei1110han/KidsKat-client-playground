@@ -7,6 +7,7 @@ import HomeIcon from '@/assets/icons/navigation/home.svg';
 import CalendarIcon from '@/assets/icons/navigation/calendar.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 import NotificationIcon from '@/assets/icons/navigation/notification.svg';
+import { HomeNavigator } from './navigators';
 
 const Empty = () => <></>;
 
@@ -21,7 +22,7 @@ interface Tab {
 export const TABS: Tab[] = [
   {
     name: Routes.HOME_NAVIGATOR,
-    component: Empty,
+    component: HomeNavigator,
     icon: HomeIcon,
   },
   {
