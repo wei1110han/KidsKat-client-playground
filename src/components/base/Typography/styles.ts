@@ -34,5 +34,7 @@ export const styles = StyleSheet.create({
   footnoteMedium: { fontSize: 13, fontWeight: '500' },
 
   caption: { fontSize: 12, fontWeight: '500' },
+  smallCaption: { fontSize: 12, fontWeight: '400' },
+
   button: { fontSize: 14, fontWeight: '600' },
 });
