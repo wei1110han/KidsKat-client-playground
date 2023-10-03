@@ -11,10 +11,15 @@ import {
 } from '@react-navigation/stack';
 import { SafeAreaView, Text } from 'react-native';
 import { AuthNavigator } from './AuthNavigator';
+import { OnboardingScreen } from '@/screens';
+import { useSelector } from 'react-redux';
+import { appSelectors } from '@/bus/app';
+import { userSelectors } from '@/bus/user';
 
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;
   [Routes.AUTH_NAVIGATOR]: undefined;
+  [Routes.ONBOARDING]: undefined;
 };
 
 export interface AppScreenProps<Route extends keyof AppStackParamList>
@@ -22,14 +27,10 @@ export interface AppScreenProps<Route extends keyof AppStackParamList>
 
 const AppStack = createStackNavigator<AppStackParamList>();
 
-const Empty = () => (
-  <SafeAreaView>
-    <Text>Lorem ipsum dolor</Text>
-  </SafeAreaView>
-);
-
 export const AppNavigator = () => {
   const { palette } = useTheme();
+  const user = useSelector(userSelectors.getMe);
+  const wasOnBoarded = useSelector(appSelectors.getWasOnBoarded(user?.id || 0));
 
   return (
     <NavigationContainer
@@ -42,20 +43,25 @@ export const AppNavigator = () => {
           text: palette.text.default,
         },
       }}>
-      <AppStack.Navigator screenOptions={OPTIONS}>
-        {/* {!wasOnBoarded && !logged && (
+      <AppStack.Navigator
+        screenOptions={OPTIONS}
+        initialRouteName={
+          user
+            ? !wasOnBoarded
+              ? Routes.ONBOARDING
+              : undefined
+            : Routes.AUTH_NAVIGATOR
+        }>
+        <AppStack.Screen
+          name={Routes.AUTH_NAVIGATOR}
+          component={AuthNavigator}
+        />
+        {!wasOnBoarded && (
           <AppStack.Screen
             name={Routes.ONBOARDING}
             component={OnboardingScreen}
           />
         )}
-        {!!logged && (
-          <AppStack.Screen name={Routes.MAIN} component={MainNavigator} />
-        )} */}
-        <AppStack.Screen
-          name={Routes.AUTH_NAVIGATOR}
-          component={AuthNavigator}
-        />
       </AppStack.Navigator>
     </NavigationContainer>
   );

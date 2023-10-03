@@ -14,7 +14,7 @@ import { familyReducer } from '@/bus/family';
 import { FamilyState } from '@/bus/family/types';
 
 const rootReducer = combineReducers({
-  app: appReducer,
+  app: createPersistReducer(appReducer, 'APP', { blackList: ['initialize'] }),
   auth: createPersistReducer(authReducer, 'AUTH'),
   ui: uiReducer,
   child: createPersistReducer(childReducer, 'CHILD'),

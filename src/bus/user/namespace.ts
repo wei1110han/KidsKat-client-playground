@@ -2,7 +2,7 @@ export namespace User {
   export type Detail = {
     phoneNumber: string;
     name: string;
-    id: string;
+    id: number;
   };
 
   export type ResFetchMe = {

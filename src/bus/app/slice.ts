@@ -6,12 +6,23 @@ import { bootstrap } from './thunk';
 
 const initialState: AppState = {
   initialize: false,
+  onBoarded: {},
 };
 
 const slice = createSlice({
   name: 'App',
   initialState,
-  reducers: {},
+  reducers: {
+    updateOnBoarded: (state, action: PayloadAction<number>) => {
+      state.onBoarded = {
+        ...state.onBoarded,
+        [action.payload]: true,
+      };
+    },
+    toggleInitialize: (state, action: PayloadAction<boolean>) => {
+      state.initialize = action.payload;
+    },
+  },
   extraReducers: builder => {
     builder.addCase(bootstrap.fulfilled, state => {
       state.initialize = true;
