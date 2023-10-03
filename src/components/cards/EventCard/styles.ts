@@ -20,6 +20,18 @@ export const getStyles = (type: Event.EventTypes) => {
 
       padding: 16,
     },
+    tag: {
+      position: 'absolute',
+      top: -9,
+      right: 24,
+
+      paddingHorizontal: 4,
+      paddingVertical: 2,
+
+      borderRadius: 24,
+
+      backgroundColor: palette.colors.black,
+    },
     header: {
       flexDirection: 'row',
       gap: 12,

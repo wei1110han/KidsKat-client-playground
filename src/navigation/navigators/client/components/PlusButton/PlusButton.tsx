@@ -8,8 +8,6 @@ import palette from '@/themes/palettes/light.palette';
 interface Props extends BottomTabBarButtonProps {}
 
 export const PlusButton = ({ children, ...rest }: Props) => {
-  console.log(rest.style);
-
   return (
     <TouchableOpacity
       {...rest}

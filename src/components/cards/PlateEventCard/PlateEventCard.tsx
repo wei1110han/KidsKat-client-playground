@@ -21,6 +21,7 @@ interface Props {
   event: Event.Item;
   pressable?: boolean;
   onPress?: TouchableOpacityProps['onPress'];
+  wrapperStyle?: TouchableOpacityProps['style'];
 }
 
 const ICONS = {
@@ -33,6 +34,7 @@ export const PlateEventCard = ({
   event,
   onPress = () => {},
   pressable,
+  wrapperStyle,
 }: Props) => {
   const { styles, color } = getStyles(event.type);
   const Icon = ICONS[event.type];
@@ -46,7 +48,7 @@ export const PlateEventCard = ({
 
   return (
     <TouchableOpacity
-      style={styles.wrapper}
+      style={[styles.wrapper, wrapperStyle]}
       disabled={!pressable}
       onPress={onPress}>
       <ImageBackground

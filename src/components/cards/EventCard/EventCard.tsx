@@ -14,6 +14,7 @@ interface Props {
   event: Event.Item;
   pressable?: boolean;
   onPress?: TouchableOpacityProps['onPress'];
+  isNew?: boolean;
 }
 
 const ICONS = {
@@ -28,7 +29,12 @@ const TITLES = {
   invite: 'Invite',
 };
 
-export const EventCard = ({ event, onPress = () => {}, pressable }: Props) => {
+export const EventCard = ({
+  event,
+  onPress = () => {},
+  pressable,
+  isNew,
+}: Props) => {
   const { styles, color } = getStyles(event.type);
   const Icon = ICONS[event.type];
   const title = TITLES[event.type];
@@ -56,6 +62,13 @@ export const EventCard = ({ event, onPress = () => {}, pressable }: Props) => {
       style={styles.wrapper}
       disabled={!pressable}
       onPress={onPress}>
+      {isNew && (
+        <View style={styles.tag}>
+          <Typography type="smallerCaption" color="white">
+            New
+          </Typography>
+        </View>
+      )}
       <View style={styles.header}>
         <Icon color={color} />
         <View style={styles.titles}>

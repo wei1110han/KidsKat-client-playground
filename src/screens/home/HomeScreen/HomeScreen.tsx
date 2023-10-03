@@ -1,5 +1,77 @@
-import { SafeAreaView } from 'react-native';
+import {
+  Container,
+  Header,
+  IconButton,
+  PlateEventCard,
+  Typography,
+  WeekCalendarWidget,
+} from '@/components';
+import { FlatList, SafeAreaView, View } from 'react-native';
 
-export const HomeScreen = () => {
-  return <SafeAreaView></SafeAreaView>;
+import { HomeScreenProps } from '@/navigation/navigators/client/navigators';
+import { Routes } from '@/navigation';
+import { Slider } from './components';
+import { useData } from './useData';
+
+import { styles } from './styles';
+
+import EmptyAnnouncementIcon from './assets/empty-announcement.svg';
+import EmptyScheduledIcon from './assets/empty-scheduled.svg';
+import FriendsIcon from '@/assets/icons/friends.svg';
+import DropdownIcon from '@/assets/icons/dropdown-arrow.svg';
+import palette from '@/themes/palettes/light.palette';
+
+export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
+  const { active, setActive } = useData();
+
+  return (
+    <SafeAreaView style={styles.wrapper}>
+      <Container gap="small">
+        <Header
+          nearTitleRightIcon={
+            <IconButton>
+              <DropdownIcon color={palette.text.default} />
+            </IconButton>
+          }
+          rightIcon={
+            <IconButton padding={4}>
+              <FriendsIcon />
+            </IconButton>
+          }>
+          Family
+        </Header>
+      </Container>
+      {[].length ? (
+        <Slider events={[]} />
+      ) : (
+        <Container gap="small" style={styles.emptyAnnouncement}>
+          <EmptyAnnouncementIcon />
+          <Typography type="footnote">Waiting for new announces.</Typography>
+        </Container>
+      )}
+      <Container gap="small">
+        <WeekCalendarWidget active={active} setActive={setActive} />
+      </Container>
+
+      <FlatList
+        showsVerticalScrollIndicator={false}
+        style={styles.list}
+        numColumns={2}
+        ListEmptyComponent={
+          <Container gap="small" style={styles.emptyScheduled}>
+            <EmptyScheduledIcon />
+            <Typography type="footnote">Nothing planed yet</Typography>
+          </Container>
+        }
+        data={[]}
+        keyExtractor={({ id }) => `${id}`}
+        renderItem={({ item, index }) => (
+          <PlateEventCard
+            event={item}
+            wrapperStyle={index % 2 ? styles.secondColumn : {}}
+          />
+        )}
+      />
+    </SafeAreaView>
+  );
 };
