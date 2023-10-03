@@ -35,6 +35,14 @@ export const styles = StyleSheet.create({
 
   caption: { fontSize: 12, fontWeight: '500' },
   smallCaption: { fontSize: 12, fontWeight: '400' },
+  smallerCaption: {
+    fontSize: 11,
+    fontWeight: '400',
+  },
+  smallerMediumCaption: {
+    fontSize: 11,
+    fontWeight: '600',
+  },
 
   button: { fontSize: 14, fontWeight: '600' },
 });

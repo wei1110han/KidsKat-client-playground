@@ -94,6 +94,9 @@ const getStories = () => {
     //Complex
     './.storybook/stories/components/Header/Header.stories.js': require('../src/components/Header/Header.stories.js'),
     './.storybook/stories/components/AvatarPicker/AvatarPicker.stories.js': require('../src/components/AvatarPicker/AvatarPicker.stories.js'),
+
+    //Calendar
+    './.storybook/stories/components/calendar/WeekCalendarWidget/WeekCalendarWidget.stories.js': require('../src/components/calendar/WeekCalendarWidget/WeekCalendarWidget.stories.js'),
   };
 };
 
