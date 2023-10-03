@@ -2,10 +2,9 @@ import { Routes, OPTIONS } from '@/navigation/helpers';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StackScreenProps } from '@react-navigation/stack';
 import { TABS } from './constants';
-import palette from '@/themes/palettes/light.palette';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 import { useConfig } from './useConfig';
-import { IconButton } from '@/components';
+
 import { TouchableOpacity } from 'react-native';
 import { PlusButton } from './components';
 
