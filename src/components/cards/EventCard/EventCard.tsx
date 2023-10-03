@@ -66,7 +66,7 @@ export const EventCard = ({ event, onPress = () => {}, pressable }: Props) => {
             from
           </Typography>
           <Typography style={styles.title} type="headlineMedium">
-            {event.creator}
+            {event.creator.name}
           </Typography>
         </View>
       </View>

@@ -11,7 +11,9 @@ const prevDate = new Date(currentDate);
 prevDate.setHours(prevDate.getHours() - 2);
 
 const BASE = {
-  creator: 'Max',
+  creator: {
+    name: 'Max',
+  },
   startTimestamp: prevDate.toISOString(),
   endTimestamp: currentDate.toISOString(),
 
