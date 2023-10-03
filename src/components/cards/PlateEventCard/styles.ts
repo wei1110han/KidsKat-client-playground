@@ -19,8 +19,7 @@ export const getStyles = (type: Event.EventTypes) => {
       borderBottomRightRadius: 0,
 
       height: 152,
-
-      width: '48%',
+      width: '48.5%',
     },
     reschedule: {
       marginVertical: 5,

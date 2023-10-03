@@ -9,7 +9,7 @@ export type HomeStackParamList = {
   [Routes.HOME]: undefined;
 };
 
-export interface ClientScreenProps<Route extends keyof HomeStackParamList>
+export interface HomeScreenProps<Route extends keyof HomeStackParamList>
   extends StackScreenProps<HomeStackParamList, Route> {}
 
 const HomeStack = createStackNavigator<HomeStackParamList>();

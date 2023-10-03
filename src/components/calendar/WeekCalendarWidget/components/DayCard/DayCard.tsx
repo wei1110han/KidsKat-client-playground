@@ -8,15 +8,23 @@ interface Props {
   onPress: () => void;
   timestamp: string;
   hasEvents: boolean;
+  disabled: boolean;
 }
 
-export const DayCard = ({ hasEvents, isActive, onPress, timestamp }: Props) => {
-  const styles = getStyles({ isActive });
+export const DayCard = ({
+  hasEvents,
+  isActive,
+  onPress,
+  timestamp,
+  disabled,
+}: Props) => {
+  const styles = getStyles({ isActive, disabled });
 
   return (
     <TouchableOpacity
       onPress={onPress}
       style={styles.wrapper}
+      disabled={disabled}
       activeOpacity={0.6}>
       <Typography type={isActive ? 'smallerMediumCaption' : 'smallerCaption'}>
         {format(new Date(timestamp), 'iiiii')}

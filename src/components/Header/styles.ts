@@ -10,6 +10,11 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   title: {
+    height: 18,
+  },
+  titleWrapper: {
     flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 });

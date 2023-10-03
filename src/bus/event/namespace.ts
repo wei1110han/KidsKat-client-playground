@@ -3,6 +3,7 @@ import { Child } from '../child';
 export namespace Event {
   export type EventTypes = 'open-house' | 'heading-to' | 'invite';
   export type Item = {
+    id: number;
     type: EventTypes;
     creator: {
       name: string;
