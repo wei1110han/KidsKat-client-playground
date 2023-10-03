@@ -18,7 +18,9 @@ type TypographyTypes =
   | 'subTitle'
   | 'subHeadlineSemiBold'
   | 'smallTitle'
-  | 'smallCaption';
+  | 'smallCaption'
+  | 'smallerCaption'
+  | 'smallerMediumCaption';
 
 interface Props extends TextProps {
   type?: TypographyTypes;
