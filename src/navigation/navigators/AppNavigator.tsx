@@ -9,17 +9,19 @@ import {
   createStackNavigator,
   StackScreenProps,
 } from '@react-navigation/stack';
-import { SafeAreaView, Text } from 'react-native';
+
 import { AuthNavigator } from './AuthNavigator';
 import { OnboardingScreen } from '@/screens';
 import { useSelector } from 'react-redux';
 import { appSelectors } from '@/bus/app';
 import { userSelectors } from '@/bus/user';
+import { ClientNavigator } from './client';
 
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;
   [Routes.AUTH_NAVIGATOR]: undefined;
   [Routes.ONBOARDING]: undefined;
+  [Routes.CLIENT_NAVIGATOR]: undefined;
 };
 
 export interface AppScreenProps<Route extends keyof AppStackParamList>
@@ -31,6 +33,14 @@ export const AppNavigator = () => {
   const { palette } = useTheme();
   const user = useSelector(userSelectors.getMe);
   const wasOnBoarded = useSelector(appSelectors.getWasOnBoarded(user?.id || 0));
+
+  console.log(
+    user
+      ? !wasOnBoarded
+        ? Routes.ONBOARDING
+        : Routes.CLIENT_NAVIGATOR
+      : Routes.AUTH_NAVIGATOR,
+  );
 
   return (
     <NavigationContainer
@@ -49,7 +59,7 @@ export const AppNavigator = () => {
           user
             ? !wasOnBoarded
               ? Routes.ONBOARDING
-              : undefined
+              : Routes.CLIENT_NAVIGATOR
             : Routes.AUTH_NAVIGATOR
         }>
         <AppStack.Screen
@@ -62,6 +72,10 @@ export const AppNavigator = () => {
             component={OnboardingScreen}
           />
         )}
+        <AppStack.Screen
+          name={Routes.CLIENT_NAVIGATOR}
+          component={ClientNavigator}
+        />
       </AppStack.Navigator>
     </NavigationContainer>
   );

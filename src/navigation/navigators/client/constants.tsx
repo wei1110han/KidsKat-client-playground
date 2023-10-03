@@ -1,0 +1,43 @@
+import { Routes } from '@/navigation/helpers';
+import { ClientScreenProps, ClientTabParamList } from '.';
+import { FC } from 'react';
+import { SvgProps } from 'react-native-svg';
+
+import HomeIcon from '@/assets/icons/navigation/home.svg';
+import CalendarIcon from '@/assets/icons/navigation/calendar.svg';
+import PlusIcon from '@/assets/icons/plus.svg';
+import NotificationIcon from '@/assets/icons/navigation/notification.svg';
+
+const Empty = () => <></>;
+
+interface Tab {
+  name: keyof ClientTabParamList;
+  component: FC<ClientScreenProps<Tab['name']>>;
+  icon: FC<SvgProps>;
+  isAdd?: boolean;
+  hasBadge?: boolean;
+}
+
+export const TABS: Tab[] = [
+  {
+    name: Routes.HOME_NAVIGATOR,
+    component: Empty,
+    icon: HomeIcon,
+  },
+  {
+    name: Routes.CALENDAR_NAVIGATOR,
+    component: Empty,
+    icon: CalendarIcon,
+  },
+  {
+    name: Routes.EVENT_CREATE_NAVIGATOR,
+    component: Empty,
+    icon: PlusIcon,
+    isAdd: true,
+  },
+  {
+    name: Routes.NOTIFICATION_NAVIGATOR,
+    component: Empty,
+    icon: NotificationIcon,
+  },
+];
