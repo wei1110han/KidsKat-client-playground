@@ -1,9 +1,15 @@
 import _axios, { AxiosError, AxiosInstance } from 'axios';
 import ENV from '@/configs';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { store } from '@/store';
-import { authSelectors } from '@/bus/auth';
-// import {authActions} from '@/bus/auth';
+import { authActions, authSelectors } from '@/bus/auth';
+
+const AUTH_ROUTES = [
+  '/auth/sign-out',
+  '/auth/sign-in',
+  '/auth/sign-up',
+  '/auth/verify',
+  '/auth/resend-code',
+];
 
 const axios: AxiosInstance = _axios.create({
   timeout: 8000,
@@ -14,6 +20,8 @@ axios.interceptors.request.use(
   async config => {
     if (config.headers) {
       const token = authSelectors.getToken(store.getState());
+
+      console.log(token);
 
       if (token) {
         config.headers.Authorization = `${token}`;
@@ -31,8 +39,11 @@ axios.interceptors.response.use(
     return response;
   },
   function (error: AxiosError) {
-    if (error.response?.status === 401) {
-      // store.dispatch(authActions.logoutAsync({}));
+    if (
+      error.response?.status === 401 &&
+      !AUTH_ROUTES.includes(error.config?.url as string)
+    ) {
+      store.dispatch(authActions.signOutAsync());
     }
     return Promise.reject(error);
   },

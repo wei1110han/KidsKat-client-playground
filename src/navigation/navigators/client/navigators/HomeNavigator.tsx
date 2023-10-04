@@ -4,9 +4,11 @@ import {
   StackScreenProps,
   createStackNavigator,
 } from '@react-navigation/stack';
+import { ProfileNavigator } from './ProfileNavigator';
 
 export type HomeStackParamList = {
   [Routes.HOME]: undefined;
+  [Routes.PROFILE_NAVIGATOR]: { screen: Routes.PROFILE_SETTINGS };
 };
 
 export interface HomeScreenProps<Route extends keyof HomeStackParamList>
@@ -18,6 +20,10 @@ export const HomeNavigator = () => {
   return (
     <HomeStack.Navigator screenOptions={OPTIONS}>
       <HomeStack.Screen name={Routes.HOME} component={HomeScreen} />
+      <HomeStack.Screen
+        name={Routes.PROFILE_NAVIGATOR}
+        component={ProfileNavigator}
+      />
     </HomeStack.Navigator>
   );
 };

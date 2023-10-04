@@ -20,7 +20,7 @@ export const apiAuth = {
   resendCode: (data: Auth.ReqResendCode): AxiosPromise =>
     axios({
       method: 'post',
-      url: '/resend-code',
+      url: '/auth/resend-code',
       data,
     }),
 
