@@ -1,12 +1,9 @@
 import { format } from 'date-fns';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  NativeScrollEvent,
-  NativeSyntheticEvent,
-  ScrollView,
-  useWindowDimensions,
-} from 'react-native';
+
 import { Slide } from '../Slide';
+
+import Swiper from 'react-native-swiper';
 
 const getDates = (date = new Date()) => {
   const currentDate = format(date, 'yyyy-MM-dd');
@@ -24,36 +21,7 @@ export const Slider = () => {
   const [dates, setDates] = useState(getDates());
   const [index, setIndex] = useState(1);
 
-  const { width } = useWindowDimensions();
-  const ref = useRef<ScrollView>(null);
-
-  const onMomentumScroll = async ({
-    nativeEvent,
-  }: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const index = Math.ceil(nativeEvent.contentOffset.x / width);
-    setIndex(index);
-
-    if (index !== 1 && index !== dates.length) return;
-
-    const isLeftSwipe = index === 1;
-
-    const date = dates[isLeftSwipe ? 0 : dates.length - 1];
-
-    if (!date) return;
-
-    const [first, _, last] = getDates(new Date(date));
-    console.log(dates);
-
-    setDates(prev => (!isLeftSwipe ? [...prev, last] : [first, ...prev]));
-
-    // if (isLeftSwipe) {
-    //   setTimeout(() => {
-    //     console.log(dates);
-
-    //     ref.current?.scrollTo({ x: width * 2, animated: false });
-    //   }, 100);
-    // }
-  };
+  const ref = useRef<Swiper>(null);
 
   const nextDateBeforeStart = useMemo(
     () => getDates(new Date(dates[0]))[0],
@@ -64,27 +32,34 @@ export const Slider = () => {
     [dates],
   );
 
+  const onIndexChange = (index: number) => {
+    setIndex(index);
+    console.log(index);
+
+    if (!index || index === dates.length - 1) {
+      setDates(prev =>
+        !index ? [nextDateBeforeStart, ...prev] : [...prev, nextDateAfterLast],
+      );
+    }
+  };
+
+  useEffect(() => {
+    if (!index) {
+      ref.current?.scrollBy(1, false);
+    }
+  }, [index]);
+
   return (
-    <ScrollView
+    <Swiper
       ref={ref}
-      onMomentumScrollEnd={onMomentumScroll}
+      onIndexChanged={onIndexChange}
+      index={1}
+      loop={false}
       horizontal
-      pagingEnabled
-      disableIntervalMomentum
-      onScrollAnimationEnd={() => {
-        console.log('e');
-      }}
-      onContentSizeChange={() => {
-        if (index === 1) {
-          ref.current?.scrollTo({ x: width * 2, animated: false });
-        }
-      }}
-      showsHorizontalScrollIndicator={false}>
-      <Slide date={nextDateBeforeStart} />
+      renderPagination={() => <></>}>
       {dates.map(date => (
         <Slide key={date} date={date} />
       ))}
-      <Slide date={nextDateAfterLast} />
-    </ScrollView>
+    </Swiper>
   );
 };
