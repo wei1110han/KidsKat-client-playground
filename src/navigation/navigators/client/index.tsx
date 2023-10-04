@@ -10,7 +10,7 @@ import { PlusButton } from './components';
 
 export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: undefined;
-  [Routes.CALENDAR_NAVIGATOR]: undefined;
+  [Routes.CALENDAR]: undefined;
   [Routes.EVENT_CREATE_NAVIGATOR]: undefined;
   [Routes.NOTIFICATION_NAVIGATOR]: undefined;
 };
