@@ -8,6 +8,7 @@ import { useData } from './useData';
 import { ChildScreenProps, Routes } from '@/navigation';
 import {
   AvatarPicker,
+  ConfirmModal,
   Container,
   Header,
   IconButton,
@@ -15,11 +16,16 @@ import {
   Loader,
   PrimaryButton,
   PrimarySelect,
+  SecondaryButton,
   TertiaryButton,
   Typography,
 } from '@/components';
 
 import ArrowBackIcon from '@/assets/icons/back-arrow.svg';
+import TrashIcon from '@/assets/icons/trash.svg';
+import CheckMarkIcon from '@/assets/icons/check-mark.svg';
+import CloseIcon from '@/assets/icons/close.svg';
+
 import palette from '@/themes/palettes/light.palette';
 import { BEHAVIOR } from '@/constants';
 import { Controller } from 'react-hook-form';
@@ -32,7 +38,17 @@ export const ChildFormScreen = ({
   navigation,
 }: ChildScreenProps<Routes.CHILD_FORM>) => {
   const { opacity, setIsOpened } = useAnimation();
-  const { control, isDirty, isLoading, isValid, onSubmit, children } = useData({
+  const {
+    control,
+    isDirty,
+    isLoading,
+    isValid,
+    onSubmit,
+    children,
+    onRemove,
+    isOpenedConfirmModal,
+    setIsOpenedConfirmModal,
+  } = useData({
     id: route.params?.id,
   });
 
@@ -42,7 +58,8 @@ export const ChildFormScreen = ({
         <Header
           leftIcon={
             !!children.length && (
-              <IconButton onPress={navigation.goBack}>
+              <IconButton
+                onPress={() => navigation.navigate(Routes.CHILDREN_LIST)}>
                 <ArrowBackIcon color={palette.text.default} />
               </IconButton>
             )
@@ -110,7 +127,7 @@ export const ChildFormScreen = ({
             />
             <Controller
               control={control}
-              name="age"
+              name="birthYear"
               render={({
                 field: { onChange, value, onBlur },
                 fieldState: { error },
@@ -120,7 +137,7 @@ export const ChildFormScreen = ({
                   value={`${value || ''}`}
                   error={error?.message}
                   onBlur={onBlur}
-                  placeholder="Age*"
+                  placeholder="Birth year*"
                   keyboardType="number-pad"
                 />
               )}
@@ -128,16 +145,48 @@ export const ChildFormScreen = ({
           </Container>
         </ScrollView>
         <Container gap="small" style={styles.footer}>
-          <PrimaryButton onPress={onSubmit} disabled={!isDirty || !isValid}>
-            Save
-          </PrimaryButton>
-          <TertiaryButton
-            onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
-            I’ll do this later
-          </TertiaryButton>
+          <View style={styles.buttons}>
+            <PrimaryButton
+              wrapperStyle={styles.button}
+              rightIcon={CheckMarkIcon}
+              onPress={onSubmit}
+              disabled={!isDirty || !isValid}>
+              Save
+            </PrimaryButton>
+
+            {!!children.length && (
+              <SecondaryButton
+                rightIcon={props => (
+                  <CloseIcon {...props} height={12} width={12} />
+                )}
+                wrapperStyle={styles.button}
+                onPress={() => navigation.navigate(Routes.CHILDREN_LIST)}>
+                Cancel
+              </SecondaryButton>
+            )}
+          </View>
+          {!!route.params?.id && (
+            <SecondaryButton
+              rightIcon={TrashIcon}
+              onPress={() => setIsOpenedConfirmModal(true)}>
+              Remove
+            </SecondaryButton>
+          )}
+          {!children.length && (
+            <TertiaryButton
+              onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
+              I’ll do this later
+            </TertiaryButton>
+          )}
         </Container>
       </KeyboardAvoidingView>
       {isLoading && <Loader />}
+      <ConfirmModal
+        visible={isOpenedConfirmModal}
+        onClose={() => setIsOpenedConfirmModal(false)}
+        onSubmit={onRemove}
+        title="Want to delete?"
+      />
     </SafeAreaView>
   );
 };

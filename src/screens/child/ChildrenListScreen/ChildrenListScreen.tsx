@@ -3,6 +3,7 @@ import {
   Container,
   Header,
   IconButton,
+  Loader,
   PrimaryButton,
   TertiaryButton,
 } from '@/components';
@@ -15,11 +16,13 @@ import ArrowNextIcon from '@/assets/icons/chevron.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 
 import { styles } from './styles';
-import { Child } from '@/bus/child';
+import { useData } from './useData';
 
 export const ChildrenListScreen = ({
   navigation,
 }: ChildScreenProps<Routes.CHILDREN_LIST>) => {
+  const { isLoading, items } = useData();
+
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
@@ -34,7 +37,8 @@ export const ChildrenListScreen = ({
       </Container>
 
       <FlatList
-        data={[] as Child.Item[]}
+        data={items}
+        contentContainerStyle={styles.list}
         renderItem={({ item }) => (
           <ChildCard
             child={item}
@@ -62,6 +66,8 @@ export const ChildrenListScreen = ({
         </View>
         <TertiaryButton onPress={() => {}}>I’ll do this later</TertiaryButton>
       </Container>
+
+      {isLoading && <Loader />}
     </SafeAreaView>
   );
 };

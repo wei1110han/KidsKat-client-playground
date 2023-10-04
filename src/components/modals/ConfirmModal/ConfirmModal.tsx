@@ -1,6 +1,4 @@
-import palette from '@/themes/palettes/light.palette';
-import { BlurView } from '@react-native-community/blur';
-import { Modal, ModalProps, Pressable, View } from 'react-native';
+import { ModalProps } from 'react-native';
 import { styles } from './styles';
 import { ActionSheetLayout } from '@/components/layouts';
 import { Container } from '@/components/base';
@@ -10,7 +8,7 @@ import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 
 type ExcludedProps = 'transparent' | 'animationType' | 'onRequestClose';
 
-interface Props extends ModalProps {
+interface Props extends Omit<ModalProps, ExcludedProps> {
   onClose: () => void;
   title: string;
   onSubmit: () => void;
@@ -21,6 +19,7 @@ export const ConfirmModal = ({ onSubmit, ...rest }: Props) => {
     onSubmit();
     rest.onClose();
   };
+
   return (
     <ActionSheetLayout {...rest}>
       <Container gap="small" style={styles.content}>

@@ -6,6 +6,7 @@ import { Avatar, Typography } from '@/components/base';
 import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { Child } from '@/bus/child';
+import { getAge } from '@/helpers';
 
 interface Props {
   child: Child.Item;
@@ -19,7 +20,7 @@ export const ChildCard = ({ child, onPressEdit }: Props) => {
       <View style={styles.content}>
         <Typography type="subHeadline">{child.name}</Typography>
         <Typography color="tertiary" type="footnote">
-          {child.age} y.o
+          {getAge(child.birthYear)} y.o
         </Typography>
       </View>
       <IconButton onPress={onPressEdit}>

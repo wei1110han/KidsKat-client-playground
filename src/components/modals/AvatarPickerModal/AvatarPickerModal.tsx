@@ -44,7 +44,7 @@ export const AvatarPickerModal = ({
       <View style={styles.content}>
         <Container
           gap="small"
-          style={[styles.line, type === 'pet' && styles.pets]}>
+          style={[styles.line, type === 'PET' && styles.pets]}>
           {firstLine.map((_, index) => (
             <TouchableOpacity
               key={index}

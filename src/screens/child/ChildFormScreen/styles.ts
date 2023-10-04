@@ -19,4 +19,11 @@ export const styles = StyleSheet.create({
     marginVertical: 8,
     gap: 8,
   },
+  buttons: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  button: {
+    flex: 1,
+  },
 });

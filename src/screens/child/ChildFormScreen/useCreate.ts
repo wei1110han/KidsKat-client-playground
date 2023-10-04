@@ -1,4 +1,6 @@
-import { Child } from '@/bus/child';
+import { Child, childActions } from '@/bus/child';
+import { isApiError } from '@/guards';
+import { showToast } from '@/layouts';
 import { ChildScreenProps, Routes } from '@/navigation';
 import { useAppDispatch } from '@/store';
 import { useNavigation } from '@react-navigation/native';
@@ -8,8 +10,22 @@ export const useCreate = () => {
   const navigation =
     useNavigation<ChildScreenProps<Routes.CHILD_FORM>['navigation']>();
 
-  const onCreate = (data: Child.Form) => {
-    console.log(data);
+  const onCreate = async ({ type, ...rest }: Child.Form) => {
+    const response = await dispatch(
+      childActions.createItemAsync({
+        ...rest,
+        type: type.id,
+      }),
+    ).unwrap();
+
+    if (isApiError(response)) {
+      return showToast({
+        title: response.error.message,
+        bottomOffset: 158,
+        type: 'error',
+      });
+    }
+
     navigation.navigate(Routes.CHILDREN_LIST);
   };
 
