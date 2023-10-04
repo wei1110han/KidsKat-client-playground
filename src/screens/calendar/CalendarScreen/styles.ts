@@ -7,9 +7,6 @@ export const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-
-    borderRightColor: palette.icon.stroke,
-    borderRightWidth: 1,
   },
   footer: {
     flexDirection: 'row',

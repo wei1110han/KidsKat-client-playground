@@ -32,7 +32,7 @@ export const Slide = ({ date }: Props) => {
           </View>
         ))}
       </View>
-      <ScrollView nestedScrollEnabled style={styles.list}>
+      <ScrollView style={styles.list} showsVerticalScrollIndicator={false}>
         {weeks.map((days, index) => (
           <View key={index} style={[styles.week, styles.weekDate]}>
             {days.map(({ date, isOutFromMonth }) => (
@@ -41,6 +41,7 @@ export const Slide = ({ date }: Props) => {
                 key={date}
                 date={date}
                 events={[]}
+                weeksCount={weeks.length}
               />
             ))}
           </View>

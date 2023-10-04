@@ -46,8 +46,6 @@ export const Slider = () => {
 
     const [first, _, last] = getDates(new Date(date));
 
-    console.log(first, date, last);
-
     setDates(prev => (!isLeftSwipe ? [...prev, last] : [first, ...prev]));
     if (isLeftSwipe) {
       setTimeout(() => {

@@ -1,13 +1,28 @@
 import palette from '@/themes/palettes/light.palette';
-import { StyleSheet } from 'react-native';
+import { StatusBar, StyleSheet } from 'react-native';
 
 interface Args {
   isActive: boolean;
   isOutFromMonth: boolean;
+  weeksCount: number;
+  height: number;
+  offset: number;
 }
 
-export const getStyles = ({ isActive, isOutFromMonth }: Args) =>
-  StyleSheet.create({
+const SUBTRAHEND = 230;
+
+export const getStyles = ({
+  isActive,
+  isOutFromMonth,
+  height,
+  weeksCount,
+  offset,
+}: Args) => {
+  const calculatedHeight =
+    (height - SUBTRAHEND - offset - (StatusBar.currentHeight || 0)) /
+    weeksCount;
+
+  return StyleSheet.create({
     wrapper: {
       flex: 1 / 7,
 
@@ -21,9 +36,10 @@ export const getStyles = ({ isActive, isOutFromMonth }: Args) =>
 
       backgroundColor: isActive ? palette.background.dark : undefined,
 
-      height: 88,
+      minHeight: calculatedHeight,
     },
     content: {
       opacity: isOutFromMonth ? 0.25 : 1,
     },
   });
+};
