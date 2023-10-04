@@ -1,8 +1,11 @@
-import { OPTIONS } from '@/navigation/helpers';
+import { OPTIONS, Routes, getCurrentRoute } from '@/navigation/helpers';
 import palette from '@/themes/palettes/light.palette';
+import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-export const useConfig = () => {
+const SKIP_TAB_BAR = [Routes.PROFILE_NAVIGATOR, Routes.PROFILE_SETTINGS];
+
+export const useConfig = (): BottomTabNavigationOptions => {
   const { bottom } = useSafeAreaInsets();
 
   return {
@@ -19,6 +22,12 @@ export const useConfig = () => {
 
       paddingBottom: 0,
       marginBottom: bottom + 8,
+
+      display: SKIP_TAB_BAR.includes(
+        getCurrentRoute() as (typeof SKIP_TAB_BAR)[0],
+      )
+        ? 'none'
+        : undefined,
     },
   };
 };

@@ -1,4 +1,4 @@
-import { Routes, OPTIONS } from '@/navigation/helpers';
+import { Routes } from '@/navigation/helpers';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StackScreenProps } from '@react-navigation/stack';
 import { TABS } from './constants';
