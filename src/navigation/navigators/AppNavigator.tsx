@@ -34,14 +34,6 @@ export const AppNavigator = () => {
   const user = useSelector(userSelectors.getMe);
   const wasOnBoarded = useSelector(appSelectors.getWasOnBoarded(user?.id || 0));
 
-  console.log(
-    user
-      ? !wasOnBoarded
-        ? Routes.ONBOARDING
-        : Routes.CLIENT_NAVIGATOR
-      : Routes.AUTH_NAVIGATOR,
-  );
-
   return (
     <NavigationContainer
       ref={navigationRef}
@@ -56,7 +48,7 @@ export const AppNavigator = () => {
       <AppStack.Navigator
         screenOptions={OPTIONS}
         initialRouteName={
-          user
+          !user
             ? !wasOnBoarded
               ? Routes.ONBOARDING
               : Routes.CLIENT_NAVIGATOR

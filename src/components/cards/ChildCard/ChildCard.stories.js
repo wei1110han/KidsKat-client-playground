@@ -25,7 +25,7 @@ export const Basic = {
   args: {
     child: {
       name: 'Test',
-      age: 8,
+      birthYear: 8,
       avatar: 7,
       type: 'KID',
     },

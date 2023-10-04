@@ -21,8 +21,6 @@ axios.interceptors.request.use(
     if (config.headers) {
       const token = authSelectors.getToken(store.getState());
 
-      console.log(token);
-
       if (token) {
         config.headers.Authorization = `${token}`;
       }

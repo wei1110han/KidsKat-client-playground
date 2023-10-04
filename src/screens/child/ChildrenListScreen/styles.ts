@@ -4,6 +4,10 @@ export const styles = StyleSheet.create({
   wrapper: {
     flex: 1,
   },
+  list: {
+    gap: 8,
+    paddingHorizontal: 16,
+  },
   footer: {
     marginVertical: 8,
     gap: 8,
