@@ -1,6 +1,6 @@
 import React from 'react';
-import {NavigationContainerRef} from '@react-navigation/native';
-import {Routes} from './Routes';
+import { NavigationContainerRef, PartialState } from '@react-navigation/native';
+import { Routes } from './Routes';
 
 export const navigationRef = React.createRef<NavigationContainerRef<any>>();
 
@@ -19,5 +19,10 @@ export const goBack = () => {
 export const getCurrentRoute = () => {
   if (navigationRef.current) {
     return navigationRef.current.getCurrentRoute()?.name;
+  }
+};
+export const reset = (options: PartialState<any>) => {
+  if (navigationRef.current) {
+    navigationRef.current.reset(options);
   }
 };

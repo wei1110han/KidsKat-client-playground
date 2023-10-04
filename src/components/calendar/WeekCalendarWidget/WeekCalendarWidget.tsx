@@ -23,10 +23,12 @@ export const WeekCalendarWidget = ({ active, setActive }: Props) => {
       return date === currentDate;
     });
 
-    weekDays[index] && setActive(weekDays[index]);
-
     return index;
   }, [weekDays]);
+
+  useEffect(() => {
+    weekDays[index] && setActive(weekDays[index]);
+  }, [index, weekDays])
 
   return (
     <View style={styles.wrapper}>

@@ -10,7 +10,8 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   title: {
-    height: 18,
+    height: 28,
+    lineHeight: 28,
   },
   titleWrapper: {
     flex: 1,

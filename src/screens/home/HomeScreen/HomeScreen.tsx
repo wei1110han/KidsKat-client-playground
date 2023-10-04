@@ -75,7 +75,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
 
       <ProfileMenuModal
         onOpenProfile={() => {}}
-        onOpenSettings={() => {}}
+        onOpenSettings={() =>
+          navigation.navigate(Routes.PROFILE_NAVIGATOR, {
+            screen: Routes.PROFILE_SETTINGS,
+          })
+        }
         isOpened={isOpenedMenu}
         onClose={() => setIsOpenedMenu(false)}
       />
