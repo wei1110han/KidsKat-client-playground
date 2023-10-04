@@ -5,7 +5,7 @@ interface Day {
   isOutFromMonth?: boolean;
 }
 
-const generateDaysPerMount = (date: Date): Day[] => {
+const generateDaysPerMount = (date: Date): Date[] => {
   date;
   const start = startOfMonth(date);
   const end = endOfMonth(date);
@@ -15,20 +15,10 @@ const generateDaysPerMount = (date: Date): Day[] => {
     end: end,
   });
 
-  const formattedDays = daysInMonth.map(day => ({
-    date: format(day, 'yyyy-MM-dd'),
-  }));
-
-  return formattedDays;
+  return daysInMonth;
 };
 
-const getWeekDay = (date: string) => {
-  const number = new Date(date).getDay();
-
-  return number;
-};
-
-export const generateCalendarDays = (date: string) => {
+export const generateCalendarDays = (date: string): Day[][] => {
   const _date = new Date(date);
   const currentMonth = generateDaysPerMount(_date);
 
@@ -38,27 +28,42 @@ export const generateCalendarDays = (date: string) => {
   _date.setMonth(_date.getMonth() - 2);
   const prevMonth = generateDaysPerMount(_date);
 
-  const firstWeekDayInMonth = getWeekDay(currentMonth[0].date);
-  const lastWeekDayInMonth = getWeekDay(
-    currentMonth[currentMonth.length - 1].date,
+  const firstWeekDayInMonth = currentMonth[0].getDay();
+  const lastWeekDayInMonth = currentMonth[currentMonth.length - 1].getDay();
+
+  const startMonthDays = prevMonth.slice(
+    prevMonth.length - firstWeekDayInMonth,
   );
+  const nextMonthDays = nextMonth.slice(0, 7 - lastWeekDayInMonth);
 
-  const neededMonth = [
-    ...prevMonth
-      .slice(prevMonth.length - firstWeekDayInMonth)
-      .map(day => ({ ...day, isOutFromMonth: true })),
-    ...currentMonth,
-    ...nextMonth
-      .slice(0, 6 - lastWeekDayInMonth)
-      .map(day => ({ ...day, isOutFromMonth: true })),
-  ];
+  const totalDays =
+    startMonthDays.length + nextMonthDays.length + currentMonth.length;
+  const nextMonthDayIndex = totalDays - nextMonthDays.length;
 
-  return neededMonth.reduce<Day[][]>((result, date) => {
-    if (result.length && result[result.length - 1].length < 7) {
-      result[result.length - 1].push(date);
-    } else {
-      result = [...result, [date]];
+  const weeks: Day[][] = [];
+
+  for (let index = 0; index < totalDays; index++) {
+    const isOutFromMonth =
+      index < startMonthDays.length || index > nextMonthDayIndex;
+
+    const date =
+      startMonthDays[index] ||
+      currentMonth[index - startMonthDays.length - 1] ||
+      nextMonth[index - nextMonthDayIndex - 1];
+
+    if (date) {
+      const _index = index / 7 - (index && !(index % 7) ? 1 : 0);
+
+      const weekIndex = Math.floor(_index);
+
+      weeks[weekIndex] = weeks[weekIndex] || [];
+
+      weeks[weekIndex].push({
+        date: format(date, 'yyyy-MM-dd'),
+        isOutFromMonth,
+      });
     }
-    return result;
-  }, []);
+  }
+
+  return weeks;
 };

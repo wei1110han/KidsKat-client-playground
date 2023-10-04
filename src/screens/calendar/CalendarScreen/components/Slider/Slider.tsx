@@ -4,6 +4,7 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   ScrollView,
+  View,
   useWindowDimensions,
 } from 'react-native';
 import { Slide } from '../Slide';
@@ -20,14 +21,6 @@ const getDates = (date = new Date()) => {
   return [prevDate, currentDate, nextDate];
 };
 
-const getInitial = () => {
-  const arr = getDates();
-  const [start] = getDates(new Date(arr[0]));
-  const last = getDates(new Date(arr[2]))[2];
-
-  //   return [start, ...arr, last];
-};
-
 export const Slider = () => {
   const [dates, setDates] = useState(getDates());
 
@@ -35,7 +28,7 @@ export const Slider = () => {
   const ref = useRef<ScrollView>(null);
 
   useEffect(() => {
-    ref.current?.scrollTo({ x: width, animated: false });
+    ref.current?.scrollTo({ x: width * 2, animated: false });
   }, []);
 
   const onMomentumScroll = ({
@@ -43,17 +36,24 @@ export const Slider = () => {
   }: NativeSyntheticEvent<NativeScrollEvent>) => {
     const index = nativeEvent.contentOffset.x / (width - 1);
 
-    console.log(index);
+    if (index !== 1 && index !== dates.length) return;
 
-    if (!(index - 1) && index + 1 !== dates.length - 1) return;
+    const isLeftSwipe = index === 1;
 
-    const date = dates[index === 1 ? 0 : dates.length - 1];
+    const date = dates[isLeftSwipe ? 0 : dates.length - 1];
 
     if (!date) return;
 
     const [first, _, last] = getDates(new Date(date));
 
-    // setDates(prev => (index ? [...prev, last] : [first, ...prev]));
+    console.log(first, date, last);
+
+    setDates(prev => (!isLeftSwipe ? [...prev, last] : [first, ...prev]));
+    if (isLeftSwipe) {
+      setTimeout(() => {
+        ref.current?.scrollTo({ x: (width - 0.1) * 2, animated: false });
+      }, 100);
+    }
   };
 
   return (
@@ -63,9 +63,11 @@ export const Slider = () => {
       horizontal
       pagingEnabled
       showsHorizontalScrollIndicator={false}>
-      {dates.map(date => (
+      <View style={{ width }} />
+      {dates.map((date, i) => (
         <Slide key={date} date={date} />
       ))}
+      <View style={{ width }} />
     </ScrollView>
   );
 };
