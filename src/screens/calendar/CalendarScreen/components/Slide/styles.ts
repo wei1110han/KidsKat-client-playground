@@ -10,7 +10,7 @@ export const getStyles = ({ width }: Args) =>
     wrapper: {
       paddingHorizontal: 4,
       flex: 1,
-      width: width,
+      width: width - 1,
     },
     header: {
       alignItems: 'center',

@@ -34,7 +34,7 @@ export const Slider = () => {
   const onMomentumScroll = ({
     nativeEvent,
   }: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const index = nativeEvent.contentOffset.x / (width - 1);
+    const index = Math.ceil(nativeEvent.contentOffset.x / width);
 
     if (index !== 1 && index !== dates.length) return;
 
@@ -51,7 +51,7 @@ export const Slider = () => {
     setDates(prev => (!isLeftSwipe ? [...prev, last] : [first, ...prev]));
     if (isLeftSwipe) {
       setTimeout(() => {
-        ref.current?.scrollTo({ x: (width - 0.1) * 2, animated: false });
+        ref.current?.scrollTo({ x: width * 2, animated: false });
       }, 100);
     }
   };
