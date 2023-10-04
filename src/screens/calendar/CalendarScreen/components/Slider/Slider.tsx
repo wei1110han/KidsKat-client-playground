@@ -1,5 +1,5 @@
 import { format } from 'date-fns';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   NativeScrollEvent,
   NativeSyntheticEvent,
@@ -23,6 +23,7 @@ const getDates = (date = new Date()) => {
 
 export const Slider = () => {
   const [dates, setDates] = useState(getDates());
+  const [currentIndex, setCurrentIndex] = useState(1);
 
   const { width } = useWindowDimensions();
   const ref = useRef<ScrollView>(null);
@@ -36,6 +37,8 @@ export const Slider = () => {
   }: NativeSyntheticEvent<NativeScrollEvent>) => {
     const index = Math.ceil(nativeEvent.contentOffset.x / width);
 
+    setCurrentIndex(index);
+
     if (index !== 1 && index !== dates.length) return;
 
     const isLeftSwipe = index === 1;
@@ -47,12 +50,19 @@ export const Slider = () => {
     const [first, _, last] = getDates(new Date(date));
 
     setDates(prev => (!isLeftSwipe ? [...prev, last] : [first, ...prev]));
-    if (isLeftSwipe) {
-      setTimeout(() => {
-        ref.current?.scrollTo({ x: width * 2, animated: false });
-      }, 100);
-    }
+
+    // if (isLeftSwipe) {
+    //   setTimeout(() => {
+    //     ref.current?.scrollTo({ x: width * 2, animated: false });
+    //   }, 100);
+    // }
   };
+
+  useLayoutEffect(() => {
+    if (currentIndex === 1 && dates.length > 3) {
+      ref.current?.scrollTo({ x: width * 2, animated: false });
+    }
+  }, [currentIndex, dates]);
 
   return (
     <ScrollView
@@ -60,6 +70,12 @@ export const Slider = () => {
       onMomentumScrollEnd={onMomentumScroll}
       horizontal
       pagingEnabled
+      disableIntervalMomentum
+      // maintainVisibleContentPosition={
+      //   {
+      //     // minIndexForVisible: dates.length - 1,
+      //   }
+      // }
       showsHorizontalScrollIndicator={false}>
       <View style={{ width }} />
       {dates.map((date, i) => (
