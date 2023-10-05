@@ -9,9 +9,15 @@ const initialState: FamilyState = {
 const slice = createSlice({
   name: 'Family',
   initialState,
-  reducers: {},
+  reducers: {
+    reset: () => initialState,
+  },
   extraReducers: builder => {
-    builder.addCase(fetchItems.fulfilled, (state, action) => {});
+    builder.addCase(fetchItems.fulfilled, (state, action) => {
+      if (action.payload) {
+        state.items = action.payload.families;
+      }
+    });
     builder.addCase(inviteItem.fulfilled, (state, action) => {});
   },
 });

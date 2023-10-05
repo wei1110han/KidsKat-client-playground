@@ -19,7 +19,7 @@ const rootReducer = combineReducers({
   ui: uiReducer,
   child: createPersistReducer(childReducer, 'CHILD'),
   user: createPersistReducer(userReducer, 'USER'),
-  family: createPersistReducer(familyReducer, 'FAMILY'),
+  family: familyReducer,
 });
 
 export type RootState = {

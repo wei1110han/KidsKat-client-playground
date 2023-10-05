@@ -15,6 +15,7 @@ const slice = createSlice({
     saveMe: (state, action: PayloadAction<User.Detail | null>) => {
       state.me = action.payload;
     },
+    reset: () => initialState,
   },
   extraReducers: builder => {
     builder.addCase(fetchMe.fulfilled, (state, action) => {

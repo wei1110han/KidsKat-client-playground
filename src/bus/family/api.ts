@@ -6,11 +6,11 @@ export const apiFamily = {
   fetchItems: (
     params: Family.ReqFetchItems,
   ): AxiosPromise<Family.ResFetchItems> =>
-    axios({ url: '/', method: 'get', params }),
+    axios({ url: '/family', method: 'get', params }),
 
   inviteItem: (data: Family.ReqInviteItem): AxiosPromise =>
     axios({
-      url: '/',
+      url: '/friend',
       method: 'post',
       data,
     }),

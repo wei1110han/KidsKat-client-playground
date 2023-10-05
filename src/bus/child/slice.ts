@@ -18,6 +18,7 @@ const slice = createSlice({
   name: 'Child',
   initialState,
   reducers: {
+    reset: () => initialState,
     clearDetail: state => {
       state.detail = null;
     },
