@@ -30,5 +30,6 @@ export const getStyles = ({ width }: Args) =>
     },
     footer: {
       gap: 16,
+      marginBottom: 8,
     },
   });

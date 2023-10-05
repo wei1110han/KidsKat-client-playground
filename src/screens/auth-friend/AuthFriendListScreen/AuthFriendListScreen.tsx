@@ -8,8 +8,14 @@ import {
   Loader,
   PrimaryButton,
   TertiaryButton,
+  Typography,
 } from '@/components';
-import { FlatList, SafeAreaView, View } from 'react-native';
+import {
+  FlatList,
+  SafeAreaView,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import MessageIcon from '@/assets/icons/message.svg';
@@ -18,14 +24,25 @@ import EmptyIcon from './assets/empty-state.svg';
 
 import { AuthFriendScreenProps, Routes } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
-import { styles } from './styles';
+import { getStyles } from './styles';
 import { useData } from './useData';
 
 export const AuthFriendListScreen = ({
   navigation,
 }: AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST>) => {
-  const { value, setValue, family, setFamily, onShare, items, isLoading } =
-    useData();
+  const {
+    onCreate,
+    value,
+    setValue,
+    family,
+    setFamily,
+    onShare,
+    items,
+    isLoading,
+  } = useData();
+
+  const { height } = useWindowDimensions();
+  const styles = getStyles({ height });
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -49,36 +66,26 @@ export const AuthFriendListScreen = ({
           />
         </Container>
 
-        {/* <FamilyCard
-          onAdd={() =>
-            setFamily({
-              childrenCount: 0,
-              petsCount: 0,
-              nickname: 'Test',
-              status: 'ACCEPTED',
-            })
-          }
-          family={{
-            childrenCount: 0,
-            petsCount: 0,
-            nickname: 'Test',
-            status: 'ACCEPTED',
-          }}
-        /> */}
-
         <FlatList
           ListEmptyComponent={
             value ? (
-              <View>
+              <View style={styles.empty}>
                 <EmptyIcon />
+                <Typography style={styles.emptyTitle} type="footnote">
+                  It seems like this friend is not {'\n'} registered yet...
+                </Typography>
               </View>
             ) : (
               <></>
             )
           }
           style={styles.list}
-          data={[]}
-          renderItem={() => <></>}
+          contentContainerStyle={styles.listContainer}
+          data={items}
+          keyExtractor={({ id }) => `${id}`}
+          renderItem={({ item }) => (
+            <FamilyCard family={item} onAdd={() => setFamily(item)} />
+          )}
         />
       </View>
 
@@ -93,7 +100,11 @@ export const AuthFriendListScreen = ({
         </TertiaryButton>
       </Container>
 
-      <InviteFriendModal family={family} onClose={() => setFamily(null)} />
+      <InviteFriendModal
+        onCreate={onCreate}
+        family={family}
+        onClose={() => setFamily(null)}
+      />
       {isLoading && <Loader />}
     </SafeAreaView>
   );

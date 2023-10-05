@@ -31,7 +31,7 @@ export const useData = () => {
       nickname: '',
       accepted: false,
       phone: {
-        id: 1,
+        id: 0,
         number: '',
       },
     },
