@@ -1,71 +1,65 @@
 import { format } from 'date-fns';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { VirtualizedList } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import {
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  VirtualizedList,
+  useWindowDimensions,
+} from 'react-native';
 
 import { Slide } from '../Slide';
 
-import Swiper from 'react-native-swiper';
+const getPrevDate = (date: Date) => {
+  const _date = new Date(date);
 
-const getDates = (date = new Date()) => {
-  const currentDate = format(date, 'yyyy-MM-dd');
-
-  date.setMonth(date.getMonth() - 1);
-  const prevDate = format(date, 'yyyy-MM-dd');
-
-  date.setMonth(date.getMonth() + 2);
-  const nextDate = format(date, 'yyyy-MM-dd');
-
-  return [prevDate, currentDate, nextDate];
+  _date.setMonth(_date.getMonth() - 1);
+  return format(_date, 'yyyy-MM-dd');
 };
+
+const getNextDate = (date: Date) => {
+  const _date = new Date(date);
+
+  _date.setMonth(_date.getMonth() + 1);
+  return format(_date, 'yyyy-MM-dd');
+};
+
+const getDates = (date = new Date()) => [
+  getPrevDate(date),
+  format(date, 'yyyy-MM-dd'),
+  getNextDate(date),
+];
 
 export const Slider = () => {
   const [dates, setDates] = useState(getDates());
-  const [index, setIndex] = useState(1);
+  const { width } = useWindowDimensions();
 
-  const ref = useRef<Swiper>(null);
+  const ref = useRef<VirtualizedList<unknown>>(null);
 
-  const nextDateBeforeStart = useMemo(
-    () => getDates(new Date(dates[0]))[0],
-    [dates],
-  );
-  const nextDateAfterLast = useMemo(
-    () => getDates(new Date(dates[dates.length - 1]))[2],
-    [dates],
-  );
-
-  const onIndexChange = (index: number) => {
-    setIndex(index);
-
-    if (!index || index === dates.length - 1) {
-      setDates(prev =>
-        !index ? [nextDateBeforeStart, ...prev] : [...prev, nextDateAfterLast],
-      );
-    }
+  const onMomentumScrollEnd = ({
+    nativeEvent,
+  }: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const index = nativeEvent.contentOffset.x / width;
+    setDates(prev => getDates(new Date(prev[index])));
   };
 
   useEffect(() => {
-    if (!index) {
-      ref.current?.scrollBy(1, false);
-
-      const date = new Date().getTime();
-
-      return () => {
-        console.log(new Date().getTime() - date);
-      };
-    }
-  }, [index]);
+    ref.current?.scrollToOffset({ offset: width, animated: false });
+  }, [dates]);
 
   return (
-    <Swiper
+    <VirtualizedList
       ref={ref}
-      onIndexChanged={onIndexChange}
-      index={1}
-      loop={false}
+      initialNumToRender={3}
+      showsHorizontalScrollIndicator={false}
       horizontal
-      renderPagination={() => <></>}>
-      {dates.map(date => (
-        <Slide key={date} date={date} />
-      ))}
-    </Swiper>
+      pagingEnabled
+      onMomentumScrollEnd={onMomentumScrollEnd}
+      getItem={() => dates}
+      getItemCount={() => 3}
+      keyExtractor={(_, index) => dates[index]}
+      renderItem={({ index }) => {
+        return <Slide date={dates[index]} />;
+      }}
+    />
   );
 };
