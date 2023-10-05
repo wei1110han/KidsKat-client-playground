@@ -1,5 +1,5 @@
 import { format } from 'date-fns';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { Slide } from '../Slide';
 
@@ -32,20 +32,25 @@ export const Slider = () => {
     [dates],
   );
 
-  const onIndexChange = (index: number) => {
+  const onIndexChange = useCallback((index: number) => {
     setIndex(index);
-    console.log(index);
 
     if (!index || index === dates.length - 1) {
       setDates(prev =>
         !index ? [nextDateBeforeStart, ...prev] : [...prev, nextDateAfterLast],
       );
     }
-  };
+  }, []);
 
   useEffect(() => {
     if (!index) {
       ref.current?.scrollBy(1, false);
+
+      const date = new Date().getTime();
+
+      return () => {
+        console.log(new Date().getTime() - date);
+      };
     }
   }, [index]);
 
