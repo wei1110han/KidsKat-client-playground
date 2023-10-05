@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
 import type { AppState } from './types';
-import { bootstrap } from './thunk';
+import { bootstrap, reset } from './thunk';
 
 const initialState: AppState = {
   initialize: false,
@@ -32,4 +32,8 @@ const slice = createSlice({
 
 export default slice.reducer;
 
-export const appActions = { ...slice.actions, bootstrapAsync: bootstrap };
+export const appActions = {
+  ...slice.actions,
+  bootstrapAsync: bootstrap,
+  reset,
+};

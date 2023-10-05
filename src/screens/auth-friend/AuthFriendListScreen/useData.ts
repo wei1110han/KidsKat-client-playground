@@ -1,15 +1,23 @@
-import { Family, familySelectors } from '@/bus/family';
+import { Family, familyActions, familySelectors } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
-import { useState } from 'react';
+import { isApiError } from '@/guards';
+import { useDebounce } from '@/hooks';
+import { showToast } from '@/layouts';
+import { useAppDispatch } from '@/store';
+import { useCallback, useEffect, useState } from 'react';
 import { Share } from 'react-native';
 import { useSelector } from 'react-redux';
 
 export const useData = () => {
+  const dispatch = useAppDispatch();
+
   const [value, setValue] = useState('');
   const [family, setFamily] = useState<Family.Item | null>(null);
 
   const items = useSelector(familySelectors.getItems);
   const isLoading = useSelector(uiSelectors.getLoading('family'));
+
+  const phoneNumber = useDebounce(value);
 
   const onShare = () => {
     Share.share({
@@ -18,5 +26,51 @@ export const useData = () => {
     });
   };
 
-  return { value, setValue, family, setFamily, onShare, items, isLoading };
+  const bootstrap = useCallback(() => {
+    if (phoneNumber) {
+      dispatch(familyActions.fetchItemsAsync({ phoneNumber }));
+    }
+  }, [phoneNumber]);
+
+  useEffect(() => {
+    bootstrap();
+  }, [bootstrap]);
+
+  const onCreate = async (note: string) => {
+    if (family) {
+      const response = await dispatch(
+        familyActions.createInviteItemAsync({
+          note,
+          friendFamilyId: family.id,
+        }),
+      ).unwrap();
+
+      setFamily(null);
+
+      if (isApiError(response)) {
+        showToast({
+          title: response.error.message,
+          bottomOffset: 158,
+          type: 'error',
+        });
+      } else {
+        showToast({
+          title: 'Request sent',
+          bottomOffset: 158,
+          type: 'info',
+        });
+      }
+    }
+  };
+
+  return {
+    value,
+    setValue,
+    family,
+    setFamily,
+    onShare,
+    items,
+    isLoading,
+    onCreate,
+  };
 };

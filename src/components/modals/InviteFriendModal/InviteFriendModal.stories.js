@@ -21,6 +21,7 @@ const InviteFriendModalMeta = {
           <InviteFriendModal
             visible={isOpened}
             onClose={() => setIsOpened(false)}
+            onCreate={() => {}}
             family={{
               childrenCount: 0,
               petsCount: 0,

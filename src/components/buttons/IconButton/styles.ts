@@ -16,5 +16,6 @@ export const getStyles = ({ disabled, padding = 12 }: Args) =>
       alignItems: 'center',
 
       borderRadius: 24,
+      aspectRatio: 1,
     },
   });

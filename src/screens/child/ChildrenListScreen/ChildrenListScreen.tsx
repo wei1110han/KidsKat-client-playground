@@ -60,11 +60,14 @@ export const ChildrenListScreen = ({
           <PrimaryButton
             rightIcon={ArrowNextIcon}
             wrapperStyle={styles.button}
-            onPress={() => {}}>
+            onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
             Next
           </PrimaryButton>
         </View>
-        <TertiaryButton onPress={() => {}}>I’ll do this later</TertiaryButton>
+        <TertiaryButton
+          onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
+          I’ll do this later
+        </TertiaryButton>
       </Container>
 
       {isLoading && <Loader />}

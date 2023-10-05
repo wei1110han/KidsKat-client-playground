@@ -1,17 +1,35 @@
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
-  wrapper: {
-    flex: 1,
-  },
+interface Args {
+  height: number;
+}
 
-  content: {
-    flex: 1,
-  },
-  footer: {
-    gap: 8,
-  },
-  list: {
-    flex: 1,
-  },
-});
+export const getStyles = ({ height }: Args) =>
+  StyleSheet.create({
+    wrapper: {
+      flex: 1,
+    },
+
+    content: {
+      flex: 1,
+    },
+    footer: {
+      gap: 8,
+    },
+    list: {
+      flex: 1,
+    },
+    listContainer: {
+      gap: 8,
+    },
+
+    empty: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: height / 2,
+    },
+    emptyTitle: {
+      textAlign: 'center',
+      marginTop: 8,
+    },
+  });

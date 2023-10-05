@@ -15,7 +15,7 @@ interface Props {
   onAdd: () => void;
 }
 type Icon = {
-  [key in Family.Statuses]: ReactNode;
+  [key in Family.Statuses | 'NEW']: ReactNode;
 };
 
 const getCount = (count: number, word: string) =>
@@ -23,7 +23,7 @@ const getCount = (count: number, word: string) =>
 
 export const FamilyCard = ({ family, onAdd }: Props) => {
   const Icons: Icon = {
-    null: (
+    NEW: (
       <IconButton onPress={onAdd} padding={1}>
         <PlusIcon color={palette.text.default} />
       </IconButton>
@@ -37,23 +37,23 @@ export const FamilyCard = ({ family, onAdd }: Props) => {
   };
 
   const children = useMemo(() => {
-    if (!family.childrenCount && !family.petsCount) return;
+    if (!family.kidsCount && !family.parentsCount) return;
 
-    console.log(!family.childrenCount && !family.petsCount);
+    console.log(!family.kidsCount && !family.parentsCount);
 
-    const children = getCount(family.childrenCount, 'kids');
-    const pets = getCount(family.petsCount, 'adults');
+    const children = getCount(family.kidsCount, 'kids');
+    const parents = getCount(family.parentsCount, 'adults');
 
     return (
       <Typography type="footnote" color="tertiary">
         {children}
-        {pets && ', '}
-        {pets}
+        {parents && ', '}
+        {parents}
       </Typography>
     );
   }, [family]);
 
-  const icon = Icons[family.status];
+  const icon = Icons[family.friendshipStatus || 'NEW'];
 
   return (
     <Container gap="small" isMargin style={styles.wrapper}>

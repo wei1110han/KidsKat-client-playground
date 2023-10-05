@@ -22,6 +22,8 @@ export const useData = () => {
     useNavigation<AppScreenProps<Routes.ONBOARDING>['navigation']>();
 
   const onNext = () => {
+    console.log(user);
+
     if (!user) return;
     setActive(active => {
       const nextActive = active + 1;
