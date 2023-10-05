@@ -1,0 +1,52 @@
+import { CalendarDayCell, Typography } from '@/components';
+import { generateCalendarDays } from '@/screens/calendar/helpers';
+import { format } from 'date-fns';
+import { useMemo } from 'react';
+import { ScrollView, View, useWindowDimensions } from 'react-native';
+import { getStyles } from './styles';
+
+interface Props {
+  date: string;
+}
+
+const WEEK_DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+
+export const Slide = ({ date }: Props) => {
+  const { width } = useWindowDimensions();
+  const styles = getStyles({ width });
+
+  const weeks = useMemo(() => generateCalendarDays(date), [date]);
+
+  return (
+    <View style={styles.wrapper}>
+      <Typography type="headlineMedium" style={styles.header}>
+        {format(new Date(date), 'MMMM')}
+      </Typography>
+
+      <View style={styles.week}>
+        {WEEK_DAYS.map((day, index) => (
+          <View style={styles.weekDay} key={index}>
+            <Typography type="caption" color="hints">
+              {day}
+            </Typography>
+          </View>
+        ))}
+      </View>
+      <ScrollView style={styles.list} showsVerticalScrollIndicator={false}>
+        {weeks.map((days, index) => (
+          <View key={index} style={[styles.week, styles.weekDate]}>
+            {days.map(({ date, isOutFromMonth }) => (
+              <CalendarDayCell
+                isOutFromMonth={isOutFromMonth}
+                key={date}
+                date={date}
+                events={[]}
+                weeksCount={weeks.length}
+              />
+            ))}
+          </View>
+        ))}
+      </ScrollView>
+    </View>
+  );
+};

@@ -1,4 +1,4 @@
-import { Animated, View } from 'react-native';
+import { Animated } from 'react-native';
 import { getStyles } from './styles';
 import { pressable } from '@/hoc/pressable';
 import { ViewProps } from 'react-native-svg/lib/typescript/fabric/utils';
