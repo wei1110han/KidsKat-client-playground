@@ -1,6 +1,8 @@
 import { Family, familyActions, familySelectors } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
+import { isApiError } from '@/guards';
 import { useDebounce } from '@/hooks';
+import { showToast } from '@/layouts';
 import { useAppDispatch } from '@/store';
 import { useCallback, useEffect, useState } from 'react';
 import { Share } from 'react-native';
@@ -31,8 +33,38 @@ export const useData = () => {
   }, [phoneNumber]);
 
   useEffect(() => {
-    bootstrap;
+    bootstrap();
   }, [bootstrap]);
 
-  return { value, setValue, family, setFamily, onShare, items, isLoading };
+  const onCreate = async (note: string) => {
+    if (family) {
+      const response = await dispatch(
+        familyActions.createInviteItemAsync({
+          note,
+          friendFamilyId: family.id,
+        }),
+      ).unwrap();
+
+      setFamily(null);
+
+      if (isApiError(response)) {
+        showToast({
+          title: response.error.message,
+          bottomOffset: 158,
+          type: 'error',
+        });
+      }
+    }
+  };
+
+  return {
+    value,
+    setValue,
+    family,
+    setFamily,
+    onShare,
+    items,
+    isLoading,
+    onCreate,
+  };
 };

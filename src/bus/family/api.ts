@@ -8,7 +8,9 @@ export const apiFamily = {
   ): AxiosPromise<Family.ResFetchItems> =>
     axios({ url: '/family', method: 'get', params }),
 
-  inviteItem: (data: Family.ReqInviteItem): AxiosPromise =>
+  inviteItem: (
+    data: Family.ReqCreateInviteItem,
+  ): AxiosPromise<Family.ResCreateInviteItem> =>
     axios({
       url: '/friend',
       method: 'post',

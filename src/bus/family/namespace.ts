@@ -8,10 +8,20 @@ export namespace Family {
     friendshipStatus: Statuses | null;
   };
 
-  export type ReqFetchItems = {};
+  export type ReqFetchItems = {
+    phoneNumber: string;
+  };
   export type ResFetchItems = {
     families: Item[];
   };
 
-  export type ReqInviteItem = {};
+  export type ReqCreateInviteItem = {
+    note: string;
+    friendFamilyId: number;
+  };
+  export type ResCreateInviteItem = {
+    friendship: {
+      status: Statuses;
+    };
+  };
 }

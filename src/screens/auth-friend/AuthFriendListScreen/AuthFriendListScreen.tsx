@@ -30,8 +30,16 @@ import { useData } from './useData';
 export const AuthFriendListScreen = ({
   navigation,
 }: AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST>) => {
-  const { value, setValue, family, setFamily, onShare, items, isLoading } =
-    useData();
+  const {
+    onCreate,
+    value,
+    setValue,
+    family,
+    setFamily,
+    onShare,
+    items,
+    isLoading,
+  } = useData();
 
   const { height } = useWindowDimensions();
   const styles = getStyles({ height });
@@ -57,23 +65,6 @@ export const AuthFriendListScreen = ({
             rightIcon={<SearchIcon color={palette.text.hints} />}
           />
         </Container>
-
-        {/* <FamilyCard
-          onAdd={() =>
-            setFamily({
-              childrenCount: 0,
-              petsCount: 0,
-              nickname: 'Test',
-              status: 'ACCEPTED',
-            })
-          }
-          family={{
-            childrenCount: 0,
-            petsCount: 0,
-            nickname: 'Test',
-            status: 'ACCEPTED',
-          }}
-        /> */}
 
         <FlatList
           ListEmptyComponent={
@@ -109,7 +100,11 @@ export const AuthFriendListScreen = ({
         </TertiaryButton>
       </Container>
 
-      <InviteFriendModal family={family} onClose={() => setFamily(null)} />
+      <InviteFriendModal
+        onCreate={onCreate}
+        family={family}
+        onClose={() => setFamily(null)}
+      />
       {isLoading && <Loader />}
     </SafeAreaView>
   );

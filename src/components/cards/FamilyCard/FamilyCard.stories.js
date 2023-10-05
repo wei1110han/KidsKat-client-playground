@@ -5,9 +5,9 @@ import { FamilyCard } from './FamilyCard';
 
 const USER = {
   nickname: 'Spencers',
-  childrenCount: 1,
-  petsCount: 2,
-  status: 'added',
+  kidsCount: 1,
+  parentsCount: 2,
+  friendshipStatus: 'NEW',
 };
 
 const FamilyCardMeta = {

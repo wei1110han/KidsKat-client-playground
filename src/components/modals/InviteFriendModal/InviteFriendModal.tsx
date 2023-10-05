@@ -5,15 +5,21 @@ import { Input } from '@/components/inputs';
 import { ActionSheetLayout } from '@/components/layouts';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
-import { useData } from './useData';
+import { useState } from 'react';
 
 interface Props {
   onClose: () => void;
+  onCreate: (note: string) => Promise<void>;
   family: Family.Item | null;
 }
 
-export const InviteFriendModal = ({ family, onClose }: Props) => {
-  const { onSubmit, setValue, value } = useData({ family });
+export const InviteFriendModal = ({ family, onClose, onCreate }: Props) => {
+  const [value, setValue] = useState('');
+
+  const onSubmit = () => {
+    onCreate(value);
+    setValue('');
+  };
 
   return (
     <ActionSheetLayout
@@ -31,7 +37,7 @@ export const InviteFriendModal = ({ family, onClose }: Props) => {
           rightIcon={props => (
             <CheckMarkIcon {...props} width={16} height={16} />
           )}
-          onPress={() => {}}>
+          onPress={onSubmit}>
           Send
         </PrimaryButton>
       </Container>
