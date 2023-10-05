@@ -53,6 +53,12 @@ export const useData = () => {
           bottomOffset: 158,
           type: 'error',
         });
+      } else {
+        showToast({
+          title: 'Request sent',
+          bottomOffset: 158,
+          type: 'info',
+        });
       }
     }
   };
