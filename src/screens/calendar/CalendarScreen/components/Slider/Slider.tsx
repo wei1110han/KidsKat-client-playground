@@ -1,5 +1,6 @@
 import { format } from 'date-fns';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { VirtualizedList } from 'react-native';
 
 import { Slide } from '../Slide';
 
@@ -32,7 +33,7 @@ export const Slider = () => {
     [dates],
   );
 
-  const onIndexChange = useCallback((index: number) => {
+  const onIndexChange = (index: number) => {
     setIndex(index);
 
     if (!index || index === dates.length - 1) {
@@ -40,7 +41,7 @@ export const Slider = () => {
         !index ? [nextDateBeforeStart, ...prev] : [...prev, nextDateAfterLast],
       );
     }
-  }, []);
+  };
 
   useEffect(() => {
     if (!index) {

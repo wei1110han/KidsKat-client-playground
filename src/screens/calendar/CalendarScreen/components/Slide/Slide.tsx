@@ -1,7 +1,7 @@
 import { CalendarDayCell, Typography } from '@/components';
 import { generateCalendarDays } from '@/screens/calendar/helpers';
 import { format } from 'date-fns';
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { ScrollView, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 
