@@ -5,9 +5,11 @@ import {
   createStackNavigator,
 } from '@react-navigation/stack';
 import { ProfileNavigator } from './ProfileNavigator';
+import { FriendNavigator } from './FriendNavigator';
 
 export type HomeStackParamList = {
   [Routes.HOME]: undefined;
+  [Routes.FRIEND_NAVIGATOR]: undefined;
   [Routes.PROFILE_NAVIGATOR]: { screen: Routes.PROFILE_SETTINGS };
 };
 
@@ -23,6 +25,10 @@ export const HomeNavigator = () => {
       <HomeStack.Screen
         name={Routes.PROFILE_NAVIGATOR}
         component={ProfileNavigator}
+      />
+      <HomeStack.Screen
+        name={Routes.FRIEND_NAVIGATOR}
+        component={FriendNavigator}
       />
     </HomeStack.Navigator>
   );

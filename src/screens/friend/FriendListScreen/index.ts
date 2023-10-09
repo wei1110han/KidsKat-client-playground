@@ -1,0 +1,1 @@
+export { FriendListScreen } from './FriendListScreen';

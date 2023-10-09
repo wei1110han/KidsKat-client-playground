@@ -41,7 +41,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             </IconButton>
           }
           rightIcon={
-            <IconButton padding={4}>
+            <IconButton
+              padding={4}
+              onPress={() => navigation.navigate(Routes.FRIEND_NAVIGATOR)}>
               <FriendsIcon />
             </IconButton>
           }>
