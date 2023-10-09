@@ -159,7 +159,9 @@ export const ChildFormScreen = ({
           <View style={styles.buttons}>
             <PrimaryButton
               wrapperStyle={styles.button}
-              rightIcon={CheckMarkIcon}
+              rightIcon={props => (
+                <CheckMarkIcon {...props} height={16} width={16} />
+              )}
               onPress={onSubmit}
               disabled={!isDirty || !isValid}>
               Save

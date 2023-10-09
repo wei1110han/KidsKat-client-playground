@@ -1,4 +1,5 @@
 import { Platform } from 'react-native';
+import { CountryCode as CountryCodeLib } from 'libphonenumber-js';
 
 export const BEHAVIOR = Platform.OS === 'ios' ? 'padding' : 'height';
 
@@ -7,7 +8,7 @@ export type CountryCode = {
   code: string;
   id: number;
   placeholder: string;
-  regex: RegExp;
+  country: CountryCodeLib;
   mask: (RegExp | string)[];
 };
 
@@ -17,7 +18,7 @@ export const COUNTRY_CODES: CountryCode[] = [
     code: '+1',
     id: 0,
     placeholder: '(999)9999',
-    regex: /^\(\d{3}\)\d{4}$/,
+    country: 'US',
     mask: ['(', /\d/, /\d/, /\d/, ')', /\d/, /\d/, /\d/, /\d/],
   },
   {
@@ -25,7 +26,8 @@ export const COUNTRY_CODES: CountryCode[] = [
     code: '+1',
     id: 1,
     placeholder: '(999)9999',
-    regex: /^\(\d{3}\)\d{4}$/,
+    country: 'CA',
+
     mask: ['(', /\d/, /\d/, /\d/, ')', /\d/, /\d/, /\d/, /\d/],
   },
   {
@@ -33,7 +35,8 @@ export const COUNTRY_CODES: CountryCode[] = [
     code: '+86',
     id: 2,
     placeholder: '9999999',
-    regex: /^\d{7}$/,
+    country: 'CN',
+
     mask: [/\d/, /\d/, /\d/, /\d/, /\d/, /\d/, /\d/],
   },
   {
@@ -41,7 +44,8 @@ export const COUNTRY_CODES: CountryCode[] = [
     code: '+33',
     id: 3,
     placeholder: '99 99 99 99 99',
-    regex: /^\d{2} \d{2} \d{2} \d{2} \d{2}$/,
+    country: 'FR',
+
     mask: [
       /\d/,
       /\d/,
@@ -64,7 +68,7 @@ export const COUNTRY_CODES: CountryCode[] = [
     code: '+38',
     id: 4,
     placeholder: '999 999 9999',
-    regex: /^\d{3} \d{3} \d{4}$/,
+    country: 'UA',
     mask: [
       /\d/,
       /\d/,

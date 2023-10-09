@@ -43,7 +43,12 @@ export const useData = (id: number) => {
         id: 0,
         data: family.parents,
         renderComponent: (parent: User.Detail) => (
-          <ParentCard parent={parent} onPressEdit={() => {}} />
+          <ParentCard
+            parent={parent}
+            onPressEdit={() =>
+              navigation.navigate(Routes.USER_NAVIGATOR, { id: parent.id })
+            }
+          />
         ),
       },
       {

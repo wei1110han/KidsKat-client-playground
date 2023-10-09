@@ -8,4 +8,29 @@ export namespace User {
   export type ResFetchMe = {
     user: Detail;
   };
+
+  export type Form = {
+    name: string;
+    phone: {
+      id: number;
+      number?: string;
+    };
+  };
+
+  export type ReqCreateItem = Omit<Form, 'phone'> & {
+    phone: {
+      number: string;
+      code: string;
+    };
+  };
+
+  export type ReqUpdateItem = {
+    data: Omit<Form, 'phone'> & {
+      phone: {
+        number: string;
+        code: string;
+      };
+    };
+    id: number;
+  };
 }
