@@ -22,7 +22,14 @@ import DropdownIcon from '@/assets/icons/dropdown-arrow.svg';
 import palette from '@/themes/palettes/light.palette';
 
 export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
-  const { active, setActive, isOpenedMenu, setIsOpenedMenu } = useData();
+  const {
+    active,
+    setActive,
+    isOpenedMenu,
+    setIsOpenedMenu,
+    childId,
+    setChildId,
+  } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -82,6 +89,8 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         }
         isOpened={isOpenedMenu}
         onClose={() => setIsOpenedMenu(false)}
+        setChildId={setChildId}
+        childId={childId}
       />
     </SafeAreaView>
   );

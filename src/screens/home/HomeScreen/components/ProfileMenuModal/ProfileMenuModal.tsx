@@ -7,6 +7,8 @@ import {
 } from '@/components';
 import { View } from 'react-native';
 import { styles } from './styles';
+import { useData } from './useData';
+import { Dispatch, SetStateAction } from 'react';
 
 interface Props {
   isOpened: boolean;
@@ -14,6 +16,9 @@ interface Props {
 
   onOpenProfile: () => void;
   onOpenSettings: () => void;
+
+  childId: number | null;
+  setChildId: Dispatch<SetStateAction<number | null>>;
 }
 
 export const ProfileMenuModal = ({
@@ -21,7 +26,11 @@ export const ProfileMenuModal = ({
   onClose,
   onOpenSettings,
   onOpenProfile,
+  childId,
+  setChildId,
 }: Props) => {
+  const { children } = useData();
+
   const onOpen = (callback: () => void) => () => {
     callback();
     onClose();
@@ -36,9 +45,22 @@ export const ProfileMenuModal = ({
         <View style={styles.section}>
           <PersonCard
             person={{ title: 'Family' }}
-            isActive
-            onPress={() => {}}
+            isActive={childId === null}
+            onPress={() => setChildId(null)}
           />
+          {children.map(child => (
+            <PersonCard
+              person={{
+                title: child.name,
+                avatar: {
+                  type: child.type,
+                  variant: child.avatar,
+                },
+              }}
+              isActive={child.id === childId}
+              onPress={() => setChildId(child.id)}
+            />
+          ))}
         </View>
 
         <View style={styles.section}>
