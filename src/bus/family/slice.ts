@@ -1,10 +1,13 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { FamilyState } from './types';
-import { createInviteItem, fetchItems } from './thunk';
+import { createInviteItem, fetchDetail, fetchItems } from './thunk';
 import { isApiError } from '@/guards';
 
 const initialState: FamilyState = {
   items: [],
+
+  myDetail: null,
+  detail: null,
 };
 
 const slice = createSlice({
@@ -12,6 +15,12 @@ const slice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
+    clearDetail: state => {
+      state.detail = null;
+    },
+    clearMyDetail: state => {
+      state.myDetail = null;
+    },
   },
   extraReducers: builder => {
     builder.addCase(fetchItems.fulfilled, (state, action) => {
@@ -30,6 +39,15 @@ const slice = createSlice({
         );
       }
     });
+    builder.addCase(fetchDetail.fulfilled, (state, action) => {
+      if (action.payload) {
+        const { data, id } = action.payload;
+
+        console.log(data.family);
+
+        state[id ? 'detail' : 'myDetail'] = data.family;
+      }
+    });
   },
 });
 
@@ -39,4 +57,5 @@ export const familyActions = {
   ...slice.actions,
   fetchItemsAsync: fetchItems,
   createInviteItemAsync: createInviteItem,
+  fetchDetailAsync: fetchDetail,
 };

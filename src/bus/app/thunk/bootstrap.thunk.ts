@@ -4,6 +4,7 @@ import { RootState } from '@/store/rootReducer';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { appActions } from '../slice';
 import { Routes, reset } from '@/navigation';
+import { familyActions } from '@/bus/family';
 
 export const bootstrap = createAsyncThunk(
   'app/bootstrap',
@@ -13,10 +14,13 @@ export const bootstrap = createAsyncThunk(
       const token = authSelectors.getToken(getState() as RootState);
 
       if (token) {
-        await Promise.allSettled([dispatch(userActions.fetchMeAsync())]);
+        await Promise.allSettled([
+          dispatch(userActions.fetchMeAsync()),
+          dispatch(familyActions.fetchDetailAsync({})),
+        ]);
       } else {
         reset({ routes: [{ name: Routes.AUTH_NAVIGATOR }] });
-        dispatch(userActions.saveMe(null));
+        dispatch(appActions.reset());
       }
     } catch (e) {
       console.log('error app bootstrap thunk', e);

@@ -3,7 +3,6 @@ import {
   Header,
   IconButton,
   MenuCard,
-  TertiaryButton,
   Typography,
 } from '@/components';
 import { SafeAreaView, TouchableOpacity, View } from 'react-native';

@@ -3,6 +3,7 @@ import { Child } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiChild } from '../api';
 import { getTypedError } from '@/helpers';
+import { familyActions } from '@/bus/family';
 
 export const updateItem = createAsyncThunk(
   'child/updateItem',
@@ -13,6 +14,8 @@ export const updateItem = createAsyncThunk(
       );
 
       const response = await apiChild.updateItem(payload);
+
+      await dispatch(familyActions.fetchDetailAsync({}));
 
       return response.data;
     } catch (e) {

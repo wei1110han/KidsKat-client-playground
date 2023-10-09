@@ -6,11 +6,13 @@ import {
 } from '@react-navigation/stack';
 import { ProfileNavigator } from './ProfileNavigator';
 import { FriendNavigator } from './FriendNavigator';
+import { FamilyNavigator } from './FamilyNavigator';
 
 export type HomeStackParamList = {
   [Routes.HOME]: undefined;
   [Routes.FRIEND_NAVIGATOR]: undefined;
   [Routes.PROFILE_NAVIGATOR]: { screen: Routes.PROFILE_SETTINGS };
+  [Routes.FAMILY_NAVIGATOR]: { id: number };
 };
 
 export interface HomeScreenProps<Route extends keyof HomeStackParamList>
@@ -29,6 +31,10 @@ export const HomeNavigator = () => {
       <HomeStack.Screen
         name={Routes.FRIEND_NAVIGATOR}
         component={FriendNavigator}
+      />
+      <HomeStack.Screen
+        name={Routes.FAMILY_NAVIGATOR}
+        component={FamilyNavigator}
       />
     </HomeStack.Navigator>
   );

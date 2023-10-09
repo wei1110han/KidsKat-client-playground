@@ -3,6 +3,7 @@ import { Child } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiChild } from '../api';
 import { getTypedError } from '@/helpers';
+import { familyActions } from '@/bus/family';
 
 export const removeItem = createAsyncThunk(
   'child/removeItem',
@@ -13,6 +14,8 @@ export const removeItem = createAsyncThunk(
       );
 
       await apiChild.removeItem(payload);
+
+      await dispatch(familyActions.fetchDetailAsync({}));
 
       return payload;
     } catch (e) {

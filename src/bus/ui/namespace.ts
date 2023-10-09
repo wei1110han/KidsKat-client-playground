@@ -10,7 +10,9 @@ export namespace Ui {
     | 'user'
     | 'user_actions'
     | 'family'
-    | 'family_actions';
+    | 'family_actions'
+    | 'friend'
+    | 'friend_actions';
 
   export type Loader = {
     name: FormName;

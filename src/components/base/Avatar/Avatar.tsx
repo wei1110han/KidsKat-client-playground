@@ -9,7 +9,7 @@ import { Child } from '@/bus/child';
 interface Props extends ViewProps {
   variation?: number;
   size?: number;
-  type?: Child.Type;
+  type?: Child.Type | 'PARENT';
 }
 
 export const Avatar = ({

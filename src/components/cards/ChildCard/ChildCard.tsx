@@ -23,7 +23,7 @@ export const ChildCard = ({ child, onPressEdit }: Props) => {
           {getAge(child.birthYear)} y.o
         </Typography>
       </View>
-      <IconButton onPress={onPressEdit}>
+      <IconButton onPress={onPressEdit} padding={4}>
         <EditIcon color={palette.text.hints} />
       </IconButton>
     </View>

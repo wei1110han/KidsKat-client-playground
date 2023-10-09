@@ -10,9 +10,10 @@ import { useIsFocused, useNavigation } from '@react-navigation/native';
 
 interface Args {
   id?: number;
+  navigateTo: keyof typeof Routes;
 }
 
-export const useUpdate = ({ id }: Args) => {
+export const useUpdate = ({ id, navigateTo }: Args) => {
   const dispatch = useAppDispatch();
 
   const detail = useSelector(childSelectors.getDetail);
@@ -39,7 +40,8 @@ export const useUpdate = ({ id }: Args) => {
         });
       }
 
-      navigation.navigate(Routes.CHILDREN_LIST);
+      //TODO: Type It
+      navigation.navigate(navigateTo as any);
     }
   };
 
@@ -74,7 +76,8 @@ export const useUpdate = ({ id }: Args) => {
       });
     }
 
-    navigation.navigate(Routes.CHILDREN_LIST);
+    //TODO: Type It
+    navigation.navigate(navigateTo as any);
   };
 
   const defaultValue = useMemo(
@@ -82,7 +85,7 @@ export const useUpdate = ({ id }: Args) => {
       detail
         ? {
             name: detail.name,
-            birthYear: detail.birthYear,
+            age: new Date().getFullYear() - detail.birthYear,
             type: TYPES.find(({ id }) => detail.type === id) || TYPES[0],
             avatar: detail.avatar,
           }

@@ -14,7 +14,7 @@ interface Props {
   isOpened: boolean;
   onClose: () => void;
 
-  onOpenProfile: () => void;
+  onOpenFamilyDetail: () => void;
   onOpenSettings: () => void;
 
   childId: number | null;
@@ -25,7 +25,7 @@ export const ProfileMenuModal = ({
   isOpened,
   onClose,
   onOpenSettings,
-  onOpenProfile,
+  onOpenFamilyDetail,
   childId,
   setChildId,
 }: Props) => {
@@ -50,6 +50,7 @@ export const ProfileMenuModal = ({
           />
           {children.map(child => (
             <PersonCard
+              key={child.id}
               person={{
                 title: child.name,
                 avatar: {
@@ -67,7 +68,7 @@ export const ProfileMenuModal = ({
           <Typography style={styles.title} type="subHeadlineSemiBold">
             Account
           </Typography>
-          <MenuCard title="Profile" onPress={onOpen(onOpenProfile)} />
+          <MenuCard title="Profile" onPress={onOpen(onOpenFamilyDetail)} />
           <MenuCard title="Settings" onPress={onOpen(onOpenSettings)} />
         </View>
       </Container>
