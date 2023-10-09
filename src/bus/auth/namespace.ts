@@ -33,6 +33,7 @@ export namespace Auth {
   export type ReqValidateCode = {
     phoneNumber: string;
     verificationCode: number;
+    isFromUser?: boolean;
   };
   export type ResValidateCode = {
     token: string;

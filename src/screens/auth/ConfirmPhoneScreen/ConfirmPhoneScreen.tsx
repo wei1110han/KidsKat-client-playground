@@ -16,13 +16,22 @@ import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { useData } from './useData';
 
+interface Props extends AuthScreenProps<Routes.CONFIRM_PHONE> {
+  isFromUser?: boolean;
+}
+
 export const ConfirmPhoneScreen = ({
   navigation,
   route,
-}: AuthScreenProps<Routes.CONFIRM_PHONE>) => {
+  isFromUser,
+}: Props) => {
   const { phone } = route.params;
   const { canResend, onResend, onConfirm, isLoading, error, setError } =
-    useData({ ...route.params, isSignUp: route.params?.isSignUp });
+    useData({
+      ...route.params,
+      isSignUp: route.params?.isSignUp,
+      isFromUser,
+    });
 
   return (
     <SafeAreaView style={styles.wrapper}>

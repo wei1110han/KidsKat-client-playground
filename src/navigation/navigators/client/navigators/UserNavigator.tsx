@@ -26,7 +26,7 @@ export const UserNavigator = ({
       </UserStack.Screen>
 
       <UserStack.Screen name={Routes.CONFIRM_PHONE}>
-        {props => <ConfirmPhoneScreen {...props} id={route.params.id} />}
+        {props => <ConfirmPhoneScreen {...props} isFromUser />}
       </UserStack.Screen>
     </UserStack.Navigator>
   );
