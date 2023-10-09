@@ -1,5 +1,5 @@
 import { OPTIONS, Routes } from '@/navigation/helpers';
-import { UserForm } from '@/screens';
+import { ConfirmPhoneScreen, UserFormScreen } from '@/screens';
 import {
   StackScreenProps,
   createStackNavigator,
@@ -8,6 +8,7 @@ import { FamilyScreenProps } from './FamilyNavigator';
 
 export type UserStackParamList = {
   [Routes.USER_FORM]: undefined;
+  [Routes.CONFIRM_PHONE]: { phone: string };
 };
 
 export interface UserScreenProps<Route extends keyof UserStackParamList>
@@ -21,7 +22,11 @@ export const UserNavigator = ({
   return (
     <UserStack.Navigator screenOptions={OPTIONS}>
       <UserStack.Screen name={Routes.USER_FORM}>
-        {props => <UserForm {...props} id={route.params.id} />}
+        {props => <UserFormScreen {...props} id={route.params.id} />}
+      </UserStack.Screen>
+
+      <UserStack.Screen name={Routes.CONFIRM_PHONE}>
+        {props => <ConfirmPhoneScreen {...props} id={route.params.id} />}
       </UserStack.Screen>
     </UserStack.Navigator>
   );

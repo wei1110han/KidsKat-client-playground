@@ -3,6 +3,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import { schema } from './validate';
 import { useState } from 'react';
+import { useCreate } from './useCreate';
 
 const DEFAULT_VALUES = {
   name: '',
@@ -17,12 +18,14 @@ interface Args {
 }
 
 export const useData = ({ id }: Args) => {
+  const { onCreate } = useCreate();
+
   const [isOpenedConfirmModal, setIsOpenedConfirmModal] = useState(false);
 
   const {
     control,
     handleSubmit,
-    formState: { errors },
+    formState: { isDirty, isValid },
   } = useForm<User.Form>({
     defaultValues: DEFAULT_VALUES,
     resolver: yupResolver(schema),
@@ -31,8 +34,10 @@ export const useData = ({ id }: Args) => {
 
   return {
     control,
-    onSubmit: handleSubmit(id ? () => {} : () => {}),
+    onSubmit: handleSubmit(id ? () => {} : onCreate),
     isOpenedConfirmModal,
     setIsOpenedConfirmModal,
+    isDirty,
+    isValid,
   };
 };
