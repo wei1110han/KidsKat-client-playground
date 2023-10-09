@@ -64,7 +64,9 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
         {isLoading && <Loader />}
         <NewMemberTypeModal
           onAddKid={() => navigation.navigate(Routes.CHILD_FORM, { id: 0 })}
-          onAddParent={() => {}}
+          onAddParent={() =>
+            navigation.navigate(Routes.USER_NAVIGATOR, { id: 0 })
+          }
           onClose={() => setIsOpened(false)}
           visible={isOpened}
         />

@@ -1,4 +1,5 @@
 import { COUNTRY_CODES, CountryCode } from '@/constants';
+import { phone } from '@/validations';
 import { boolean, number, object, string } from 'yup';
 
 export const schema = object({
@@ -8,22 +9,5 @@ export const schema = object({
     [true],
     'You should agree with terms and Conditions and Privacy Policy',
   ),
-  phone: object().shape({
-    id: number().required(),
-    number: string().test(
-      'regex-match',
-      'Invalid number',
-      (value, { parent: { id } }) => {
-        const country = COUNTRY_CODES.find(
-          country => country.id === id,
-        ) as CountryCode;
-
-        if (!country) {
-          return false;
-        }
-
-        return country.regex.test(value as string);
-      },
-    ),
-  }),
+  phone: phone,
 });

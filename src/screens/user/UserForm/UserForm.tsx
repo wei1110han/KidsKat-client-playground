@@ -1,11 +1,135 @@
+import {
+  ConfirmModal,
+  Container,
+  Header,
+  IconButton,
+  Input,
+  PhoneInput,
+  PrimaryButton,
+  SecondaryButton,
+  Typography,
+} from '@/components';
 import { Routes } from '@/navigation';
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
-import { SafeAreaView } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  SafeAreaView,
+  ScrollView,
+  View,
+} from 'react-native';
+
+import BackArrowIcon from '@/assets/icons/back-arrow.svg';
+import CheckMarkIcon from '@/assets/icons/check-mark.svg';
+import TrashIcon from '@/assets/icons/trash.svg';
+import CloseIcon from '@/assets/icons/close.svg';
+
+import palette from '@/themes/palettes/light.palette';
+import { useData } from './useData';
+import { Controller } from 'react-hook-form';
+import { isPhoneError } from '@/guards';
+import { styles } from './styles';
+import { BEHAVIOR } from '@/constants';
 
 interface Props extends UserScreenProps<Routes.USER_FORM> {
   id: number;
 }
 
 export const UserForm = ({ id, navigation, route }: Props) => {
-  return <SafeAreaView></SafeAreaView>;
+  const { control, isOpenedConfirmModal, setIsOpenedConfirmModal } = useData({
+    id,
+  });
+  return (
+    <SafeAreaView style={styles.wrapper}>
+      <KeyboardAvoidingView style={styles.avoiding} behavior={BEHAVIOR}>
+        <Container gap="small" style={styles.container}>
+          <Header
+            leftIcon={
+              <IconButton onPress={navigation.goBack}>
+                <BackArrowIcon color={palette.text.default} />
+              </IconButton>
+            }>
+            {id ? 'Parent profile' : 'Add parent'}
+          </Header>
+
+          <ScrollView style={styles.content} scrollEnabled>
+            <Controller
+              control={control}
+              name="name"
+              render={({
+                field: { onChange, value },
+                fieldState: { error },
+              }) => (
+                <Input
+                  value={value}
+                  onChange={onChange}
+                  placeholder="Name*"
+                  error={
+                    isPhoneError(error) ? error?.number?.message : undefined
+                  }
+                />
+              )}
+            />
+            <Controller
+              control={control}
+              name="phone"
+              render={({
+                field: { onChange, value },
+                fieldState: { error },
+              }) => (
+                <PhoneInput
+                  value={value}
+                  onChange={onChange}
+                  error={
+                    isPhoneError(error) ? error?.number?.message : undefined
+                  }
+                />
+              )}
+            />
+            {!id && (
+              <Typography type="footnote" color="secondary">
+                *This will create an account for this parent to join you in
+                managing activities together.
+              </Typography>
+            )}
+          </ScrollView>
+          <View style={styles.footer}>
+            <View style={styles.buttons}>
+              <PrimaryButton
+                wrapperStyle={[styles.button, !id && styles.full]}
+                rightIcon={props => (
+                  <CheckMarkIcon {...props} height={16} width={16} />
+                )}
+                onPress={() => {}}>
+                Save
+              </PrimaryButton>
+              {!!id && (
+                <SecondaryButton
+                  wrapperStyle={styles.button}
+                  rightIcon={props => (
+                    <CloseIcon {...props} height={12} width={12} />
+                  )}
+                  onPress={() => {}}>
+                  Cancel
+                </SecondaryButton>
+              )}
+            </View>
+            {!!id && (
+              <SecondaryButton
+                rightIcon={TrashIcon}
+                onPress={() => setIsOpenedConfirmModal(true)}>
+                Remove user
+              </SecondaryButton>
+            )}
+          </View>
+        </Container>
+      </KeyboardAvoidingView>
+
+      <ConfirmModal
+        visible={isOpenedConfirmModal}
+        onClose={() => setIsOpenedConfirmModal(false)}
+        onSubmit={() => {}}
+        title="Want to delete?"
+      />
+    </SafeAreaView>
+  );
 };

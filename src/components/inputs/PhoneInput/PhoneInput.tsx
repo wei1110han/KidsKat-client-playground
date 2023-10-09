@@ -95,7 +95,7 @@ export const PhoneInput = ({
                 activeOpacity={0.6}
                 style={styles.touchable}
                 onPress={onChangeCountryCode(id)}>
-                <Typography type="subHeadline">
+                <Typography type="bodySmall">
                   {name} {code}
                 </Typography>
 
