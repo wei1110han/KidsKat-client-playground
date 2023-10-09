@@ -5,10 +5,12 @@ import {
   createStackNavigator,
 } from '@react-navigation/stack';
 import { HomeScreenProps } from './HomeNavigator';
+import { UserNavigator } from './UserNavigator';
 
 export type FamilyStackParamList = {
   [Routes.FAMILY_DETAIL]: undefined;
   [Routes.CHILD_FORM]: { id: number };
+  [Routes.USER_NAVIGATOR]: { id: number };
 };
 
 export interface FamilyScreenProps<Route extends keyof FamilyStackParamList>
@@ -27,6 +29,10 @@ export const FamilyNavigator = ({
       <FamilyStack.Screen name={Routes.CHILD_FORM}>
         {props => <ChildFormScreen {...props} navigateTo="FAMILY_DETAIL" />}
       </FamilyStack.Screen>
+      <FamilyStack.Screen
+        name={Routes.USER_NAVIGATOR}
+        component={UserNavigator}
+      />
     </FamilyStack.Navigator>
   );
 };
