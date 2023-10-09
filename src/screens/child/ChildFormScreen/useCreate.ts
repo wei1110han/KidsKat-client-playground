@@ -10,11 +10,12 @@ export const useCreate = () => {
   const navigation =
     useNavigation<ChildScreenProps<Routes.CHILD_FORM>['navigation']>();
 
-  const onCreate = async ({ type, ...rest }: Child.Form) => {
+  const onCreate = async ({ type, age, ...rest }: Child.Form) => {
     const response = await dispatch(
       childActions.createItemAsync({
         ...rest,
         type: type.id,
+        birthYear: new Date().getFullYear() - age,
       }),
     ).unwrap();
 

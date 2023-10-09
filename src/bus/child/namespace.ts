@@ -18,7 +18,7 @@ export namespace Child {
     type: TypeItem;
     name: string;
     avatar: number;
-    birthYear: number;
+    age: number;
   };
 
   export type ReqFetchItems = {};
@@ -33,8 +33,9 @@ export namespace Child {
     kid: Detail;
   };
 
-  export type ReqCreateItem = Omit<Form, 'type'> & {
+  export type ReqCreateItem = Omit<Form, 'type' | 'age'> & {
     type: Type;
+    birthYear: number;
   };
   export type ResCreateItem = {
     kid: Item;
@@ -47,8 +48,9 @@ export namespace Child {
 
   export type ReqUpdateItem = {
     id: number;
-    data: Omit<Form, 'type'> & {
+    data: Omit<Form, 'type' | 'age'> & {
       type: Type;
+      birthYear: number;
     };
   };
   export type ResUpdateItem = {

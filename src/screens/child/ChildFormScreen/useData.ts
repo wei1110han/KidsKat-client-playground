@@ -16,7 +16,7 @@ interface Args {
 
 const DEFAULT_VALUES = {
   name: '',
-  birthYear: 0,
+  age: 0,
   type: TYPES[0],
   avatar: 0,
 };

@@ -53,13 +53,14 @@ export const useUpdate = ({ id }: Args) => {
     bootstrap();
   }, [bootstrap]);
 
-  const onUpdate = async ({ type, ...rest }: Child.Form) => {
+  const onUpdate = async ({ type, age, ...rest }: Child.Form) => {
     if (!id) return;
     const response = await dispatch(
       childActions.updateItemAsync({
         data: {
           ...rest,
           type: type.id,
+          birthYear: new Date().getFullYear() - age,
         },
         id,
       }),

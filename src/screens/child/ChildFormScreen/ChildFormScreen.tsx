@@ -127,7 +127,7 @@ export const ChildFormScreen = ({
             />
             <Controller
               control={control}
-              name="birthYear"
+              name="age"
               render={({
                 field: { onChange, value, onBlur },
                 fieldState: { error },
@@ -137,7 +137,7 @@ export const ChildFormScreen = ({
                   value={`${value || ''}`}
                   error={error?.message}
                   onBlur={onBlur}
-                  placeholder="Birth year*"
+                  placeholder="Age*"
                   keyboardType="number-pad"
                 />
               )}
