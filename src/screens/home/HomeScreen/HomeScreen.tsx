@@ -83,7 +83,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
       />
 
       <ProfileMenuModal
-        onOpenProfile={() => {}}
+        onOpenFamilyDetail={() =>
+          navigation.navigate(Routes.FAMILY_NAVIGATOR, { id: 0 })
+        }
         onOpenSettings={() =>
           navigation.navigate(Routes.PROFILE_NAVIGATOR, {
             screen: Routes.PROFILE_SETTINGS,

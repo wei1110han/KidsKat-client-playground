@@ -3,7 +3,12 @@ import palette from '@/themes/palettes/light.palette';
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const SKIP_TAB_BAR = [Routes.PROFILE_NAVIGATOR, Routes.PROFILE_SETTINGS];
+const SKIP_TAB_BAR = [
+  Routes.PROFILE_NAVIGATOR,
+  Routes.PROFILE_SETTINGS,
+  Routes.FAMILY_NAVIGATOR,
+  Routes.FAMILY_DETAIL,
+];
 
 export const useConfig = (): BottomTabNavigationOptions => {
   const { bottom } = useSafeAreaInsets();

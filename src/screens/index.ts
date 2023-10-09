@@ -5,3 +5,4 @@ export * from './home';
 export * from './profile';
 export * from './calendar';
 export * from './friend';
+export * from './family';
