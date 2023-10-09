@@ -3,7 +3,11 @@ import { StyleSheet } from 'react-native';
 import { Props } from './PhoneInput';
 import { getBorderColor } from '../../helpers';
 
-export const getStyles = (props: Partial<Props>) => {
+interface Args extends Omit<Props, 'value'> {
+  value: string;
+}
+
+export const getStyles = (props: Partial<Args>) => {
   const borderColor = getBorderColor(props);
 
   return StyleSheet.create({
@@ -12,7 +16,7 @@ export const getStyles = (props: Partial<Props>) => {
       gap: 8,
     },
     countryCode: {
-      backgroundColor: palette.background.light,
+      backgroundColor: palette.background.gray,
 
       flexDirection: 'row',
       alignItems: 'center',
@@ -31,10 +35,11 @@ export const getStyles = (props: Partial<Props>) => {
 
       paddingHorizontal: 16,
       paddingVertical: 12,
-      backgroundColor: palette.background.default,
+      backgroundColor: palette.background.gray,
       borderRadius: 50,
       borderWidth: 1,
       borderColor,
+      height: 44,
     },
     error: {
       marginHorizontal: 16,

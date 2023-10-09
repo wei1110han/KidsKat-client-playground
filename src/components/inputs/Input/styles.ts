@@ -9,8 +9,8 @@ export const getStyles = (props: Partial<Props>) => {
   return StyleSheet.create({
     inputContainer: {
       paddingHorizontal: 16,
-      paddingVertical: 12,
-      backgroundColor: palette.background.default,
+      height: 44,
+      backgroundColor: palette.background.gray,
       borderRadius: 50,
       borderWidth: 1,
       borderColor,
@@ -19,6 +19,8 @@ export const getStyles = (props: Partial<Props>) => {
       gap: 8,
     },
     input: {
+      height: 44,
+
       fontSize: 14,
       color: palette.text.default,
 

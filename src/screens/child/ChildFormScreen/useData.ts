@@ -9,9 +9,11 @@ import { schema } from './validate';
 import { useUpdate } from './useUpdate';
 import { useIsFocused } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
+import { Routes } from '@/navigation';
 
 interface Args {
   id?: number;
+  navigateTo: keyof typeof Routes;
 }
 
 const DEFAULT_VALUES = {
@@ -20,11 +22,11 @@ const DEFAULT_VALUES = {
   type: TYPES[0],
   avatar: 0,
 };
-export const useData = ({ id }: Args) => {
+export const useData = ({ id, navigateTo }: Args) => {
   const [isOpenedConfirmModal, setIsOpenedConfirmModal] = useState(false);
 
-  const { onCreate } = useCreate();
-  const { onRemove, onUpdate, defaultValue } = useUpdate({ id });
+  const { onCreate } = useCreate(navigateTo);
+  const { onRemove, onUpdate, defaultValue } = useUpdate({ id, navigateTo });
 
   const children = useSelector(childSelectors.getItems);
   const isLoadingAction = useSelector(uiSelectors.getLoading('child_actions'));

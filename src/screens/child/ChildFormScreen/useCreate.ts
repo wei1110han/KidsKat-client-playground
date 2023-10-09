@@ -5,7 +5,7 @@ import { ChildScreenProps, Routes } from '@/navigation';
 import { useAppDispatch } from '@/store';
 import { useNavigation } from '@react-navigation/native';
 
-export const useCreate = () => {
+export const useCreate = (navigateTo: keyof typeof Routes) => {
   const dispatch = useAppDispatch();
   const navigation =
     useNavigation<ChildScreenProps<Routes.CHILD_FORM>['navigation']>();
@@ -27,7 +27,8 @@ export const useCreate = () => {
       });
     }
 
-    navigation.navigate(Routes.CHILDREN_LIST);
+    //TODO: Type It
+    navigation.navigate(navigateTo as any);
   };
 
   return { onCreate };

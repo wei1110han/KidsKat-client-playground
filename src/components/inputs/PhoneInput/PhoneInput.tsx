@@ -37,7 +37,7 @@ export const PhoneInput = ({
   error,
   ...rest
 }: Props) => {
-  const styles = getStyles({ error, ...rest });
+  const styles = getStyles({ error, value: value.number || '', ...rest });
   const { isOpened, setIsOpened, height, rotate } = useAnimation();
 
   const currentCode = useMemo(

@@ -5,7 +5,7 @@ import {
   View,
 } from 'react-native';
 import { useData } from './useData';
-import { ChildScreenProps, Routes } from '@/navigation';
+import { ChildScreenProps, ChildStackParamList, Routes } from '@/navigation';
 import {
   AvatarPicker,
   ConfirmModal,
@@ -33,10 +33,15 @@ import { styles } from './styles';
 import { TYPES } from './constants';
 import { useAnimation } from './useAnimation';
 
+interface Props extends ChildScreenProps<Routes.CHILD_FORM> {
+  navigateTo?: keyof typeof Routes;
+}
+
 export const ChildFormScreen = ({
   route,
   navigation,
-}: ChildScreenProps<Routes.CHILD_FORM>) => {
+  navigateTo = 'CHILDREN_LIST',
+}: Props) => {
   const { opacity, setIsOpened } = useAnimation();
   const {
     control,
@@ -50,6 +55,7 @@ export const ChildFormScreen = ({
     setIsOpenedConfirmModal,
   } = useData({
     id: route.params?.id,
+    navigateTo,
   });
 
   return (
@@ -59,12 +65,17 @@ export const ChildFormScreen = ({
           leftIcon={
             !!children.length && (
               <IconButton
-                onPress={() => navigation.navigate(Routes.CHILDREN_LIST)}>
+                onPress={() =>
+                  route.params.id
+                    ? navigation.goBack()
+                    : //TODO: type it
+                      navigation.navigate(Routes[navigateTo] as any)
+                }>
                 <ArrowBackIcon color={palette.text.default} />
               </IconButton>
             )
           }>
-          {route.params?.id ? 'Edit' : 'Add'} kid
+          {route.params?.id ? 'Kid profile' : 'Add kid'}
         </Header>
       </Container>
       <KeyboardAvoidingView behavior={BEHAVIOR} style={styles.avoiding}>
@@ -160,7 +171,7 @@ export const ChildFormScreen = ({
                   <CloseIcon {...props} height={12} width={12} />
                 )}
                 wrapperStyle={styles.button}
-                onPress={() => navigation.navigate(Routes.CHILDREN_LIST)}>
+                onPress={navigation.goBack}>
                 Cancel
               </SecondaryButton>
             )}

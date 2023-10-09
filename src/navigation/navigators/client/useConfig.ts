@@ -8,6 +8,7 @@ const SKIP_TAB_BAR = [
   Routes.PROFILE_SETTINGS,
   Routes.FAMILY_NAVIGATOR,
   Routes.FAMILY_DETAIL,
+  Routes.CHILD_FORM,
 ];
 
 export const useConfig = (): BottomTabNavigationOptions => {

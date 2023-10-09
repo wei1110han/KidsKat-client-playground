@@ -50,6 +50,7 @@ export const ProfileMenuModal = ({
           />
           {children.map(child => (
             <PersonCard
+              key={child.id}
               person={{
                 title: child.name,
                 avatar: {
