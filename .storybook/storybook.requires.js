@@ -52,6 +52,7 @@ const getStories = () => {
     './.storybook/stories/buttons/SecondaryButton/SecondaryButton.stories.js': require('../src/components/buttons/SecondaryButton/SecondaryButton.stories.js'),
     './.storybook/stories/buttons/TertiaryButton/TertiaryButton.stories.js': require('../src/components/buttons/TertiaryButton/TertiaryButton.stories.js'),
     './.storybook/stories/buttons/IconButton/IconButton.stories.js': require('../src/components/buttons/IconButton/IconButton.stories.js'),
+    './.storybook/stories/buttons/ColouredButton/ColouredButton.stories.js': require('../src/components/buttons/ColouredButton/ColouredButton.stories.js'),
 
     //Inputs
     './.storybook/stories/inputs/Input/Input.stories.js': require('../src/components/inputs/Input/Input.stories.js'),
@@ -65,6 +66,7 @@ const getStories = () => {
     './.storybook/stories/modals/AvatarPickerModal/AvatarPickerModal.stories.js': require('../src/components/modals/AvatarPickerModal/AvatarPickerModal.stories.js'),
     './.storybook/stories/modals/ConfirmModal/ConfirmModal.stories.js': require('../src/components/modals/ConfirmModal/ConfirmModal.stories.js'),
     './.storybook/stories/modals/InviteFriendModal/InviteFriendModal.stories.js': require('../src/components/modals/InviteFriendModal/InviteFriendModal.stories.js'),
+    './.storybook/stories/modals/CreateEventModal/CreateEventModal.stories.js': require('../src/components/modals/CreateEventModal/CreateEventModal.stories.js'),
 
     //Base
     './.storybook/stories/base/Typography/Typography.stories.tsx': require('../src/components/base/Typography/Typography.stories.tsx'),

@@ -16,4 +16,8 @@ export namespace Event {
 
     location: string;
   };
+
+  export type Form = {
+    type: EventTypes | '';
+  };
 }
