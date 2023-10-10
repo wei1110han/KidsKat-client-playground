@@ -25,9 +25,9 @@ interface Props {
 }
 
 const ICONS = {
-  'heading-to': HeadingToIcon,
-  'open-house': OpenHouseIcon,
-  invite: InviteIcon,
+  HEADING_TO: HeadingToIcon,
+  OPEN_HOUSE: OpenHouseIcon,
+  INVITE: InviteIcon,
 };
 
 export const PlateEventCard = ({

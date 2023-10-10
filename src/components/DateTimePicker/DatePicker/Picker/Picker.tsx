@@ -1,0 +1,63 @@
+import { Container } from '@/components/base';
+import { PrimaryButton } from '@/components/buttons';
+import { ActionSheetLayout } from '@/components/layouts';
+import NativePicker from '@react-native-community/datetimepicker';
+import { useEffect, useState } from 'react';
+import { Platform } from 'react-native';
+import { styles } from './styles';
+import palette from '@/themes/palettes/light.palette';
+
+interface Props {
+  isOpened: boolean;
+  onClose: () => void;
+  value: Date;
+  onChange: (value: Date) => void;
+}
+
+export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
+  const [selectedValue, setSelectedValue] = useState(value);
+
+  useEffect(() => {
+    setSelectedValue(new Date(value));
+  }, [value]);
+
+  return Platform.OS === 'ios' ? (
+    <ActionSheetLayout visible={isOpened} title="Pick time" onClose={onClose}>
+      <Container gap="small" style={styles.content}>
+        <NativePicker
+          onChange={(e, date) => {
+            if (date) {
+              setSelectedValue(date);
+            }
+          }}
+          value={value}
+          mode="date"
+          display="inline"
+          locale="en"
+          accentColor={palette.colors.blue}
+          textColor={palette.text.default}
+        />
+
+        <PrimaryButton
+          onPress={() => {
+            onChange(selectedValue);
+            onClose();
+          }}>
+          Save
+        </PrimaryButton>
+      </Container>
+    </ActionSheetLayout>
+  ) : (
+    isOpened && (
+      <NativePicker
+        onChange={() => {
+          onClose();
+        }}
+        locale="en"
+        value={value}
+        mode="date"
+        display="inline"
+      />
+    )
+  );
+};

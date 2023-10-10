@@ -18,15 +18,15 @@ interface Props {
 }
 
 const ICONS = {
-  'heading-to': HeadingToIcon,
-  'open-house': OpenHouseIcon,
-  invite: InviteIcon,
+  HEADING_TO: HeadingToIcon,
+  OPEN_HOUSE: OpenHouseIcon,
+  INVITE: InviteIcon,
 };
 
 const TITLES = {
-  'heading-to': 'Heading to',
-  'open-house': 'Open house',
-  invite: 'Invite',
+  HEADING_TO: 'Heading to',
+  OPEN_HOUSE: 'Open house',
+  INVITE: 'Invite',
 };
 
 export const EventCard = ({

@@ -13,7 +13,7 @@ interface Props {
 const EVENTS: Event.Item[] = [
   {
     id: 0,
-    type: 'heading-to',
+    type: 'HEADING_TO',
     creator: { avatar: 1, name: '', type: 'KID' },
     endTimestamp: '',
     location: '',
@@ -21,7 +21,7 @@ const EVENTS: Event.Item[] = [
   },
   {
     id: 1,
-    type: 'heading-to',
+    type: 'HEADING_TO',
     creator: { avatar: 1, name: '', type: 'KID' },
     endTimestamp: '',
     location: '',
@@ -29,7 +29,7 @@ const EVENTS: Event.Item[] = [
   },
   {
     id: 2,
-    type: 'heading-to',
+    type: 'HEADING_TO',
     creator: { avatar: 1, name: '', type: 'KID' },
     endTimestamp: '',
     location: '',
@@ -37,7 +37,7 @@ const EVENTS: Event.Item[] = [
   },
   {
     id: 3,
-    type: 'invite',
+    type: 'INVITE',
     creator: { avatar: 1, name: '', type: 'KID' },
     endTimestamp: '',
     location: '',
@@ -46,7 +46,7 @@ const EVENTS: Event.Item[] = [
 
   {
     id: 4,
-    type: 'invite',
+    type: 'INVITE',
     creator: { avatar: 1, name: '', type: 'KID' },
     endTimestamp: '',
     location: '',
@@ -54,7 +54,7 @@ const EVENTS: Event.Item[] = [
   },
   {
     id: 5,
-    type: 'invite',
+    type: 'INVITE',
     creator: { avatar: 1, name: '', type: 'KID' },
     endTimestamp: '',
     location: '',

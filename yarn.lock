@@ -2067,6 +2067,12 @@
   dependencies:
     invariant "^2.2.4"
 
+"@react-native-community/datetimepicker@react-native-community/datetimepicker":
+  version "7.6.0"
+  resolved "https://codeload.github.com/react-native-community/datetimepicker/tar.gz/010b06141595e761ad71ee0e1b84c884fcf63fae"
+  dependencies:
+    invariant "^2.2.4"
+
 "@react-native-community/eslint-config@^3.2.0":
   version "3.2.0"
   resolved "https://registry.yarnpkg.com/@react-native-community/eslint-config/-/eslint-config-3.2.0.tgz#42f677d5fff385bccf1be1d3b8faa8c086cf998d"

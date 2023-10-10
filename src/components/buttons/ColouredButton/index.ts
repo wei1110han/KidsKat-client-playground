@@ -1,1 +1,1 @@
-export {} from './ColouredButton';
+export { ColouredButton } from './ColouredButton';

@@ -1,6 +1,12 @@
 import { Event } from '@/bus/event';
+import { Container } from '@/components/base';
+import { ColouredButton } from '@/components/buttons';
 import { ActionSheetLayout } from '@/components/layouts';
-import { View } from 'react-native';
+
+import HouseHouseIcon from '@/assets/icons/events/open-house.svg';
+import HeadingToIcon from '@/assets/icons/events/heading-to.svg';
+import InviteIcon from '@/assets/icons/events/invite.svg';
+import { styles } from './styles';
 
 interface Props {
   visible: boolean;
@@ -11,7 +17,32 @@ interface Props {
 export const TypePickerForm = ({ onNext, ...rest }: Props) => {
   return (
     <ActionSheetLayout {...rest} title="New event">
-      <View></View>
+      <Container gap="small" style={styles.content}>
+        <ColouredButton
+          rightIcon={props => (
+            <HouseHouseIcon {...props} height={24} width={24} />
+          )}
+          onPress={() => onNext('OPEN_HOUSE')}
+          color="orange">
+          Open house
+        </ColouredButton>
+
+        <ColouredButton
+          rightIcon={props => (
+            <HeadingToIcon {...props} height={24} width={24} />
+          )}
+          onPress={() => onNext('HEADING_TO')}
+          color="yellow">
+          Heading to
+        </ColouredButton>
+
+        <ColouredButton
+          rightIcon={props => <InviteIcon {...props} height={24} width={24} />}
+          onPress={() => onNext('INVITE')}
+          color="blue">
+          Invite
+        </ColouredButton>
+      </Container>
     </ActionSheetLayout>
   );
 };
