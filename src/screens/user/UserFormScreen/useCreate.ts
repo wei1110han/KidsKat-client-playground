@@ -19,8 +19,6 @@ export const useCreate = () => {
 
     const phoneNumber = `${country.code}${phone.number}`;
 
-    console.log(phone);
-
     const data = {
       ...rest,
       phone: {

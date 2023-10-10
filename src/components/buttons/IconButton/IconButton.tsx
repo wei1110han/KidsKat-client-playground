@@ -15,6 +15,7 @@ export const Component = ({
   pressed,
   disabled,
   padding,
+
   ...rest
 }: Props) => {
   const styles = getStyles({ disabled, padding });
