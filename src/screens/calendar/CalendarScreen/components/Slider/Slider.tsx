@@ -39,7 +39,7 @@ export const Slider = () => {
     nativeEvent,
   }: NativeSyntheticEvent<NativeScrollEvent>) => {
     const index = nativeEvent.contentOffset.x / width;
-    setDates(prev => getDates(new Date(prev[index])));
+    setDates(prev => (prev[index] ? getDates(new Date(prev[index])) : prev));
   };
 
   useEffect(() => {

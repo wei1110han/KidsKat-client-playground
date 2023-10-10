@@ -4,10 +4,63 @@ import { format } from 'date-fns';
 import { useMemo } from 'react';
 import { ScrollView, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
+import { Event } from '@/bus/event';
 
 interface Props {
   date: string;
 }
+
+const EVENTS: Event.Item[] = [
+  {
+    id: 0,
+    type: 'heading-to',
+    creator: { avatar: 1, name: '', type: 'KID' },
+    endTimestamp: '',
+    location: '',
+    startTimestamp: '',
+  },
+  {
+    id: 1,
+    type: 'heading-to',
+    creator: { avatar: 1, name: '', type: 'KID' },
+    endTimestamp: '',
+    location: '',
+    startTimestamp: '',
+  },
+  {
+    id: 2,
+    type: 'heading-to',
+    creator: { avatar: 1, name: '', type: 'KID' },
+    endTimestamp: '',
+    location: '',
+    startTimestamp: '',
+  },
+  {
+    id: 3,
+    type: 'invite',
+    creator: { avatar: 1, name: '', type: 'KID' },
+    endTimestamp: '',
+    location: '',
+    startTimestamp: '',
+  },
+
+  {
+    id: 4,
+    type: 'invite',
+    creator: { avatar: 1, name: '', type: 'KID' },
+    endTimestamp: '',
+    location: '',
+    startTimestamp: '',
+  },
+  {
+    id: 5,
+    type: 'invite',
+    creator: { avatar: 1, name: '', type: 'KID' },
+    endTimestamp: '',
+    location: '',
+    startTimestamp: '',
+  },
+];
 
 const WEEK_DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
@@ -40,7 +93,7 @@ export const Slide = ({ date }: Props) => {
                 isOutFromMonth={isOutFromMonth}
                 key={date}
                 date={date}
-                events={[]}
+                events={EVENTS}
                 weeksCount={weeks.length}
               />
             ))}

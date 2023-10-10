@@ -41,5 +41,12 @@ export const getStyles = ({
     content: {
       opacity: isOutFromMonth ? 0.25 : 1,
     },
+    events: {
+      marginTop: 2,
+      gap: 4,
+    },
+    dots: {
+      aspectRatio: 3 / 1,
+    },
   });
 };
