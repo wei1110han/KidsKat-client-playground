@@ -34,8 +34,15 @@ interface Props extends UserScreenProps<Routes.USER_FORM> {
   id: number;
 }
 
-export const UserForm = ({ id, navigation, route }: Props) => {
-  const { control, isOpenedConfirmModal, setIsOpenedConfirmModal } = useData({
+export const UserFormScreen = ({ id, navigation, route }: Props) => {
+  const {
+    control,
+    isOpenedConfirmModal,
+    setIsOpenedConfirmModal,
+    isDirty,
+    isValid,
+    onSubmit,
+  } = useData({
     id,
   });
   return (
@@ -61,7 +68,7 @@ export const UserForm = ({ id, navigation, route }: Props) => {
               }) => (
                 <Input
                   value={value}
-                  onChange={onChange}
+                  onChangeText={onChange}
                   placeholder="Name*"
                   error={
                     isPhoneError(error) ? error?.number?.message : undefined
@@ -95,11 +102,12 @@ export const UserForm = ({ id, navigation, route }: Props) => {
           <View style={styles.footer}>
             <View style={styles.buttons}>
               <PrimaryButton
+                disabled={!isDirty || !isValid}
                 wrapperStyle={[styles.button, !id && styles.full]}
                 rightIcon={props => (
                   <CheckMarkIcon {...props} height={16} width={16} />
                 )}
-                onPress={() => {}}>
+                onPress={onSubmit}>
                 Save
               </PrimaryButton>
               {!!id && (
@@ -108,7 +116,7 @@ export const UserForm = ({ id, navigation, route }: Props) => {
                   rightIcon={props => (
                     <CloseIcon {...props} height={12} width={12} />
                   )}
-                  onPress={() => {}}>
+                  onPress={navigation.goBack}>
                   Cancel
                 </SecondaryButton>
               )}

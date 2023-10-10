@@ -1,4 +1,5 @@
 import { authActions } from '@/bus/auth';
+import { familyActions } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { AuthScreenProps, AuthStackParamList, Routes } from '@/navigation';
@@ -9,10 +10,11 @@ import { useSelector } from 'react-redux';
 
 const MINUTE = 60000;
 
-export const useData = ({
-  phone,
-  isSignUp,
-}: AuthStackParamList[Routes.CONFIRM_PHONE]) => {
+type Args = AuthStackParamList[Routes.CONFIRM_PHONE] & {
+  isFromUser?: boolean;
+};
+
+export const useData = ({ phone, isSignUp, isFromUser }: Args) => {
   const dispatch = useAppDispatch();
   const [error, setError] = useState('');
 
@@ -51,6 +53,13 @@ export const useData = ({
 
     if (isApiError(response)) {
       return setError(response.error.message);
+    }
+
+    if (isFromUser) {
+      dispatch(familyActions.fetchDetailAsync({}));
+
+      navigation.goBack();
+      return navigation.goBack();
     }
 
     if (isSignUp) {

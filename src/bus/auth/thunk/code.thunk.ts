@@ -32,10 +32,8 @@ export const validateCode = createAsyncThunk(
 
       const response = await apiAuth.validateCode(payload);
 
-      console.log(response.data);
-
       dispatch(userActions.saveMe(response.data.user));
-      return response.data;
+      return { ...response.data, isFromUser: payload.isFromUser };
     } catch (e) {
       console.log('error validate code thunk', e);
 

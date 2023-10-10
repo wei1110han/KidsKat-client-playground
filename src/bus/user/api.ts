@@ -8,4 +8,11 @@ export const apiUser = {
       url: '/auth/current-user',
       method: 'get',
     }),
+
+  createItem: (data: User.ReqCreateItem): AxiosPromise =>
+    axios({
+      url: '/parent',
+      method: 'post',
+      data,
+    }),
 };

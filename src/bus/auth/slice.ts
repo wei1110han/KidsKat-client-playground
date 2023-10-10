@@ -17,7 +17,7 @@ const slice = createSlice({
     });
     builder.addCase(validateCode.fulfilled, (state, action) => {
       const payload = action.payload;
-      if (!isApiError(payload)) {
+      if (!isApiError(payload) && !payload.isFromUser) {
         state.token = payload.token;
       }
     });

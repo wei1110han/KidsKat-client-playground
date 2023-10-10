@@ -1,6 +1,6 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { UserState } from './types';
-import { fetchMe } from './thunk';
+import { createItem, fetchMe } from './thunk';
 import { isApiError } from '@/guards';
 import { User } from './namespace';
 
@@ -32,4 +32,5 @@ export default slice.reducer;
 export const userActions = {
   ...slice.actions,
   fetchMeAsync: fetchMe,
+  createItemAsync: createItem,
 };
