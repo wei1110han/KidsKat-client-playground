@@ -17,7 +17,7 @@ export type AuthStackParamList = {
   [Routes.WELCOME]: undefined;
   [Routes.SIGN_IN]: undefined;
   [Routes.SIGN_UP]: undefined;
-  [Routes.CONFIRM_PHONE]: { phone: string; isSignUp?: true };
+  [Routes.CONFIRM_PHONE]: { phone: string; isSignUp?: true; parentId?: number };
   [Routes.CHILD_NAVIGATOR]: { screen: typeof Routes.CHILD_FORM };
   [Routes.AUTH_FRIEND_NAVIGATOR]: undefined;
   [Routes.FINISH_SIGN_UP]: undefined;

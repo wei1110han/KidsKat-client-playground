@@ -34,6 +34,7 @@ export namespace Auth {
     phoneNumber: string;
     verificationCode: number;
     isFromUser?: boolean;
+    parentId?: number;
   };
   export type ResValidateCode = {
     token: string;

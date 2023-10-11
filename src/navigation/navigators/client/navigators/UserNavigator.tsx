@@ -8,7 +8,7 @@ import { FamilyScreenProps } from './FamilyNavigator';
 
 export type UserStackParamList = {
   [Routes.USER_FORM]: undefined;
-  [Routes.CONFIRM_PHONE]: { phone: string };
+  [Routes.CONFIRM_PHONE]: { phone: string; parentId?: number };
 };
 
 export interface UserScreenProps<Route extends keyof UserStackParamList>

@@ -42,6 +42,8 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
     isDirty,
     isValid,
     onSubmit,
+    isLastParent,
+    onRemove,
   } = useData({
     id,
   });
@@ -135,8 +137,12 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
       <ConfirmModal
         visible={isOpenedConfirmModal}
         onClose={() => setIsOpenedConfirmModal(false)}
-        onSubmit={() => {}}
-        title="Want to delete?"
+        onSubmit={onRemove}
+        title={
+          isLastParent
+            ? 'It will remove a family. Wants to delete?'
+            : 'Wants to delete?'
+        }
       />
     </SafeAreaView>
   );

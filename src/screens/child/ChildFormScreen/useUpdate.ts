@@ -28,23 +28,6 @@ export const useUpdate = ({ id, navigateTo }: Args) => {
     }
   }, [isFocused]);
 
-  const onRemove = async () => {
-    if (id) {
-      const response = await dispatch(childActions.removeItemAsync({ id }));
-
-      if (isApiError(response)) {
-        return showToast({
-          title: response.error.message,
-          bottomOffset: 158,
-          type: 'error',
-        });
-      }
-
-      //TODO: Type It
-      navigation.navigate(navigateTo as any);
-    }
-  };
-
   const bootstrap = useCallback(() => {
     if (id) {
       dispatch(childActions.fetchDetailAsync({ id }));
@@ -93,5 +76,5 @@ export const useUpdate = ({ id, navigateTo }: Args) => {
     [detail],
   );
 
-  return { onRemove, onUpdate, defaultValue };
+  return { onUpdate, defaultValue };
 };
