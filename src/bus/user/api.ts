@@ -9,10 +9,30 @@ export const apiUser = {
       method: 'get',
     }),
 
+  fetchDetail: ({
+    id,
+  }: User.ReqFetchDetail): AxiosPromise<User.ResFetchDetail> =>
+    axios({
+      url: `/parent/${id}`,
+    }),
+
   createItem: (data: User.ReqCreateItem): AxiosPromise =>
     axios({
       url: '/parent',
       method: 'post',
       data,
+    }),
+
+  updateItem: ({ data, id }: User.ReqUpdateItem): AxiosPromise =>
+    axios({
+      url: `/parent/${id}`,
+      method: 'put',
+      data,
+    }),
+
+  removeItem: ({ id }: User.ReqRemoveItem): AxiosPromise =>
+    axios({
+      url: `/parent/${id}`,
+      method: 'delete',
     }),
 };

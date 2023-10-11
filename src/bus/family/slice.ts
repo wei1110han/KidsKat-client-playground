@@ -43,8 +43,6 @@ const slice = createSlice({
       if (action.payload) {
         const { data, id } = action.payload;
 
-        console.log(data.family);
-
         state[id ? 'detail' : 'myDetail'] = data.family;
       }
     });

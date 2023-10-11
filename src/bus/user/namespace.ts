@@ -25,12 +25,23 @@ export namespace User {
   };
 
   export type ReqUpdateItem = {
-    data: Omit<Form, 'phone'> & {
-      phone: {
-        number: string;
-        code: string;
-      };
-    };
+    data: Partial<
+      Omit<Form, 'phone'> & {
+        phone: {
+          number: string;
+          code: string;
+        };
+      }
+    >;
+    id: number;
+  };
+
+  export type ResFetchDetail = {
+    parent: Detail;
+  };
+  export type ReqFetchDetail = { id: number };
+
+  export type ReqRemoveItem = {
     id: number;
   };
 }

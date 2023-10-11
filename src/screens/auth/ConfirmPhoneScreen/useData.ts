@@ -14,7 +14,7 @@ type Args = AuthStackParamList[Routes.CONFIRM_PHONE] & {
   isFromUser?: boolean;
 };
 
-export const useData = ({ phone, isSignUp, isFromUser }: Args) => {
+export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
   const dispatch = useAppDispatch();
   const [error, setError] = useState('');
 
@@ -48,6 +48,7 @@ export const useData = ({ phone, isSignUp, isFromUser }: Args) => {
       authActions.validateCodeAsync({
         verificationCode: +verificationCode,
         phoneNumber: phone,
+        parentId,
       }),
     ).unwrap();
 

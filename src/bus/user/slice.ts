@@ -1,11 +1,18 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { UserState } from './types';
-import { createItem, fetchMe } from './thunk';
+import {
+  createItem,
+  fetchDetail,
+  fetchMe,
+  removeItem,
+  updateItem,
+} from './thunk';
 import { isApiError } from '@/guards';
 import { User } from './namespace';
 
 const initialState: UserState = {
   me: null,
+  detail: null,
 };
 
 const slice = createSlice({
@@ -15,6 +22,9 @@ const slice = createSlice({
     saveMe: (state, action: PayloadAction<User.Detail | null>) => {
       state.me = action.payload;
     },
+    clearDetail: state => {
+      state.detail = null;
+    },
     reset: () => initialState,
   },
   extraReducers: builder => {
@@ -22,6 +32,12 @@ const slice = createSlice({
       const payload = action.payload;
       if (!isApiError(payload)) {
         state.me = payload.user;
+      }
+    });
+    builder.addCase(fetchDetail.fulfilled, (state, action) => {
+      const payload = action.payload;
+      if (!isApiError(payload)) {
+        state.detail = payload.parent;
       }
     });
   },
@@ -33,4 +49,7 @@ export const userActions = {
   ...slice.actions,
   fetchMeAsync: fetchMe,
   createItemAsync: createItem,
+  fetchDetailAsync: fetchDetail,
+  updateItemAsync: updateItem,
+  removeItemAsync: removeItem,
 };

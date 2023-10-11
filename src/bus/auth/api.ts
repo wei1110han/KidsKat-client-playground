@@ -25,13 +25,21 @@ export const apiAuth = {
     }),
 
   validateCode: (
-    data: Auth.ReqValidateCode,
-  ): AxiosPromise<Auth.ResValidateCode> =>
-    axios({
+    _data: Auth.ReqValidateCode,
+  ): AxiosPromise<Auth.ResValidateCode> => {
+    const { isFromUser, parentId, ...data } = _data;
+
+    return axios({
       method: 'post',
-      url: '/auth/verify',
-      data,
-    }),
+      url: `/auth/verify${parentId ? '-new-phone' : ''}`,
+      data: parentId
+        ? {
+            ...data,
+            id: parentId,
+          }
+        : data,
+    });
+  },
 
   signOut: (): AxiosPromise =>
     axios({

@@ -1,4 +1,4 @@
-import { Child, childSelectors } from '@/bus/child';
+import { Child, childActions, childSelectors } from '@/bus/child';
 import { useForm } from 'react-hook-form';
 import { useCreate } from './useCreate';
 import { useSelector } from 'react-redux';
@@ -7,9 +7,12 @@ import { TYPES } from './constants';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { schema } from './validate';
 import { useUpdate } from './useUpdate';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
-import { Routes } from '@/navigation';
+import { ChildScreenProps, Routes } from '@/navigation';
+import { isApiError } from '@/guards';
+import { showToast } from '@/layouts';
+import { useAppDispatch } from '@/store';
 
 interface Args {
   id?: number;
@@ -23,16 +26,20 @@ const DEFAULT_VALUES = {
   avatar: 0,
 };
 export const useData = ({ id, navigateTo }: Args) => {
+  const dispatch = useAppDispatch();
+
   const [isOpenedConfirmModal, setIsOpenedConfirmModal] = useState(false);
 
   const { onCreate } = useCreate(navigateTo);
-  const { onRemove, onUpdate, defaultValue } = useUpdate({ id, navigateTo });
+  const { onUpdate, defaultValue } = useUpdate({ id, navigateTo });
 
   const children = useSelector(childSelectors.getItems);
   const isLoadingAction = useSelector(uiSelectors.getLoading('child_actions'));
   const isLoading = useSelector(uiSelectors.getLoading('child'));
 
   const isFocused = useIsFocused();
+  const navigation =
+    useNavigation<ChildScreenProps<Routes.CHILD_FORM>['navigation']>();
 
   const {
     control,
@@ -52,6 +59,23 @@ export const useData = ({ id, navigateTo }: Args) => {
   }, [defaultValue, isFocused, id]);
 
   const onSubmit = async (data: Child.Form) => (id ? onUpdate : onCreate)(data);
+
+  const onRemove = async () => {
+    if (id) {
+      const response = await dispatch(childActions.removeItemAsync({ id }));
+
+      if (isApiError(response)) {
+        return showToast({
+          title: response.error.message,
+          bottomOffset: 158,
+          type: 'error',
+        });
+      }
+
+      //TODO: Type It
+      navigation.navigate(navigateTo as any);
+    }
+  };
 
   return {
     control,
