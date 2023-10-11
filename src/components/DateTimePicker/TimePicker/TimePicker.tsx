@@ -3,7 +3,7 @@ import { format } from 'date-fns';
 import { useMemo, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 
-import { styles } from './styles';
+import { getStyles } from './styles';
 import { Picker } from './Picker';
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
   onChange: (value: string) => void;
   maxDate?: string;
   minDate?: string;
+  error?: string;
 }
 
 const makeDateObject = (value: string) => {
@@ -23,8 +24,16 @@ const makeDateObject = (value: string) => {
   return date;
 };
 
-export const TimePicker = ({ value, onChange, maxDate, minDate }: Props) => {
+export const TimePicker = ({
+  value,
+  onChange,
+  maxDate,
+  minDate,
+  error,
+}: Props) => {
   const [isOpened, setIsOpened] = useState(false);
+
+  const styles = getStyles(error);
 
   const date = useMemo(() => makeDateObject(value), [value]);
   const formatted = useMemo(() => {

@@ -10,3 +10,4 @@ export * from './AvatarPicker';
 export * from './selects';
 export * from './helpers';
 export * from './calendar';
+export * from './DateTimePicker';

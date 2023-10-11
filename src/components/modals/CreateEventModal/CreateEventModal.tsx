@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useData } from './useData';
-import { TypePickerForm } from './forms';
+import { BaseInfoForm, TypePickerForm } from './forms';
 import { Controller } from 'react-hook-form';
 
 interface Props {
@@ -23,17 +23,34 @@ export const CreateEventModal = ({ onClose, visible }: Props) => {
       <Controller
         name="type"
         control={control}
-        render={({ field: { onChange } }) => (
-          <TypePickerForm
-            onNext={type => {
-              onChange(type);
-              setStep(2);
-            }}
-            visible={isStep(1)}
-            onClose={onClose}
-          />
+        render={({ field: { onChange, value } }) => (
+          <>
+            <TypePickerForm
+              onNext={type => {
+                onChange(type);
+                setStep(2);
+              }}
+              visible={isStep(1)}
+              onClose={onClose}
+            />
+
+            <BaseInfoForm
+              type={value}
+              control={control}
+              visible={isStep(2)}
+              onClose={() => setStep(1)}
+            />
+          </>
         )}
       />
+
+      {/* <Controller
+        name="type"
+        control={control}
+        render={({ field: { value } }) => (
+
+        )}
+      /> */}
     </>
   );
 };

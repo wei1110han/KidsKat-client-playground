@@ -2,11 +2,21 @@ import { Event } from '@/bus/event';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
-const DEFAULT_VALUES: Event.Form = {
-  type: '',
-};
-
 export const useData = (visible: boolean) => {
+  const [date, time] = new Date().toISOString().split('T');
+
+  const DEFAULT_VALUES: Event.Form = {
+    type: '',
+    location: '',
+    date: {
+      date,
+      endTime: time.split('.')[0],
+      startTime: time.split('.')[0],
+    },
+    capacity: 0,
+    note: '',
+  };
+
   const { control, reset } = useForm<Event.Form>({
     defaultValues: DEFAULT_VALUES,
   });

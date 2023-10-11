@@ -1,4 +1,4 @@
-import { Event } from '@/bus/event';
+import { EVENT_ICONS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import {
   ImageBackground,
@@ -8,9 +8,6 @@ import {
 } from 'react-native';
 import { getStyles } from './styles';
 
-import OpenHouseIcon from '@/assets/icons/events/open-house.svg';
-import HeadingToIcon from '@/assets/icons/events/heading-to.svg';
-import InviteIcon from '@/assets/icons/events/invite.svg';
 import Background from './assets/bg.png';
 
 import { Avatar, Typography } from '@/components/base';
@@ -24,12 +21,6 @@ interface Props {
   wrapperStyle?: TouchableOpacityProps['style'];
 }
 
-const ICONS = {
-  HEADING_TO: HeadingToIcon,
-  OPEN_HOUSE: OpenHouseIcon,
-  INVITE: InviteIcon,
-};
-
 export const PlateEventCard = ({
   event,
   onPress = () => {},
@@ -37,7 +28,7 @@ export const PlateEventCard = ({
   wrapperStyle,
 }: Props) => {
   const { styles, color } = getStyles(event.type);
-  const Icon = ICONS[event.type];
+  const Icon = EVENT_ICONS[event.type];
 
   const timeRange = useMemo(() => {
     const startTime = format(new Date(event.startTimestamp), 'hh:mm bbb');

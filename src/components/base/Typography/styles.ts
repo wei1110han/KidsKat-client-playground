@@ -45,5 +45,5 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
   },
 
-  button: { fontSize: 14, fontWeight: '600' },
+  button: { fontSize: 14, fontWeight: '500' },
 });

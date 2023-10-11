@@ -93,7 +93,8 @@ export const Slide = ({ date }: Props) => {
                 isOutFromMonth={isOutFromMonth}
                 key={date}
                 date={date}
-                events={EVENTS}
+                // events={EVENTS}
+                events={[]}
                 weeksCount={weeks.length}
               />
             ))}

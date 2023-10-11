@@ -5,6 +5,8 @@ import NativePicker from '@react-native-community/datetimepicker';
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
+import CheckMarkIcon from '@/assets/icons/check-mark.svg';
+
 interface Props {
   isOpened: boolean;
   onClose: () => void;
@@ -46,6 +48,9 @@ export const Picker = ({
         />
 
         <PrimaryButton
+          rightIcon={props => (
+            <CheckMarkIcon {...props} height={12} width={12} />
+          )}
           onPress={() => {
             onChange(selectedValue);
             onClose();

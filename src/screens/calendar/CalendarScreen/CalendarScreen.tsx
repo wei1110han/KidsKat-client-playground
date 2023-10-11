@@ -1,4 +1,10 @@
-import { Container, Header, IconButton, Typography } from '@/components';
+import {
+  Container,
+  CreateEventModal,
+  Header,
+  IconButton,
+  Typography,
+} from '@/components';
 import { SafeAreaView, View } from 'react-native';
 
 import PlusIcon from '@/assets/icons/plus.svg';
@@ -9,14 +15,19 @@ import { styles } from './styles';
 import { useEffect } from 'react';
 import { generateCalendarDays } from '../helpers';
 import { Slide, Slider } from './components';
+import { useData } from './useData';
 
 export const CalendarScreen = () => {
+  const { isOpenedCreatingModal, setIsOpenedCreatingModal } = useData();
+
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
         <Header
           rightIcon={
-            <IconButton padding={0}>
+            <IconButton
+              padding={0}
+              onPress={() => setIsOpenedCreatingModal(true)}>
               <PlusIcon color={palette.text.default} />
             </IconButton>
           }>
@@ -31,6 +42,11 @@ export const CalendarScreen = () => {
         <EditIcon color={palette.text.default} />
         <Typography type="footnote">Event hosted by you</Typography>
       </Container>
+
+      <CreateEventModal
+        visible={isOpenedCreatingModal}
+        onClose={() => setIsOpenedCreatingModal(false)}
+      />
     </SafeAreaView>
   );
 };

@@ -2,12 +2,13 @@ import { Typography } from '@/components/base';
 import { format } from 'date-fns';
 import { useMemo, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
-import { styles } from './styles';
+import { getStyles } from './styles';
 import { Picker } from './Picker';
 
 interface Props {
   value: string;
   onChange: (value: string) => void;
+  error?: string;
 }
 
 const makeDateObject = (value: string) => {
@@ -18,8 +19,10 @@ const makeDateObject = (value: string) => {
   return date;
 };
 
-export const DatePicker = ({ onChange, value }: Props) => {
+export const DatePicker = ({ onChange, value, error }: Props) => {
   const [isOpened, setIsOpened] = useState(false);
+
+  const styles = getStyles(error);
 
   const date = useMemo(() => makeDateObject(value), [value]);
 

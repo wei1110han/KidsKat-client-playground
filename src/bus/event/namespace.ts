@@ -19,5 +19,13 @@ export namespace Event {
 
   export type Form = {
     type: EventTypes | '';
+    location: string;
+    date: {
+      endTime: string;
+      startTime: string;
+      date: string;
+    };
+    capacity: number;
+    note: string;
   };
 }

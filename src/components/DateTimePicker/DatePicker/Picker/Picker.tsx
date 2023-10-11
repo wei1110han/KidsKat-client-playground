@@ -7,6 +7,8 @@ import { Platform } from 'react-native';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 
+import CheckMarkIcon from '@/assets/icons/check-mark.svg';
+
 interface Props {
   isOpened: boolean;
   onClose: () => void;
@@ -36,9 +38,13 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
           locale="en"
           accentColor={palette.colors.blue}
           textColor={palette.text.default}
+          minimumDate={new Date()}
         />
 
         <PrimaryButton
+          rightIcon={props => (
+            <CheckMarkIcon {...props} height={12} width={12} />
+          )}
           onPress={() => {
             onChange(selectedValue);
             onClose();
@@ -57,6 +63,7 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
         value={value}
         mode="date"
         display="inline"
+        minimumDate={new Date()}
       />
     )
   );
