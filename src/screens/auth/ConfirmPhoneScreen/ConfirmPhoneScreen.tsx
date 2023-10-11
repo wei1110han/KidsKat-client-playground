@@ -26,11 +26,13 @@ export const ConfirmPhoneScreen = ({
   isFromUser,
 }: Props) => {
   const { phone } = route.params;
+
   const { canResend, onResend, onConfirm, isLoading, error, setError } =
     useData({
       ...route.params,
       isSignUp: route.params?.isSignUp,
       isFromUser,
+      parentId: route.params?.parentId,
     });
 
   return (
