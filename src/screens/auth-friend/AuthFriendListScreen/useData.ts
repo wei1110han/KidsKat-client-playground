@@ -1,4 +1,5 @@
 import { Family, familyActions, familySelectors } from '@/bus/family';
+import { inviteActions } from '@/bus/invite';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { useDebounce } from '@/hooks';
@@ -39,7 +40,7 @@ export const useData = () => {
   const onCreate = async (note: string) => {
     if (family) {
       const response = await dispatch(
-        familyActions.createInviteItemAsync({
+        inviteActions.createItemAsync({
           note,
           friendFamilyId: family.id,
         }),

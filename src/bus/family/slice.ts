@@ -1,7 +1,8 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { FamilyState } from './types';
-import { createInviteItem, fetchDetail, fetchItems } from './thunk';
+import { fetchDetail, fetchItems } from './thunk';
 import { isApiError } from '@/guards';
+import { Family } from './namespace';
 
 const initialState: FamilyState = {
   items: [],
@@ -15,6 +16,15 @@ const slice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
+    updateItemStatus: (
+      state,
+      action: PayloadAction<Family.UpdateItemStatusPayload>,
+    ) => {
+      const { familyId, status } = action.payload;
+      state.items = state.items.map(item =>
+        item.id === familyId ? { ...item, friendshipStatus: status } : item,
+      );
+    },
     clearDetail: state => {
       state.detail = null;
     },
@@ -28,17 +38,7 @@ const slice = createSlice({
         state.items = action.payload.families;
       }
     });
-    builder.addCase(createInviteItem.fulfilled, (state, action) => {
-      const data = action.payload;
 
-      if (!isApiError(data)) {
-        state.items = state.items.map(item =>
-          item.id === data.familyId
-            ? { ...item, friendshipStatus: data.status }
-            : item,
-        );
-      }
-    });
     builder.addCase(fetchDetail.fulfilled, (state, action) => {
       if (action.payload) {
         const { data, id } = action.payload;
@@ -54,6 +54,6 @@ export default slice.reducer;
 export const familyActions = {
   ...slice.actions,
   fetchItemsAsync: fetchItems,
-  createInviteItemAsync: createInviteItem,
+
   fetchDetailAsync: fetchDetail,
 };

@@ -1,6 +1,7 @@
 import { childActions } from '@/bus/child';
 import { familyActions } from '@/bus/family';
 import { friendActions } from '@/bus/friend';
+import { inviteActions } from '@/bus/invite';
 import { userActions } from '@/bus/user';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
@@ -9,4 +10,5 @@ export const reset = createAsyncThunk('app/reset', (_, { dispatch }) => {
   dispatch(userActions.reset());
   dispatch(familyActions.reset());
   dispatch(friendActions.reset());
+  dispatch(inviteActions.reset());
 });
