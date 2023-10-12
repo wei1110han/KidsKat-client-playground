@@ -1,0 +1,1 @@
+export { ShortChildCard } from './ShortChildCard';

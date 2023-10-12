@@ -5,11 +5,23 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+
+    paddingHorizontal: 8,
   },
   capacityTitle: {
     marginBottom: 20,
   },
   capacityInput: {
     flex: 1,
+  },
+  childrenWrapper: {
+    paddingHorizontal: 8,
+    marginVertical: 16,
+  },
+  children: {
+    flexDirection: 'row',
+    gap: 16,
+
+    marginVertical: 8,
   },
 });

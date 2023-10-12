@@ -5,17 +5,20 @@ import { FC } from 'react';
 import { SvgProps } from 'react-native-svg';
 import { getStyles } from './styles';
 import { Child } from '@/bus/child';
+import palette from '@/themes/palettes/light.palette';
 
 interface Props extends ViewProps {
   variation?: number;
   size?: number;
   type?: Child.Type | 'PARENT';
+  disabled?: boolean;
 }
 
 export const Avatar = ({
   type = 'KID',
   variation = 0,
   size = 48,
+  disabled,
   ...rest
 }: Props) => {
   const Variations = Avatars[type];
@@ -25,7 +28,11 @@ export const Avatar = ({
 
   return (
     <View {...rest} style={[styles.wrapper, rest.style]}>
-      <Icon height={size} width={size} />
+      <Icon
+        color={disabled ? palette.text.disabled : undefined}
+        height={size}
+        width={size}
+      />
     </View>
   );
 };

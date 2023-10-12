@@ -1,6 +1,8 @@
 import { Event } from '@/bus/event';
+import { familySelectors } from '@/bus/family';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import { useSelector } from 'react-redux';
 
 export const useData = (visible: boolean) => {
   const [date, time] = new Date().toISOString().split('T');
@@ -15,6 +17,7 @@ export const useData = (visible: boolean) => {
     },
     capacity: 0,
     note: '',
+    senders: [],
   };
 
   const { control, reset } = useForm<Event.Form>({

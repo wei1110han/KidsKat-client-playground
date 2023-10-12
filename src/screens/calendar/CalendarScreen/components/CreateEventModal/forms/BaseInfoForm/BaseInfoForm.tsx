@@ -5,14 +5,19 @@ import {
   Typography,
   Input,
   ActionSheetLayout,
-  // PrimaryButton,
+  PrimaryButton,
+  ShortChildCard,
+  IconButton,
 } from '@/components';
 import { Control, Controller } from 'react-hook-form';
-import { View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import { styles } from './styles';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
+import PlusIcon from '@/assets/icons/plus.svg';
+
 import { useData } from './useData';
+import palette from '@/themes/palettes/light.palette';
 
 interface Props {
   visible: boolean;
@@ -21,8 +26,18 @@ interface Props {
   type: Event.EventTypes | '';
 }
 
+const getNewArray = (ids: number[], id: number) => {
+  const index = ids.findIndex(_id => _id === id);
+
+  if (index === -1) {
+    return [...ids, id];
+  }
+
+  return [...ids.slice(0, index), ...ids.slice(index + 1)];
+};
+
 export const BaseInfoForm = ({ visible, onClose, control, type }: Props) => {
-  const { kids } = useData();
+  const { children } = useData();
 
   const typedType = type as Event.EventTypes;
   const Icon = EVENT_ICONS[typedType];
@@ -82,6 +97,63 @@ export const BaseInfoForm = ({ visible, onClose, control, type }: Props) => {
           />
         </View>
 
+        <View style={styles.childrenWrapper}>
+          <Typography color="tertiary" type="footnote">
+            From
+          </Typography>
+
+          <Controller
+            control={control}
+            name="senders"
+            render={({ field: { onChange, value } }) => (
+              <View style={styles.children}>
+                {children.map(child => (
+                  <ShortChildCard
+                    key={child.id}
+                    child={child}
+                    isActive={value.includes(child.id)}
+                    onPress={() => onChange(getNewArray(value, child.id))}
+                  />
+                ))}
+              </View>
+            )}
+          />
+        </View>
+
+        <View style={styles.childrenWrapper}>
+          <Typography color="tertiary" type="footnote">
+            To
+          </Typography>
+
+          <FlatList
+            horizontal
+            data={[null]}
+            renderItem={() => (
+              <>
+                <IconButton padding={0}>
+                  <PlusIcon color={palette.text.tertiary} />
+                </IconButton>
+              </>
+            )}
+          />
+
+          {/* <Controller
+            control={control}
+            name="senders"
+            render={({ field: { onChange, value } }) => (
+              <View style={styles.children}>
+                {children.map(child => (
+                  <ShortChildCard
+                    key={child.id}
+                    child={child}
+                    isActive={value.includes(child.id)}
+                    onPress={() => onChange(getNewArray(value, child.id))}
+                  />
+                ))}
+              </View>
+            )}
+          /> */}
+        </View>
         <Controller
           control={control}
           name="note"
@@ -96,13 +168,13 @@ export const BaseInfoForm = ({ visible, onClose, control, type }: Props) => {
           )}
         />
 
-        {/* <PrimaryButton
+        <PrimaryButton
           rightIcon={props => (
             <CheckMarkIcon {...props} height={15} width={15} />
           )}
           onPress={() => {}}>
           Save
-        </PrimaryButton> */}
+        </PrimaryButton>
       </Container>
     </ActionSheetLayout>
   );
