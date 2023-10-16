@@ -10,4 +10,8 @@ export namespace Friend {
   export type ResFetchItems = {
     friends: Item[];
   };
+
+  export type ReqRemoveItem = {
+    id: number;
+  };
 }

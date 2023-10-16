@@ -1,5 +1,6 @@
 import { Child } from '@/bus/child';
 import { familyActions, familySelectors } from '@/bus/family';
+import { friendActions } from '@/bus/friend';
 import { uiSelectors } from '@/bus/ui';
 import { User } from '@/bus/user';
 import { ChildCard, ParentCard } from '@/components';
@@ -81,5 +82,13 @@ export const useData = (id: number) => {
     ].filter(({ data }) => data.length);
   }, [family]);
 
-  return { family, isLoading, sections };
+  const onUnfriend = () => {
+    if (id) {
+      dispatch(friendActions.removeItemAsync({ id }));
+
+      navigation.goBack();
+    }
+  };
+
+  return { onUnfriend, family, isLoading, sections };
 };
