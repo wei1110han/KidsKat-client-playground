@@ -7,14 +7,21 @@ import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
 import { getStyles } from './styles';
 import { Typography } from '@/components/base';
 import { ChildCard } from './components';
+import { Child } from '@/bus/child';
 
 interface Props {
   family: Family.Detail;
   maxHeight?: number;
-  selected: number[];
+  selected: Child.Item[];
+  onPress: (value: Child.Item) => void;
 }
 
-export const FamilySelect = ({ family, maxHeight, selected }: Props) => {
+export const FamilySelect = ({
+  family,
+  maxHeight,
+  selected,
+  onPress,
+}: Props) => {
   const { backgroundColor, height, isOpened, rotate, setIsOpened } =
     useAnimation({ length: family.kids.length, maxHeight });
 
@@ -41,8 +48,8 @@ export const FamilySelect = ({ family, maxHeight, selected }: Props) => {
           <View style={styles.options}>
             {family.kids.map(child => (
               <ChildCard
-                onPress={() => {}}
-                isSelected={selected.includes(child.id)}
+                onPress={() => onPress(child)}
+                isSelected={selected.some(({ id }) => id === child.id)}
                 key={child.id}
                 child={child}
               />

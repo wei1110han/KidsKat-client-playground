@@ -1,3 +1,5 @@
+import { Child } from '../child';
+
 export namespace Tag {
   export type Item = { id: number };
 
@@ -6,6 +8,7 @@ export namespace Tag {
 
   export type Form = {
     name: string;
+    kids: Child.Item[];
   };
 
   export type ReqCreateItem = {};

@@ -3,8 +3,8 @@ import { Tag } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiTag } from '../api';
 
-export const fetchItem = createAsyncThunk(
-  'tag/fetchItem',
+export const fetchItems = createAsyncThunk(
+  'tag/fetchItems',
   async (payload: Tag.ReqFetchItems, { dispatch }) => {
     try {
       dispatch(uiActions.toggleLoader({ name: 'tag', loading: true }));
@@ -13,7 +13,7 @@ export const fetchItem = createAsyncThunk(
 
       console.log(response.data);
     } catch (e) {
-      console.log('error remove tag item', e);
+      console.log('error fetch tag items', e);
     } finally {
       dispatch(uiActions.toggleLoader({ name: 'tag', loading: false }));
     }

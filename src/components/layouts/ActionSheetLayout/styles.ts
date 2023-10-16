@@ -3,9 +3,10 @@ import { StyleSheet } from 'react-native';
 
 interface Props {
   bottom: number;
+  height: number;
 }
 
-export const getStyles = ({ bottom }: Props) =>
+export const getStyles = ({ bottom, height }: Props) =>
   StyleSheet.create({
     wrapper: {
       flex: 1,
@@ -37,6 +38,8 @@ export const getStyles = ({ bottom }: Props) =>
 
       paddingBottom: bottom,
       paddingTop: 16,
+
+      maxHeight: height - 64,
     },
     header: {
       flexDirection: 'row',

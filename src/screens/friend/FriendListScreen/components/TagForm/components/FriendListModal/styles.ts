@@ -1,0 +1,23 @@
+import { StyleSheet } from 'react-native';
+
+interface Args {
+  top: number;
+  bottom: number;
+
+  height: number;
+}
+
+export const getStyles = ({ bottom, top, height }: Args) =>
+  StyleSheet.create({
+    list: {
+      maxHeight: height - 300,
+      paddingHorizontal: 16,
+    },
+    listContainer: {
+      gap: 8,
+      paddingBottom: bottom,
+    },
+    footer: {
+      paddingVertical: 16,
+    },
+  });

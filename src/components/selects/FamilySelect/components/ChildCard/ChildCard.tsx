@@ -14,7 +14,10 @@ interface Props {
 
 export const ChildCard = ({ child, isSelected, onPress }: Props) => {
   return (
-    <TouchableOpacity style={styles.wrapper} activeOpacity={0.6}>
+    <TouchableOpacity
+      onPress={onPress}
+      style={styles.wrapper}
+      activeOpacity={0.6}>
       <Avatar variation={child.avatar} size={40} type={child.type} />
       <View style={styles.content}>
         <Typography type="subHeadlineSemiBold">{child.name}</Typography>

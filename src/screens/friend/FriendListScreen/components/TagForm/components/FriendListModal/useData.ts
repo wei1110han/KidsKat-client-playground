@@ -7,5 +7,5 @@ export const useData = () => {
 
   // const bootstrap = useCallback(() => {}, [])
 
-  return {};
+  return { items };
 };
