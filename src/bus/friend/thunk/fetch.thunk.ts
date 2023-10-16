@@ -11,7 +11,10 @@ export const fetchItems = createAsyncThunk(
 
       const response = await apiFriend.fetchItems(payload);
 
-      return response.data;
+      return {
+        withFiltering: !!Object.keys(payload).length,
+        data: response.data,
+      };
     } catch (e) {
       console.log('error fetch friend items thunk', e);
     } finally {

@@ -12,6 +12,7 @@ import {
   Header,
   IconButton,
   Loader,
+  SecondaryButton,
   Typography,
 } from '@/components';
 
@@ -28,11 +29,12 @@ import { getStyles } from './styles';
 import { useCallback } from 'react';
 import { Friend } from '@/bus/friend';
 import { Family } from '@/bus/family';
+import { TagForm } from './components';
 
 export const FriendListScreen = ({
   navigation,
 }: FriendScreenProps<Routes.FRIEND_LIST>) => {
-  const { isLoading, items } = useData();
+  const { isLoading, items, modalState, setModalState } = useData();
 
   const { height } = useWindowDimensions();
   const styles = getStyles(height);
@@ -71,6 +73,12 @@ export const FriendListScreen = ({
         </Header>
       </Container>
 
+      <SecondaryButton
+        size="small"
+        onPress={() => setModalState({ ...modalState, visible: true })}>
+        + Add
+      </SecondaryButton>
+
       <FlatList
         style={styles.list}
         data={items}
@@ -100,6 +108,10 @@ export const FriendListScreen = ({
       />
 
       {isLoading && <Loader />}
+      <TagForm
+        {...modalState}
+        onClose={() => setModalState({ visible: false, tag: null })}
+      />
     </SafeAreaView>
   );
 };

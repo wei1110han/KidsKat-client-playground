@@ -4,6 +4,10 @@ export namespace Tag {
   export type ReqFetchItems = {};
   export type ResFetchItems = {};
 
+  export type Form = {
+    name: string;
+  };
+
   export type ReqCreateItem = {};
   export type ResCreateItem = {};
 

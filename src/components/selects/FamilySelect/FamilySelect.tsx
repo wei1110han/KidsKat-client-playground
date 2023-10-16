@@ -1,0 +1,55 @@
+import { Family } from '@/bus/family';
+import { Animated, Pressable, ScrollView, Text, View } from 'react-native';
+import { useAnimation } from './useAnimation';
+import palette from '@/themes/palettes/light.palette';
+
+import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
+import { getStyles } from './styles';
+import { Typography } from '@/components/base';
+import { ChildCard } from './components';
+
+interface Props {
+  family: Family.Detail;
+  maxHeight?: number;
+  selected: number[];
+}
+
+export const FamilySelect = ({ family, maxHeight, selected }: Props) => {
+  const { backgroundColor, height, isOpened, rotate, setIsOpened } =
+    useAnimation({ length: family.kids.length, maxHeight });
+
+  const styles = getStyles();
+
+  return (
+    <View>
+      <Animated.View style={[styles.fieldWrapper, { backgroundColor }]}>
+        <Pressable style={styles.field} onPress={() => setIsOpened(!isOpened)}>
+          <Typography
+            type="subHeadlineSemiBold"
+            color={isOpened ? 'white' : 'default'}>
+            {family.nickname}
+          </Typography>
+
+          <Animated.View style={[{ transform: [{ rotate }] }]}>
+            <ArrowIcon color={palette.text[isOpened ? 'white' : 'default']} />
+          </Animated.View>
+        </Pressable>
+      </Animated.View>
+
+      <Animated.View style={[styles.dropdown, { height }]}>
+        <ScrollView nestedScrollEnabled>
+          <View style={styles.options}>
+            {family.kids.map(child => (
+              <ChildCard
+                onPress={() => {}}
+                isSelected={selected.includes(child.id)}
+                key={child.id}
+                child={child}
+              />
+            ))}
+          </View>
+        </ScrollView>
+      </Animated.View>
+    </View>
+  );
+};
