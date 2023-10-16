@@ -33,7 +33,7 @@ export const useData = () => {
   }, [bootstrap]);
 
   return {
-    items: fullItems,
+    items: !selectedTag ? fullItems : _items,
     isLoading,
     modalState,
     setModalState,

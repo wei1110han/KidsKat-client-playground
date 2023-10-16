@@ -14,7 +14,7 @@ export const getStyles = (height: number) =>
       flex: 1,
     },
     empty: {
-      height: height - 192,
+      height: height - 322,
       justifyContent: 'center',
       alignItems: 'center',
 

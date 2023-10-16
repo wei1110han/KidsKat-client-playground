@@ -11,4 +11,10 @@ export const apiFriend = {
       method: 'get',
       params,
     }),
+
+  removeItem: ({ id }: Friend.ReqRemoveItem) =>
+    axios({
+      url: `/friend/${id}`,
+      method: 'delete',
+    }),
 };

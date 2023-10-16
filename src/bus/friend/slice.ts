@@ -1,6 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { FriendState } from './types';
-import { fetchItems } from './thunk';
+import { fetchItems, removeItem } from './thunk';
+import { isApiError } from '@/guards';
 
 const initialState: FriendState = {
   items: [],
@@ -20,6 +21,14 @@ const slice = createSlice({
           action.payload.data.friends;
       }
     });
+
+    builder.addCase(removeItem.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.fullItems = state.fullItems.filter(({ id }) => id !== data);
+      }
+    });
   },
 });
 
@@ -28,4 +37,5 @@ export default slice.reducer;
 export const friendActions = {
   ...slice.actions,
   fetchItemsAsync: fetchItems,
+  removeItemAsync: removeItem,
 };
