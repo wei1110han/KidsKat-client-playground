@@ -1,5 +1,6 @@
 import { OPTIONS, Routes } from '@/navigation/helpers';
 import {
+  AuthFriendListScreen,
   FamilyDetailScreen,
   FriendInviteListScreen,
   FriendListScreen,
@@ -14,6 +15,7 @@ export type FriendStackParamList = {
   [Routes.FRIEND_LIST]: undefined;
   [Routes.FRIEND_INVITE_LIST]: undefined;
   [Routes.FAMILY_NAVIGATOR]: { id: number };
+  [Routes.AUTH_FRIEND_LIST]: undefined;
 };
 
 export interface FriendScreenProps<Route extends keyof FriendStackParamList>
@@ -36,6 +38,10 @@ export const FriendNavigator = () => {
         name={Routes.FAMILY_NAVIGATOR}
         component={FamilyNavigator}
       />
+
+      <FriendStack.Screen name={Routes.AUTH_FRIEND_LIST}>
+        {props => <AuthFriendListScreen {...props} isClient />}
+      </FriendStack.Screen>
     </FriendStack.Navigator>
   );
 };

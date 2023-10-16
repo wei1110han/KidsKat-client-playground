@@ -7,6 +7,7 @@ import {
   InviteFriendModal,
   Loader,
   PrimaryButton,
+  SecondaryButton,
   TertiaryButton,
   Typography,
 } from '@/components';
@@ -21,15 +22,18 @@ import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import MessageIcon from '@/assets/icons/message.svg';
 import SearchIcon from '@/assets/icons/search.svg';
 import EmptyIcon from './assets/empty-state.svg';
+import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 
 import { AuthFriendScreenProps, Routes } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
 import { getStyles } from './styles';
 import { useData } from './useData';
 
-export const AuthFriendListScreen = ({
-  navigation,
-}: AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST>) => {
+interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {
+  isClient?: boolean;
+}
+
+export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
   const {
     onCreate,
     value,
@@ -39,6 +43,8 @@ export const AuthFriendListScreen = ({
     onShare,
     items,
     isLoading,
+    wasSent,
+    setWasSent,
   } = useData();
 
   const { height } = useWindowDimensions();
@@ -90,14 +96,28 @@ export const AuthFriendListScreen = ({
       </View>
 
       <Container gap="small" style={styles.footer}>
-        <PrimaryButton rightIcon={MessageIcon} onPress={onShare}>
+        {isClient && wasSent && (
+          <PrimaryButton
+            rightIcon={props => (
+              <CheckMarkIcon {...props} height={14} width={14} />
+            )}
+            onPress={() => {
+              setWasSent(false);
+              navigation.goBack();
+            }}>
+            Done
+          </PrimaryButton>
+        )}
+        <SecondaryButton rightIcon={MessageIcon} onPress={onShare}>
           Invite friend to KidsKat
-        </PrimaryButton>
+        </SecondaryButton>
 
-        <TertiaryButton
-          onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
-          I’ll do this later
-        </TertiaryButton>
+        {!isClient && (
+          <TertiaryButton
+            onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
+            I’ll do this later
+          </TertiaryButton>
+        )}
       </Container>
 
       <InviteFriendModal

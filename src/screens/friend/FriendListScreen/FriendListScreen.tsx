@@ -72,7 +72,9 @@ export const FriendListScreen = ({
                 onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}>
                 <NotificationIcon color={palette.text.hints} />
               </IconButton>
-              <IconButton padding={0}>
+              <IconButton
+                padding={0}
+                onPress={() => navigation.navigate(Routes.AUTH_FRIEND_LIST)}>
                 <PlusIcon color={palette.text.hints} />
               </IconButton>
             </View>
