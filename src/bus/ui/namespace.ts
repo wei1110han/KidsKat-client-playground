@@ -15,7 +15,9 @@ export namespace Ui {
     | 'friend_actions'
     | 'invite'
     | 'invite_actions'
-    | 'invite_bootstrap';
+    | 'invite_bootstrap'
+    | 'tag'
+    | 'tag_actions';
 
   export type Loader = {
     name: FormName;
