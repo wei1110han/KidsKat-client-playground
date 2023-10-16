@@ -12,7 +12,7 @@ import {
   Header,
   IconButton,
   Loader,
-  SecondaryButton,
+  Tags,
   Typography,
 } from '@/components';
 
@@ -34,7 +34,15 @@ import { TagForm } from './components';
 export const FriendListScreen = ({
   navigation,
 }: FriendScreenProps<Routes.FRIEND_LIST>) => {
-  const { isLoading, items, modalState, setModalState } = useData();
+  const {
+    isLoading,
+    items,
+    modalState,
+    setModalState,
+    tags,
+    selectedTag,
+    setSelectedTag,
+  } = useData();
 
   const { height } = useWindowDimensions();
   const styles = getStyles(height);
@@ -72,12 +80,13 @@ export const FriendListScreen = ({
           Friends
         </Header>
       </Container>
-
-      <SecondaryButton
-        size="small"
-        onPress={() => setModalState({ ...modalState, visible: true })}>
-        + Add
-      </SecondaryButton>
+      <Tags
+        selected={selectedTag}
+        tags={tags}
+        onPressEditTag={tag => setModalState({ visible: true, tag })}
+        onPressAddTag={() => setModalState({ visible: true, tag: null })}
+        onSelectTag={setSelectedTag}
+      />
 
       <FlatList
         style={styles.list}

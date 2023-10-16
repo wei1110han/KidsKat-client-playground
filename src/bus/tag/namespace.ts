@@ -1,7 +1,7 @@
 import { Child } from '../child';
 
 export namespace Tag {
-  export type Item = { id: number };
+  export type Item = { id: number; name: string };
 
   export type ReqFetchItems = {};
   export type ResFetchItems = {};

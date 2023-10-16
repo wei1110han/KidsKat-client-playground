@@ -10,6 +10,12 @@ export const getLoading = (name: Ui.FormName) =>
     loaders => loaders.find(loader => loader.name === name)?.loading,
   );
 
+export const getLoadings = (names: Ui.FormName[]) =>
+  createSelector(
+    [getLoaders],
+    loaders => loaders.find(loader => names.includes(loader.name))?.loading,
+  );
+
 export const getForms = (state: RootState) => state.ui.forms;
 
 export const getForm = (name: Ui.FormName) =>

@@ -11,3 +11,4 @@ export * from './selects';
 export * from './helpers';
 export * from './calendar';
 export * from './DateTimePicker';
+export * from './Tags';

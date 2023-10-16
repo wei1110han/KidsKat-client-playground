@@ -10,13 +10,18 @@ export const getStyles = ({ isActive, disabled }: Partial<Props>) =>
         ? palette.background.disabled
         : isActive
         ? palette.colors.black
-        : palette.icon.stroke,
+        : palette.background.lightBlue,
       borderRadius: 24,
+
+      alignItems: 'center',
+      justifyContent: 'center',
     },
     text: {
-      color: isActive || disabled ? palette.text.white : palette.text.default,
+      color: isActive || disabled ? palette.text.white : palette.colors.blue,
       fontFamily: Fonts.regular,
       fontWeight: '600',
       fontSize: 13,
+
+      marginHorizontal: 16,
     },
   });

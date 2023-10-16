@@ -23,7 +23,7 @@ export const Tag = ({
   size = 'small',
   isActive,
   children,
-  pressable,
+  pressable = true,
   style,
   disabled,
   ...rest

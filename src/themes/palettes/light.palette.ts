@@ -16,6 +16,7 @@ const palette = {
     dark: '#F5F5F5',
     gray: '#F8F8F8',
     light: '#FAFAFA',
+    lightBlue: '#E2E9FF',
     overlay: '#2C2C2C33',
   },
   text: {
