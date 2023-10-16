@@ -14,6 +14,7 @@ export const useData = () => {
 
   const [value, setValue] = useState('');
   const [family, setFamily] = useState<Family.Item | null>(null);
+  const [wasSent, setWasSent] = useState(false);
 
   const items = useSelector(familySelectors.getItems);
   const isLoading = useSelector(uiSelectors.getLoading('family'));
@@ -49,18 +50,18 @@ export const useData = () => {
       setFamily(null);
 
       if (isApiError(response)) {
-        showToast({
+        return showToast({
           title: response.error.message,
           bottomOffset: 158,
           type: 'error',
         });
-      } else {
-        showToast({
-          title: 'Request sent',
-          bottomOffset: 158,
-          type: 'info',
-        });
       }
+      showToast({
+        title: 'Request sent',
+        bottomOffset: 158,
+        type: 'info',
+      });
+      setWasSent(true);
     }
   };
 
@@ -73,5 +74,7 @@ export const useData = () => {
     items,
     isLoading,
     onCreate,
+    wasSent,
+    setWasSent,
   };
 };

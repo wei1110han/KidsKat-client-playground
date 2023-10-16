@@ -4,6 +4,7 @@ import { fetchItems } from './thunk';
 
 const initialState: FriendState = {
   items: [],
+  fullItems: [],
 };
 
 const slice = createSlice({
@@ -15,7 +16,8 @@ const slice = createSlice({
   extraReducers: builder => {
     builder.addCase(fetchItems.fulfilled, (state, action) => {
       if (action.payload) {
-        state.items = action.payload.friends;
+        state[action.payload.withFiltering ? 'items' : 'fullItems'] =
+          action.payload.data.friends;
       }
     });
   },

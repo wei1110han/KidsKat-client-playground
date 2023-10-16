@@ -12,6 +12,7 @@ import {
   Header,
   IconButton,
   Loader,
+  Tags,
   Typography,
 } from '@/components';
 
@@ -28,11 +29,20 @@ import { getStyles } from './styles';
 import { useCallback } from 'react';
 import { Friend } from '@/bus/friend';
 import { Family } from '@/bus/family';
+import { TagForm } from './components';
 
 export const FriendListScreen = ({
   navigation,
 }: FriendScreenProps<Routes.FRIEND_LIST>) => {
-  const { isLoading, items } = useData();
+  const {
+    isLoading,
+    items,
+    modalState,
+    setModalState,
+    tags,
+    selectedTag,
+    setSelectedTag,
+  } = useData();
 
   const { height } = useWindowDimensions();
   const styles = getStyles(height);
@@ -62,7 +72,9 @@ export const FriendListScreen = ({
                 onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}>
                 <NotificationIcon color={palette.text.hints} />
               </IconButton>
-              <IconButton padding={0}>
+              <IconButton
+                padding={0}
+                onPress={() => navigation.navigate(Routes.AUTH_FRIEND_LIST)}>
                 <PlusIcon color={palette.text.hints} />
               </IconButton>
             </View>
@@ -70,6 +82,13 @@ export const FriendListScreen = ({
           Friends
         </Header>
       </Container>
+      <Tags
+        selected={selectedTag}
+        tags={tags}
+        onPressEditTag={tag => setModalState({ visible: true, tag })}
+        onPressAddTag={() => setModalState({ visible: true, tag: null })}
+        onSelectTag={setSelectedTag}
+      />
 
       <FlatList
         style={styles.list}
@@ -100,6 +119,10 @@ export const FriendListScreen = ({
       />
 
       {isLoading && <Loader />}
+      <TagForm
+        {...modalState}
+        onClose={() => setModalState({ visible: false, tag: null })}
+      />
     </SafeAreaView>
   );
 };

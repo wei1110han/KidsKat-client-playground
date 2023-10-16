@@ -61,12 +61,13 @@ const getStories = () => {
 
     //Selects
     './.storybook/stories/selects/PrimarySelect/PrimarySelect.stories.js': require('../src/components/selects/PrimarySelect/PrimarySelect.stories.js'),
+    './.storybook/stories/selects/FamilySelect/FamilySelect.stories.js': require('../src/components/selects/FamilySelect/FamilySelect.stories.js'),
 
     //modals
     './.storybook/stories/modals/AvatarPickerModal/AvatarPickerModal.stories.js': require('../src/components/modals/AvatarPickerModal/AvatarPickerModal.stories.js'),
     './.storybook/stories/modals/ConfirmModal/ConfirmModal.stories.js': require('../src/components/modals/ConfirmModal/ConfirmModal.stories.js'),
     './.storybook/stories/modals/InviteFriendModal/InviteFriendModal.stories.js': require('../src/components/modals/InviteFriendModal/InviteFriendModal.stories.js'),
-    './.storybook/stories/modals/CreateEventModal/CreateEventModal.stories.js': require('../src/components/modals/CreateEventModal/CreateEventModal.stories.js'),
+    // './.storybook/stories/modals/CreateEventModal/CreateEventModal.stories.js': require('../src/screens/calendar/CalendarScreen/components/CreateEventModal/CreateEventModal.stories'),
 
     //Base
     './.storybook/stories/base/Typography/Typography.stories.tsx': require('../src/components/base/Typography/Typography.stories.tsx'),

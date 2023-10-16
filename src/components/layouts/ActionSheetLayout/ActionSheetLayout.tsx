@@ -4,6 +4,7 @@ import {
   ModalProps,
   Pressable,
   View,
+  useWindowDimensions,
 } from 'react-native';
 import { BlurView } from '@react-native-community/blur';
 import { getStyles } from './styles';
@@ -33,8 +34,9 @@ export const ActionSheetLayout = ({
   ...rest
 }: Props) => {
   const { bottom } = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
 
-  const styles = getStyles({ bottom });
+  const styles = getStyles({ bottom, height });
 
   return (
     <Modal {...rest} onRequestClose={onClose} animationType="slide" transparent>
