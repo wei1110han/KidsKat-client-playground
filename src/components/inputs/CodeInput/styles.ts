@@ -27,8 +27,6 @@ export const getStyles = (props: Props) => {
 
       alignItems: 'center',
       justifyContent: 'center',
-
-      backgroundColor: palette.background.gray,
     },
     input: {
       fontSize: 20,

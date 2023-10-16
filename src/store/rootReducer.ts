@@ -18,7 +18,7 @@ import { inviteReducer } from '@/bus/invite';
 import { InviteState } from '@/bus/invite/types';
 
 const rootReducer = combineReducers({
-  app: createPersistReducer(appReducer, 'APP', { blackList: ['initialize'] }),
+  app: createPersistReducer(appReducer, 'APP'),
   auth: createPersistReducer(authReducer, 'AUTH'),
   ui: uiReducer,
   child: createPersistReducer(childReducer, 'CHILD'),

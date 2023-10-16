@@ -16,8 +16,6 @@ export const getStyles = (props: Partial<Args>) => {
       gap: 8,
     },
     countryCode: {
-      backgroundColor: palette.background.gray,
-
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
@@ -35,7 +33,6 @@ export const getStyles = (props: Partial<Args>) => {
 
       paddingHorizontal: 16,
       paddingVertical: 12,
-      backgroundColor: palette.background.gray,
       borderRadius: 50,
       borderWidth: 1,
       borderColor,

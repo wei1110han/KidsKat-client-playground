@@ -12,6 +12,26 @@ export const apiInvite = {
       data,
     }),
 
+  acceptItem: ({
+    id,
+    ...data
+  }: Invite.ReqAcceptItem): AxiosPromise<Invite.ResAcceptItem> =>
+    axios({
+      url: '/friend/accept',
+      method: 'put',
+      data,
+    }),
+
+  declineItem: ({
+    id,
+    ...data
+  }: Invite.ReqDeclineItem): AxiosPromise<Invite.ReqDeclineItem> =>
+    axios({
+      url: '/friend/decline',
+      method: 'delete',
+      data,
+    }),
+
   fetchItems: ({
     type,
   }: Invite.ReqFetchItems): AxiosPromise<Invite.ResFetchItems> =>

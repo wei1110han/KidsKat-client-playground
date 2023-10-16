@@ -7,8 +7,8 @@ export namespace Family {
   export type Item = {
     id: number;
     nickname: string;
-    kidsCount: number;
-    parentsCount: number;
+    kidsCount?: number;
+    parentsCount?: number;
     friendshipStatus: Statuses | null;
   };
   export type Detail = {

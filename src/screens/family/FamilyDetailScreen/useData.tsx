@@ -42,8 +42,9 @@ export const useData = (id: number) => {
         title: 'Parents',
         id: 0,
         data: family.parents,
-        renderComponent: (parent: User.Detail) => (
+        renderComponent: (parent: User.Detail, id: number) => (
           <ParentCard
+            isCanEdit={!id}
             parent={parent}
             onPressEdit={() =>
               navigation.navigate(Routes.USER_NAVIGATOR, { id: parent.id })
@@ -55,8 +56,9 @@ export const useData = (id: number) => {
         title: 'Kids',
         id: 1,
         data: kids,
-        renderComponent: (child: Child.Item) => (
+        renderComponent: (child: Child.Item, id: number) => (
           <ChildCard
+            isCanEdit={!id}
             child={child}
             onPressEdit={() =>
               navigation.navigate(Routes.CHILD_FORM, { id: child.id })
@@ -68,8 +70,9 @@ export const useData = (id: number) => {
         title: 'Pets',
         id: 2,
         data: pets,
-        renderComponent: (child: Child.Item) => (
+        renderComponent: (child: Child.Item, id: number) => (
           <ChildCard
+            isCanEdit={!id}
             child={child}
             onPressEdit={() => navigation.navigate(Routes.CHILD_FORM, { id })}
           />

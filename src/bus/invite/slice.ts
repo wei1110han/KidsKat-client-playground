@@ -1,6 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { InviteState } from './types';
-import { bootstrapItems, createItem, fetchItems } from './thunk';
+import {
+  acceptItem,
+  bootstrapItems,
+  createItem,
+  declineItem,
+  fetchItems,
+} from './thunk';
 import { isApiError } from '@/guards';
 
 const initialState: InviteState = {
@@ -24,6 +30,25 @@ const slice = createSlice({
         state.items[data.type] = data.requests;
       }
     });
+
+    builder.addCase(acceptItem.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.items.incoming = state.items.incoming.filter(
+          ({ id }) => id !== data,
+        );
+      }
+    });
+    builder.addCase(declineItem.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.items.incoming = state.items.incoming.filter(
+          ({ id }) => id !== data,
+        );
+      }
+    });
   },
 });
 
@@ -34,4 +59,6 @@ export const inviteActions = {
   createItemAsync: createItem,
   fetchItemsAsync: fetchItems,
   bootstrapItemsAsync: bootstrapItems,
+  acceptItemAsync: acceptItem,
+  declineItemAsync: declineItem,
 };

@@ -2,7 +2,13 @@ export namespace Invite {
   export type Statuses = 'ACCEPTED' | 'PENDING';
   export type Types = 'incoming' | 'outgoing';
 
-  export type Item = {};
+  export type Item = {
+    familyNickname: string;
+    id: number;
+    note?: string;
+    status: Statuses | null;
+    familyId: number;
+  };
 
   export type ReqCreateItem = {
     note: string;
@@ -21,9 +27,15 @@ export namespace Invite {
     requests: Item[];
   };
 
-  export type ReqAcceptItem = {};
+  export type ReqAcceptItem = {
+    friendFamilyId: number;
+    id: number;
+  };
   export type ResAcceptItem = {};
 
-  export type ReqDeclineItem = {};
+  export type ReqDeclineItem = {
+    friendFamilyId: number;
+    id: number;
+  };
   export type ResDeclineItem = {};
 }

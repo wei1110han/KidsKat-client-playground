@@ -1,22 +1,53 @@
-import { SafeAreaView } from 'react-native';
+import {
+  FlatList,
+  SafeAreaView,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import { useData } from './useData';
 
-import { Container, Header, IconButton } from '@/components';
+import {
+  Container,
+  FamilyCard,
+  Header,
+  IconButton,
+  Loader,
+  Typography,
+} from '@/components';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
-import MessageIcon from '@/assets/icons/message.svg';
+import NotificationIcon from '@/assets/icons/notification.svg';
+import PlusIcon from '@/assets/icons/plus.svg';
+
+import Icon from './assets/icon.svg';
 
 import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
+import { getStyles } from './styles';
+import { useCallback } from 'react';
+import { Friend } from '@/bus/friend';
+import { Family } from '@/bus/family';
 
 export const FriendListScreen = ({
   navigation,
 }: FriendScreenProps<Routes.FRIEND_LIST>) => {
   const { isLoading, items } = useData();
 
+  const { height } = useWindowDimensions();
+  const styles = getStyles(height);
+
+  const transformFamily = useCallback(
+    (family: Friend.Item): Family.Item => ({
+      ...family,
+      kidsCount: family.kids.length,
+      parentsCount: family.parents.length,
+    }),
+    [],
+  );
+
   return (
-    <SafeAreaView>
+    <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
         <Header
           leftIcon={
@@ -25,15 +56,50 @@ export const FriendListScreen = ({
             </IconButton>
           }
           rightIcon={
-            <IconButton
-              padding={4}
-              onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}>
-              <MessageIcon color={palette.text.default} />
-            </IconButton>
+            <View style={styles.icons}>
+              <IconButton
+                padding={8}
+                onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}>
+                <NotificationIcon color={palette.text.hints} />
+              </IconButton>
+              <IconButton padding={0}>
+                <PlusIcon color={palette.text.hints} />
+              </IconButton>
+            </View>
           }>
           Friends
         </Header>
       </Container>
+
+      <FlatList
+        style={styles.list}
+        data={items}
+        keyExtractor={({ id }) => `${id}`}
+        renderItem={({ item }) => (
+          <FamilyCard
+            onPress={() =>
+              navigation.navigate(Routes.FAMILY_NAVIGATOR, { id: item.id })
+            }
+            onAdd={() => {}}
+            family={transformFamily(item)}
+          />
+        )}
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <Icon />
+            <Typography type="headline">No friends yet!</Typography>
+            <Typography
+              style={styles.emptySubTitle}
+              type="footnote"
+              color="tertiary">
+              Click “+” in the upper right corner to{'\n'}connect with other
+              families!
+            </Typography>
+          </View>
+        }
+      />
+
+      {isLoading && <Loader />}
     </SafeAreaView>
   );
 };
