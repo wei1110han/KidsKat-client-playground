@@ -27,6 +27,6 @@ export const Basic = {
     value: 0,
     onClose: () => {},
     visible: false,
-    type: 'child',
+    type: 'KID',
   },
 };

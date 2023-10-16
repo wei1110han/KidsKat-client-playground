@@ -4,6 +4,7 @@ const palette = {
     blue: '#096FFD',
     yellow: '#FEA900',
     orange: '#FF7B33',
+    darkOrange: '#FF5A00',
     pink: '#D70FDB',
   },
   system: {

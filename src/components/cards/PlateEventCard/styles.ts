@@ -1,15 +1,9 @@
-import { Event } from '@/bus/event';
+import { EVENT_COLORS, Event } from '@/bus/event';
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
-const COLORS = {
-  'heading-to': palette.colors.yellow,
-  'open-house': palette.colors.orange,
-  invite: palette.colors.blue,
-};
-
 export const getStyles = (type: Event.EventTypes) => {
-  const color = COLORS[type];
+  const color = EVENT_COLORS[type];
 
   const styles = StyleSheet.create({
     wrapper: {

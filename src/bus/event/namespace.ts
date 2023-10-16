@@ -1,7 +1,7 @@
 import { Child } from '../child';
 
 export namespace Event {
-  export type EventTypes = 'open-house' | 'heading-to' | 'invite';
+  export type EventTypes = 'OPEN_HOUSE' | 'HEADING_TO' | 'INVITE';
   export type Item = {
     id: number;
     type: EventTypes;
@@ -15,5 +15,18 @@ export namespace Event {
     endTimestamp: string;
 
     location: string;
+  };
+
+  export type Form = {
+    type: EventTypes | '';
+    location: string;
+    date: {
+      endTime: string;
+      startTime: string;
+      date: string;
+    };
+    capacity: number;
+    note: string;
+    senders: number[];
   };
 }

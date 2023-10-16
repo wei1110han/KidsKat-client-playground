@@ -20,7 +20,7 @@ export const SLIDES: Slide[] = [
       location: 'Garden st, 1235',
       endTimestamp: '2023-06-22T17:00:00',
       startTimestamp: '2023-06-22T13:30:00',
-      type: 'open-house',
+      type: 'OPEN_HOUSE',
     },
   },
   {
@@ -37,7 +37,7 @@ export const SLIDES: Slide[] = [
       location: 'Garden st, 1235',
       endTimestamp: '2023-06-22T17:00:00',
       startTimestamp: '2023-06-22T13:30:00',
-      type: 'heading-to',
+      type: 'HEADING_TO',
     },
   },
 
@@ -54,7 +54,7 @@ export const SLIDES: Slide[] = [
       location: 'Garden st, 1235',
       endTimestamp: '2023-06-22T17:00:00',
       startTimestamp: '2023-06-22T13:30:00',
-      type: 'invite',
+      type: 'INVITE',
     },
   },
 ];

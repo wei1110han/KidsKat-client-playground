@@ -12,7 +12,10 @@ export namespace Ui {
     | 'family'
     | 'family_actions'
     | 'friend'
-    | 'friend_actions';
+    | 'friend_actions'
+    | 'invite'
+    | 'invite_actions'
+    | 'invite_bootstrap';
 
   export type Loader = {
     name: FormName;

@@ -1,4 +1,5 @@
 import { Child } from '../child';
+import { Invite } from '../invite';
 import { User } from '../user';
 
 export namespace Family {
@@ -6,8 +7,8 @@ export namespace Family {
   export type Item = {
     id: number;
     nickname: string;
-    kidsCount: number;
-    parentsCount: number;
+    kidsCount?: number;
+    parentsCount?: number;
     friendshipStatus: Statuses | null;
   };
   export type Detail = {
@@ -24,14 +25,9 @@ export namespace Family {
     families: Item[];
   };
 
-  export type ReqCreateInviteItem = {
-    note: string;
-    friendFamilyId: number;
-  };
-  export type ResCreateInviteItem = {
-    friendship: {
-      status: Statuses;
-    };
+  export type UpdateItemStatusPayload = {
+    familyId: number;
+    status: Invite.Statuses;
   };
 
   export type ReqFetchDetail = {

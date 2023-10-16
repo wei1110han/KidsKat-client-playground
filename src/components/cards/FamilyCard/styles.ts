@@ -3,8 +3,6 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   wrapper: {
-    backgroundColor: palette.background.dark,
-
     paddingHorizontal: 16,
     paddingVertical: 8,
 
@@ -14,6 +12,8 @@ export const styles = StyleSheet.create({
 
     flexDirection: 'row',
     alignItems: 'center',
+
+    minHeight: 56,
   },
 
   content: {

@@ -1,13 +1,19 @@
 import { OPTIONS, Routes } from '@/navigation/helpers';
-import { FriendInviteListScreen, FriendListScreen } from '@/screens';
+import {
+  FamilyDetailScreen,
+  FriendInviteListScreen,
+  FriendListScreen,
+} from '@/screens';
 import {
   StackScreenProps,
   createStackNavigator,
 } from '@react-navigation/stack';
+import { FamilyNavigator, FamilyScreenProps } from './FamilyNavigator';
 
 export type FriendStackParamList = {
   [Routes.FRIEND_LIST]: undefined;
   [Routes.FRIEND_INVITE_LIST]: undefined;
+  [Routes.FAMILY_NAVIGATOR]: { id: number };
 };
 
 export interface FriendScreenProps<Route extends keyof FriendStackParamList>
@@ -25,6 +31,10 @@ export const FriendNavigator = () => {
       <FriendStack.Screen
         name={Routes.FRIEND_INVITE_LIST}
         component={FriendInviteListScreen}
+      />
+      <FriendStack.Screen
+        name={Routes.FAMILY_NAVIGATOR}
+        component={FamilyNavigator}
       />
     </FriendStack.Navigator>
   );

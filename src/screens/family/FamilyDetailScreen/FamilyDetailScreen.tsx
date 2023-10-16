@@ -58,7 +58,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
           )}
           contentContainerStyle={styles.content}
           renderItem={({ section: { renderComponent }, item }) =>
-            renderComponent(item as any)
+            renderComponent(item as any, id)
           }
         />
         {isLoading && <Loader />}

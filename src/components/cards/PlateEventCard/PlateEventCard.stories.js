@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { PlateEventCard } from './PlateEventCard';
 
-// export type EventTypes = 'open-house' | 'heading-to' | 'invite';
+// export type EventTypes = 'OPEN_HOUSE' | 'HEADING_TO' | 'INVITE';
 
 const currentDate = new Date();
 const prevDate = new Date(currentDate);
@@ -24,17 +24,17 @@ const BASE = {
 
 const EVENT1 = {
   ...BASE,
-  type: 'open-house',
+  type: 'OPEN_HOUSE',
 };
 
 const EVENT2 = {
   ...BASE,
-  type: 'heading-to',
+  type: 'HEADING_TO',
 };
 
 const EVENT3 = {
   ...BASE,
-  type: 'invite',
+  type: 'INVITE',
 };
 
 const PlateEventCardMeta = {

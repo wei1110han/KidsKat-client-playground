@@ -12,6 +12,8 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: palette.system.error,
 
+    backgroundColor: palette.background.default,
+
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

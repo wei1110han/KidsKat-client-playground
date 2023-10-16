@@ -10,7 +10,6 @@ export const getStyles = (props: Partial<Props>) => {
     inputContainer: {
       paddingHorizontal: 16,
       height: 44,
-      backgroundColor: palette.background.gray,
       borderRadius: 50,
       borderWidth: 1,
       borderColor,

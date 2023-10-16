@@ -12,18 +12,24 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Container, Typography, IconButton } from '@/components';
 import CloseIcon from '@/assets/icons/close.svg';
 import { BEHAVIOR } from '@/constants';
+import { ReactNode } from 'react';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
 interface Props extends Omit<ModalProps, Excluded> {
   onClose: () => void;
   title: string;
+
+  titleColor?: string;
+  leftIcon?: ReactNode;
 }
 
 export const ActionSheetLayout = ({
   children,
   onClose,
   title,
+  titleColor,
+  leftIcon,
   ...rest
 }: Props) => {
   const { bottom } = useSafeAreaInsets();
@@ -40,8 +46,15 @@ export const ActionSheetLayout = ({
           <Pressable style={styles.overlay} onPress={onClose} />
           <View style={styles.content}>
             <Container gap="small" style={styles.header}>
-              <Typography type="subTitle">{title}</Typography>
-              <IconButton size={32} onPress={onClose}>
+              <View style={styles.titleWrapper}>
+                {leftIcon}
+                <Typography
+                  type="subTitle"
+                  style={[styles.title, { color: titleColor }]}>
+                  {title}
+                </Typography>
+              </View>
+              <IconButton onPress={onClose}>
                 <CloseIcon width={14} height={14} color={palette.text.hints} />
               </IconButton>
             </Container>

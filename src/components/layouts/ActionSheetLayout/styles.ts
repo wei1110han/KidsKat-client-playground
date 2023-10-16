@@ -19,6 +19,16 @@ export const getStyles = ({ bottom }: Props) =>
       flex: 1,
       width: '100%',
     },
+    titleWrapper: {
+      flexDirection: 'row',
+      alignItems: 'center',
+
+      gap: 8,
+    },
+    title: {
+      verticalAlign: 'middle',
+      marginTop: 4,
+    },
     content: {
       backgroundColor: palette.background.default,
 

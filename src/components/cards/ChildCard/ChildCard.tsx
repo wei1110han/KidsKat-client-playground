@@ -11,9 +11,10 @@ import { getAge } from '@/helpers';
 interface Props {
   child: Child.Item;
   onPressEdit: () => void;
+  isCanEdit: boolean;
 }
 
-export const ChildCard = ({ child, onPressEdit }: Props) => {
+export const ChildCard = ({ child, onPressEdit, isCanEdit }: Props) => {
   return (
     <View style={styles.wrapper}>
       <Avatar variation={child.avatar} size={40} type={child.type} />
@@ -23,9 +24,11 @@ export const ChildCard = ({ child, onPressEdit }: Props) => {
           {getAge(child.birthYear)} y.o
         </Typography>
       </View>
-      <IconButton onPress={onPressEdit} padding={4}>
-        <EditIcon color={palette.text.hints} />
-      </IconButton>
+      {isCanEdit && (
+        <IconButton onPress={onPressEdit} padding={4}>
+          <EditIcon color={palette.text.hints} />
+        </IconButton>
+      )}
     </View>
   );
 };
