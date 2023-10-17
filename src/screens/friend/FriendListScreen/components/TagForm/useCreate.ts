@@ -4,8 +4,13 @@ import { useAppDispatch } from '@/store';
 export const useCreate = (onClose: () => void) => {
   const dispatch = useAppDispatch();
 
-  const onCreate = (data: Tag.Form) => {
-    dispatch(tagActions.createItemAsync(data));
+  const onCreate = ({ kids, ...rest }: Tag.Form) => {
+    dispatch(
+      tagActions.createItemAsync({
+        ...rest,
+        kids: kids.map(({ id }) => id),
+      }),
+    );
   };
 
   return { onCreate };

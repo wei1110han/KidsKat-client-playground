@@ -10,7 +10,7 @@ import {
   IconButton,
 } from '@/components';
 import { Control, Controller } from 'react-hook-form';
-import { FlatList, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { styles } from './styles';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
@@ -18,25 +18,29 @@ import PlusIcon from '@/assets/icons/plus.svg';
 
 import { useData } from './useData';
 import palette from '@/themes/palettes/light.palette';
+import { FriendPickerModal } from './component';
+import { useState } from 'react';
+import { getNewArr } from '@/helpers';
 
 interface Props {
   visible: boolean;
   onClose: () => void;
   control: Control<Event.Form>;
   type: Event.EventTypes | '';
+  isValid: boolean;
+  onSubmit: () => void;
 }
 
-const getNewArray = (ids: number[], id: number) => {
-  const index = ids.findIndex(_id => _id === id);
+export const BaseInfoForm = ({
+  visible,
+  onClose,
+  control,
+  type,
+  isValid,
+  onSubmit,
+}: Props) => {
+  const [isOpened, setIsOpened] = useState(false);
 
-  if (index === -1) {
-    return [...ids, id];
-  }
-
-  return [...ids.slice(0, index), ...ids.slice(index + 1)];
-};
-
-export const BaseInfoForm = ({ visible, onClose, control, type }: Props) => {
   const { children } = useData();
 
   const typedType = type as Event.EventTypes;
@@ -74,28 +78,33 @@ export const BaseInfoForm = ({ visible, onClose, control, type }: Props) => {
             />
           )}
         />
-        <View style={styles.capacityWrapper}>
-          <Typography
-            style={styles.capacityTitle}
-            color="tertiary"
-            type="footnote">
-            Max number of guests
-          </Typography>
-          <Controller
-            control={control}
-            name="capacity"
-            render={({ field: { value, onChange }, fieldState: { error } }) => (
-              <Input
-                wrapperStyle={styles.capacityInput}
-                value={`${value}`}
-                error={error?.message}
-                placeholder="My place: Current address"
-                onChangeText={onChange}
-                keyboardType="number-pad"
-              />
-            )}
-          />
-        </View>
+        {type === 'OPEN_HOUSE' && (
+          <View style={styles.capacityWrapper}>
+            <Typography
+              style={styles.capacityTitle}
+              color="tertiary"
+              type="footnote">
+              Max number of guests
+            </Typography>
+            <Controller
+              control={control}
+              name="capacity"
+              render={({
+                field: { value, onChange },
+                fieldState: { error },
+              }) => (
+                <Input
+                  wrapperStyle={styles.capacityInput}
+                  value={`${value}`}
+                  error={error?.message}
+                  placeholder="My place: Current address"
+                  onChangeText={onChange}
+                  keyboardType="number-pad"
+                />
+              )}
+            />
+          </View>
+        )}
 
         <View style={styles.childrenWrapper}>
           <Typography color="tertiary" type="footnote">
@@ -112,7 +121,9 @@ export const BaseInfoForm = ({ visible, onClose, control, type }: Props) => {
                     key={child.id}
                     child={child}
                     isActive={value.includes(child.id)}
-                    onPress={() => onChange(getNewArray(value, child.id))}
+                    onPress={() =>
+                      onChange(getNewArr({ entities: value, entity: child.id }))
+                    }
                   />
                 ))}
               </View>
@@ -125,34 +136,43 @@ export const BaseInfoForm = ({ visible, onClose, control, type }: Props) => {
             To
           </Typography>
 
-          <FlatList
-            horizontal
-            data={[null]}
-            renderItem={() => (
+          <Controller
+            control={control}
+            name="receivers"
+            render={({ field: { onChange, value } }) => (
               <>
-                <IconButton padding={0}>
-                  <PlusIcon color={palette.text.tertiary} />
-                </IconButton>
+                <ScrollView horizontal contentContainerStyle={styles.receivers}>
+                  <IconButton padding={0} onPress={() => setIsOpened(true)}>
+                    <PlusIcon color={palette.text.tertiary} />
+                  </IconButton>
+
+                  {value.map(child => (
+                    <ShortChildCard
+                      key={child.id}
+                      child={child}
+                      isActive
+                      onPress={() =>
+                        onChange(
+                          getNewArr({
+                            entities: value,
+                            entity: child,
+                            key: 'id',
+                          }),
+                        )
+                      }
+                    />
+                  ))}
+                </ScrollView>
+
+                <FriendPickerModal
+                  visible={isOpened}
+                  onClose={() => setIsOpened(false)}
+                  onChange={onChange}
+                  value={value}
+                />
               </>
             )}
           />
-
-          {/* <Controller
-            control={control}
-            name="senders"
-            render={({ field: { onChange, value } }) => (
-              <View style={styles.children}>
-                {children.map(child => (
-                  <ShortChildCard
-                    key={child.id}
-                    child={child}
-                    isActive={value.includes(child.id)}
-                    onPress={() => onChange(getNewArray(value, child.id))}
-                  />
-                ))}
-              </View>
-            )}
-          /> */}
         </View>
         <Controller
           control={control}
@@ -172,7 +192,8 @@ export const BaseInfoForm = ({ visible, onClose, control, type }: Props) => {
           rightIcon={props => (
             <CheckMarkIcon {...props} height={15} width={15} />
           )}
-          onPress={() => {}}>
+          disabled={!isValid}
+          onPress={onSubmit}>
           Save
         </PrimaryButton>
       </Container>

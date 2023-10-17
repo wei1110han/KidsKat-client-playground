@@ -1,2 +1,2 @@
-export * from './Slide';
+export * from './Slider/components/Slide';
 export * from './Slider';

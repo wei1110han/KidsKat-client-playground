@@ -24,4 +24,7 @@ export const styles = StyleSheet.create({
 
     marginVertical: 8,
   },
+  receivers: {
+    gap: 8,
+  },
 });

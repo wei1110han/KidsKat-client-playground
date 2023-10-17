@@ -9,7 +9,7 @@ interface Props {
 }
 
 export const CreateEventModal = ({ onClose, visible }: Props) => {
-  const { control } = useData(visible);
+  const { control, isValid, onSubmit } = useData(visible);
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -39,18 +39,12 @@ export const CreateEventModal = ({ onClose, visible }: Props) => {
               control={control}
               visible={isStep(2)}
               onClose={() => setStep(1)}
+              isValid={isValid}
+              onSubmit={onSubmit}
             />
           </>
         )}
       />
-
-      {/* <Controller
-        name="type"
-        control={control}
-        render={({ field: { value } }) => (
-
-        )}
-      /> */}
     </>
   );
 };

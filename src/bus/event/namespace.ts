@@ -28,5 +28,6 @@ export namespace Event {
     capacity: number;
     note: string;
     senders: number[];
+    receivers: Child.Item[];
   };
 }

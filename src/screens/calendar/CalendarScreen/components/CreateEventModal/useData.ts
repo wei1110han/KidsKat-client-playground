@@ -18,9 +18,15 @@ export const useData = (visible: boolean) => {
     capacity: 0,
     note: '',
     senders: [],
+    receivers: [],
   };
 
-  const { control, reset } = useForm<Event.Form>({
+  const {
+    control,
+    reset,
+    formState: { isValid },
+    handleSubmit,
+  } = useForm<Event.Form>({
     defaultValues: DEFAULT_VALUES,
   });
 
@@ -30,5 +36,9 @@ export const useData = (visible: boolean) => {
     }
   }, [visible]);
 
-  return { control };
+  const onSubmit = (data: Event.Form) => {
+    console.log(data);
+  };
+
+  return { control, onSubmit: handleSubmit(onSubmit), isValid };
 };

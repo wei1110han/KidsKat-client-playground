@@ -7,3 +7,4 @@ export * from './PersonCard';
 export * from './ParentCard';
 export * from './ShortChildCard';
 export * from './InviteCard';
+export * from './ChildOptionCard';

@@ -5,18 +5,14 @@ import {
   PrimaryButton,
 } from '@/components';
 import { useData } from './useData';
-import {
-  FlatList,
-  SafeAreaView,
-  View,
-  useWindowDimensions,
-} from 'react-native';
+import { FlatList, useWindowDimensions } from 'react-native';
 
 import SaveIcon from '@/assets/icons/check-mark.svg';
 import { getStyles } from './styles';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEffect, useState } from 'react';
 import { Child } from '@/bus/child';
+import { getNewArr } from '@/helpers';
 
 interface Props {
   visible: boolean;
@@ -25,16 +21,6 @@ interface Props {
   value: Child.Item[];
   onChange: (children: Child.Item[]) => void;
 }
-
-const getNewArray = (children: Child.Item[], child: Child.Item) => {
-  const index = children.findIndex(({ id }) => id === child.id);
-
-  if (index === -1) {
-    return [...children, child];
-  }
-
-  return [...children.slice(0, index), ...children.slice(index + 1)];
-};
 
 export const FriendListModal = ({
   onClose,
@@ -71,7 +57,15 @@ export const FriendListModal = ({
         renderItem={({ item }) => (
           <FamilySelect
             selected={children}
-            onPress={child => setChildren(getNewArray(children, child))}
+            onPress={child =>
+              setChildren(
+                getNewArr({
+                  entities: children,
+                  entity: child,
+                  key: 'id',
+                }),
+              )
+            }
             family={item}
           />
         )}

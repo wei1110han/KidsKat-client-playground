@@ -1,0 +1,104 @@
+import {
+  ActionSheetLayout,
+  ChildOptionCard,
+  Container,
+  FamilyCard,
+  PrimaryButton,
+  Tags,
+} from '@/components';
+import { useData } from './useData';
+import { FlatList } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { Family } from '@/bus/family';
+import { Friend } from '@/bus/friend';
+import { styles } from './styles';
+import { Child } from '@/bus/child';
+import { getNewArr } from '@/helpers';
+
+interface Props {
+  onClose: () => void;
+  visible: boolean;
+
+  value: Child.Item[];
+  onChange: (value: Child.Item[]) => void;
+}
+
+export const FriendPickerModal = ({
+  onClose,
+  visible,
+  onChange,
+  value,
+}: Props) => {
+  const [children, setChildren] = useState<Child.Item[]>([]);
+  const { tags, selectedTag, setSelectedTag, families, family, setFamily } =
+    useData();
+
+  const transformFamily = useCallback(
+    (family: Friend.Item): Family.Item => ({
+      ...family,
+      kidsCount: 0,
+      parentsCount: 0,
+    }),
+    [],
+  );
+
+  useEffect(() => {
+    setChildren(value);
+  }, [value]);
+
+  const onSubmit = () => {
+    onChange(children);
+    onClose();
+  };
+
+  return (
+    <ActionSheetLayout title="Pick friends" visible={visible} onClose={onClose}>
+      {!family && (
+        <Tags onSelectTag={setSelectedTag} selected={selectedTag} tags={tags} />
+      )}
+
+      {family ? (
+        <FlatList
+          style={styles.list}
+          contentContainerStyle={styles.listContainer}
+          data={family.kids}
+          keyExtractor={({ id }) => `${id}`}
+          renderItem={({ item }) => (
+            <ChildOptionCard
+              child={item}
+              isSelected={children.some(({ id }) => id === item.id)}
+              onPress={() =>
+                setChildren(
+                  getNewArr({
+                    entities: value,
+                    entity: item,
+                    key: 'id',
+                  }),
+                )
+              }
+            />
+          )}
+        />
+      ) : (
+        <FlatList
+          style={styles.list}
+          contentContainerStyle={styles.listContainer}
+          data={families}
+          keyExtractor={({ id }) => `${id}`}
+          renderItem={({ item }) => (
+            <FamilyCard
+              onPress={() => setFamily(item)}
+              onAdd={() => {}}
+              family={transformFamily(item)}
+            />
+          )}
+        />
+      )}
+      <Container gap="small" style={styles.footer}>
+        {(family || selectedTag) && (
+          <PrimaryButton onPress={onSubmit}>Save</PrimaryButton>
+        )}
+      </Container>
+    </ActionSheetLayout>
+  );
+};

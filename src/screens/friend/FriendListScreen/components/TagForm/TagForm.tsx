@@ -18,6 +18,7 @@ import PlusIcon from '@/assets/icons/small-plus.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 
 import { FriendListModal } from './components';
+import { Child } from '@/bus/child';
 
 interface Props {
   tag: Tag.Item | null;

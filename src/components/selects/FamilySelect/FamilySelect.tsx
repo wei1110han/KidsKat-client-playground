@@ -1,13 +1,14 @@
 import { Family } from '@/bus/family';
-import { Animated, Pressable, ScrollView, Text, View } from 'react-native';
+import { Animated, Pressable, ScrollView, View } from 'react-native';
 import { useAnimation } from './useAnimation';
 import palette from '@/themes/palettes/light.palette';
 
 import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
 import { getStyles } from './styles';
 import { Typography } from '@/components/base';
-import { ChildCard } from './components';
+
 import { Child } from '@/bus/child';
+import { ChildOptionCard } from '@/components/cards';
 
 interface Props {
   family: Family.Detail;
@@ -47,7 +48,7 @@ export const FamilySelect = ({
         <ScrollView nestedScrollEnabled>
           <View style={styles.options}>
             {family.kids.map(child => (
-              <ChildCard
+              <ChildOptionCard
                 onPress={() => onPress(child)}
                 isSelected={selected.some(({ id }) => id === child.id)}
                 key={child.id}

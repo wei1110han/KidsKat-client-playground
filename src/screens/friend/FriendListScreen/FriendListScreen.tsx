@@ -83,6 +83,7 @@ export const FriendListScreen = ({
         </Header>
       </Container>
       <Tags
+        isEditable
         selected={selectedTag}
         tags={tags}
         onPressEditTag={tag => setModalState({ visible: true, tag })}
