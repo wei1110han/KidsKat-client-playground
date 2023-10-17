@@ -16,6 +16,7 @@ export namespace Event {
 
     location: string;
   };
+  export type Detail = Item & {};
 
   export type Form = {
     type: EventTypes | '';
@@ -30,4 +31,21 @@ export namespace Event {
     senders: number[];
     receivers: Child.Item[];
   };
+
+  export type ReqCreateItem = {};
+  export type ResCreateItem = {};
+
+  export type ReqFetchDetail = {
+    id: number;
+  };
+  export type ResFetchDetail = {};
+
+  export type ReqFetchMainItems = {};
+  export type ResFetchMainItems = {};
+
+  export type ReqFetchSubItems = {};
+  export type ResFetchSubItems = {};
+
+  export type ReqFetchLastItems = {};
+  export type ResFetchLastItems = {};
 }

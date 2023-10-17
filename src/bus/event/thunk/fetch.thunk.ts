@@ -1,0 +1,64 @@
+import { uiActions } from '@/bus/ui';
+import { createAsyncThunk } from '@reduxjs/toolkit';
+import { Event } from '../namespace';
+import { apiEvent } from '../api';
+
+export const fetchDetail = createAsyncThunk(
+  'event/fetchDetail',
+  async (payload: Event.ReqFetchDetail, { dispatch }) => {
+    try {
+      dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
+
+      const response = await apiEvent.fetchDetail(payload);
+    } catch (e) {
+      console.log('error fetch event detail', e);
+    } finally {
+      dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
+    }
+  },
+);
+
+export const fetchMainItems = createAsyncThunk(
+  'event/fetchMainItems',
+  async (payload: Event.ReqFetchMainItems, { dispatch }) => {
+    try {
+      dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
+
+      const response = await apiEvent.fetchMainItems(payload);
+    } catch (e) {
+      console.log('error fetch event main items', e);
+    } finally {
+      dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
+    }
+  },
+);
+
+export const fetchSubItems = createAsyncThunk(
+  'event/fetchSubItems',
+  async (payload: Event.ReqFetchMainItems, { dispatch }) => {
+    try {
+      dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
+
+      const response = await apiEvent.fetchSubItems(payload);
+    } catch (e) {
+      console.log('error fetch event sub items', e);
+    } finally {
+      dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
+    }
+  },
+);
+
+export const fetchLastItems = createAsyncThunk(
+  'event/fetchLastItems',
+  async (payload: Event.ReqFetchMainItems, { dispatch }) => {
+    try {
+      dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
+
+      const response = await apiEvent.fetchLastItems(payload);
+    } catch (e) {
+      console.log('error fetch event last items', e);
+    } finally {
+      dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
+    }
+  },
+);

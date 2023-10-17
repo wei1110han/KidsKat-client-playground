@@ -44,8 +44,6 @@ export const useData = (visible: boolean) => {
     mode: 'onChange',
   });
 
-  console.log(errors);
-
   useEffect(() => {
     if (visible) {
       reset(DEFAULT_VALUES);

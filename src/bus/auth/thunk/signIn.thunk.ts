@@ -11,8 +11,6 @@ export const signIn = createAsyncThunk(
       dispatch(uiActions.toggleLoader({ name: 'sign_in', loading: true }));
 
       const response = await apiAuth.signIn(payload);
-
-      console.log(response.data);
     } catch (e) {
       console.log('error sign in thunk', e);
 
