@@ -5,7 +5,7 @@ import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
 
 export const createItem = createAsyncThunk(
-  'Event/createItem',
+  'event/createItem',
   async (payload: Event.ReqCreateItem, { dispatch }) => {
     try {
       dispatch(

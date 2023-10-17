@@ -1,5 +1,5 @@
 import { OPTIONS, Routes } from '@/navigation/helpers';
-import { ProfileSettingsScreen } from '@/screens';
+import { NotificationSettingsScreen, ProfileSettingsScreen } from '@/screens';
 import {
   StackScreenProps,
   createStackNavigator,
@@ -7,6 +7,7 @@ import {
 
 export type ProfileStackParamList = {
   [Routes.PROFILE_SETTINGS]: undefined;
+  [Routes.NOTIFICATION_SETTINGS]: undefined;
 };
 
 export interface ProfileScreenProps<Route extends keyof ProfileStackParamList>
@@ -20,6 +21,10 @@ export const ProfileNavigator = () => {
       <ProfileStack.Screen
         name={Routes.PROFILE_SETTINGS}
         component={ProfileSettingsScreen}
+      />
+      <ProfileStack.Screen
+        name={Routes.NOTIFICATION_SETTINGS}
+        component={NotificationSettingsScreen}
       />
     </ProfileStack.Navigator>
   );
