@@ -1,4 +1,5 @@
 import {
+  ConfirmModal,
   Container,
   Header,
   IconButton,
@@ -13,11 +14,13 @@ import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation';
 import { useData } from './useData';
 import { styles } from './styles';
+import { useState } from 'react';
 
 export const ProfileSettingsScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.PROFILE_SETTINGS>) => {
   const { onLogout } = useData();
+  const [isOpened, setIsOpened] = useState(false);
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -33,12 +36,17 @@ export const ProfileSettingsScreen = ({
 
         <View style={styles.content}>
           <View style={styles.options}>
-            <MenuCard title="Notifications" onPress={() => {}} />
+            <MenuCard
+              title="Notifications"
+              onPress={() => navigation.navigate(Routes.NOTIFICATION_SETTINGS)}
+            />
             <MenuCard title="Subscription" onPress={() => {}} />
             <MenuCard title="Contact us" onPress={() => {}} />
           </View>
 
-          <TouchableOpacity activeOpacity={0.6} onPress={onLogout}>
+          <TouchableOpacity
+            activeOpacity={0.6}
+            onPress={() => setIsOpened(true)}>
             <Typography type="footnoteMedium">Sign out</Typography>
           </TouchableOpacity>
         </View>
@@ -52,6 +60,13 @@ export const ProfileSettingsScreen = ({
           </Typography>
         </TouchableOpacity>
       </Container>
+
+      <ConfirmModal
+        title="Want to sign out?"
+        onClose={() => setIsOpened(false)}
+        onSubmit={onLogout}
+        visible={isOpened}
+      />
     </SafeAreaView>
   );
 };
