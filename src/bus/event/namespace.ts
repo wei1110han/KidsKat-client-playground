@@ -46,6 +46,9 @@ export namespace Event {
   export type ReqFetchSubItems = {};
   export type ResFetchSubItems = {};
 
+  export type ReqFetchNewItems = {};
+  export type ResFetchNewItems = {};
+
   export type ReqFetchLastItems = {
     type: Types;
   };

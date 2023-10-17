@@ -18,6 +18,7 @@ export namespace Ui {
     | 'invite_bootstrap'
     | 'tag'
     | 'tag_actions'
+    | 'new_event'
     | 'event'
     | 'event_actions';
 

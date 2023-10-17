@@ -1,5 +1,5 @@
-import { Dispatch, SetStateAction, useEffect, useMemo } from 'react';
-import { generateWeekDays } from '../helpers';
+import { Dispatch, SetStateAction, useMemo } from 'react';
+import { generateWeekDays } from './helpers';
 import { View } from 'react-native';
 import { DayCard } from './components';
 import { styles } from './styles';
@@ -15,20 +15,13 @@ export const WeekCalendarWidget = ({ active, setActive }: Props) => {
     [],
   );
 
-  const index = useMemo(() => {
-    const index = weekDays.findIndex(timestamp => {
-      const [date] = timestamp.split('T');
-      const [currentDate] = new Date().toISOString().split('T');
-
-      return date === currentDate;
-    });
-
-    return index;
-  }, [weekDays]);
-
-  useEffect(() => {
-    weekDays[index] && setActive(weekDays[index]);
-  }, [index, weekDays])
+  const index = useMemo(
+    () =>
+      weekDays.findIndex(
+        date => date === new Date().toISOString().split('T')[0],
+      ),
+    [weekDays, active],
+  );
 
   return (
     <View style={styles.wrapper}>
@@ -38,7 +31,7 @@ export const WeekCalendarWidget = ({ active, setActive }: Props) => {
           onPress={() => setActive(timestamp)}
           timestamp={timestamp}
           isActive={timestamp === active}
-          hasEvents
+          hasEvents={false}
           disabled={_index < index}
         />
       ))}

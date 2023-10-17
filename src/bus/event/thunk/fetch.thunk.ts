@@ -18,6 +18,21 @@ export const fetchDetail = createAsyncThunk(
   },
 );
 
+export const fetchNewItems = createAsyncThunk(
+  'event/fetchNewItems',
+  async (payload: Event.ReqFetchNewItems, { dispatch }) => {
+    try {
+      dispatch(uiActions.toggleLoader({ name: 'new_event', loading: true }));
+
+      const response = await apiEvent.fetchNewItems(payload);
+    } catch (e) {
+      console.log('error fetch event main items', e);
+    } finally {
+      dispatch(uiActions.toggleLoader({ name: 'new_event', loading: false }));
+    }
+  },
+);
+
 export const fetchMainItems = createAsyncThunk(
   'event/fetchMainItems',
   async (payload: Event.ReqFetchMainItems, { dispatch }) => {
