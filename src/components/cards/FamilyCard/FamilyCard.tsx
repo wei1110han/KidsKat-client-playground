@@ -44,8 +44,6 @@ export const FamilyCard = ({ family, onAdd, onPress }: Props) => {
   const children = useMemo(() => {
     if (!family.kidsCount && !family.parentsCount) return;
 
-    console.log(!family.kidsCount && !family.parentsCount);
-
     const children = getCount(family?.kidsCount || 0, 'kids');
     const parents = getCount(family?.parentsCount || 0, 'adults');
 

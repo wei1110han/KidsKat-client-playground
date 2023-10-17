@@ -18,6 +18,8 @@ import { inviteReducer } from '@/bus/invite';
 import { InviteState } from '@/bus/invite/types';
 import { tagReducer } from '@/bus/tag';
 import { TagState } from '@/bus/tag/types';
+import { EventState } from '@/bus/event/types';
+import { eventReducer } from '@/bus/event';
 
 const rootReducer = combineReducers({
   app: createPersistReducer(appReducer, 'APP'),
@@ -29,6 +31,7 @@ const rootReducer = combineReducers({
   friend: createPersistReducer(friendReducer, 'FRIEND'),
   invite: createPersistReducer(inviteReducer, 'INVITE'),
   tag: createPersistReducer(tagReducer, 'TAG'),
+  event: createPersistReducer(eventReducer, 'EVENT'),
 });
 
 export type RootState = {
@@ -41,6 +44,7 @@ export type RootState = {
   friend: FriendState;
   invite: InviteState;
   tag: TagState;
+  event: EventState;
 };
 
 export default rootReducer;

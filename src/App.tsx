@@ -10,6 +10,9 @@ import { AppNavigator } from '@/navigation';
 import { StatusBarProvider } from './contexts';
 import { Initializer } from './initializer';
 
+import { init } from '@/services/axios';
+init();
+
 export const App = () => {
   return (
     <Provider store={store}>

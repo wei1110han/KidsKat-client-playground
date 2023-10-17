@@ -1,6 +1,5 @@
-import axios from '@/services/axios';
 import { Tag } from './namespace';
-import { AxiosPromise } from 'axios';
+import axios, { AxiosPromise } from 'axios';
 
 export const apiTag = {
   fetchItems: (params: Tag.ReqFetchItems): AxiosPromise<Tag.ResFetchItems> =>

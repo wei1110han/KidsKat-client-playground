@@ -7,9 +7,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
-import { Slide } from '../Slide';
-import { useSelector } from 'react-redux';
-import { familySelectors } from '@/bus/family';
+import { Slide } from './components';
 
 const getPrevDate = (date: Date) => {
   const _date = new Date(date);

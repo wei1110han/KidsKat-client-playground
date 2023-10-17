@@ -1,4 +1,5 @@
 import { childActions } from '@/bus/child';
+import { eventActions } from '@/bus/event';
 import { familyActions } from '@/bus/family';
 import { friendActions } from '@/bus/friend';
 import { inviteActions } from '@/bus/invite';
@@ -13,4 +14,5 @@ export const reset = createAsyncThunk('app/reset', (_, { dispatch }) => {
   dispatch(friendActions.reset());
   dispatch(inviteActions.reset());
   dispatch(tagActions.reset());
+  dispatch(eventActions.reset());
 });

@@ -1,22 +1,27 @@
 import { Event } from '@/bus/event';
 import { Container } from '@/components/base';
-import { ColouredButton } from '@/components/buttons';
+import { ColouredButton, SecondaryButton } from '@/components/buttons';
 import { ActionSheetLayout } from '@/components/layouts';
 
 import HouseHouseIcon from '@/assets/icons/events/open-house.svg';
 import HeadingToIcon from '@/assets/icons/events/heading-to.svg';
 import InviteIcon from '@/assets/icons/events/invite.svg';
+import CopyFromIcon from '@/assets/icons/copy-from.svg';
+
 import { styles } from './styles';
-import { useSelector } from 'react-redux';
-import { familySelectors } from '@/bus/family';
+
+import { CopyFromModal } from './components';
+import { useState } from 'react';
 
 interface Props {
   visible: boolean;
   onClose: () => void;
-  onNext: (type: Event.EventTypes) => void;
+  onNext: (type: Event.Types) => void;
 }
 
 export const TypePickerForm = ({ onNext, ...rest }: Props) => {
+  const [isOpenedCopyFrom, setIsOpenedCopyFrom] = useState(false);
+
   return (
     <ActionSheetLayout {...rest} title="New event">
       <Container gap="small" style={styles.content}>
@@ -44,7 +49,19 @@ export const TypePickerForm = ({ onNext, ...rest }: Props) => {
           color="blue">
           Invite
         </ColouredButton>
+
+        <SecondaryButton
+          rightIcon={CopyFromIcon}
+          onPress={() => setIsOpenedCopyFrom(true)}>
+          Copy existing
+        </SecondaryButton>
       </Container>
+
+      <CopyFromModal
+        onClose={() => {}}
+        onNext={() => {}}
+        visible={isOpenedCopyFrom}
+      />
     </ActionSheetLayout>
   );
 };

@@ -7,23 +7,28 @@ import { styles } from './styles';
 import EditIcon from '@/assets/icons/edit.svg';
 
 interface Props {
-  onPressAddTag: () => void;
-  onPressEditTag: (tag: Tag.Item) => void;
-  onSelectTag: (tag: Tag.Item | null) => void;
+  onPressAddTag?: () => void;
+  onPressEditTag?: (tag: Tag.Item) => void;
 
+  isEditable?: boolean;
+
+  onSelectTag: (tag: Tag.Item | null) => void;
   tags: Tag.Item[];
   selected: Tag.Item | null;
 }
 
 export const Tags = ({
-  onPressAddTag,
-  onPressEditTag,
+  onPressAddTag = () => {},
+  onPressEditTag = () => {},
   onSelectTag,
   tags,
   selected,
+  isEditable,
 }: Props) => {
   return (
-    <Container gap="small" style={styles.wrapper}>
+    <Container
+      gap="small"
+      style={[styles.wrapper, !isEditable && styles.withoutMargins]}>
       <ScrollView horizontal contentContainerStyle={styles.list}>
         <TagCard isActive={!selected} onPress={() => onSelectTag(null)}>
           All
@@ -36,12 +41,14 @@ export const Tags = ({
             {tag.name}
           </TagCard>
         ))}
-        <SecondaryButton size="small" onPress={onPressAddTag}>
-          + Add
-        </SecondaryButton>
+        {isEditable && (
+          <SecondaryButton size="small" onPress={onPressAddTag}>
+            + Add
+          </SecondaryButton>
+        )}
       </ScrollView>
 
-      {selected && (
+      {selected && isEditable && (
         <TertiaryButton
           rightIcon={EditIcon}
           onPress={() => onPressEditTag(selected)}>

@@ -1,5 +1,4 @@
-import { AxiosPromise } from 'axios';
-import axios from '@/services/axios';
+import axios, { AxiosPromise } from 'axios';
 import { Invite } from './namespace';
 
 export const apiInvite = {

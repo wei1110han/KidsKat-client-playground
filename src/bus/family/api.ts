@@ -1,6 +1,5 @@
-import { AxiosPromise } from 'axios';
+import axios, { AxiosPromise } from 'axios';
 import { Family } from './namespace';
-import axios from '@/services/axios';
 
 export const apiFamily = {
   fetchItems: (
@@ -12,13 +11,4 @@ export const apiFamily = {
     id,
   }: Family.ReqFetchDetail): AxiosPromise<Family.ResFetchDetail> =>
     axios({ url: `/family/${id ? id : 'my'}`, method: 'get' }),
-
-  inviteItem: (
-    data: Family.ReqCreateInviteItem,
-  ): AxiosPromise<Family.ResCreateInviteItem> =>
-    axios({
-      url: '/friend',
-      method: 'post',
-      data,
-    }),
 };

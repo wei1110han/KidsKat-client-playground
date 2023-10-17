@@ -4,6 +4,9 @@ export const styles = StyleSheet.create({
   wrapper: {
     marginVertical: 16,
   },
+  withoutMargins: {
+    marginVertical: 0,
+  },
   list: {
     gap: 8,
     marginBottom: 8,

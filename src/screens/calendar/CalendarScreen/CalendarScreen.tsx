@@ -1,4 +1,10 @@
-import { Container, Header, IconButton, Typography } from '@/components';
+import {
+  Container,
+  Header,
+  IconButton,
+  Typography,
+  CreateEventModal,
+} from '@/components';
 import { SafeAreaView, View } from 'react-native';
 
 import PlusIcon from '@/assets/icons/plus.svg';
@@ -6,11 +12,9 @@ import EditIcon from '@/assets/icons/edit.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
-import { useEffect } from 'react';
-import { generateCalendarDays } from '../helpers';
-import { Slide, Slider } from './components';
+
+import { Slider } from './components';
 import { useData } from './useData';
-import { CreateEventModal } from './components/CreateEventModal';
 
 export const CalendarScreen = () => {
   const { isOpenedCreatingModal, setIsOpenedCreatingModal } = useData();

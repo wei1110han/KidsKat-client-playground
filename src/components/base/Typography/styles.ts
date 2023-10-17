@@ -24,6 +24,7 @@ export const styles = StyleSheet.create({
   headline: { fontSize: 17, fontWeight: '500' },
   headlineMedium: { fontSize: 17, fontWeight: '400' },
 
+  subHeadlineRegular: { fontSize: 15, fontWeight: '400' },
   subHeadline: { fontSize: 15, fontWeight: '600' },
   subHeadlineSemiBold: { fontSize: 15, fontWeight: '500' },
   body: { fontSize: 16 },

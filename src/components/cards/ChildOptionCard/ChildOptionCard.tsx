@@ -12,7 +12,7 @@ interface Props {
   isSelected: boolean;
 }
 
-export const ChildCard = ({ child, isSelected, onPress }: Props) => {
+export const ChildOptionCard = ({ child, isSelected, onPress }: Props) => {
   return (
     <TouchableOpacity
       onPress={onPress}
