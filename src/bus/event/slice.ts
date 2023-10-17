@@ -2,10 +2,10 @@ import { createSlice } from '@reduxjs/toolkit';
 import { EventState } from './types';
 import {
   createItem,
-  fetchDetail,
   fetchLastItems,
   fetchMainItems,
   fetchSubItems,
+  fetchDetail,
 } from './thunk';
 
 const initialState: EventState = {
@@ -25,6 +25,9 @@ const slice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
+  },
+  extraReducers: builder => {
+    builder.addCase(createItem.fulfilled, () => {});
   },
 });
 

@@ -8,7 +8,7 @@ import { useDispatch } from 'react-redux';
 export const store = configureStore({
   reducer: createRootReducer,
   middleware: getDefaultMiddleware =>
-    getDefaultMiddleware({ serializableCheck: false }),
+    getDefaultMiddleware({ serializableCheck: false, thunk: true }),
 });
 
 export const useAppDispatch = useDispatch<typeof store.dispatch>;

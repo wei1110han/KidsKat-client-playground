@@ -1,6 +1,5 @@
-import { AxiosPromise } from 'axios';
+import axios, { AxiosPromise } from 'axios';
 import { Friend } from './namespace';
-import axios from '@/services/axios';
 
 export const apiFriend = {
   fetchItems: (

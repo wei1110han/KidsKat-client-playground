@@ -1,6 +1,5 @@
-import axios from '@/services/axios';
 import { Child } from './namespace';
-import { AxiosPromise } from 'axios';
+import axios, { AxiosPromise } from 'axios';
 
 export const apiChild = {
   fetchItems: (

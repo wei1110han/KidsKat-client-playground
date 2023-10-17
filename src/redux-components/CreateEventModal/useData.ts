@@ -1,9 +1,10 @@
-import { Event } from '@/bus/event';
+import { Event, eventActions } from '@/bus/event';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import { useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { schema } from './validate';
+import { useAppDispatch } from '@/store';
 
 const getDate = () => {
   const dateObject = new Date();
@@ -17,6 +18,7 @@ const getDate = () => {
 };
 
 export const useData = (visible: boolean) => {
+  const dispatch = useAppDispatch();
   const { date, endTime, startTime } = useMemo(() => getDate(), [visible]);
 
   const DEFAULT_VALUES: Event.Form = {
@@ -51,7 +53,7 @@ export const useData = (visible: boolean) => {
   }, [visible]);
 
   const onSubmit = (data: Event.Form) => {
-    console.log(data);
+    dispatch(eventActions.createItemAsync(data));
   };
 
   return { control, onSubmit: handleSubmit(onSubmit), isValid };
