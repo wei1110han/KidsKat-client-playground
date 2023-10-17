@@ -2,7 +2,7 @@ import { EVENT_COLORS, Event } from '@/bus/event';
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
-export const getStyles = (type: Event.EventTypes) => {
+export const getStyles = (type: Event.Types) => {
   const color = EVENT_COLORS[type];
 
   const styles = StyleSheet.create({

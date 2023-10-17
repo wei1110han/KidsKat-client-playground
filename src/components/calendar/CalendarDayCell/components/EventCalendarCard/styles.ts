@@ -3,7 +3,7 @@ import { EVENT_COLORS, Event } from '@/bus/event';
 import { StyleSheet } from 'react-native';
 
 interface Props {
-  type: Event.EventTypes;
+  type: Event.Types;
 }
 
 export const getStyles = ({ type }: Props) =>

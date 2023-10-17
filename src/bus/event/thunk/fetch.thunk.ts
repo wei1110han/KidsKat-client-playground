@@ -35,7 +35,7 @@ export const fetchMainItems = createAsyncThunk(
 
 export const fetchSubItems = createAsyncThunk(
   'event/fetchSubItems',
-  async (payload: Event.ReqFetchMainItems, { dispatch }) => {
+  async (payload: Event.ReqFetchSubItems, { dispatch }) => {
     try {
       dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
 
@@ -50,7 +50,7 @@ export const fetchSubItems = createAsyncThunk(
 
 export const fetchLastItems = createAsyncThunk(
   'event/fetchLastItems',
-  async (payload: Event.ReqFetchMainItems, { dispatch }) => {
+  async (payload: Event.ReqFetchLastItems, { dispatch }) => {
     try {
       dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
 

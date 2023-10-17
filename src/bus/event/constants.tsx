@@ -17,7 +17,7 @@ export const EVENT_ICONS = {
 };
 
 export const EVENT_TITLES = {
-  HEADING_TO: 'Heading to',
   OPEN_HOUSE: 'Open house',
+  HEADING_TO: 'Heading to',
   INVITE: 'Invite',
 };

@@ -1,10 +1,10 @@
 import { Child } from '../child';
 
 export namespace Event {
-  export type EventTypes = 'OPEN_HOUSE' | 'HEADING_TO' | 'INVITE';
+  export type Types = 'OPEN_HOUSE' | 'HEADING_TO' | 'INVITE';
   export type Item = {
     id: number;
-    type: EventTypes;
+    type: Types;
     creator: {
       name: string;
       type: Child.Type;
@@ -19,7 +19,7 @@ export namespace Event {
   export type Detail = Item & {};
 
   export type Form = {
-    type: EventTypes | '';
+    type: Types | '';
     location: string;
     date: {
       endTime: string;
@@ -46,6 +46,8 @@ export namespace Event {
   export type ReqFetchSubItems = {};
   export type ResFetchSubItems = {};
 
-  export type ReqFetchLastItems = {};
+  export type ReqFetchLastItems = {
+    type: Types;
+  };
   export type ResFetchLastItems = {};
 }
