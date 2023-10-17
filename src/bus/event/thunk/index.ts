@@ -4,4 +4,5 @@ export {
   fetchLastItems,
   fetchMainItems,
   fetchSubItems,
+  fetchNewItems,
 } from './fetch.thunk';

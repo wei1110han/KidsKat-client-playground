@@ -6,6 +6,7 @@ import {
   fetchMainItems,
   fetchSubItems,
   fetchDetail,
+  fetchNewItems,
 } from './thunk';
 
 const initialState: EventState = {
@@ -40,4 +41,5 @@ export const eventActions = {
   fetchMainItemsAsync: fetchMainItems,
   fetchSubItemsAsync: fetchSubItems,
   fetchLastItemsAsync: fetchLastItems,
+  fetchNewItemsAsync: fetchNewItems,
 };

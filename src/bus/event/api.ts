@@ -13,17 +13,22 @@ export const apiEvent = {
     axios({ url: `/event/${id}`, method: 'get' }),
 
   fetchMainItems: (
-    params: Event.ResFetchMainItems,
+    params: Event.ReqFetchMainItems,
   ): AxiosPromise<Event.ResFetchMainItems> =>
     axios({ url: '/event', method: 'get', params }),
 
   fetchSubItems: (
-    params: Event.ResFetchSubItems,
+    params: Event.ReqFetchSubItems,
   ): AxiosPromise<Event.ResFetchSubItems> =>
     axios({ url: '/event', method: 'get', params }),
 
   fetchLastItems: (
-    params: Event.ResFetchLastItems,
+    params: Event.ReqFetchLastItems,
   ): AxiosPromise<Event.ResFetchLastItems> =>
+    axios({ url: '/event', method: 'get', params }),
+
+  fetchNewItems: (
+    params: Event.ReqFetchNewItems,
+  ): AxiosPromise<Event.ResFetchNewItems> =>
     axios({ url: '/event', method: 'get', params }),
 };

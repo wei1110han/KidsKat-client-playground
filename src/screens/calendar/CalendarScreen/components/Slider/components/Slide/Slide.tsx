@@ -1,10 +1,11 @@
-import { CalendarDayCell, Typography } from '@/components';
+import { Typography } from '@/components';
 import { generateCalendarDays } from '@/screens/calendar/helpers';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
 import { ScrollView, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Event } from '@/bus/event';
+import { CalendarDayCell } from './components';
 
 interface Props {
   date: string;

@@ -2,15 +2,15 @@ import {
   Container,
   Header,
   IconButton,
+  Loader,
   PlateEventCard,
   Typography,
-  WeekCalendarWidget,
 } from '@/components';
 import { FlatList, SafeAreaView, View } from 'react-native';
 
 import { HomeScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation';
-import { ProfileMenuModal, Slider } from './components';
+import { ProfileMenuModal, Slider, WeekCalendarWidget } from './components';
 import { useData } from './useData';
 
 import { styles } from './styles';
@@ -29,6 +29,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     setIsOpenedMenu,
     childId,
     setChildId,
+    eventsByDate,
+    newEvents,
+    isLoading,
   } = useData();
 
   return (
@@ -50,8 +53,8 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
           Family
         </Header>
       </Container>
-      {[].length ? (
-        <Slider events={[]} />
+      {newEvents.length ? (
+        <Slider events={newEvents} />
       ) : (
         <Container gap="small" style={styles.emptyAnnouncement}>
           <EmptyAnnouncementIcon />
@@ -72,7 +75,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             <Typography type="footnote">Nothing planed yet</Typography>
           </Container>
         }
-        data={[]}
+        data={eventsByDate}
         keyExtractor={({ id }) => `${id}`}
         renderItem={({ item, index }) => (
           <PlateEventCard
@@ -96,6 +99,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         setChildId={setChildId}
         childId={childId}
       />
+      {isLoading && <Loader />}
     </SafeAreaView>
   );
 };
