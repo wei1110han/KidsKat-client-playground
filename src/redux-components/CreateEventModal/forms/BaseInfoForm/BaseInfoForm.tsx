@@ -15,6 +15,7 @@ import { styles } from './styles';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
+import CloseIcon from '@/assets/icons/close.svg';
 
 import { useData } from './useData';
 import palette from '@/themes/palettes/light.palette';
@@ -147,20 +148,35 @@ export const BaseInfoForm = ({
                   </IconButton>
 
                   {value.map(child => (
-                    <ShortChildCard
-                      key={child.id}
-                      child={child}
-                      isActive
-                      onPress={() =>
-                        onChange(
-                          getNewArr({
-                            entities: value,
-                            entity: child,
-                            key: 'id',
-                          }),
-                        )
-                      }
-                    />
+                    <View key={child.id} style={styles.receiver}>
+                      <ShortChildCard
+                        child={child}
+                        isActive
+                        onPress={() =>
+                          onChange(
+                            getNewArr({
+                              entities: value,
+                              entity: child,
+                              key: 'id',
+                            }),
+                          )
+                        }
+                      />
+                      <IconButton
+                        style={styles.receiverClose}
+                        padding={4}
+                        onPress={() =>
+                          onChange(
+                            getNewArr({
+                              entities: value,
+                              entity: child,
+                              key: 'id',
+                            }),
+                          )
+                        }>
+                        <CloseIcon color={palette.text.hints} />
+                      </IconButton>
+                    </View>
                   ))}
                 </ScrollView>
 

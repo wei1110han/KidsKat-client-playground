@@ -26,5 +26,13 @@ export const styles = StyleSheet.create({
   },
   receivers: {
     gap: 8,
+    paddingTop: 8,
+  },
+  receiver: {
+    flexDirection: 'row',
+    gap: 4,
+  },
+  receiverClose: {
+    marginTop: -8,
   },
 });

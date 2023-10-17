@@ -6,11 +6,10 @@ import EditIcon from '@/assets/icons/edit.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
-import { useEffect } from 'react';
-import { generateCalendarDays } from '../helpers';
-import { Slide, Slider } from './components';
+
+import { Slider } from './components';
 import { useData } from './useData';
-import { CreateEventModal } from './components/CreateEventModal';
+import { CreateEventModal } from '@/redux-components';
 
 export const CalendarScreen = () => {
   const { isOpenedCreatingModal, setIsOpenedCreatingModal } = useData();
