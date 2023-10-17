@@ -35,6 +35,17 @@ export namespace Event {
   export type ReqCreateItem = {};
   export type ResCreateItem = {};
 
+  export type ReqUpdateItem = {
+    id: number;
+    data: {};
+  };
+  export type ResUpdateItem = {};
+
+  export type ReqCancelItem = {
+    id: number;
+  };
+  export type ResCancelItem = {};
+
   export type ReqFetchDetail = {
     id: number;
   };
