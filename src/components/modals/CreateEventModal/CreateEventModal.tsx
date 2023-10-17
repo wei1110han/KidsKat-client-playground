@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useData } from './useData';
-import { BaseInfoForm, TypePickerForm } from './forms';
+import { TypePickerForm, BaseInfoForm } from './forms';
 import { Controller } from 'react-hook-form';
 
 interface Props {

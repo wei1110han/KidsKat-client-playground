@@ -11,9 +11,9 @@ export const EVENT_COLORS = {
 };
 
 export const EVENT_ICONS = {
-  HEADING_TO: HeadingToIcon,
-  OPEN_HOUSE: OpenHouseIcon,
-  INVITE: InviteIcon,
+  HEADING_TO: <HeadingToIcon />,
+  OPEN_HOUSE: <OpenHouseIcon />,
+  INVITE: <InviteIcon />,
 };
 
 export const EVENT_TITLES = {

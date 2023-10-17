@@ -5,7 +5,7 @@ import { styles } from './styles';
 import PlusIcon from '@/assets/icons/plus.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useState } from 'react';
-import { CreateEventModal } from '@/redux-components';
+import { CreateEventModal } from '@/components';
 
 interface Props extends BottomTabBarButtonProps {}
 

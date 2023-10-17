@@ -1,4 +1,10 @@
-import { Container, Header, IconButton, Typography } from '@/components';
+import {
+  Container,
+  Header,
+  IconButton,
+  Typography,
+  CreateEventModal,
+} from '@/components';
 import { SafeAreaView, View } from 'react-native';
 
 import PlusIcon from '@/assets/icons/plus.svg';
@@ -9,7 +15,6 @@ import { styles } from './styles';
 
 import { Slider } from './components';
 import { useData } from './useData';
-import { CreateEventModal } from '@/redux-components';
 
 export const CalendarScreen = () => {
   const { isOpenedCreatingModal, setIsOpenedCreatingModal } = useData();
