@@ -1,16 +1,25 @@
-import { Animated, View } from 'react-native';
+import { Animated, Modal, Pressable, View } from 'react-native';
 import SpinnerIcon from './assets/spinner.svg';
 import { styles } from './styles';
 import { useAnimation } from './useAnimation';
 
-export const Loader = () => {
+interface Props {
+  visible?: boolean;
+}
+
+export const Loader = ({ visible = false }: Props) => {
   const { rotate } = useAnimation();
 
+  if (!visible) return;
+
   return (
-    <View style={styles.wrapper}>
-      <Animated.View style={{ transform: [{ rotate }] }}>
-        <SpinnerIcon />
-      </Animated.View>
-    </View>
+    <>
+      <View style={styles.overlay} />
+      <View style={styles.pressable}>
+        <Animated.View style={{ transform: [{ rotate }] }}>
+          <SpinnerIcon />
+        </Animated.View>
+      </View>
+    </>
   );
 };

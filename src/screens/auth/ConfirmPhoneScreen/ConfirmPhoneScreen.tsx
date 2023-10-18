@@ -67,7 +67,7 @@ export const ConfirmPhoneScreen = ({
         </ScrollView>
       </Container>
 
-      {isLoading && <Loader />}
+      <Loader visible={isLoading} />
     </SafeAreaView>
   );
 };

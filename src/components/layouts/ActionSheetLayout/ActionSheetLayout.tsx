@@ -10,10 +10,11 @@ import { BlurView } from '@react-native-community/blur';
 import { getStyles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Container, Typography, IconButton } from '@/components';
+import { Container, Typography, IconButton, Loader } from '@/components';
 import CloseIcon from '@/assets/icons/close.svg';
 import { BEHAVIOR } from '@/constants';
 import { ReactNode } from 'react';
+import { ToastLayout } from '@/layouts';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
@@ -23,6 +24,7 @@ interface Props extends Omit<ModalProps, Excluded> {
 
   titleColor?: string;
   leftIcon?: ReactNode;
+  isLoading?: boolean;
 }
 
 export const ActionSheetLayout = ({
@@ -31,6 +33,7 @@ export const ActionSheetLayout = ({
   title,
   titleColor,
   leftIcon,
+  isLoading = false,
   ...rest
 }: Props) => {
   const { bottom } = useSafeAreaInsets();
@@ -45,6 +48,10 @@ export const ActionSheetLayout = ({
           style={styles.wrapper}
           overlayColor={palette.background.overlay}
           blurAmount={2}>
+          <ToastLayout />
+
+          <Loader visible />
+
           <Pressable style={styles.overlay} onPress={onClose} />
           <View style={styles.content}>
             <Container gap="small" style={styles.header}>

@@ -132,7 +132,7 @@ export const SignUpScreen = ({
         </Container>
       </KeyboardAvoidingView>
 
-      {isLoading && <Loader />}
+      <Loader visible={isLoading} />
     </SafeAreaView>
   );
 };

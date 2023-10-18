@@ -7,13 +7,14 @@ export const getLoaders = (state: RootState) => state.ui.loaders;
 export const getLoading = (name: Ui.FormName) =>
   createSelector(
     [getLoaders],
-    loaders => loaders.find(loader => loader.name === name)?.loading,
+    loaders => loaders.find(loader => loader.name === name)?.loading || false,
   );
 
 export const getLoadings = (names: Ui.FormName[]) =>
   createSelector(
     [getLoaders],
-    loaders => loaders.find(loader => names.includes(loader.name))?.loading,
+    loaders =>
+      loaders.find(loader => names.includes(loader.name))?.loading || false,
   );
 
 export const getForms = (state: RootState) => state.ui.forms;

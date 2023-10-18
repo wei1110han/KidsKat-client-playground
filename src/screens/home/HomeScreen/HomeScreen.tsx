@@ -99,7 +99,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         setChildId={setChildId}
         childId={childId}
       />
-      {isLoading && <Loader />}
+      <Loader visible={isLoading} />
     </SafeAreaView>
   );
 };
