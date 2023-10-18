@@ -1,4 +1,6 @@
 export * from './AvatarPickerModal';
 export * from './InviteFriendModal';
 export * from './ConfirmModal';
-export * from './CreateEventModal';
+export * from './EventFormModal';
+export * from './EventDetailModal';
+export * from './CancelEventModal';

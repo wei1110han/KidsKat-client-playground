@@ -1,5 +1,10 @@
 import { EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
-import { TouchableOpacity, TouchableOpacityProps, View } from 'react-native';
+import {
+  Text,
+  TouchableOpacity,
+  TouchableOpacityProps,
+  View,
+} from 'react-native';
 import { getStyles } from './styles';
 
 import { Typography } from '@/components/base';
@@ -25,15 +30,15 @@ export const EventCard = ({
   const title = EVENT_TITLES[event.type];
 
   const timeRange = useMemo(() => {
-    const startTime = format(new Date(event.startTimestamp), 'hh:mm bbb');
-    const endTime = format(new Date(event.endTimestamp), 'hh:mm bbb');
+    const startTime = format(new Date(event.startDate), 'hh:mm bbb');
+    const endTime = format(new Date(event.endDate), 'hh:mm bbb');
 
     return `${startTime} - ${endTime}`;
   }, []);
 
   const date = useMemo(() => {
-    const startDate = format(new Date(event.startTimestamp), 'EEE dd/MM');
-    const endDate = format(new Date(event.endTimestamp), 'EEE dd/MM');
+    const startDate = format(new Date(event.startDate), 'EEE dd/MM');
+    const endDate = format(new Date(event.endDate), 'EEE dd/MM');
 
     if (endDate === startDate) {
       return startDate;
@@ -41,6 +46,15 @@ export const EventCard = ({
 
     return `${startDate} - ${endDate}`;
   }, []);
+
+  const name = useMemo(() => {
+    return (
+      <>
+        {event.hostKids?.[0].name}
+        {event.hostKids?.length > 1 && <Text>....</Text>}
+      </>
+    );
+  }, [event.hostKids]);
 
   return (
     <TouchableOpacity
@@ -55,7 +69,7 @@ export const EventCard = ({
         </View>
       )}
       <View style={styles.header}>
-        <Icon color={color} />
+        {Icon}
         <View style={styles.titles}>
           <Typography style={styles.title} type="smallTitle">
             {title}
@@ -64,7 +78,7 @@ export const EventCard = ({
             from
           </Typography>
           <Typography style={styles.title} type="headlineMedium">
-            {event.creator.name}
+            {name}
           </Typography>
         </View>
       </View>

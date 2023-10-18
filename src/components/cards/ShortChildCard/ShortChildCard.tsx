@@ -6,7 +6,7 @@ import { getStyles } from './styles';
 interface Props {
   child: Child.Item;
   isActive: boolean;
-  onPress: () => void;
+  onPress?: () => void;
 }
 
 export const ShortChildCard = ({ child, isActive, onPress }: Props) => {
@@ -16,6 +16,7 @@ export const ShortChildCard = ({ child, isActive, onPress }: Props) => {
     <TouchableOpacity
       style={styles.wrapper}
       activeOpacity={0.8}
+      disabled={!onPress}
       onPress={onPress}>
       <Avatar
         disabled={!isActive}

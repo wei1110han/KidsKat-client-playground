@@ -2,18 +2,25 @@ import { uiActions } from '@/bus/ui';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Event } from '../namespace';
 import { apiEvent } from '../api';
+import { getTypedError } from '@/helpers';
 
 export const fetchDetail = createAsyncThunk(
   'event/fetchDetail',
   async (payload: Event.ReqFetchDetail, { dispatch }) => {
     try {
-      dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
+      dispatch(uiActions.toggleLoader({ name: 'event_detail', loading: true }));
 
       const response = await apiEvent.fetchDetail(payload);
+
+      return response.data.event;
     } catch (e) {
       console.log('error fetch event detail', e);
+
+      return getTypedError(e);
     } finally {
-      dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
+      dispatch(
+        uiActions.toggleLoader({ name: 'event_detail', loading: false }),
+      );
     }
   },
 );

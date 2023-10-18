@@ -5,7 +5,7 @@ import { styles } from './styles';
 import PlusIcon from '@/assets/icons/plus.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useState } from 'react';
-import { CreateEventModal } from '@/components';
+import { EventFormModal } from '@/components';
 
 interface Props extends BottomTabBarButtonProps {}
 
@@ -24,7 +24,7 @@ export const PlusButton = ({ children, ...rest }: Props) => {
         </View>
       </TouchableOpacity>
 
-      <CreateEventModal onClose={() => setIsOpened(false)} visible={isOpened} />
+      <EventFormModal onClose={() => setIsOpened(false)} visible={isOpened} />
     </>
   );
 };

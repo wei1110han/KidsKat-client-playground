@@ -9,8 +9,15 @@ interface Props {
   id?: number;
 }
 
-export const CreateEventModal = ({ onClose, visible, id }: Props) => {
-  const { control, isValid, onSubmit, isLoading } = useData({
+export const EventFormModal = ({ onClose, visible, id }: Props) => {
+  const {
+    control,
+    isValid,
+    onSubmit,
+    isLoading,
+    confirmModalState,
+    setConfirmModalState,
+  } = useData({
     onClose,
     visible,
     id,
@@ -18,8 +25,8 @@ export const CreateEventModal = ({ onClose, visible, id }: Props) => {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    setStep(visible ? 1 : 0);
-  }, [visible]);
+    setStep(visible ? (id ? 2 : 1) : 0);
+  }, [visible, id]);
 
   const isStep = (index: number) => index === step;
 
@@ -43,10 +50,12 @@ export const CreateEventModal = ({ onClose, visible, id }: Props) => {
               type={value}
               control={control}
               visible={isStep(2)}
-              onClose={() => setStep(1)}
+              onClose={() => (id ? onClose : setStep)(1)}
               isValid={isValid}
               onSubmit={onSubmit}
               isLoading={isLoading}
+              confirmModalState={confirmModalState}
+              setConfirmModalState={setConfirmModalState}
             />
           </>
         )}

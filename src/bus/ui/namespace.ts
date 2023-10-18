@@ -20,6 +20,7 @@ export namespace Ui {
     | 'tag_actions'
     | 'new_event'
     | 'event'
+    | 'event_detail'
     | 'event_actions';
 
   export type Loader = {

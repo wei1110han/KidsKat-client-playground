@@ -1,9 +1,10 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
-import { useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { Control, Controller } from 'react-hook-form';
 import { useData } from './useData';
 import {
   ActionSheetLayout,
+  ConfirmModal,
   Container,
   DateTimePicker,
   IconButton,
@@ -23,6 +24,11 @@ import PlusIcon from '@/assets/icons/plus.svg';
 import CloseIcon from '@/assets/icons/close.svg';
 import palette from '@/themes/palettes/light.palette';
 
+interface ConfirmModalState {
+  visible: true;
+  onSubmit: () => Promise<void>;
+}
+
 interface Props {
   visible: boolean;
   onClose: () => void;
@@ -31,6 +37,8 @@ interface Props {
   isValid: boolean;
   onSubmit: () => void;
   isLoading?: boolean;
+  setConfirmModalState: Dispatch<SetStateAction<ConfirmModalState | undefined>>;
+  confirmModalState: ConfirmModalState | undefined;
 }
 
 export const BaseInfoForm = ({
@@ -41,6 +49,8 @@ export const BaseInfoForm = ({
   type,
   visible,
   isLoading,
+  confirmModalState,
+  setConfirmModalState,
 }: Props) => {
   const [isOpened, setIsOpened] = useState(false);
 
@@ -216,6 +226,14 @@ export const BaseInfoForm = ({
           Save
         </PrimaryButton>
       </Container>
+
+      <ConfirmModal
+        visible={confirmModalState?.visible || false}
+        onClose={() => setConfirmModalState(undefined)}
+        onSubmit={confirmModalState?.onSubmit}
+        title="Want to update the event?"
+        subTitle="Rescheduling to a different date will cancel this event and create a new one."
+      />
     </ActionSheetLayout>
   );
 };

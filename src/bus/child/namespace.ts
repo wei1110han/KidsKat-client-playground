@@ -1,5 +1,7 @@
 export namespace Child {
   export type Type = 'KID' | 'PET';
+  export type InvitationStatuses = 'NO_REPLY' | 'COMING';
+
   export type TypeItem = {
     id: Type;
     value: string;
@@ -11,6 +13,8 @@ export namespace Child {
     avatar: number;
     type: Type;
     id: number;
+
+    status?: InvitationStatuses;
   };
   export type Detail = Item;
 

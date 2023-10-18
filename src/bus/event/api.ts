@@ -4,19 +4,22 @@
 import axios, { AxiosPromise } from 'axios';
 import { Event } from './namespace';
 
+type UpdateParams = {
+  id: number;
+  data: Omit<Event.ReqUpdateItem['data'], 'guestKids'>;
+};
+
 export const apiEvent = {
   createItem: (data: Event.ReqCreateItem): AxiosPromise<Event.ResCreateItem> =>
     axios({ url: '/event', method: 'post', data }),
-  updateItem: ({
-    id,
-    data,
-  }: Event.ReqUpdateItem): AxiosPromise<Event.ResUpdateItem> =>
+  updateItem: ({ id, data }: UpdateParams): AxiosPromise<Event.ResUpdateItem> =>
     axios({ url: `/event/${id}`, method: 'put', data }),
 
   cancelItem: ({
     id,
+    ...data
   }: Event.ReqCancelItem): AxiosPromise<Event.ResCancelItem> =>
-    axios({ url: `/event/${id}/cancel`, method: 'put' }),
+    axios({ url: `/event/${id}/cancel`, method: 'put', data }),
 
   fetchDetail: ({
     id,

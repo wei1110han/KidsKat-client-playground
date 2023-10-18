@@ -5,18 +5,23 @@ export namespace Event {
   export type Item = {
     id: number;
     type: Types;
-    creator: {
-      name: string;
-      type: Child.Type;
-      avatar: number;
-    };
 
-    startTimestamp: string;
-    endTimestamp: string;
+    hostKids: Child.Item[];
+
+    startDate: string;
+    endDate: string;
+
+    oldsStartDate: string;
+    oldEndDate: string;
 
     location: string;
+    capacity: number;
+    note: string;
+    hostFamily: number;
   };
-  export type Detail = Item & {};
+  export type Detail = Item & {
+    guestKids: Child.Item[];
+  };
 
   export type Form = {
     type: Types | '';
@@ -39,21 +44,37 @@ export namespace Event {
   };
   export type ResCreateItem = {};
 
+  export type GuestKid = {
+    id: number;
+    forRemoving?: boolean;
+  };
+
   export type ReqUpdateItem = {
     id: number;
-    data: {};
+    data: Partial<
+      Omit<Form, 'guestKids' | 'date'> & {
+        guestKids: GuestKid[];
+        startDate: string;
+        endDate: string;
+      }
+    >;
   };
-  export type ResUpdateItem = {};
+  export type ResUpdateItem = {
+    event: Detail;
+  };
 
   export type ReqCancelItem = {
     id: number;
+    note: string;
   };
   export type ResCancelItem = {};
 
   export type ReqFetchDetail = {
     id: number;
   };
-  export type ResFetchDetail = {};
+  export type ResFetchDetail = {
+    event: Detail;
+  };
 
   export type ReqFetchMainItems = {};
   export type ResFetchMainItems = {};
