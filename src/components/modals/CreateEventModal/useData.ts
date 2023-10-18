@@ -5,9 +5,17 @@ import { useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { schema } from './validate';
 import { useAppDispatch } from '@/store';
+import { isApiError } from '@/guards';
+import { showToast } from '@/layouts';
+import { useCreate } from './useCreate';
+import { useUpdate } from './useUpdate';
+import { useSelector } from 'react-redux';
+import { uiSelectors } from '@/bus/ui';
 
 const getDate = () => {
   const dateObject = new Date();
+
+  dateObject.setHours(dateObject.getHours() + 1);
 
   const [date, startTime] = dateObject.toISOString().split('T');
   dateObject.setHours(dateObject.getHours() + 1);
@@ -17,9 +25,19 @@ const getDate = () => {
   return { date, startTime, endTime };
 };
 
-export const useData = (visible: boolean) => {
-  const dispatch = useAppDispatch();
+interface Args {
+  visible: boolean;
+  onClose: () => void;
+  id?: number;
+}
+
+export const useData = ({ onClose, visible, id }: Args) => {
+  const isLoading = useSelector(uiSelectors.getLoading('event_actions'));
+
   const { date, endTime, startTime } = useMemo(() => getDate(), [visible]);
+
+  const { onCreate } = useCreate(onClose);
+  const { onUpdate } = useUpdate({ onClose, id });
 
   const DEFAULT_VALUES: Event.Form = {
     type: '',
@@ -31,8 +49,8 @@ export const useData = (visible: boolean) => {
     },
     capacity: 0,
     note: '',
-    senders: [],
-    receivers: [],
+    hostKids: [],
+    guestKids: [],
   };
 
   const {
@@ -52,9 +70,10 @@ export const useData = (visible: boolean) => {
     }
   }, [visible]);
 
-  const onSubmit = (data: Event.Form) => {
-    dispatch(eventActions.createItemAsync(data));
+  return {
+    isLoading,
+    control,
+    onSubmit: handleSubmit(id ? onUpdate : onCreate),
+    isValid,
   };
-
-  return { control, onSubmit: handleSubmit(onSubmit), isValid };
 };

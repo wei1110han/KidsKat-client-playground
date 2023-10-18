@@ -74,7 +74,7 @@ export const FriendInviteListScreen = ({
           </>
         }
       />
-      {isLoading && <Loader />}
+      <Loader visible={isLoading} />
     </SafeAreaView>
   );
 };

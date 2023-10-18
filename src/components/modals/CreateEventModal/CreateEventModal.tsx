@@ -6,10 +6,15 @@ import { Controller } from 'react-hook-form';
 interface Props {
   visible: boolean;
   onClose: () => void;
+  id?: number;
 }
 
-export const CreateEventModal = ({ onClose, visible }: Props) => {
-  const { control, isValid, onSubmit } = useData(visible);
+export const CreateEventModal = ({ onClose, visible, id }: Props) => {
+  const { control, isValid, onSubmit, isLoading } = useData({
+    onClose,
+    visible,
+    id,
+  });
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -41,6 +46,7 @@ export const CreateEventModal = ({ onClose, visible }: Props) => {
               onClose={() => setStep(1)}
               isValid={isValid}
               onSubmit={onSubmit}
+              isLoading={isLoading}
             />
           </>
         )}

@@ -193,7 +193,8 @@ export const ChildFormScreen = ({
           )}
         </Container>
       </KeyboardAvoidingView>
-      {isLoading && <Loader />}
+      <Loader visible={isLoading} />
+
       <ConfirmModal
         visible={isOpenedConfirmModal}
         onClose={() => setIsOpenedConfirmModal(false)}

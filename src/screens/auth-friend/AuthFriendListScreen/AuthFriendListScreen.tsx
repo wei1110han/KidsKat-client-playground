@@ -125,7 +125,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
         family={family}
         onClose={() => setFamily(null)}
       />
-      {isLoading && <Loader />}
+      <Loader visible={isLoading} />
     </SafeAreaView>
   );
 };

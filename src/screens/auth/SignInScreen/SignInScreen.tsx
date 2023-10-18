@@ -72,7 +72,7 @@ export const SignInScreen = ({
         </Container>
       </KeyboardAvoidingView>
 
-      {isLoading && <Loader />}
+      <Loader visible={isLoading} />
     </SafeAreaView>
   );
 };

@@ -119,7 +119,8 @@ export const FriendListScreen = ({
         }
       />
 
-      {isLoading && <Loader />}
+      <Loader visible={isLoading} />
+
       <TagForm
         {...modalState}
         onClose={() => setModalState({ visible: false, tag: null })}

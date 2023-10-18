@@ -45,16 +45,12 @@ export const schema = object({
       return !isNaN(number) && number > 0;
     },
   ),
-  //   capacity: mixed().when('type', {
-  //     is: 'OPEN_HOUSE',
-  //     then: number().required('Capacity is required'),
-  //     otherwise: mixed(),
-  //   } as any),
+
   note: string(),
-  senders: array()
+  hostKids: array()
     .required('At least one sender is required')
     .min(1, 'At least one sender is required'),
-  receivers: array()
+  guestKids: array()
     .required('At least one receiver is required')
     .min(1, 'At least one receiver is required'),
 }) as ObjectSchema<Event.Form>;

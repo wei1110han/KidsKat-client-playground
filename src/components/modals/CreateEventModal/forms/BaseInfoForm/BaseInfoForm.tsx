@@ -30,6 +30,7 @@ interface Props {
   type: Event.Types | '';
   isValid: boolean;
   onSubmit: () => void;
+  isLoading?: boolean;
 }
 
 export const BaseInfoForm = ({
@@ -39,6 +40,7 @@ export const BaseInfoForm = ({
   onSubmit,
   type,
   visible,
+  isLoading,
 }: Props) => {
   const [isOpened, setIsOpened] = useState(false);
 
@@ -49,6 +51,7 @@ export const BaseInfoForm = ({
 
   return (
     <ActionSheetLayout
+      isLoading={isLoading}
       visible={visible}
       onClose={onClose}
       leftIcon={Icon}
@@ -114,7 +117,7 @@ export const BaseInfoForm = ({
 
           <Controller
             control={control}
-            name="senders"
+            name="hostKids"
             render={({ field: { onChange, value } }) => (
               <View style={styles.children}>
                 {children.map(child => (
@@ -139,7 +142,7 @@ export const BaseInfoForm = ({
 
           <Controller
             control={control}
-            name="receivers"
+            name="guestKids"
             render={({ field: { onChange, value } }) => (
               <>
                 <ScrollView horizontal contentContainerStyle={styles.receivers}>

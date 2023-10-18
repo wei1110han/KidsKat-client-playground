@@ -70,7 +70,7 @@ export const ChildrenListScreen = ({
         </TertiaryButton>
       </Container>
 
-      {isLoading && <Loader />}
+      <Loader visible={isLoading} />
     </SafeAreaView>
   );
 };

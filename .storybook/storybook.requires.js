@@ -103,7 +103,7 @@ const getStories = () => {
     './.storybook/stories/components/DateTimePicker/DateTimePicker.stories.js': require('../src/components/DateTimePicker/DateTimePicker.stories.js'),
 
     //Calendar
-    './.storybook/stories/components/calendar/WeekCalendarWidget/WeekCalendarWidget.stories.js': require('../src/components/calendar/WeekCalendarWidget/WeekCalendarWidget.stories.js'),
+    './.storybook/stories/screens/home/HomeScreen/components/WeekCalendarWidget/WeekCalendarWidget.stories.js': require('../src/screens/home/HomeScreen/components/WeekCalendarWidget/WeekCalendarWidget.stories.js'),
   };
 };
 

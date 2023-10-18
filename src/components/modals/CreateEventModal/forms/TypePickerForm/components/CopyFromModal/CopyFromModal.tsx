@@ -28,7 +28,7 @@ export const CopyFromModal = ({ onClose, onNext, visible }: Props) => {
         />
       </Container>
 
-      {isLoading && <Loader />}
+      <Loader visible={isLoading} />
     </ActionSheetLayout>
   );
 };

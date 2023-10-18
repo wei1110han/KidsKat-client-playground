@@ -26,13 +26,17 @@ export namespace Event {
       startTime: string;
       date: string;
     };
-    capacity: number;
+    capacity?: number;
     note: string;
-    senders: number[];
-    receivers: Child.Item[];
+    hostKids: number[];
+    guestKids: Child.Item[];
   };
 
-  export type ReqCreateItem = {};
+  export type ReqCreateItem = Omit<Form, 'guestKids' | 'date'> & {
+    guestKids: number[];
+    startDate: string;
+    endDate: string;
+  };
   export type ResCreateItem = {};
 
   export type ReqUpdateItem = {

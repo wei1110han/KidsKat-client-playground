@@ -2,12 +2,15 @@ import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  wrapper: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
+  overlay: {
+    ...StyleSheet.absoluteFillObject,
+    // backgroundColor: '#000',
+    backgroundColor: 'transparent',
+
+    zIndex: 4,
+  },
+  pressable: {
+    ...StyleSheet.absoluteFillObject,
 
     alignItems: 'center',
     justifyContent: 'center',
