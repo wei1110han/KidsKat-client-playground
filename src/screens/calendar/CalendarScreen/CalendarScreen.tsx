@@ -3,7 +3,7 @@ import {
   Header,
   IconButton,
   Typography,
-  CreateEventModal,
+  EventFormModal,
 } from '@/components';
 import { SafeAreaView, View } from 'react-native';
 
@@ -42,7 +42,7 @@ export const CalendarScreen = () => {
         <Typography type="footnote">Event hosted by you</Typography>
       </Container>
 
-      <CreateEventModal
+      <EventFormModal
         visible={isOpenedCreatingModal}
         onClose={() => setIsOpenedCreatingModal(false)}
       />

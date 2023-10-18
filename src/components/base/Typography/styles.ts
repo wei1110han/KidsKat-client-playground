@@ -29,6 +29,7 @@ export const styles = StyleSheet.create({
   subHeadlineSemiBold: { fontSize: 15, fontWeight: '500' },
   body: { fontSize: 16 },
   bodySemiBold: { fontSize: 16, fontWeight: '500' },
+  bodyLight: { fontSize: 16, fontWeight: '300' },
 
   bodySmall: { fontSize: 14 },
 

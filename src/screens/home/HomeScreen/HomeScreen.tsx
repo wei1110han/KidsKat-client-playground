@@ -1,5 +1,6 @@
 import {
   Container,
+  EventDetailModal,
   Header,
   IconButton,
   Loader,
@@ -100,6 +101,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         childId={childId}
       />
       <Loader visible={isLoading} />
+      <EventDetailModal id={5} onClose={() => {}} visible />
     </SafeAreaView>
   );
 };

@@ -1,5 +1,5 @@
 import { Event } from '@/bus/event';
-import { isPast } from 'date-fns';
+import { isPast, isToday } from 'date-fns';
 import { ObjectSchema, array, mixed, number, object, ref, string } from 'yup';
 
 export const schema = object({
@@ -11,8 +11,10 @@ export const schema = object({
   date: object({
     date: string()
       .required('Date is required')
-      .test('date-not-past', 'Date should not be in the past', value =>
-        isPast(new Date(value)),
+      .test(
+        'date-not-past',
+        'Date should not be in the past',
+        value => !isPast(new Date(value)) || isToday(new Date(value)),
       ),
     startTime: string().required(),
     endTime: string()

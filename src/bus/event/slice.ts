@@ -10,6 +10,7 @@ import {
   cancelItem,
   updateItem,
 } from './thunk';
+import { isApiError } from '@/guards';
 
 const initialState: EventState = {
   mainItems: [],
@@ -31,6 +32,21 @@ const slice = createSlice({
   },
   extraReducers: builder => {
     builder.addCase(createItem.fulfilled, () => {});
+    builder.addCase(updateItem.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.detail = data.event;
+      }
+    });
+
+    builder.addCase(fetchDetail.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.detail = data;
+      }
+    });
   },
 });
 

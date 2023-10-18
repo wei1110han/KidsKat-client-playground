@@ -37,7 +37,8 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const { date, endTime, startTime } = useMemo(() => getDate(), [visible]);
 
   const { onCreate } = useCreate(onClose);
-  const { onUpdate } = useUpdate({ onClose, id });
+  const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =
+    useUpdate({ onClose, id });
 
   const DEFAULT_VALUES: Event.Form = {
     type: '',
@@ -56,7 +57,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const {
     control,
     reset,
-    formState: { isValid, errors },
+    formState: { isValid },
     handleSubmit,
   } = useForm<Event.Form>({
     defaultValues: DEFAULT_VALUES,
@@ -66,14 +67,16 @@ export const useData = ({ onClose, visible, id }: Args) => {
 
   useEffect(() => {
     if (visible) {
-      reset(DEFAULT_VALUES);
+      reset(defaultValues || DEFAULT_VALUES);
     }
-  }, [visible]);
+  }, [visible, defaultValues]);
 
   return {
     isLoading,
     control,
     onSubmit: handleSubmit(id ? onUpdate : onCreate),
     isValid,
+    confirmModalState,
+    setConfirmModalState,
   };
 };

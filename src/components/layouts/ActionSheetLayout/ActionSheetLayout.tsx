@@ -50,7 +50,7 @@ export const ActionSheetLayout = ({
           blurAmount={2}>
           <ToastLayout />
 
-          <Loader visible />
+          <Loader visible={isLoading} />
 
           <Pressable style={styles.overlay} onPress={onClose} />
           <View style={styles.content}>

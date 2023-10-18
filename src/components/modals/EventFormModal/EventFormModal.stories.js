@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
-import { CreateEventModal } from './CreateEventModal';
+import { EventFormModal } from './EventFormModal';
 
-const CreateEventModalMeta = {
-  title: 'components/modals/CreateEventModal',
-  component: CreateEventModal,
+const EventFormModalMeta = {
+  title: 'components/modals/EventFormModal',
+  component: EventFormModal,
   decorators: [
     Story => {
       const [isOpened, setIsOpened] = useState(false);
@@ -18,7 +18,7 @@ const CreateEventModalMeta = {
           }}>
           <Text onPress={() => setIsOpened(true)}>Open</Text>
 
-          <CreateEventModal
+          <EventFormModal
             visible={isOpened}
             onClose={() => setIsOpened(false)}
           />
@@ -28,6 +28,6 @@ const CreateEventModalMeta = {
   ],
 };
 
-export default CreateEventModalMeta;
+export default EventFormModalMeta;
 
 export const Basic = {};
