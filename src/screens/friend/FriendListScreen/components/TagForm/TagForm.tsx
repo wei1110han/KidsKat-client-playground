@@ -1,4 +1,3 @@
-import { Tag } from '@/bus/tag';
 import { useData } from './useData';
 import {
   ActionSheetLayout,
@@ -6,6 +5,7 @@ import {
   ConfirmModal,
   Container,
   Input,
+  PickFriendsModal,
   PrimaryButton,
   SecondaryButton,
   TertiaryButton,
@@ -18,7 +18,6 @@ import { styles } from './styles';
 import PlusIcon from '@/assets/icons/small-plus.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 
-import { FriendListModal } from './components';
 import { useState } from 'react';
 
 interface Props {
@@ -85,7 +84,8 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
                     ))}
                   </View>
 
-                  <FriendListModal
+                  <PickFriendsModal
+                    title="Tag friends"
                     value={value}
                     onChange={onChange}
                     onClose={() => setModalType('')}
