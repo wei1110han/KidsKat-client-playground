@@ -12,3 +12,4 @@ export * from './helpers';
 export * from './DateTimePicker';
 export * from './Tags';
 export * from './TypeSelectors';
+export * from './Calendar';

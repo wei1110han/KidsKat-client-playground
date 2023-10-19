@@ -1,1 +1,0 @@
-export { generateCalendarDays } from './generateCalendarDays';
