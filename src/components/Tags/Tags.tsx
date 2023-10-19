@@ -5,6 +5,7 @@ import { Container, Tag as TagCard } from '../base';
 import { styles } from './styles';
 
 import EditIcon from '@/assets/icons/edit.svg';
+import { useEffect } from 'react';
 
 interface Props {
   onPressAddTag?: () => void;
@@ -25,6 +26,12 @@ export const Tags = ({
   selected,
   isEditable,
 }: Props) => {
+  useEffect(() => {
+    if (selected && !tags.some(({ id }) => id === selected?.id)) {
+      onSelectTag(null);
+    }
+  }, [tags, selected]);
+
   return (
     <Container
       gap="small"
@@ -38,7 +45,7 @@ export const Tags = ({
             isActive={selected?.id === tag.id}
             onPress={() => onSelectTag(tag)}
             key={tag.id}>
-            {tag.name}
+            {tag.title}
           </TagCard>
         ))}
         {isEditable && (

@@ -1,24 +1,44 @@
 import { Child } from '../child';
 
 export namespace Tag {
-  export type Item = { id: number; name: string };
-
-  export type ReqFetchItems = {};
-  export type ResFetchItems = {};
-
-  export type Form = {
-    name: string;
+  export type Item = { id: number; title: string };
+  export type Detail = Item & {
     kids: Child.Item[];
   };
 
-  export type ReqCreateItem = {};
-  export type ResCreateItem = {};
+  export type ReqFetchItems = {};
+  export type ResFetchItems = {
+    tags: Item[];
+  };
+
+  export type ReqFetchDetail = {
+    id: number;
+  };
+  export type ResFetchDetail = {
+    tag: Detail;
+  };
+
+  export type Form = {
+    title: string;
+    kids: Child.Item[];
+  };
+
+  export type ReqCreateItem = Omit<Form, 'kids'> & {
+    kids: number[];
+  };
+  export type ResCreateItem = {
+    tag: Item;
+  };
 
   export type ReqUpdateItem = {
     id: number;
-    data: {};
+    data: Omit<Form, 'kids'> & {
+      kids: number[];
+    };
   };
-  export type ResUpdateItem = {};
+  export type ResUpdateItem = {
+    tag: Item;
+  };
 
   export type ReqRemoveItem = {
     id: number;

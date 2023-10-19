@@ -7,13 +7,13 @@ import { useSelector } from 'react-redux';
 
 interface ModalState {
   visible: boolean;
-  tag: Tag.Item | null;
+  id: number | null;
 }
 
 export const useData = () => {
   const [modalState, setModalState] = useState<ModalState>({
     visible: false,
-    tag: null,
+    id: null,
   });
   const [selectedTag, setSelectedTag] = useState<Tag.Item | null>(null);
 

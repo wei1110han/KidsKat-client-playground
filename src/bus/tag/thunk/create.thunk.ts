@@ -12,7 +12,7 @@ export const createItem = createAsyncThunk(
 
       const response = await apiTag.createItem(payload);
 
-      console.log(response.data);
+      return response.data;
     } catch (e) {
       console.log('error create tag item', e);
 

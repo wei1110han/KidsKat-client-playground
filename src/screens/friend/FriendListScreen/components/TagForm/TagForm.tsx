@@ -3,6 +3,7 @@ import { useData } from './useData';
 import {
   ActionSheetLayout,
   ChildCard,
+  ConfirmModal,
   Container,
   Input,
   PrimaryButton,
@@ -18,122 +19,133 @@ import PlusIcon from '@/assets/icons/small-plus.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 
 import { FriendListModal } from './components';
-import { Child } from '@/bus/child';
+import { useState } from 'react';
 
 interface Props {
-  tag: Tag.Item | null;
+  id: number | null;
 
   visible: boolean;
   onClose: () => void;
 }
 
-export const TagForm = ({ tag, onClose, visible }: Props) => {
+type ModalTypes = 'friends' | 'confirm';
+
+export const TagForm = ({ id, onClose, visible }: Props) => {
+  const [modalType, setModalType] = useState<ModalTypes | ''>('');
+
   const {
     control,
-    isOpenedFriendsModal,
+
     onRemove,
     onSubmit,
-    setIsOpenedFriendsModal,
     isDirty,
     isValid,
-  } = useData({ tag, onClose, visible });
+    isLoading,
+  } = useData({ id, onClose, visible });
 
   return (
-    <>
-      <ActionSheetLayout visible={visible} onClose={onClose} title="Create tag">
-        <ScrollView>
-          <Container gap="small">
+    <ActionSheetLayout
+      isLoading={isLoading}
+      visible={visible}
+      onClose={onClose}
+      title="Create tag">
+      <ScrollView>
+        <Container gap="small">
+          <Controller
+            name="title"
+            control={control}
+            render={({ field: { onChange, value }, fieldState: { error } }) => (
+              <Input
+                onChangeText={onChange}
+                value={value}
+                error={error?.message}
+                placeholder="Example: Playground"
+              />
+            )}
+          />
+
+          <View style={styles.children}>
             <Controller
-              name="name"
               control={control}
-              render={({
-                field: { onChange, value },
-                fieldState: { error },
-              }) => (
-                <Input
-                  onChangeText={onChange}
-                  value={value}
-                  error={error?.message}
-                  placeholder="Example: Playground"
-                />
+              name="kids"
+              render={({ field: { value, onChange } }) => (
+                <>
+                  {!!value.length && (
+                    <Typography type="subHeadline">
+                      Friends with this tag
+                    </Typography>
+                  )}
+                  <View style={!!value.length && styles.childrenList}>
+                    {value.map(child => (
+                      <ChildCard
+                        key={child.id}
+                        child={child}
+                        onPressEdit={() => {}}
+                      />
+                    ))}
+                  </View>
+
+                  <FriendListModal
+                    value={value}
+                    onChange={onChange}
+                    onClose={() => setModalType('')}
+                    visible={modalType === 'friends'}
+                  />
+                  {!value.length && (
+                    <SecondaryButton
+                      rightIcon={PlusIcon}
+                      onPress={() => setModalType('friends')}>
+                      Tag friend
+                    </SecondaryButton>
+                  )}
+                </>
               )}
             />
-
-            <View style={styles.children}>
-              <Controller
-                control={control}
-                name="kids"
-                render={({ field: { value, onChange } }) => (
-                  <>
-                    {!!value.length && (
-                      <Typography type="subHeadline">
-                        Friends with this tag
-                      </Typography>
-                    )}
-                    <View style={!!value.length && styles.childrenList}>
-                      {value.map(child => (
-                        <ChildCard
-                          key={child.id}
-                          child={child}
-                          onPressEdit={() => {}}
-                        />
-                      ))}
-                    </View>
-
-                    <FriendListModal
-                      value={value}
-                      onChange={onChange}
-                      onClose={() => setIsOpenedFriendsModal(false)}
-                      visible={isOpenedFriendsModal}
-                    />
-                    {!value.length && (
-                      <SecondaryButton
-                        rightIcon={PlusIcon}
-                        onPress={() => setIsOpenedFriendsModal(true)}>
-                        Tag friend
-                      </SecondaryButton>
-                    )}
-                  </>
-                )}
-              />
-            </View>
-          </Container>
-        </ScrollView>
-        <Container gap="small">
-          <View style={styles.footer}>
-            <View style={styles.buttons}>
-              <Controller
-                control={control}
-                name="kids"
-                render={({ field: { value } }) => (
-                  <>
-                    {!!value.length && (
-                      <SecondaryButton
-                        wrapperStyle={styles.button}
-                        rightIcon={PlusIcon}
-                        onPress={() => setIsOpenedFriendsModal(true)}>
-                        Tag friend
-                      </SecondaryButton>
-                    )}
-                  </>
-                )}
-              />
-              <PrimaryButton
-                disabled={!isDirty || !isValid}
-                wrapperStyle={styles.button}
-                onPress={onSubmit}>
-                Save
-              </PrimaryButton>
-            </View>
-
-            {!!tag && (
-              <TertiaryButton rightIcon={TrashIcon} onPress={onRemove}>
-                Delete tag
-              </TertiaryButton>
-            )}
           </View>
         </Container>
-      </ActionSheetLayout>
-    </>
+      </ScrollView>
+      <Container gap="small">
+        <View style={styles.footer}>
+          <View style={styles.buttons}>
+            <Controller
+              control={control}
+              name="kids"
+              render={({ field: { value } }) => (
+                <>
+                  {!!value.length && (
+                    <SecondaryButton
+                      wrapperStyle={styles.button}
+                      rightIcon={PlusIcon}
+                      onPress={() => setModalType('friends')}>
+                      Tag friend
+                    </SecondaryButton>
+                  )}
+                </>
+              )}
+            />
+            <PrimaryButton
+              disabled={!isDirty || !isValid}
+              wrapperStyle={styles.button}
+              onPress={onSubmit}>
+              Save
+            </PrimaryButton>
+          </View>
+
+          {!!id && (
+            <TertiaryButton
+              rightIcon={TrashIcon}
+              onPress={() => setModalType('confirm')}>
+              Delete tag
+            </TertiaryButton>
+          )}
+        </View>
+      </Container>
+      <ConfirmModal
+        visible={modalType === 'confirm'}
+        onClose={() => setModalType('')}
+        title="Want to delete tag?"
+        onSubmit={onRemove}
+      />
+    </ActionSheetLayout>
   );
 };

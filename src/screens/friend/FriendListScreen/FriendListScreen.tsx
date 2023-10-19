@@ -86,8 +86,8 @@ export const FriendListScreen = ({
         isEditable
         selected={selectedTag}
         tags={tags}
-        onPressEditTag={tag => setModalState({ visible: true, tag })}
-        onPressAddTag={() => setModalState({ visible: true, tag: null })}
+        onPressEditTag={tag => setModalState({ visible: true, id: tag.id })}
+        onPressAddTag={() => setModalState({ visible: true, id: null })}
         onSelectTag={setSelectedTag}
       />
 
@@ -123,7 +123,7 @@ export const FriendListScreen = ({
 
       <TagForm
         {...modalState}
-        onClose={() => setModalState({ visible: false, tag: null })}
+        onClose={() => setModalState({ visible: false, id: null })}
       />
     </SafeAreaView>
   );

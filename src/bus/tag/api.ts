@@ -8,6 +8,11 @@ export const apiTag = {
       method: 'get',
       params,
     }),
+  fetchDetail: ({ id }: Tag.ReqFetchDetail): AxiosPromise<Tag.ResFetchDetail> =>
+    axios({
+      url: `/tag/${id}`,
+      method: 'get',
+    }),
 
   createItem: (data: Tag.ReqCreateItem): AxiosPromise<Tag.ResCreateItem> =>
     axios({
