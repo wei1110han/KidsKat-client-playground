@@ -61,6 +61,12 @@ export const useData = ({ id, onClose, visible }: Args) => {
         });
       }
 
+      return showToast({
+        title: 'Tag deleted',
+        type: 'info',
+        position: 'bottom',
+        bottomOffset: 100,
+      });
       onClose();
     }
   };

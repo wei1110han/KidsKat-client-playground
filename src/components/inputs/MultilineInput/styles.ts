@@ -10,7 +10,7 @@ export const getStyles = (props: Partial<Props>) => {
     inputContainer: {
       paddingHorizontal: 16,
       minHeight: 44,
-      maxHeight: 100,
+      maxHeight: 88,
       borderRadius: 50,
       borderWidth: 1,
       borderColor,
@@ -20,7 +20,7 @@ export const getStyles = (props: Partial<Props>) => {
       paddingVertical: 7,
     },
     input: {
-      maxHeight: 100,
+      maxHeight: 88,
 
       fontSize: 14,
       color: palette.text.default,

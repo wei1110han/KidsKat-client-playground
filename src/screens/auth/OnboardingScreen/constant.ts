@@ -12,49 +12,79 @@ export const SLIDES: Slide[] = [
       'Let your friends know when they can come by for a casual playdate.\nNo formal invite and no pressure!',
     event: {
       id: 1,
-      creator: {
-        name: 'Katy',
-        type: 'KID',
-        avatar: 1,
-      },
+      hostKids: [
+        {
+          avatar: 1,
+          type: 'KID',
+          birthYear: 2004,
+          name: 'Katy',
+          id: 1,
+        },
+      ],
+
       location: 'Garden st, 1235',
-      endTimestamp: '2023-06-22T17:00:00',
-      startTimestamp: '2023-06-22T13:30:00',
+      endDate: '2023-06-22T17:00:00',
+      startDate: '2023-06-22T13:30:00',
       type: 'OPEN_HOUSE',
+      capacity: 0,
+      hostFamily: 0,
+      note: '',
+      oldEndDate: '',
+      oldsStartDate: '',
     },
   },
   {
     title: 'Heading to',
     description:
       'Heading to a playground or museum? Let your friends know! They might  join you:-)',
+
     event: {
       id: 2,
-      creator: {
-        name: 'Marko',
-        type: 'KID',
-        avatar: 1,
-      },
+      hostKids: [
+        {
+          avatar: 1,
+          type: 'KID',
+          birthYear: 2004,
+          name: 'Marko',
+          id: 1,
+        },
+      ],
       location: 'Garden st, 1235',
-      endTimestamp: '2023-06-22T17:00:00',
-      startTimestamp: '2023-06-22T13:30:00',
+      endDate: '2023-06-22T17:00:00',
+      startDate: '2023-06-22T13:30:00',
       type: 'HEADING_TO',
+      capacity: 0,
+      hostFamily: 0,
+      note: '',
+      oldEndDate: '',
+      oldsStartDate: '',
     },
   },
 
   {
     title: 'Invite',
     description: 'Want to add a touch of formality? Send out an invite!',
+
     event: {
       id: 3,
-      creator: {
-        name: 'Jake’s',
-        type: 'KID',
-        avatar: 1,
-      },
+      hostKids: [
+        {
+          avatar: 1,
+          type: 'KID',
+          birthYear: 2004,
+          name: 'Jake’s',
+          id: 1,
+        },
+      ],
       location: 'Garden st, 1235',
-      endTimestamp: '2023-06-22T17:00:00',
-      startTimestamp: '2023-06-22T13:30:00',
-      type: 'INVITE',
+      endDate: '2023-06-22T17:00:00',
+      startDate: '2023-06-22T13:30:00',
+      type: 'HEADING_TO',
+      capacity: 0,
+      hostFamily: 0,
+      note: '',
+      oldEndDate: '',
+      oldsStartDate: '',
     },
   },
 ];
