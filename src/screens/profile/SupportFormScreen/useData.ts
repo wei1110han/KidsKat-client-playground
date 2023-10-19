@@ -1,7 +1,13 @@
-import { Support } from '@/bus/support';
+import { Support, supportActions } from '@/bus/support';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import { schema } from './validate';
+import { useAppDispatch } from '@/store';
+import { isApiError } from '@/guards';
+import { showToast } from '@/layouts';
+import { useNavigation } from '@react-navigation/native';
+import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
+import { Routes } from '@/navigation';
 
 const DEFAULT_VALUES: Support.Form = {
   email: '',
@@ -9,17 +15,37 @@ const DEFAULT_VALUES: Support.Form = {
 };
 
 export const useData = () => {
+  const dispatch = useAppDispatch();
+
+  const navigation =
+    useNavigation<ProfileScreenProps<Routes.SUPPORT_FORM>['navigation']>();
+
   const {
     control,
     handleSubmit,
-    formState: { isDirty, isValid, errors },
+    formState: { isDirty, isValid },
   } = useForm<Support.Form>({
     defaultValues: DEFAULT_VALUES,
     resolver: yupResolver(schema),
     mode: 'onChange',
   });
 
-  const onSubmit = (data: Support.Form) => {};
+  const onSubmit = async (data: Support.Form) => {
+    const response = await dispatch(
+      supportActions.createContactUsAsync(data),
+    ).unwrap();
+
+    if (isApiError(response)) {
+      return showToast({
+        title: response.error.message,
+        type: 'error',
+        position: 'bottom',
+        bottomOffset: 100,
+      });
+    }
+
+    navigation.goBack();
+  };
 
   return {
     isValid,
