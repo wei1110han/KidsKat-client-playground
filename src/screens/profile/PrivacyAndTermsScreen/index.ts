@@ -1,0 +1,1 @@
+export { PrivacyAndTermsScreen } from './PrivacyAndTermsScreen';
