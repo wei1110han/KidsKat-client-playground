@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { RefObject, useEffect, useRef, useState } from 'react';
 import { getDates } from '../helpers';
 import {
   NativeScrollEvent,
@@ -6,6 +6,13 @@ import {
   VirtualizedList,
   useWindowDimensions,
 } from 'react-native';
+import { DateObject } from '../helpers/getDates';
+
+export interface Scroll {
+  ref: RefObject<VirtualizedList<unknown>>;
+  onMomentumScrollEnd: (e: NativeSyntheticEvent<NativeScrollEvent>) => void;
+  dates: DateObject[];
+}
 
 export const useScroll = () => {
   const [dates, setDates] = useState(getDates());
@@ -17,7 +24,9 @@ export const useScroll = () => {
     nativeEvent,
   }: NativeSyntheticEvent<NativeScrollEvent>) => {
     const index = nativeEvent.contentOffset.x / width;
-    setDates(prev => (prev[index] ? getDates(new Date(prev[index])) : prev));
+    setDates(prev =>
+      prev[index] ? getDates(new Date(prev[index]?.date)) : prev,
+    );
   };
 
   useEffect(() => {

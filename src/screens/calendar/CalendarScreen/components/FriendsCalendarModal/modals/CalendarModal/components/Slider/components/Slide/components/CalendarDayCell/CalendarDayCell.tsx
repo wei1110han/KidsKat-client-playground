@@ -15,20 +15,16 @@ interface Props {
   events: Event.Item[];
   isOutFromMonth?: boolean;
   weeksCount: number;
-  subtrahend?: number;
 }
 
 const checkIsActive = (date: string) =>
   new Date().toISOString().split('T')[0] === date;
-
-const SUBTRAHEND = 292;
 
 export const CalendarDayCell = ({
   date,
   events,
   isOutFromMonth = false,
   weeksCount,
-  subtrahend = SUBTRAHEND,
 }: Props) => {
   const { height } = useWindowDimensions();
   const { bottom, top } = useSafeAreaInsets();
@@ -42,7 +38,6 @@ export const CalendarDayCell = ({
     weeksCount,
     height,
     offset: bottom + top,
-    subtrahend,
   });
 
   const cutEvents = useMemo(

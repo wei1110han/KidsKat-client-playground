@@ -17,11 +17,14 @@ import { styles } from './styles';
 import { FriendsCalendarModal, Slider } from './components';
 import { useData } from './useData';
 import { useState } from 'react';
+import { useScroll } from './hooks';
 
 type ModalTypes = 'create-event' | 'friends-calendar';
 
 export const CalendarScreen = () => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
+
+  const scroll = useScroll();
 
   const { kids, selectedChild, setSelectedChild } = useData();
 
@@ -54,7 +57,7 @@ export const CalendarScreen = () => {
       </Container>
 
       <View style={styles.content}>
-        <Slider />
+        <Slider scroll={scroll} />
       </View>
 
       <Container style={styles.footer}>

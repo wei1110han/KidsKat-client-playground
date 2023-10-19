@@ -1,20 +1,17 @@
-import { generateCalendarDays } from '@/screens/calendar/helpers';
-
-import { useMemo } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { CalendarDayCell } from './components';
 import { CalendarLayout } from '@/screens/calendar/CalendarScreen/layouts';
 
+import { DateObject } from '@/screens/calendar/CalendarScreen/helpers/getDates';
+
 interface Props {
-  date: string;
+  date: DateObject;
 }
 
-export const Slide = ({ date }: Props) => {
+export const Slide = ({ date: { date, weeks } }: Props) => {
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
-
-  const weeks = useMemo(() => generateCalendarDays(date), [date]);
 
   return (
     <CalendarLayout date={date}>

@@ -7,8 +7,9 @@ interface Args {
   weeksCount: number;
   height: number;
   offset: number;
-  subtrahend: number;
 }
+
+const SUBTRAHEND = 276;
 
 export const getStyles = ({
   isActive,
@@ -16,10 +17,9 @@ export const getStyles = ({
   height,
   weeksCount,
   offset,
-  subtrahend,
 }: Args) => {
   const calculatedHeight =
-    (height - subtrahend - offset - (StatusBar.currentHeight || 0)) /
+    (height - SUBTRAHEND - offset - (StatusBar.currentHeight || 0)) /
     weeksCount;
 
   return StyleSheet.create({

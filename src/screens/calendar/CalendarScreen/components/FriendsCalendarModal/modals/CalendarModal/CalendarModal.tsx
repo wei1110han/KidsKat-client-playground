@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 import EditIcon from '@/assets/icons/edit.svg';
+import { useScroll } from '@/screens/calendar/CalendarScreen/hooks';
 
 interface Props {
   child: Child.Item | null;
@@ -13,12 +14,14 @@ interface Props {
 }
 
 export const CalendarModal = ({ child, onClose, visible }: Props) => {
+  const scroll = useScroll();
+
   return (
     <ActionSheetLayout
       onClose={onClose}
       visible={visible}
       title={`Events with ${child?.name}`}>
-      {visible && <Slider />}
+      {visible && <Slider scroll={scroll} />}
 
       <Container style={styles.footer}>
         <EditIcon color={palette.text.default} />

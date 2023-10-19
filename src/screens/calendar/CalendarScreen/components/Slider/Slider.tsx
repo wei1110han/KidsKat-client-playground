@@ -1,11 +1,15 @@
 import { VirtualizedList } from 'react-native';
 
 import { Slide } from './components';
-import { useScroll } from '../../hooks';
+import { Scroll, useScroll } from '../../hooks';
 
-export const Slider = () => {
-  const { dates, onMomentumScrollEnd, ref } = useScroll();
+interface Props {
+  scroll: Scroll;
+}
 
+export const Slider = ({
+  scroll: { onMomentumScrollEnd, dates, ref },
+}: Props) => {
   return (
     <VirtualizedList
       ref={ref}
@@ -16,7 +20,7 @@ export const Slider = () => {
       onMomentumScrollEnd={onMomentumScrollEnd}
       getItem={() => dates}
       getItemCount={() => 3}
-      keyExtractor={(_, index) => dates[index]}
+      keyExtractor={(_, index) => dates[index].date}
       renderItem={({ index }) => <Slide date={dates[index]} />}
     />
   );
