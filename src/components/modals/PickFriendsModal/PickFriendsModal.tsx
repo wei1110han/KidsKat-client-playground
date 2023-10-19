@@ -20,13 +20,18 @@ interface Props {
 
   value: Child.Item[];
   onChange: (children: Child.Item[]) => void;
+
+  title: string;
+  single?: boolean;
 }
 
-export const FriendListModal = ({
+export const PickFriendsModal = ({
   onClose,
   visible,
   onChange,
   value,
+  title,
+  single,
 }: Props) => {
   const [children, setChildren] = useState<Child.Item[]>([]);
   const { items } = useData();
@@ -47,8 +52,13 @@ export const FriendListModal = ({
     onClose();
   };
 
+  const onSingleSubmit = (child: Child.Item) => {
+    onChange([child]);
+    // onClose();
+  };
+
   return (
-    <ActionSheetLayout visible={visible} onClose={onClose} title="Tag friends">
+    <ActionSheetLayout visible={visible} onClose={onClose} title={title}>
       <FlatList
         style={styles.list}
         data={items}
@@ -58,26 +68,30 @@ export const FriendListModal = ({
           <FamilySelect
             selected={children}
             onPress={child =>
-              setChildren(
-                getNewArr({
-                  entities: children,
-                  entity: child,
-                  key: 'id',
-                }),
-              )
+              single
+                ? onSingleSubmit(child)
+                : setChildren(
+                    getNewArr({
+                      entities: children,
+                      entity: child,
+                      key: 'id',
+                    }),
+                  )
             }
             family={item}
           />
         )}
       />
 
-      <Container gap="small" style={styles.footer}>
-        <PrimaryButton
-          rightIcon={props => <SaveIcon {...props} height={15} width={15} />}
-          onPress={onSubmit}>
-          Save
-        </PrimaryButton>
-      </Container>
+      {!single && (
+        <Container gap="small" style={styles.footer}>
+          <PrimaryButton
+            rightIcon={props => <SaveIcon {...props} height={15} width={15} />}
+            onPress={onSubmit}>
+            Save
+          </PrimaryButton>
+        </Container>
+      )}
     </ActionSheetLayout>
   );
 };

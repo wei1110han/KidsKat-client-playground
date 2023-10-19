@@ -14,12 +14,14 @@ import EditIcon from '@/assets/icons/edit.svg';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 
-import { Slider } from './components';
+import { FriendsCalendarModal, Slider } from './components';
 import { useData } from './useData';
 import { useState } from 'react';
 
+type ModalTypes = 'create-event' | 'friends-calendar';
+
 export const CalendarScreen = () => {
-  const [isOpenedCreatingModal, setIsOpenedCreatingModal] = useState(false);
+  const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
   const { kids, selectedChild, setSelectedChild } = useData();
 
@@ -30,7 +32,7 @@ export const CalendarScreen = () => {
           rightIcon={
             <IconButton
               padding={0}
-              onPress={() => setIsOpenedCreatingModal(true)}>
+              onPress={() => setModalType('create-event')}>
               <PlusIcon color={palette.text.default} />
             </IconButton>
           }>
@@ -43,7 +45,7 @@ export const CalendarScreen = () => {
           titleKey="name"
           selected={selectedChild}
           onSelect={item => {
-            if (item.id === -1) return;
+            if (item.id === -1) return setModalType('friends-calendar');
 
             setSelectedChild(item);
           }}
@@ -61,8 +63,13 @@ export const CalendarScreen = () => {
       </Container>
 
       <EventFormModal
-        visible={isOpenedCreatingModal}
-        onClose={() => setIsOpenedCreatingModal(false)}
+        visible={modalType === 'create-event'}
+        onClose={() => setModalType('')}
+      />
+
+      <FriendsCalendarModal
+        visible={modalType === 'friends-calendar'}
+        onClose={() => setModalType('')}
       />
     </SafeAreaView>
   );

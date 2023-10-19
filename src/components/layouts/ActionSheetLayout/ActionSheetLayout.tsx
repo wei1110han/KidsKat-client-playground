@@ -58,7 +58,7 @@ export const ActionSheetLayout = ({
               <View style={styles.titleWrapper}>
                 {leftIcon}
                 <Typography
-                  type="subTitle"
+                  type="smallTitle"
                   style={[styles.title, { color: titleColor }]}>
                   {title}
                 </Typography>
