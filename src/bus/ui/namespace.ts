@@ -23,7 +23,9 @@ export namespace Ui {
     | 'event_detail'
     | 'event_actions'
     | 'support'
-    | 'support_actions';
+    | 'support_actions'
+    | 'notification'
+    | 'notification_actions';
 
   export type Loader = {
     name: FormName;
