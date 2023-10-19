@@ -56,7 +56,7 @@ export const ProfileSettingsScreen = ({
 
         <TouchableOpacity
           activeOpacity={0.6}
-          onPress={() => {}}
+          onPress={() => navigation.navigate(Routes.PRIVACY_AND_TERMS)}
           style={styles.button}>
           <Typography color="tertiary" type="footnoteMedium">
             Privacy and Terms

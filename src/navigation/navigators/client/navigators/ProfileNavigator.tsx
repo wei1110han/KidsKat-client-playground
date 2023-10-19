@@ -1,6 +1,7 @@
 import { OPTIONS, Routes } from '@/navigation/helpers';
 import {
   NotificationSettingsScreen,
+  PrivacyAndTermsScreen,
   ProfileSettingsScreen,
   SupportFormScreen,
 } from '@/screens';
@@ -13,6 +14,7 @@ export type ProfileStackParamList = {
   [Routes.PROFILE_SETTINGS]: undefined;
   [Routes.NOTIFICATION_SETTINGS]: undefined;
   [Routes.SUPPORT_FORM]: undefined;
+  [Routes.PRIVACY_AND_TERMS]: undefined;
 };
 
 export interface ProfileScreenProps<Route extends keyof ProfileStackParamList>
@@ -35,6 +37,10 @@ export const ProfileNavigator = () => {
       <ProfileStack.Screen
         name={Routes.SUPPORT_FORM}
         component={SupportFormScreen}
+      />
+      <ProfileStack.Screen
+        name={Routes.PRIVACY_AND_TERMS}
+        component={PrivacyAndTermsScreen}
       />
     </ProfileStack.Navigator>
   );
