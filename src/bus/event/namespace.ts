@@ -76,6 +76,9 @@ export namespace Event {
     event: Detail;
   };
 
+  export type ReqFetchFriendsItems = {};
+  export type ResFetchFriendsItems = {};
+
   export type ReqFetchMainItems = {};
   export type ResFetchMainItems = {};
 

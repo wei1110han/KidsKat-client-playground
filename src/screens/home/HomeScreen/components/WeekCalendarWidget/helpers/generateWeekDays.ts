@@ -1,4 +1,4 @@
-import { addDays, format, startOfWeek } from 'date-fns';
+import { addDays } from 'date-fns';
 
 export const generateWeekDays = (date: string) => {
   const currentDate = new Date(date);

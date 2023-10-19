@@ -84,3 +84,18 @@ export const fetchLastItems = createAsyncThunk(
     }
   },
 );
+
+export const fetchFriendsItems = createAsyncThunk(
+  'event/fetchFriendsItems',
+  async (payload: Event.ReqFetchFriendsItems, { dispatch }) => {
+    try {
+      dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
+
+      const response = await apiEvent.fetchFriendsItems(payload);
+    } catch (e) {
+      console.log('error fetch event friends items', e);
+    } finally {
+      dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
+    }
+  },
+);

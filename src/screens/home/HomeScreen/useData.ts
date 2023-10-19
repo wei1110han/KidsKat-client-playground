@@ -33,6 +33,7 @@ export const useData = () => {
   useEffect(() => {
     bootstrapNewEvents();
   }, [bootstrapNewEvents]);
+
   useEffect(() => {
     bootstrapEventsByDate();
   }, [bootstrapEventsByDate]);
