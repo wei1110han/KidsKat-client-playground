@@ -1,1 +1,0 @@
-export { EventCalendarCard } from './EventCalendarCard';

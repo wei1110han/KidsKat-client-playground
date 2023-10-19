@@ -5,6 +5,7 @@ import {
   Typography,
   EventFormModal,
   TypeSelectors,
+  Calendar,
 } from '@/components';
 import { SafeAreaView, View } from 'react-native';
 
@@ -14,10 +15,10 @@ import EditIcon from '@/assets/icons/edit.svg';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 
-import { FriendsCalendarModal, Slider } from './components';
+import { FriendsCalendarModal } from './components';
 import { useData } from './useData';
 import { useState } from 'react';
-import { useScroll } from './hooks';
+import { useScroll } from '@/hooks';
 
 type ModalTypes = 'create-event' | 'friends-calendar';
 
@@ -26,7 +27,9 @@ export const CalendarScreen = () => {
 
   const scroll = useScroll();
 
-  const { kids, selectedChild, setSelectedChild } = useData();
+  const { kids, selectedChild, setSelectedChild } = useData({
+    dates: scroll.dates,
+  });
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -57,7 +60,7 @@ export const CalendarScreen = () => {
       </Container>
 
       <View style={styles.content}>
-        <Slider scroll={scroll} />
+        <Calendar subtrahend={292} scroll={scroll} />
       </View>
 
       <Container style={styles.footer}>

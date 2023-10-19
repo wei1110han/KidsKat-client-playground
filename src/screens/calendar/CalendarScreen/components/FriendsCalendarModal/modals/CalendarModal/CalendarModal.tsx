@@ -1,11 +1,15 @@
 import { Child } from '@/bus/child';
-import { ActionSheetLayout, Container, Typography } from '@/components';
-import { Slider } from './components';
-import { View } from 'react-native';
+import {
+  ActionSheetLayout,
+  Calendar,
+  Container,
+  Typography,
+} from '@/components';
+
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 import EditIcon from '@/assets/icons/edit.svg';
-import { useScroll } from '@/screens/calendar/CalendarScreen/hooks';
+import { useScroll } from '@/hooks';
 
 interface Props {
   child: Child.Item | null;
@@ -21,7 +25,9 @@ export const CalendarModal = ({ child, onClose, visible }: Props) => {
       onClose={onClose}
       visible={visible}
       title={`Events with ${child?.name}`}>
-      {visible && <Slider scroll={scroll} />}
+      {visible && (
+        <Calendar style={styles.wrapper} subtrahend={276} scroll={scroll} />
+      )}
 
       <Container style={styles.footer}>
         <EditIcon color={palette.text.default} />
