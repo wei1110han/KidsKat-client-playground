@@ -1,9 +1,17 @@
 import { familySelectors } from '@/bus/family';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
-export const useData = () => {
-  const [isOpenedCreatingModal, setIsOpenedCreatingModal] = useState(false);
+const ALL = { name: 'All', id: 0 };
 
-  return { isOpenedCreatingModal, setIsOpenedCreatingModal };
+export const useData = () => {
+  const [selectedChild, setSelectedChild] = useState(ALL);
+  const family = useSelector(familySelectors.getMyDetail);
+
+  const kids = useMemo(
+    () => [ALL, ...(family?.kids || []), { name: 'Friends', id: -1 }],
+    [family],
+  );
+
+  return { kids, selectedChild, setSelectedChild };
 };

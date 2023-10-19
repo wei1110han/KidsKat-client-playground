@@ -8,6 +8,8 @@ export const styles = StyleSheet.create({
   content: {
     flex: 1,
     // height: '100%',
+
+    marginTop: 12,
   },
   footer: {
     flexDirection: 'row',

@@ -11,58 +11,6 @@ interface Props {
   date: string;
 }
 
-const EVENTS: Event.Item[] = [
-  {
-    id: 0,
-    type: 'HEADING_TO',
-    creator: { avatar: 1, name: '', type: 'KID' },
-    endTimestamp: '',
-    location: '',
-    startTimestamp: '',
-  },
-  {
-    id: 1,
-    type: 'HEADING_TO',
-    creator: { avatar: 1, name: '', type: 'KID' },
-    endTimestamp: '',
-    location: '',
-    startTimestamp: '',
-  },
-  {
-    id: 2,
-    type: 'HEADING_TO',
-    creator: { avatar: 1, name: '', type: 'KID' },
-    endTimestamp: '',
-    location: '',
-    startTimestamp: '',
-  },
-  {
-    id: 3,
-    type: 'INVITE',
-    creator: { avatar: 1, name: '', type: 'KID' },
-    endTimestamp: '',
-    location: '',
-    startTimestamp: '',
-  },
-
-  {
-    id: 4,
-    type: 'INVITE',
-    creator: { avatar: 1, name: '', type: 'KID' },
-    endTimestamp: '',
-    location: '',
-    startTimestamp: '',
-  },
-  {
-    id: 5,
-    type: 'INVITE',
-    creator: { avatar: 1, name: '', type: 'KID' },
-    endTimestamp: '',
-    location: '',
-    startTimestamp: '',
-  },
-];
-
 const WEEK_DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
 export const Slide = ({ date }: Props) => {

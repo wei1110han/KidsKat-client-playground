@@ -5,7 +5,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    paddingHorizontal: 10,
+    paddingHorizontal: 4,
     paddingVertical: 6,
 
     borderRadius: 24,

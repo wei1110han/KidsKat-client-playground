@@ -9,7 +9,7 @@ interface Args {
   offset: number;
 }
 
-const SUBTRAHEND = 230;
+const SUBTRAHEND = 292;
 
 export const getStyles = ({
   isActive,
