@@ -1,16 +1,28 @@
 import { Tag, tagActions } from '@/bus/tag';
+import { isApiError } from '@/guards';
+import { showToast } from '@/layouts';
 import { useAppDispatch } from '@/store';
 
 export const useCreate = (onClose: () => void) => {
   const dispatch = useAppDispatch();
 
-  const onCreate = ({ kids, ...rest }: Tag.Form) => {
-    dispatch(
+  const onCreate = async ({ kids, ...rest }: Tag.Form) => {
+    const response = await dispatch(
       tagActions.createItemAsync({
         ...rest,
         kids: kids.map(({ id }) => id),
       }),
-    );
+    ).unwrap();
+
+    if (isApiError(response)) {
+      return showToast({
+        title: response.error.message,
+        type: 'error',
+        position: 'top',
+      });
+    }
+
+    onClose();
   };
 
   return { onCreate };

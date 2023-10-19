@@ -12,7 +12,10 @@ export const updateItem = createAsyncThunk(
 
       const response = await apiTag.updateItem(payload);
 
-      console.log(response.data);
+      return {
+        tag: response.data.tag,
+        id: payload.id,
+      };
     } catch (e) {
       console.log('error update tag item', e);
       return getTypedError(e);

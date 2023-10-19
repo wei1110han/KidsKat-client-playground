@@ -1,54 +1,77 @@
 import { Tag, tagActions } from '@/bus/tag';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useCreate } from './useCreate';
 import { useUpdate } from './useUpdate';
 import { useAppDispatch } from '@/store';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { schema } from './validate';
+import { useSelector } from 'react-redux';
+import { uiSelectors } from '@/bus/ui';
+import { isApiError } from '@/guards';
+import { showToast } from '@/layouts';
 
 const DEFAULT_VALUES: Tag.Form = {
-  name: '',
+  title: '',
   kids: [],
 };
 
 interface Args {
-  tag: Tag.Item | null;
+  id: number | null;
   visible: boolean;
   onClose: () => void;
 }
 
-export const useData = ({ tag, onClose, visible }: Args) => {
+export const useData = ({ id, onClose, visible }: Args) => {
   const dispatch = useAppDispatch();
 
   const { onCreate } = useCreate(onClose);
-  const { onUpdate } = useUpdate({ tag, onClose });
+  const { onUpdate, defaultValues } = useUpdate({ id, onClose });
 
-  const [isOpenedFriendsModal, setIsOpenedFriendsModal] = useState(false);
+  const isLoading = useSelector(uiSelectors.getLoading('tag_actions'));
 
   const {
     control,
     handleSubmit,
     formState: { isDirty, isValid },
+    reset,
   } = useForm<Tag.Form>({
     defaultValues: DEFAULT_VALUES,
     resolver: yupResolver(schema),
     mode: 'onChange',
   });
 
-  const onRemove = () => {
-    if (tag) {
-      dispatch(tagActions.removeItemAsync({ id: tag.id }));
+  useEffect(() => {
+    if (visible) {
+      reset(id ? defaultValues || DEFAULT_VALUES : DEFAULT_VALUES);
+    }
+  }, [visible, defaultValues, id]);
+
+  const onRemove = async () => {
+    if (id) {
+      const response = await dispatch(
+        tagActions.removeItemAsync({ id }),
+      ).unwrap();
+
+      if (isApiError(response)) {
+        return showToast({
+          title: response.error.message,
+          type: 'error',
+          position: 'top',
+        });
+      }
+
+      onClose();
     }
   };
 
   return {
     control,
-    onSubmit: handleSubmit(tag ? onUpdate : onCreate),
-    isOpenedFriendsModal,
-    setIsOpenedFriendsModal,
+    onSubmit: handleSubmit(id ? onUpdate : onCreate),
+
     onRemove,
     isDirty,
     isValid,
+    isLoading,
   };
 };

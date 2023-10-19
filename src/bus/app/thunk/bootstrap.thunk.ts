@@ -5,6 +5,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { appActions } from '../slice';
 import { Routes, reset } from '@/navigation';
 import { familyActions } from '@/bus/family';
+import { tagActions } from '@/bus/tag';
 
 export const bootstrap = createAsyncThunk(
   'app/bootstrap',
@@ -17,6 +18,7 @@ export const bootstrap = createAsyncThunk(
         await Promise.allSettled([
           dispatch(userActions.fetchMeAsync()),
           dispatch(familyActions.fetchDetailAsync({})),
+          dispatch(tagActions.fetchItemsAsync({})),
         ]);
       } else {
         reset({ routes: [{ name: Routes.AUTH_NAVIGATOR }] });

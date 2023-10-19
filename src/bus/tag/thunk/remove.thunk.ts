@@ -10,11 +10,12 @@ export const removeItem = createAsyncThunk(
     try {
       dispatch(uiActions.toggleLoader({ name: 'tag_actions', loading: true }));
 
-      const response = await apiTag.removeItem(payload);
+      await apiTag.removeItem(payload);
 
-      console.log(response.data);
+      return payload;
     } catch (e) {
       console.log('error remove tag item', e);
+
       return getTypedError(e);
     } finally {
       dispatch(uiActions.toggleLoader({ name: 'tag_actions', loading: false }));

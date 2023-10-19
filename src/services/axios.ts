@@ -2,6 +2,7 @@ import axios, { AxiosError, AxiosInstance } from 'axios';
 import ENV from '@/configs';
 import { store } from '@/store';
 import { authActions, authSelectors } from '@/bus/auth';
+import { isApiError } from '@/guards';
 
 const AUTH_ROUTES = [
   '/auth/sign-out',
@@ -41,6 +42,9 @@ export const init = () => {
         !AUTH_ROUTES.includes(error.config?.url as string)
       ) {
         store.dispatch(authActions.signOutAsync());
+      }
+      if (error.response?.status === 400 && isApiError(error.response.data)) {
+        console.log(error.response.data.error);
       }
       return Promise.reject(error);
     },
