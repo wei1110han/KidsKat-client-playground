@@ -7,6 +7,7 @@ export interface Props extends TextInputProps {
   error?: string;
   shouldNotDisplayError?: boolean;
   wrapperStyle?: ViewStyle;
+  containerStyle?: ViewStyle;
   rightIcon?: ReactNode;
 }
 
@@ -17,13 +18,14 @@ export const MultilineInput = ({
   shouldNotDisplayError,
   wrapperStyle,
   rightIcon,
+  containerStyle,
   ...rest
 }: Props) => {
   const styles = getStyles({ error, editable, value: rest.value });
 
   return (
     <View style={wrapperStyle}>
-      <View style={styles.inputContainer}>
+      <View style={[styles.inputContainer, containerStyle]}>
         <TextInput
           {...rest}
           multiline

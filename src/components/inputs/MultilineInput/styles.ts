@@ -11,7 +11,8 @@ export const getStyles = (props: Partial<Props>) => {
       paddingHorizontal: 16,
       minHeight: 44,
       maxHeight: 88,
-      borderRadius: 50,
+      borderRadius: 24,
+
       borderWidth: 1,
       borderColor,
 

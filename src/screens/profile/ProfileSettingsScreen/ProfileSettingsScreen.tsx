@@ -41,7 +41,10 @@ export const ProfileSettingsScreen = ({
               onPress={() => navigation.navigate(Routes.NOTIFICATION_SETTINGS)}
             />
             <MenuCard title="Subscription" onPress={() => {}} />
-            <MenuCard title="Contact us" onPress={() => {}} />
+            <MenuCard
+              title="Contact us"
+              onPress={() => navigation.navigate(Routes.SUPPORT_FORM)}
+            />
           </View>
 
           <TouchableOpacity

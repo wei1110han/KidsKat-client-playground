@@ -28,7 +28,9 @@ export const useData = ({ id, onClose, visible }: Args) => {
   const { onCreate } = useCreate(onClose);
   const { onUpdate, defaultValues } = useUpdate({ id, onClose });
 
-  const isLoading = useSelector(uiSelectors.getLoading('tag_actions'));
+  const isLoading = useSelector(
+    uiSelectors.getLoadings(['tag_actions', 'tag']),
+  );
 
   const {
     control,

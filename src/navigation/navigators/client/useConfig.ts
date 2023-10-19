@@ -14,6 +14,7 @@ const SKIP_TAB_BAR = [
   Routes.CONFIRM_PHONE,
   Routes.AUTH_FRIEND_LIST,
   Routes.NOTIFICATION_SETTINGS,
+  Routes.SUPPORT_FORM,
 ];
 
 export const useConfig = (): BottomTabNavigationOptions => {
