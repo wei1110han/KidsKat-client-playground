@@ -58,6 +58,7 @@ const getStories = () => {
     './.storybook/stories/inputs/Input/Input.stories.js': require('../src/components/inputs/Input/Input.stories.js'),
     './.storybook/stories/inputs/PhoneInput/PhoneInput.stories.js': require('../src/components/inputs/PhoneInput/PhoneInput.stories.js'),
     './.storybook/stories/inputs/CodeInput/CodeInput.stories.js': require('../src/components/inputs/CodeInput/CodeInput.stories.js'),
+    './.storybook/stories/inputs/MultilineInput/MultilineInput.stories.js': require('../src/components/inputs/MultilineInput/MultilineInput.stories.js'),
 
     //Selects
     './.storybook/stories/selects/PrimarySelect/PrimarySelect.stories.js': require('../src/components/selects/PrimarySelect/PrimarySelect.stories.js'),

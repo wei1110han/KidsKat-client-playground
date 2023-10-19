@@ -67,9 +67,9 @@ export const useData = ({ onClose, visible, id }: Args) => {
 
   useEffect(() => {
     if (visible) {
-      reset(defaultValues || DEFAULT_VALUES);
+      reset(id ? defaultValues || DEFAULT_VALUES : DEFAULT_VALUES);
     }
-  }, [visible, defaultValues]);
+  }, [visible, defaultValues, id]);
 
   return {
     isLoading,

@@ -9,6 +9,7 @@ import {
   DateTimePicker,
   IconButton,
   Input,
+  MultilineInput,
   PrimaryButton,
   ShortChildCard,
   Typography,
@@ -207,12 +208,11 @@ export const BaseInfoForm = ({
           control={control}
           name="note"
           render={({ field: { value, onChange }, fieldState: { error } }) => (
-            <Input
+            <MultilineInput
               value={`${value}`}
               error={error?.message}
               placeholder="Short note: Bring your sticker book"
               onChangeText={onChange}
-              keyboardType="number-pad"
             />
           )}
         />

@@ -1,19 +1,14 @@
 import { childActions, childSelectors } from '@/bus/child';
+import { familySelectors } from '@/bus/family';
 import { useAppDispatch } from '@/store';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
-  const children = useSelector(childSelectors.getItems);
+  const family = useSelector(familySelectors.getMyDetail);
 
-  const bootstrap = useCallback(() => {
-    dispatch(childActions.fetchItemsAsync({}));
-  }, []);
-
-  useEffect(() => {
-    bootstrap();
-  }, [bootstrap]);
+  const children = useMemo(() => family?.kids || [], [family]);
 
   return { children };
 };
