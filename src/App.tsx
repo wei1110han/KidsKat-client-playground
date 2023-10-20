@@ -47,9 +47,9 @@ export const App = () => {
     });
   }, []);
 
-  useEffect(() => {
-    bootstrap();
-  }, [bootstrap]);
+  // useEffect(() => {
+  //   bootstrap();
+  // }, [bootstrap]);
 
   return (
     <Provider store={store}>

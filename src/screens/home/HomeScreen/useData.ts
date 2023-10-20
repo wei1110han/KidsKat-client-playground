@@ -24,19 +24,17 @@ export const useData = () => {
 
   const bootstrapEventsByDate = useCallback(() => {
     if (active) {
-      console.log(active);
-
       dispatch(eventActions.fetchSubItemsAsync({}));
     }
   }, [active]);
 
-  useEffect(() => {
-    bootstrapNewEvents();
-  }, [bootstrapNewEvents]);
+  // useEffect(() => {
+  //   bootstrapNewEvents();
+  // }, [bootstrapNewEvents]);
 
-  useEffect(() => {
-    bootstrapEventsByDate();
-  }, [bootstrapEventsByDate]);
+  // useEffect(() => {
+  //   bootstrapEventsByDate();
+  // }, [bootstrapEventsByDate]);
 
   return {
     active,

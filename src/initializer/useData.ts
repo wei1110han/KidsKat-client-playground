@@ -1,6 +1,6 @@
 import { appActions, appSelectors } from '@/bus/app';
 import { useAppDispatch } from '@/store';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect } from 'react';
 
 import SplashScreen from 'react-native-splash-screen';
 import { useSelector } from 'react-redux';
@@ -9,18 +9,15 @@ export const useData = () => {
   const dispatch = useAppDispatch();
   const initialized = useSelector(appSelectors.getInitialized);
 
-  const [internalInitialized, setInternalInitialized] = useState(false);
-
   useEffect(() => {
-    if (initialized && internalInitialized) {
-      return SplashScreen.hide();
+    if (initialized) {
+      SplashScreen.hide();
+    } else {
+      dispatch(appActions.bootstrapAsync());
     }
-
-    dispatch(appActions.bootstrapAsync());
-    setInternalInitialized(true);
-  }, [dispatch, internalInitialized]);
+  }, [initialized]);
 
   return {
-    initialized: initialized && internalInitialized,
+    initialized,
   };
 };

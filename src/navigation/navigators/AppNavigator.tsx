@@ -16,6 +16,7 @@ import { useSelector } from 'react-redux';
 import { appSelectors } from '@/bus/app';
 import { userSelectors } from '@/bus/user';
 import { ClientNavigator } from './client';
+import { onboardingSelectors } from '@/bus/onboarding';
 
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;
@@ -32,7 +33,9 @@ const AppStack = createStackNavigator<AppStackParamList>();
 export const AppNavigator = () => {
   const { palette } = useTheme();
   const user = useSelector(userSelectors.getMe);
-  const wasOnBoarded = useSelector(appSelectors.getWasOnBoarded(user?.id || 0));
+  const wasOnBoarded = useSelector(
+    onboardingSelectors.getWasOnBoarded(user?.id || 0),
+  );
 
   return (
     <NavigationContainer
