@@ -25,7 +25,7 @@ export const EventCard = ({
   pressable,
   isNew,
 }: Props) => {
-  const { styles, color } = getStyles(event.type);
+  const { styles } = getStyles(event.type);
   const Icon = EVENT_ICONS[event.type];
   const title = EVENT_TITLES[event.type];
 

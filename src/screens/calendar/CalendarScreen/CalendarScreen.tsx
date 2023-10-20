@@ -15,15 +15,22 @@ import EditIcon from '@/assets/icons/edit.svg';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 
-import { FriendsCalendarModal } from './components';
+import { FriendsCalendarModal, FullDayScheduleModal } from './components';
 import { useData } from './useData';
 import { useState } from 'react';
 import { useScroll } from '@/hooks';
+import { Event } from '@/bus/event';
 
 type ModalTypes = 'create-event' | 'friends-calendar';
 
+interface FullSchedule {
+  events: Event.Item[];
+  date: string;
+}
+
 export const CalendarScreen = () => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
+  const [fullSchedule, setFullSchedule] = useState<FullSchedule | null>(null);
 
   const scroll = useScroll();
 
@@ -60,7 +67,11 @@ export const CalendarScreen = () => {
       </Container>
 
       <View style={styles.content}>
-        <Calendar subtrahend={292} scroll={scroll} />
+        <Calendar
+          onOpenFullSchedule={setFullSchedule}
+          subtrahend={292}
+          scroll={scroll}
+        />
       </View>
 
       <Container style={styles.footer}>
@@ -76,6 +87,12 @@ export const CalendarScreen = () => {
       <FriendsCalendarModal
         visible={modalType === 'friends-calendar'}
         onClose={() => setModalType('')}
+      />
+      <FullDayScheduleModal
+        visible={!!fullSchedule}
+        events={fullSchedule?.events || []}
+        date={fullSchedule?.date || ''}
+        onClose={() => setFullSchedule(null)}
       />
     </SafeAreaView>
   );

@@ -11,7 +11,7 @@ export namespace Event {
     startDate: string;
     endDate: string;
 
-    oldsStartDate: string;
+    oldStartDate: string;
     oldEndDate: string;
 
     location: string;

@@ -30,6 +30,7 @@ const palette = {
   },
   border: {
     default: '#3C3C435C',
+    dark: '#727272',
   },
   icon: {
     stroke: '#EAEAEA',

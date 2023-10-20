@@ -2,6 +2,7 @@ import { EVENT_ICONS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import {
   ImageBackground,
+  Text,
   TouchableOpacity,
   TouchableOpacityProps,
   View,
@@ -21,21 +22,43 @@ interface Props {
   wrapperStyle?: TouchableOpacityProps['style'];
 }
 
+const getTimeRange = (startDate: string, endDate: string) => {
+  const startTime = format(new Date(startDate), 'hh:mm bbb');
+  const endTime = format(new Date(endDate), 'hh:mm bbb');
+
+  return `${startTime} - ${endTime}`;
+};
+
 export const PlateEventCard = ({
   event,
   onPress = () => {},
   pressable,
   wrapperStyle,
 }: Props) => {
-  const { styles, color } = getStyles(event.type);
-  const Icon = EVENT_ICONS[event.type];
+  const { styles } = getStyles(event.type);
+  const icon = EVENT_ICONS[event.type];
 
-  const timeRange = useMemo(() => {
-    const startTime = format(new Date(event.startTimestamp), 'hh:mm bbb');
-    const endTime = format(new Date(event.endTimestamp), 'hh:mm bbb');
+  const timeRange = useMemo(
+    () => getTimeRange(event.startDate, event.endDate),
+    [event],
+  );
 
-    return `${startTime} - ${endTime}`;
-  }, []);
+  const oldTimeRange = useMemo(
+    () =>
+      event.oldStartDate &&
+      event.oldEndDate &&
+      getTimeRange(event.oldStartDate, event.oldEndDate),
+    [event],
+  );
+
+  const name = useMemo(() => {
+    return (
+      <>
+        {event.hostKids?.[0].name}
+        {event.hostKids?.length > 1 && <Text>....</Text>}
+      </>
+    );
+  }, [event.hostKids]);
 
   return (
     <TouchableOpacity
@@ -46,19 +69,19 @@ export const PlateEventCard = ({
         style={styles.icon}
         source={Background}
         resizeMode="cover">
-        <View style={styles.header}>
-          <Icon color={color} />
-        </View>
+        <View style={styles.header}>{icon}</View>
         <View style={styles.reschedule}>
-          <>
-            <View style={styles.dot} />
-            <Typography
-              style={styles.rescheduleTitle}
-              type="smallCaption"
-              color="tertiary">
-              2:20 pm - 6:00 pm
-            </Typography>
-          </>
+          {!!oldTimeRange && (
+            <>
+              <View style={styles.dot} />
+              <Typography
+                style={styles.rescheduleTitle}
+                type="smallCaption"
+                color="tertiary">
+                {oldTimeRange}
+              </Typography>
+            </>
+          )}
         </View>
         <Typography
           style={styles.time}
@@ -69,13 +92,13 @@ export const PlateEventCard = ({
 
         <View style={styles.footer}>
           <Typography type="headlineMedium" color="secondary">
-            {event.creator.name}
+            {name}
           </Typography>
           <Avatar
             style={styles.avatar}
-            type={event.creator.type}
+            type={event.hostKids?.[0].type}
             size={36}
-            variation={event.creator.avatar}
+            variation={event.hostKids?.[0].avatar}
           />
         </View>
       </ImageBackground>

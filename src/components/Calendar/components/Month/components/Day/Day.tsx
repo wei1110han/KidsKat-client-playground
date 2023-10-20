@@ -8,69 +8,76 @@ import EditIcon from '@/assets/icons/edit.svg';
 
 import DotsIcon from '@/assets/icons/dots.svg';
 import { IconButton } from '@/components/buttons';
-import { useMemo, useState } from 'react';
+import { Dispatch, SetStateAction, useMemo, useState } from 'react';
 import palette from '@/themes/palettes/light.palette';
+import { Day as DayInterface } from '@/hooks';
+import { useSelector } from 'react-redux';
+import { familySelectors } from '@/bus/family';
 
 interface Props {
-  date: string;
+  day: DayInterface;
+
   events: Event.Item[];
-  isOutFromMonth?: boolean;
+
   weeksCount: number;
   subtrahend: number;
+  onOpenFullSchedule: () => void;
 }
 
 const checkIsActive = (date: string) =>
   new Date().toISOString().split('T')[0] === date;
 
 export const Day = ({
-  date,
   events,
-  isOutFromMonth = false,
+  day,
   weeksCount,
   subtrahend,
+  onOpenFullSchedule,
 }: Props) => {
+  const family = useSelector(familySelectors.getMyDetail);
+
   const { height } = useWindowDimensions();
   const { bottom, top } = useSafeAreaInsets();
 
-  const [isFull, setIsFull] = useState(false);
-
-  const isActive = checkIsActive(date);
+  const isActive = checkIsActive(day.date);
   const styles = getStyles({
     isActive,
-    isOutFromMonth,
+    isOutFromMonth: day.isOutFromMonth || false,
     weeksCount,
     height,
     offset: bottom + top,
     subtrahend,
   });
 
-  const cutEvents = useMemo(
-    () => (isFull ? events : events.slice(0, 3)),
-    [events, isFull],
-  );
+  const cutEvents = useMemo(() => events.slice(0, 3), [events]);
 
   return (
     <View style={styles.wrapper}>
       <View style={styles.content}>
-        <Typography type="caption">{format(new Date(date), 'dd')}</Typography>
+        <Typography type="caption">
+          {format(new Date(day.date), 'dd')}
+        </Typography>
 
         <View style={styles.events}>
           {cutEvents.map(event => (
             <TouchableOpacity
+              key={event.id}
               activeOpacity={0.6}
               style={[
                 styles.event,
                 { backgroundColor: EVENT_COLORS[event.type] },
               ]}>
-              <EditIcon height={12} width={12} color={palette.text.white} />
+              {family?.id === event.hostFamily && (
+                <EditIcon height={12} width={12} color={palette.text.white} />
+              )}
             </TouchableOpacity>
           ))}
 
-          {events.length > 3 && !isFull && (
+          {events.length > 3 && (
             <IconButton
               padding={1}
               style={styles.dots}
-              onPress={() => setIsFull(true)}>
+              onPress={onOpenFullSchedule}>
               <DotsIcon />
             </IconButton>
           )}

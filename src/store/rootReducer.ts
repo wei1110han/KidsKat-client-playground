@@ -22,6 +22,8 @@ import { EventState } from '@/bus/event/types';
 import { eventReducer } from '@/bus/event';
 import { supportReducer } from '@/bus/support';
 import { SupportState } from '@/bus/support/types';
+import { notificationReducer } from '@/bus/notification';
+import { NotificationState } from '@/bus/notification/types';
 
 const rootReducer = combineReducers({
   app: createPersistReducer(appReducer, 'APP'),
@@ -35,6 +37,7 @@ const rootReducer = combineReducers({
   tag: createPersistReducer(tagReducer, 'TAG'),
   event: createPersistReducer(eventReducer, 'EVENT'),
   support: createPersistReducer(supportReducer, 'SUPPORT'),
+  notification: createPersistReducer(notificationReducer, 'NOTIFICATION'),
 });
 
 export type RootState = {
@@ -49,6 +52,7 @@ export type RootState = {
   tag: TagState;
   event: EventState;
   support: SupportState;
+  notification: NotificationState;
 };
 
 export default rootReducer;

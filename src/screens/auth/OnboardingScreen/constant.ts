@@ -30,7 +30,7 @@ export const SLIDES: Slide[] = [
       hostFamily: 0,
       note: '',
       oldEndDate: '',
-      oldsStartDate: '',
+      oldStartDate: '',
     },
   },
   {
@@ -57,7 +57,7 @@ export const SLIDES: Slide[] = [
       hostFamily: 0,
       note: '',
       oldEndDate: '',
-      oldsStartDate: '',
+      oldStartDate: '',
     },
   },
 
@@ -84,7 +84,7 @@ export const SLIDES: Slide[] = [
       hostFamily: 0,
       note: '',
       oldEndDate: '',
-      oldsStartDate: '',
+      oldStartDate: '',
     },
   },
 ];

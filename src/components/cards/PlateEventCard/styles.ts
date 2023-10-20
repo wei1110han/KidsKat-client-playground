@@ -7,9 +7,9 @@ export const getStyles = (type: Event.Types) => {
 
   const styles = StyleSheet.create({
     wrapper: {
-      borderWidth: 1,
-      borderColor: palette.icon.strokeLight,
-      borderRadius: 24,
+      borderWidth: 2,
+      borderColor: palette.border.dark,
+      borderRadius: 12,
       borderBottomRightRadius: 0,
 
       height: 152,
@@ -46,14 +46,13 @@ export const getStyles = (type: Event.Types) => {
 
     avatar: {
       alignSelf: 'flex-end',
-      transform: [{ translateY: -12 }],
+      transform: [{ translateY: -8 }],
     },
     footer: {
       justifyContent: 'space-between',
       flex: 1,
-      marginTop: 4,
     },
   });
 
-  return { color, styles };
+  return { styles };
 };
