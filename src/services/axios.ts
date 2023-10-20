@@ -1,5 +1,5 @@
-import axios, { AxiosError, AxiosInstance } from 'axios';
-import ENV from '@/configs';
+import axios, { AxiosError } from 'axios';
+import { API_BASE } from '@env';
 import { store } from '@/store';
 import { authActions, authSelectors } from '@/bus/auth';
 import { isApiError } from '@/guards';
@@ -13,7 +13,7 @@ const AUTH_ROUTES = [
 ];
 
 export const init = () => {
-  axios.defaults.baseURL = `${ENV.BASE_URL}/api`;
+  axios.defaults.baseURL = `${API_BASE}/api`;
   axios.defaults.timeout = 8000;
 
   axios.interceptors.request.use(
