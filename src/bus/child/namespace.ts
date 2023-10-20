@@ -15,6 +15,8 @@ export namespace Child {
     id: number;
 
     status?: InvitationStatuses;
+    familyId?: number;
+    isFriend?: boolean;
   };
   export type Detail = Item;
 

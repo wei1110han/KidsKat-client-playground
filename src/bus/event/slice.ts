@@ -9,6 +9,7 @@ import {
   fetchNewItems,
   cancelItem,
   updateItem,
+  acceptItem,
 } from './thunk';
 import { isApiError } from '@/guards';
 import { fetchFriendsItems } from './thunk/fetch.thunk';
@@ -65,4 +66,5 @@ export const eventActions = {
   fetchFriendsItemsAsync: fetchFriendsItems,
   cancelItemAsync: cancelItem,
   updateItemAsync: updateItem,
+  acceptItemAsync: acceptItem,
 };

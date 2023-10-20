@@ -92,4 +92,10 @@ export namespace Event {
     type: Types;
   };
   export type ResFetchLastItems = {};
+
+  export type ReqAcceptItem = {
+    id: number;
+    kids: number[];
+  };
+  export type ResAcceptItem = {};
 }

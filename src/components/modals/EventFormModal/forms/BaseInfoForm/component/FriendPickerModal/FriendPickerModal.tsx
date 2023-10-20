@@ -51,6 +51,10 @@ export const FriendPickerModal = ({
     onClose();
   };
 
+  useEffect(() => {
+    setFamily(null);
+  }, [visible]);
+
   return (
     <ActionSheetLayout title="Pick friends" visible={visible} onClose={onClose}>
       {!family && (

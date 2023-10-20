@@ -50,4 +50,14 @@ export const apiEvent = {
     params: Event.ReqFetchFriendsItems,
   ): AxiosPromise<Event.ResFetchFriendsItems> =>
     axios({ url: '/event', method: 'get', params }),
+
+  acceptItem: ({
+    id,
+    ...data
+  }: Event.ReqAcceptItem): AxiosPromise<Event.ResAcceptItem> =>
+    axios({
+      url: `/event/${id}/accept`,
+      method: 'put',
+      data,
+    }),
 };

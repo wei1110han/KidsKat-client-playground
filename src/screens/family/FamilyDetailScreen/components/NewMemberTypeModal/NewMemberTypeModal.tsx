@@ -2,6 +2,8 @@ import { ActionSheetLayout, Container, SecondaryButton } from '@/components';
 
 import PlusIcon from '@/assets/icons/plus.svg';
 import { styles } from './styles';
+import { useSelector } from 'react-redux';
+import { familySelectors } from '@/bus/family';
 
 interface Props {
   onClose: () => void;
@@ -16,6 +18,8 @@ export const NewMemberTypeModal = ({
   onAddParent,
   ...rest
 }: Props) => {
+  const family = useSelector(familySelectors.getMyDetail);
+
   const onSelect = (callback: () => void) => () => {
     callback();
     rest.onClose();
@@ -24,12 +28,16 @@ export const NewMemberTypeModal = ({
   return (
     <ActionSheetLayout {...rest} title="New member">
       <Container gap="small" style={styles.wrapper}>
-        <SecondaryButton onPress={onSelect(onAddKid)} rightIcon={PlusIcon}>
-          Add kid
-        </SecondaryButton>
-        <SecondaryButton onPress={onSelect(onAddParent)} rightIcon={PlusIcon}>
-          Add parent
-        </SecondaryButton>
+        {family && family?.parents.length < 11 && (
+          <SecondaryButton onPress={onSelect(onAddKid)} rightIcon={PlusIcon}>
+            Add kid
+          </SecondaryButton>
+        )}
+        {family && family?.parents.length < 5 && (
+          <SecondaryButton onPress={onSelect(onAddParent)} rightIcon={PlusIcon}>
+            Add parent
+          </SecondaryButton>
+        )}
       </Container>
     </ActionSheetLayout>
   );

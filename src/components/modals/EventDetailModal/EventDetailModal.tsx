@@ -5,7 +5,7 @@ import { EventCard, ShortChildCard } from '@/components/cards';
 import { FlatList, View } from 'react-native';
 import { useMemo, useState } from 'react';
 import { styles } from './styles';
-import { NoteAccordion } from './components';
+import { IncomingChildrenView, NoteAccordion } from './components';
 import { PrimaryButton, SecondaryButton } from '@/components/buttons';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
@@ -14,6 +14,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 import { ConfirmModal } from '../ConfirmModal';
 import { CancelEventModal } from '../CancelEventModal';
 import { EventFormModal } from '../EventFormModal';
+import { getNewArr } from '@/helpers';
 
 interface Props {
   visible: boolean;
@@ -26,7 +27,14 @@ type ModalTypes = 'cancel' | 'form';
 
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
-  const { isLoading, detail, isMine } = useData({ id });
+  const {
+    isLoading,
+    detail,
+    isMine,
+    selectedChildren,
+    onAccept,
+    setSelectedChildren,
+  } = useData({ id });
 
   const kids = useMemo(() => {
     if (!detail || !detail?.hostKids) return [];
@@ -52,16 +60,32 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
           <View style={styles.children}>
             <Typography type="subHeadlineSemiBold">Who’s coming?</Typography>
-            <FlatList
-              style={styles.list}
-              contentContainerStyle={styles.listContainer}
-              data={kids}
-              horizontal
-              keyExtractor={({ id }) => `${id}`}
-              renderItem={({ item }) => (
-                <ShortChildCard isActive={item.isAccepted} child={item} />
-              )}
-            />
+            {isMine ? (
+              <FlatList
+                style={styles.list}
+                contentContainerStyle={styles.listContainer}
+                data={kids}
+                horizontal
+                keyExtractor={({ id }) => `${id}`}
+                renderItem={({ item }) => (
+                  <ShortChildCard isActive={item.isAccepted} child={item} />
+                )}
+              />
+            ) : (
+              <IncomingChildrenView
+                detail={detail}
+                onSelectChild={child =>
+                  setSelectedChildren(
+                    getNewArr({
+                      entities: selectedChildren,
+                      entity: child,
+                      key: 'id',
+                    }),
+                  )
+                }
+                selectedChildren={selectedChildren}
+              />
+            )}
           </View>
 
           <NoteAccordion>{detail.note}</NoteAccordion>
@@ -88,7 +112,9 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 rightIcon={props => (
                   <CheckMarkIcon {...props} height={15} width={15} />
                 )}
-                onPress={() => {}}></PrimaryButton>
+                onPress={onAccept}>
+                Save
+              </PrimaryButton>
             )}
           </View>
         </Container>

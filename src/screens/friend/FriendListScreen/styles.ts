@@ -13,6 +13,9 @@ export const getStyles = (height: number) =>
     list: {
       flex: 1,
     },
+    listContainer: {
+      gap: 8,
+    },
     empty: {
       height: height - 322,
       justifyContent: 'center',
