@@ -26,7 +26,12 @@ export const CalendarModal = ({ child, onClose, visible }: Props) => {
       visible={visible}
       title={`Events with ${child?.name}`}>
       {visible && (
-        <Calendar style={styles.wrapper} subtrahend={276} scroll={scroll} />
+        <Calendar
+          onOpenFullSchedule={() => {}}
+          style={styles.wrapper}
+          subtrahend={276}
+          scroll={scroll}
+        />
       )}
 
       <Container style={styles.footer}>

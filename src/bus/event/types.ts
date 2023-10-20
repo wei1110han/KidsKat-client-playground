@@ -7,5 +7,6 @@ export type EventState = {
   };
   detail: Event.Detail | null; // Detail
   newItems: Event.Item[]; // Home screen top section
-  subItems: Event.Item[]; // Home screen
+  subItems: Event.Item[]; // Home screen by date
+  friendsItems: Event.Item[]; // See friend schedule
 };

@@ -11,6 +11,7 @@ import {
   updateItem,
 } from './thunk';
 import { isApiError } from '@/guards';
+import { fetchFriendsItems } from './thunk/fetch.thunk';
 
 const initialState: EventState = {
   mainItems: [],
@@ -21,6 +22,7 @@ const initialState: EventState = {
     INVITE: [],
     OPEN_HOUSE: [],
   },
+  friendsItems: [],
   detail: null,
 };
 
@@ -60,6 +62,7 @@ export const eventActions = {
   fetchSubItemsAsync: fetchSubItems,
   fetchLastItemsAsync: fetchLastItems,
   fetchNewItemsAsync: fetchNewItems,
+  fetchFriendsItemsAsync: fetchFriendsItems,
   cancelItemAsync: cancelItem,
   updateItemAsync: updateItem,
 };

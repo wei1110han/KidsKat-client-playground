@@ -11,7 +11,7 @@ export namespace Event {
     startDate: string;
     endDate: string;
 
-    oldsStartDate: string;
+    oldStartDate: string;
     oldEndDate: string;
 
     location: string;
@@ -75,6 +75,9 @@ export namespace Event {
   export type ResFetchDetail = {
     event: Detail;
   };
+
+  export type ReqFetchFriendsItems = {};
+  export type ResFetchFriendsItems = {};
 
   export type ReqFetchMainItems = {};
   export type ResFetchMainItems = {};
