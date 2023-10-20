@@ -69,7 +69,7 @@ export const ChildFormScreen = ({
                   route.params.id
                     ? navigation.goBack()
                     : //TODO: type it
-                      navigation.navigate(Routes[navigateTo] as any)
+                      navigation.navigate(Routes[navigateTo] as never)
                 }>
                 <ArrowBackIcon color={palette.text.default} />
               </IconButton>

@@ -28,7 +28,7 @@ export const useCreate = (navigateTo: keyof typeof Routes) => {
     }
 
     //TODO: Type It
-    navigation.navigate(navigateTo as any);
+    navigation.navigate(navigateTo as never);
   };
 
   return { onCreate };

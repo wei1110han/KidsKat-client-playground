@@ -13,7 +13,7 @@ export const useCreate = (onClose: () => void) => {
     capacity,
     ...data
   }: Event.Form) => {
-    const newData: any = {
+    const newData = {
       ...data,
       guestKids: guestKids.map(({ id }) => id),
       startDate: resetTimezone(date.date, date.startTime),
