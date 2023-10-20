@@ -32,6 +32,8 @@ export const getStyles = (props: Props) => {
       fontSize: 20,
       fontFamily: Fonts.regular,
       fontWeight: '600',
+
+      color: palette.text.default,
     },
 
     error: {

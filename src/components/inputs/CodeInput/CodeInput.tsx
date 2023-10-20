@@ -78,7 +78,7 @@ export const CodeInput = ({
               style={styles.input}
               placeholder="1"
               ref={_ref => (ref.current[item] = _ref)}
-              placeholderTextColor={palette.text.tertiary}
+              placeholderTextColor={palette.text.hints}
             />
           </Pressable>
         ))}

@@ -15,5 +15,6 @@ export const styles = StyleSheet.create({
     gap: 8,
 
     marginTop: 80,
+    paddingBottom: 16,
   },
 });

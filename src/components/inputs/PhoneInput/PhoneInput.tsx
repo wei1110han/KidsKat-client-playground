@@ -77,6 +77,7 @@ export const PhoneInput = ({
           value={value?.number || ''}
           onChangeText={onChangeCountryNumber}
           placeholder={currentCode?.placeholder}
+          placeholderTextColor={palette.text.hints}
           mask={currentCode?.mask}
           keyboardType="phone-pad"
         />
