@@ -2,6 +2,7 @@ import React, { ReactNode } from 'react';
 import { View, TextInput, TextInputProps, Text, ViewStyle } from 'react-native';
 
 import { getStyles } from './styles';
+import palette from '@/themes/palettes/light.palette';
 
 export interface Props extends TextInputProps {
   error?: string;
@@ -28,6 +29,7 @@ export const MultilineInput = ({
       <View style={[styles.inputContainer, containerStyle]}>
         <TextInput
           {...rest}
+          placeholderTextColor={palette.text.hints}
           multiline
           style={[styles.input, style]}
           editable={editable}

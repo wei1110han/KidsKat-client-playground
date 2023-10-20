@@ -37,6 +37,8 @@ export const getStyles = (props: Partial<Args>) => {
       borderWidth: 1,
       borderColor,
       height: 44,
+
+      color: palette.text.default,
     },
     error: {
       marginHorizontal: 16,
