@@ -1,4 +1,5 @@
 import { appActions } from '@/bus/app';
+import { onboardingActions } from '@/bus/onboarding';
 import { userSelectors } from '@/bus/user';
 import { AppScreenProps, Routes } from '@/navigation';
 import { useAppDispatch } from '@/store';
@@ -31,7 +32,7 @@ export const useData = () => {
           index: 0,
           routes: [{ name: Routes.CLIENT_NAVIGATOR }],
         });
-        dispatch(appActions.updateOnBoarded(user.id));
+        dispatch(onboardingActions.updateItems(user.id));
         return active;
       }
 

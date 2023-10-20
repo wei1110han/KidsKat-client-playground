@@ -24,9 +24,11 @@ import { supportReducer } from '@/bus/support';
 import { SupportState } from '@/bus/support/types';
 import { notificationReducer } from '@/bus/notification';
 import { NotificationState } from '@/bus/notification/types';
+import { OnboardingState } from '@/bus/onboarding/types';
+import { onboardingReducer } from '@/bus/onboarding';
 
 const rootReducer = combineReducers({
-  app: createPersistReducer(appReducer, 'APP'),
+  app: appReducer,
   auth: createPersistReducer(authReducer, 'AUTH'),
   ui: uiReducer,
   child: createPersistReducer(childReducer, 'CHILD'),
@@ -38,6 +40,7 @@ const rootReducer = combineReducers({
   event: createPersistReducer(eventReducer, 'EVENT'),
   support: createPersistReducer(supportReducer, 'SUPPORT'),
   notification: createPersistReducer(notificationReducer, 'NOTIFICATION'),
+  onboarding: createPersistReducer(onboardingReducer, 'ONBOARDING'),
 });
 
 export type RootState = {
@@ -53,6 +56,7 @@ export type RootState = {
   event: EventState;
   support: SupportState;
   notification: NotificationState;
+  onboarding: OnboardingState;
 };
 
 export default rootReducer;
