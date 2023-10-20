@@ -11,3 +11,7 @@ declare module '*.png' {
   const image: ImageSourcePropType;
   export default image;
 }
+
+declare module '@env' {
+  export const API_BASE: string;
+}
