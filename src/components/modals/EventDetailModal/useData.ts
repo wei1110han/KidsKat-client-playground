@@ -1,8 +1,9 @@
+import { Child } from '@/bus/child';
 import { eventActions, eventSelectors } from '@/bus/event';
 import { familySelectors } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
 import { useAppDispatch } from '@/store';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
 export const useData = ({ id }: Props) => {
   const dispatch = useAppDispatch();
 
+  const [selectedChildren, setSelectedChildren] = useState<Child.Item[]>([]);
+
   const isLoading = useSelector(uiSelectors.getLoading('event_detail'));
   const detail = useSelector(eventSelectors.getDetail);
   const myFamily = useSelector(familySelectors.getMyDetail);
@@ -19,6 +22,8 @@ export const useData = ({ id }: Props) => {
   const bootstrap = useCallback(() => {
     if (id) {
       dispatch(eventActions.fetchDetailAsync({ id }));
+    } else {
+      setSelectedChildren([]);
     }
   }, [id]);
 
@@ -31,5 +36,19 @@ export const useData = ({ id }: Props) => {
     [myFamily, detail],
   );
 
-  return { isLoading, detail, isMine };
+  const onAccept = () => {
+    if (!detail) return;
+    const kids = selectedChildren.map(({ id }) => id);
+
+    dispatch(eventActions.acceptItemAsync({ kids, id: detail.id }));
+  };
+
+  return {
+    onAccept,
+    isLoading,
+    detail,
+    isMine,
+    selectedChildren,
+    setSelectedChildren,
+  };
 };

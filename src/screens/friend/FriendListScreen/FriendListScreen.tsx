@@ -92,6 +92,7 @@ export const FriendListScreen = ({
       />
 
       <FlatList
+        contentContainerStyle={styles.listContainer}
         style={styles.list}
         data={items}
         keyExtractor={({ id }) => `${id}`}
