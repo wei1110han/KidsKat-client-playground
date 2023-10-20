@@ -64,7 +64,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
 
         <SectionList
           style={styles.list}
-          sections={sections as any}
+          sections={sections as never}
           renderSectionHeader={({ section: { title } }) => (
             <Container gap="small" style={styles.sectionHeader}>
               <Typography type="subHeadlineSemiBold">{title}</Typography>

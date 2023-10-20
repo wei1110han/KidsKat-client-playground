@@ -60,7 +60,7 @@ export const useUpdate = ({ id, navigateTo }: Args) => {
     }
 
     //TODO: Type It
-    navigation.navigate(navigateTo as any);
+    navigation.navigate(navigateTo as never);
   };
 
   const defaultValue = useMemo(
