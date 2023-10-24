@@ -15,6 +15,7 @@ export const getStyles = (props: Partial<Props>) => {
       borderColor,
 
       flexDirection: 'row',
+      alignItems: 'center',
       gap: 8,
     },
     input: {

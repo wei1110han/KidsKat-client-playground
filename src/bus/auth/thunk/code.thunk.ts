@@ -4,6 +4,8 @@ import { uiActions } from '@/bus/ui';
 import { apiAuth } from '../api';
 import { getTypedError } from '@/helpers';
 import { userActions } from '@/bus/user';
+import { authActions } from '../slice';
+import { familyActions } from '@/bus/family';
 
 export const resendCode = createAsyncThunk(
   'auth/resendCode',
@@ -12,8 +14,6 @@ export const resendCode = createAsyncThunk(
       dispatch(uiActions.toggleLoader({ name: 'resend_code', loading: true }));
 
       const response = await apiAuth.resendCode(payload);
-
-      console.log(response.data);
     } catch (e) {
       console.log('error resend code thunk', e);
     } finally {
@@ -32,7 +32,13 @@ export const validateCode = createAsyncThunk(
 
       const response = await apiAuth.validateCode(payload);
 
+      if (!payload.isFromUser) {
+        dispatch(authActions.saveToken(response.data.token));
+      }
+
       dispatch(userActions.saveMe(response.data.user));
+      await dispatch(familyActions.fetchDetailAsync({}));
+
       return { ...response.data, isFromUser: payload.isFromUser };
     } catch (e) {
       console.log('error validate code thunk', e);

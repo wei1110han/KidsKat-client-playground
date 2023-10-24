@@ -3,6 +3,7 @@ import {
   ActionSheetLayout,
   Calendar,
   Container,
+  EventDetailModal,
   Typography,
 } from '@/components';
 
@@ -10,6 +11,8 @@ import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 import EditIcon from '@/assets/icons/edit.svg';
 import { useScroll } from '@/hooks';
+import { useData } from './useData';
+import { useState } from 'react';
 
 interface Props {
   child: Child.Item | null;
@@ -18,7 +21,11 @@ interface Props {
 }
 
 export const CalendarModal = ({ child, onClose, visible }: Props) => {
-  const scroll = useScroll();
+  const scroll = useScroll(visible);
+
+  const [detailId, setDetailId] = useState(0);
+
+  const { events } = useData({ id: child?.id, dates: scroll.dates });
 
   return (
     <ActionSheetLayout
@@ -31,6 +38,8 @@ export const CalendarModal = ({ child, onClose, visible }: Props) => {
           style={styles.wrapper}
           subtrahend={276}
           scroll={scroll}
+          events={events}
+          onPressOnEvent={setDetailId}
         />
       )}
 
@@ -38,6 +47,12 @@ export const CalendarModal = ({ child, onClose, visible }: Props) => {
         <EditIcon color={palette.text.default} />
         <Typography type="footnote">Event hosted by you</Typography>
       </Container>
+
+      <EventDetailModal
+        id={detailId}
+        visible={!!detailId}
+        onClose={() => setDetailId(0)}
+      />
     </ActionSheetLayout>
   );
 };

@@ -1,16 +1,32 @@
 import { Typography } from '@/components/base';
 import { PropsWithChildren, useEffect } from 'react';
-import { Animated, TouchableOpacity, useAnimatedValue } from 'react-native';
-import { styles } from './styles';
+import {
+  Animated,
+  TouchableOpacity,
+  useAnimatedValue,
+  useWindowDimensions,
+} from 'react-native';
+import { getStyles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 
 interface Props extends PropsWithChildren {
   isActive: boolean;
   onPress: () => void;
+  scrollable?: boolean;
+  length: number;
 }
 
-export const Option = ({ children, isActive, onPress }: Props) => {
+export const Option = ({
+  children,
+  isActive,
+  onPress,
+  scrollable,
+  length,
+}: Props) => {
   const animation = useAnimatedValue(isActive ? 1 : 0);
+
+  const { width } = useWindowDimensions();
+  const styles = getStyles({ scrollable, width, length });
 
   useEffect(() => {
     Animated.timing(animation, {

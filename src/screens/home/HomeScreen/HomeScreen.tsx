@@ -7,22 +7,31 @@ import {
   PlateEventCard,
   Typography,
 } from '@/components';
-import { FlatList, SafeAreaView, View } from 'react-native';
+import {
+  FlatList,
+  SafeAreaView,
+  ScrollView,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 
 import { HomeScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation';
 import { ProfileMenuModal, Slider, WeekCalendarWidget } from './components';
 import { useData } from './useData';
 
-import { styles } from './styles';
+import { getStyles } from './styles';
 
 import EmptyAnnouncementIcon from './assets/empty-announcement.svg';
 import EmptyScheduledIcon from './assets/empty-scheduled.svg';
 import FriendsIcon from '@/assets/icons/friends.svg';
 import DropdownIcon from '@/assets/icons/dropdown-arrow.svg';
 import palette from '@/themes/palettes/light.palette';
+import { useState } from 'react';
 
 export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
+  const [detailId, setDetailId] = useState(0);
+
   const {
     active,
     setActive,
@@ -34,6 +43,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     newEvents,
     isLoading,
   } = useData();
+
+  const { width, height } = useWindowDimensions();
+  const styles = getStyles({ width, height });
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -54,37 +66,30 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
           Family
         </Header>
       </Container>
-      {newEvents.length ? (
-        <Slider events={newEvents} />
-      ) : (
-        <Container gap="small" style={styles.emptyAnnouncement}>
-          <EmptyAnnouncementIcon />
-          <Typography type="footnote">Waiting for new announces.</Typography>
-        </Container>
-      )}
-      <Container gap="small">
-        <WeekCalendarWidget active={active} setActive={setActive} />
-      </Container>
-
-      <FlatList
-        showsVerticalScrollIndicator={false}
-        style={styles.list}
-        numColumns={2}
-        ListEmptyComponent={
-          <Container gap="small" style={styles.emptyScheduled}>
-            <EmptyScheduledIcon />
-            <Typography type="footnote">Nothing planed yet</Typography>
+      <ScrollView>
+        {newEvents.length ? (
+          <Slider events={newEvents} />
+        ) : (
+          <Container gap="small" style={styles.emptyAnnouncement}>
+            <EmptyAnnouncementIcon />
+            <Typography type="footnote">Waiting for new announces.</Typography>
           </Container>
-        }
-        data={eventsByDate}
-        keyExtractor={({ id }) => `${id}`}
-        renderItem={({ item, index }) => (
-          <PlateEventCard
-            event={item}
-            wrapperStyle={index % 2 ? styles.secondColumn : {}}
-          />
         )}
-      />
+        <Container gap="small">
+          <WeekCalendarWidget active={active} setActive={setActive} />
+          <View style={styles.eventsByDate}>
+            {eventsByDate[active]?.map(event => (
+              <PlateEventCard
+                key={event.id}
+                event={event}
+                wrapperStyle={styles.eventByDate}
+                onPress={() => setDetailId(event.id)}
+                pressable
+              />
+            ))}
+          </View>
+        </Container>
+      </ScrollView>
 
       <ProfileMenuModal
         onOpenFamilyDetail={() =>
@@ -101,7 +106,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         childId={childId}
       />
       <Loader visible={isLoading} />
-      <EventDetailModal id={6} onClose={() => {}} visible={false} />
+      <EventDetailModal
+        id={detailId}
+        onClose={() => setDetailId(0)}
+        visible={!!detailId}
+      />
     </SafeAreaView>
   );
 };

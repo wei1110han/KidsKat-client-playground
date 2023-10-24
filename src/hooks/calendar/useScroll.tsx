@@ -8,7 +8,11 @@ import {
 } from 'react-native';
 import { UseScrollReturn } from './types';
 
-export const useScroll = (): UseScrollReturn => {
+const isShouldScrollToDefault = true;
+
+export const useScroll = (
+  isShouldScrollTo: boolean = isShouldScrollToDefault,
+): UseScrollReturn => {
   const [dates, setDates] = useState(getDates());
   const { width } = useWindowDimensions();
 
@@ -24,8 +28,10 @@ export const useScroll = (): UseScrollReturn => {
   };
 
   useEffect(() => {
-    ref.current?.scrollToOffset({ offset: width, animated: false });
-  }, [dates]);
+    if (isShouldScrollTo) {
+      ref.current?.scrollToOffset({ offset: width, animated: false });
+    }
+  }, [dates, isShouldScrollTo]);
 
   return { ref, onMomentumScrollEnd, dates };
 };

@@ -8,7 +8,7 @@ export const useData = () => {
   const dispatch = useAppDispatch();
 
   const isLoading = useSelector(
-    uiSelectors.getLoadings(['event', 'new_event']),
+    uiSelectors.getLoadings(['event_by_day', 'new_event']),
   );
 
   const eventsByDate = useSelector(eventSelectors.getSubItems);
@@ -24,17 +24,23 @@ export const useData = () => {
 
   const bootstrapEventsByDate = useCallback(() => {
     if (active) {
-      dispatch(eventActions.fetchSubItemsAsync({}));
+      dispatch(
+        eventActions.fetchSubItemsAsync({
+          startDate: active,
+          endDate: active,
+          myKidId: childId || undefined,
+        }),
+      );
     }
-  }, [active]);
+  }, [active, childId]);
 
   // useEffect(() => {
   //   bootstrapNewEvents();
   // }, [bootstrapNewEvents]);
 
-  // useEffect(() => {
-  //   bootstrapEventsByDate();
-  // }, [bootstrapEventsByDate]);
+  useEffect(() => {
+    bootstrapEventsByDate();
+  }, [bootstrapEventsByDate]);
 
   return {
     active,

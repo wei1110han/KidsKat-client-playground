@@ -14,6 +14,8 @@ interface Props {
   subtrahend: number;
   style?: VirtualizedListProps<unknown>['style'];
   onOpenFullSchedule: Dispatch<SetStateAction<FullSchedule | null>>;
+  events: Event.ItemsObject;
+  onPressOnEvent: (id: number) => void;
 }
 
 export const Calendar = ({
@@ -21,6 +23,8 @@ export const Calendar = ({
   subtrahend,
   style,
   onOpenFullSchedule,
+  events,
+  onPressOnEvent,
 }: Props) => {
   return (
     <VirtualizedList
@@ -39,6 +43,8 @@ export const Calendar = ({
           onOpenFullSchedule={onOpenFullSchedule}
           subtrahend={subtrahend}
           date={scroll.dates[index]}
+          events={events}
+          onPressOnEvent={onPressOnEvent}
         />
       )}
     />

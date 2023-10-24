@@ -8,3 +8,6 @@ export const getCurrentRoute = () => {
     return navigationRef.current.getCurrentRoute()?.name;
   }
 };
+export const reset = (options: PartialState<any>) => {
+  navigationRef.current?.reset(options);
+};

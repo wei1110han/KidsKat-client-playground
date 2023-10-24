@@ -64,6 +64,7 @@ export const PlateEventCard = ({
     <TouchableOpacity
       style={[styles.wrapper, wrapperStyle]}
       disabled={!pressable}
+      activeOpacity={0.6}
       onPress={onPress}>
       <ImageBackground
         style={styles.icon}

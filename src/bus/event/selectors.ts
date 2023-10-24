@@ -10,3 +10,4 @@ export const getDetail = (state: RootState) => state.event.detail;
 export const getLastItems = (state: RootState) => state.event.lastItems;
 export const getLastItemsByType = (name: Event.Types) =>
   createSelector([getLastItems], last => last[name]);
+export const getFriendsItems = (state: RootState) => state.event.friendsItems;

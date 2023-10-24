@@ -6,6 +6,8 @@ import {
   EventFormModal,
   TypeSelectors,
   Calendar,
+  Loader,
+  EventDetailModal,
 } from '@/components';
 import { SafeAreaView, View } from 'react-native';
 
@@ -31,10 +33,11 @@ interface FullSchedule {
 export const CalendarScreen = () => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
   const [fullSchedule, setFullSchedule] = useState<FullSchedule | null>(null);
+  const [detailId, setDetailId] = useState(0);
 
   const scroll = useScroll();
 
-  const { kids, selectedChild, setSelectedChild } = useData({
+  const { kids, selectedChild, setSelectedChild, events, isLoading } = useData({
     dates: scroll.dates,
   });
 
@@ -57,6 +60,7 @@ export const CalendarScreen = () => {
           options={kids}
           titleKey="name"
           selected={selectedChild}
+          scrollable
           onSelect={item => {
             if (item.id === -1) return setModalType('friends-calendar');
 
@@ -71,6 +75,8 @@ export const CalendarScreen = () => {
           onOpenFullSchedule={setFullSchedule}
           subtrahend={292}
           scroll={scroll}
+          events={events}
+          onPressOnEvent={setDetailId}
         />
       </View>
 
@@ -94,6 +100,13 @@ export const CalendarScreen = () => {
         date={fullSchedule?.date || ''}
         onClose={() => setFullSchedule(null)}
       />
+      <EventDetailModal
+        id={detailId}
+        onClose={() => setDetailId(0)}
+        visible={!!detailId}
+      />
+
+      {/* <Loader visible={isLoading} /> */}
     </SafeAreaView>
   );
 };

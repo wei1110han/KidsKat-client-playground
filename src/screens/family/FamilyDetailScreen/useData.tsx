@@ -15,7 +15,9 @@ export const useData = (id: number) => {
   const dispatch = useAppDispatch();
 
   const family = useSelector(familySelectors[id ? 'getDetail' : 'getMyDetail']);
-  const isLoading = useSelector(uiSelectors.getLoading('family'));
+  const isLoading = useSelector(
+    uiSelectors.getLoadings(['family', 'family_actions']),
+  );
 
   const navigation =
     useNavigation<FamilyScreenProps<Routes.FAMILY_DETAIL>['navigation']>();
