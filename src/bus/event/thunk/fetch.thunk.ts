@@ -47,8 +47,12 @@ export const fetchMainItems = createAsyncThunk(
       dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
 
       const response = await apiEvent.fetchMainItems(payload);
+
+      return response.data;
     } catch (e) {
       console.log('error fetch event main items', e);
+
+      return getTypedError(e);
     } finally {
       dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
     }
@@ -59,13 +63,19 @@ export const fetchSubItems = createAsyncThunk(
   'event/fetchSubItems',
   async (payload: Event.ReqFetchSubItems, { dispatch }) => {
     try {
-      dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
+      dispatch(uiActions.toggleLoader({ name: 'event_by_day', loading: true }));
 
       const response = await apiEvent.fetchSubItems(payload);
+
+      return response.data;
     } catch (e) {
       console.log('error fetch event sub items', e);
+
+      return getTypedError(e);
     } finally {
-      dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
+      dispatch(
+        uiActions.toggleLoader({ name: 'event_by_day', loading: false }),
+      );
     }
   },
 );
@@ -92,8 +102,12 @@ export const fetchFriendsItems = createAsyncThunk(
       dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
 
       const response = await apiEvent.fetchFriendsItems(payload);
+
+      return response.data;
     } catch (e) {
       console.log('error fetch event friends items', e);
+
+      return getTypedError(e);
     } finally {
       dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
     }

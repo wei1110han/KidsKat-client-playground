@@ -8,10 +8,13 @@ import { Container, PrimaryButton, Typography } from '@/components';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 import { AuthScreenProps, Routes } from '@/navigation';
+import { useData } from './useData';
 
 export const FinishSignUpScreen = ({
   navigation,
 }: AuthScreenProps<Routes.FINISH_SIGN_UP>) => {
+  const { family } = useData();
+
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small" style={styles.container}>

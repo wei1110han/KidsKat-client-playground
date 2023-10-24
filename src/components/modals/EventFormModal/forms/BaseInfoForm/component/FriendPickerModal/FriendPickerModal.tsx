@@ -74,7 +74,7 @@ export const FriendPickerModal = ({
               onPress={() =>
                 setChildren(
                   getNewArr({
-                    entities: value,
+                    entities: children,
                     entity: item,
                     key: 'id',
                   }),

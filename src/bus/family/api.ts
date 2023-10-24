@@ -11,4 +11,9 @@ export const apiFamily = {
     id,
   }: Family.ReqFetchDetail): AxiosPromise<Family.ResFetchDetail> =>
     axios({ url: `/family/${id ? id : 'my'}`, method: 'get' }),
+
+  updateMyDetail: (
+    data: Family.ReqUpdateMyDetail,
+  ): AxiosPromise<Family.ResUpdateMyDetail> =>
+    axios({ data, url: '/family', method: 'put' }),
 };

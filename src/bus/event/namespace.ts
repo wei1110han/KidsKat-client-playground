@@ -19,6 +19,11 @@ export namespace Event {
     note: string;
     hostFamily: number;
   };
+
+  export type ItemsObject = {
+    [key: string]: Item[];
+  };
+
   export type Detail = Item & {
     guestKids: Child.Item[];
   };
@@ -76,14 +81,32 @@ export namespace Event {
     event: Detail;
   };
 
-  export type ReqFetchFriendsItems = {};
-  export type ResFetchFriendsItems = {};
+  export type ReqFetchFriendsItems = {
+    endDate: string;
+    startDate: string;
+    friendKidId?: number;
+  };
+  export type ResFetchFriendsItems = {
+    events: ItemsObject;
+  };
 
-  export type ReqFetchMainItems = {};
-  export type ResFetchMainItems = {};
+  export type ReqFetchMainItems = {
+    endDate: string;
+    startDate: string;
+    myKidId?: number;
+  };
+  export type ResFetchMainItems = {
+    events: ItemsObject;
+  };
 
-  export type ReqFetchSubItems = {};
-  export type ResFetchSubItems = {};
+  export type ReqFetchSubItems = {
+    endDate: string;
+    startDate: string;
+    myKidId?: number;
+  };
+  export type ResFetchSubItems = {
+    events: ItemsObject;
+  };
 
   export type ReqFetchNewItems = {};
   export type ResFetchNewItems = {};

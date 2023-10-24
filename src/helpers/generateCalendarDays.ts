@@ -1,5 +1,13 @@
 import { eachDayOfInterval, endOfMonth, format, startOfMonth } from 'date-fns';
-import { Day } from '../types';
+
+export interface Day {
+  date: string;
+  isOutFromMonth?: boolean;
+}
+export interface DateObject {
+  weeks: Day[][];
+  date: string;
+}
 
 const generateDaysPerMount = (date: Date): Date[] => {
   date;

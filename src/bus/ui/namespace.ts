@@ -19,6 +19,7 @@ export namespace Ui {
     | 'tag'
     | 'tag_actions'
     | 'new_event'
+    | 'event_by_day'
     | 'event'
     | 'event_detail'
     | 'event_actions'

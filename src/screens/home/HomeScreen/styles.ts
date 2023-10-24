@@ -1,30 +1,35 @@
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
-  wrapper: {
-    flex: 1,
-  },
-  emptyAnnouncement: {
-    flex: 0.5,
+interface Args {
+  width: number;
+  height: number;
+}
 
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-  },
-  emptyScheduled: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    height: 360,
-  },
-  list: {
-    paddingHorizontal: 16,
-    marginTop: 20,
-    marginBottom: 8,
+export const getStyles = ({ width, height }: Args) =>
+  StyleSheet.create({
+    wrapper: {
+      flex: 1,
+    },
+    emptyAnnouncement: {
+      height: height * 0.2,
 
-    flex: 1,
-  },
-  secondColumn: {
-    marginLeft: '2%',
-  },
-});
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 8,
+    },
+    eventsByDate: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 12,
+      marginTop: 20,
+    },
+    eventByDate: {
+      width: width * 0.5 - 22,
+    },
+    emptyScheduled: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 8,
+      height: 360,
+    },
+  });

@@ -1,6 +1,6 @@
 import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { FamilyState } from './types';
-import { fetchDetail, fetchItems } from './thunk';
+import { fetchDetail, fetchItems, updateMyDetail } from './thunk';
 import { isApiError } from '@/guards';
 import { Family } from './namespace';
 
@@ -46,6 +46,13 @@ const slice = createSlice({
         state[id ? 'detail' : 'myDetail'] = data.family;
       }
     });
+
+    builder.addCase(updateMyDetail.fulfilled, (state, action) => {
+      const data = action.payload;
+      if (!isApiError(data)) {
+        state.myDetail = data.family;
+      }
+    });
   },
 });
 
@@ -54,6 +61,6 @@ export default slice.reducer;
 export const familyActions = {
   ...slice.actions,
   fetchItemsAsync: fetchItems,
-
   fetchDetailAsync: fetchDetail,
+  updateMyDetailAsync: updateMyDetail,
 };

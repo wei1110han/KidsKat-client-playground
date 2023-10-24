@@ -3,8 +3,6 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   content: {
-    paddingHorizontal: 12,
-
     gap: 8,
   },
   wrapper: {
@@ -15,6 +13,7 @@ export const styles = StyleSheet.create({
   },
   list: {
     flex: 1,
+    paddingHorizontal: 16,
   },
   sectionHeader: {
     backgroundColor: palette.background.default,

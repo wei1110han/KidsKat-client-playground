@@ -22,6 +22,7 @@ interface Props {
   weeksCount: number;
   subtrahend: number;
   onOpenFullSchedule: () => void;
+  onPressOnEvent: (id: number) => void;
 }
 
 const checkIsActive = (date: string) =>
@@ -33,6 +34,7 @@ export const Day = ({
   weeksCount,
   subtrahend,
   onOpenFullSchedule,
+  onPressOnEvent,
 }: Props) => {
   const family = useSelector(familySelectors.getMyDetail);
 
@@ -62,6 +64,7 @@ export const Day = ({
           {cutEvents.map(event => (
             <TouchableOpacity
               key={event.id}
+              onPress={() => onPressOnEvent(event.id)}
               activeOpacity={0.6}
               style={[
                 styles.event,

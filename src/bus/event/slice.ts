@@ -15,15 +15,15 @@ import { isApiError } from '@/guards';
 import { fetchFriendsItems } from './thunk/fetch.thunk';
 
 const initialState: EventState = {
-  mainItems: [],
+  mainItems: {},
   newItems: [],
-  subItems: [],
+  subItems: {},
   lastItems: {
     HEADING_TO: [],
     INVITE: [],
     OPEN_HOUSE: [],
   },
-  friendsItems: [],
+  friendsItems: {},
   detail: null,
 };
 
@@ -48,6 +48,32 @@ const slice = createSlice({
 
       if (!isApiError(data)) {
         state.detail = data;
+      }
+    });
+
+    builder.addCase(fetchSubItems.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.subItems = data.events;
+      }
+    });
+
+    builder.addCase(fetchMainItems.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.mainItems = {
+          ...state.mainItems,
+          ...data.events,
+        };
+      }
+    });
+    builder.addCase(fetchFriendsItems.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.friendsItems = data.events;
       }
     });
   },

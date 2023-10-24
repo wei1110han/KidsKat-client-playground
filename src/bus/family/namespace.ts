@@ -37,4 +37,10 @@ export namespace Family {
   export type ResFetchDetail = {
     family: Detail;
   };
+  export type ReqUpdateMyDetail = {
+    nickname: string;
+  };
+  export type ResUpdateMyDetail = {
+    family: Detail;
+  };
 }

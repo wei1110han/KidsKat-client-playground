@@ -1,0 +1,58 @@
+import { Family, familyActions } from '@/bus/family';
+import { Container, IconButton, Input, Typography } from '@/components';
+import { useState } from 'react';
+
+import CheckMark from '@/assets/icons/check-mark.svg';
+import palette from '@/themes/palettes/light.palette';
+import { useAppDispatch } from '@/store';
+import { isApiError } from '@/guards';
+import { showToast } from '@/layouts';
+
+interface Props {
+  family: Family.Detail | null;
+}
+
+export const NicknameField = ({ family }: Props) => {
+  const dispatch = useAppDispatch();
+  const [value, setValue] = useState(family?.nickname || '');
+
+  const validator = () => {
+    if (!value) return "Nickname can't be empty";
+  };
+
+  const isCanBeSaved = () => {
+    if (family?.nickname !== value && !!value) return true;
+  };
+
+  const onSave = async () => {
+    const response = await dispatch(
+      familyActions.updateMyDetailAsync({ nickname: value }),
+    ).unwrap();
+
+    if (isApiError(response)) {
+      showToast({
+        title: response.error.message,
+        type: 'error',
+        position: 'bottom',
+      });
+    }
+  };
+
+  return (
+    <Container gap="small">
+      <Typography type="subHeadlineSemiBold">Family Nickname</Typography>
+      <Input
+        value={value}
+        onChangeText={setValue}
+        error={validator()}
+        rightIcon={
+          isCanBeSaved() && (
+            <IconButton padding={8} onPress={onSave}>
+              <CheckMark height={14} width={14} color={palette.text.default} />
+            </IconButton>
+          )
+        }
+      />
+    </Container>
+  );
+};

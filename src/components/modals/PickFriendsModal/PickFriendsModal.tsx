@@ -34,7 +34,7 @@ export const PickFriendsModal = ({
   single,
 }: Props) => {
   const [children, setChildren] = useState<Child.Item[]>([]);
-  const { items } = useData();
+  const { items, isLoading } = useData();
 
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
@@ -58,7 +58,11 @@ export const PickFriendsModal = ({
   };
 
   return (
-    <ActionSheetLayout visible={visible} onClose={onClose} title={title}>
+    <ActionSheetLayout
+      isLoading={isLoading}
+      visible={visible}
+      onClose={onClose}
+      title={title}>
       <FlatList
         style={styles.list}
         data={items}

@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { AuthState } from './types';
 import { resendCode, signIn, signOut, signUp, validateCode } from './thunk';
 import { isApiError } from '@/guards';
@@ -10,7 +10,11 @@ const initialState: AuthState = {
 const slice = createSlice({
   initialState,
   name: 'Auth',
-  reducers: {},
+  reducers: {
+    saveToken: (state, action: PayloadAction<string>) => {
+      state.token = action.payload;
+    },
+  },
   extraReducers: builder => {
     builder.addCase(signOut.fulfilled, state => {
       state.token = '';

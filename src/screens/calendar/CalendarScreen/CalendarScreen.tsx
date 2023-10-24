@@ -6,6 +6,8 @@ import {
   EventFormModal,
   TypeSelectors,
   Calendar,
+  Loader,
+  EventDetailModal,
 } from '@/components';
 import { SafeAreaView, View } from 'react-native';
 
@@ -18,7 +20,7 @@ import { styles } from './styles';
 import { FriendsCalendarModal, FullDayScheduleModal } from './components';
 import { useData } from './useData';
 import { useState } from 'react';
-import { useScroll } from '@/hooks';
+
 import { Event } from '@/bus/event';
 
 type ModalTypes = 'create-event' | 'friends-calendar';
@@ -31,12 +33,17 @@ interface FullSchedule {
 export const CalendarScreen = () => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
   const [fullSchedule, setFullSchedule] = useState<FullSchedule | null>(null);
+  const [detailId, setDetailId] = useState(0);
 
-  const scroll = useScroll();
-
-  const { kids, selectedChild, setSelectedChild } = useData({
-    dates: scroll.dates,
-  });
+  const {
+    kids,
+    selectedChild,
+    setSelectedChild,
+    events,
+    isLoading,
+    month,
+    setCurrentDate,
+  } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -57,6 +64,7 @@ export const CalendarScreen = () => {
           options={kids}
           titleKey="name"
           selected={selectedChild}
+          scrollable
           onSelect={item => {
             if (item.id === -1) return setModalType('friends-calendar');
 
@@ -70,7 +78,10 @@ export const CalendarScreen = () => {
         <Calendar
           onOpenFullSchedule={setFullSchedule}
           subtrahend={292}
-          scroll={scroll}
+          month={month}
+          events={events}
+          onPressOnEvent={setDetailId}
+          setCurrentDate={setCurrentDate}
         />
       </View>
 
@@ -94,6 +105,13 @@ export const CalendarScreen = () => {
         date={fullSchedule?.date || ''}
         onClose={() => setFullSchedule(null)}
       />
+      <EventDetailModal
+        id={detailId}
+        onClose={() => setDetailId(0)}
+        visible={!!detailId}
+      />
+
+      {/* <Loader visible={isLoading} /> */}
     </SafeAreaView>
   );
 };

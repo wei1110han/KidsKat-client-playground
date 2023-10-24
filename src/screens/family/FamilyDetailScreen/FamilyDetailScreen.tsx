@@ -18,7 +18,7 @@ import PlusIcon from '@/assets/icons/plus.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useData } from './useData';
 import { styles } from './styles';
-import { NewMemberTypeModal } from './components';
+import { NewMemberTypeModal, NicknameField } from './components';
 import { useState } from 'react';
 
 interface Props extends FamilyScreenProps<Routes.FAMILY_DETAIL> {
@@ -62,13 +62,13 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
           </Header>
         </Container>
 
+        {!id && <NicknameField family={family} />}
+
         <SectionList
           style={styles.list}
           sections={sections as never}
           renderSectionHeader={({ section: { title } }) => (
-            <Container gap="small" style={styles.sectionHeader}>
-              <Typography type="subHeadlineSemiBold">{title}</Typography>
-            </Container>
+            <Typography type="subHeadlineSemiBold">{title}</Typography>
           )}
           contentContainerStyle={styles.content}
           renderItem={({ section: { renderComponent }, item }) =>
