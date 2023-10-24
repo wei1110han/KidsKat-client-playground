@@ -101,7 +101,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         childId={childId}
       />
       <Loader visible={isLoading} />
-      <EventDetailModal id={6} onClose={() => {}} visible={true} />
+      <EventDetailModal id={6} onClose={() => {}} visible={false} />
     </SafeAreaView>
   );
 };

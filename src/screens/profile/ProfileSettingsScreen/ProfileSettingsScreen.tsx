@@ -40,7 +40,10 @@ export const ProfileSettingsScreen = ({
               title="Notifications"
               onPress={() => navigation.navigate(Routes.NOTIFICATION_SETTINGS)}
             />
-            <MenuCard title="Subscription" onPress={() => {}} />
+            <MenuCard
+              title="Subscription"
+              onPress={() => navigation.navigate(Routes.SUBSCRIPTION)}
+            />
             <MenuCard
               title="Contact us"
               onPress={() => navigation.navigate(Routes.SUPPORT_FORM)}

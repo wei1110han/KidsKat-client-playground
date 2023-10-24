@@ -7,3 +7,4 @@ export * from './calendar';
 export * from './friend';
 export * from './family';
 export * from './user';
+export * from './subscription';
