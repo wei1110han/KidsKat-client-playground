@@ -1,12 +1,11 @@
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
-interface Args {
-  width: number;
-}
-
-export const getStyles = ({ width }: Args) =>
+export const getStyles = () =>
   StyleSheet.create({
+    wrapper: {
+      flex: 1,
+    },
     week: {
       flexDirection: 'row',
       borderRightColor: palette.icon.stroke,

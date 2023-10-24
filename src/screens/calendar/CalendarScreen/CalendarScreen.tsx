@@ -20,7 +20,7 @@ import { styles } from './styles';
 import { FriendsCalendarModal, FullDayScheduleModal } from './components';
 import { useData } from './useData';
 import { useState } from 'react';
-import { useScroll } from '@/hooks';
+
 import { Event } from '@/bus/event';
 
 type ModalTypes = 'create-event' | 'friends-calendar';
@@ -35,11 +35,15 @@ export const CalendarScreen = () => {
   const [fullSchedule, setFullSchedule] = useState<FullSchedule | null>(null);
   const [detailId, setDetailId] = useState(0);
 
-  const scroll = useScroll();
-
-  const { kids, selectedChild, setSelectedChild, events, isLoading } = useData({
-    dates: scroll.dates,
-  });
+  const {
+    kids,
+    selectedChild,
+    setSelectedChild,
+    events,
+    isLoading,
+    month,
+    setCurrentDate,
+  } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -74,9 +78,10 @@ export const CalendarScreen = () => {
         <Calendar
           onOpenFullSchedule={setFullSchedule}
           subtrahend={292}
-          scroll={scroll}
+          month={month}
           events={events}
           onPressOnEvent={setDetailId}
+          setCurrentDate={setCurrentDate}
         />
       </View>
 

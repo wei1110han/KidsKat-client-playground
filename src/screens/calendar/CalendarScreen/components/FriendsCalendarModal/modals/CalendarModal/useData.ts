@@ -1,31 +1,37 @@
 import { eventActions, eventSelectors } from '@/bus/event';
-import { DateObject, Day } from '@/hooks';
+import { DateObject, generateCalendarDays } from '@/helpers';
+
 import { useAppDispatch } from '@/store';
-import { useCallback, useEffect, useMemo } from 'react';
+import { addDays, endOfMonth, startOfMonth } from 'date-fns';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 interface Args {
   id?: number;
-  dates: DateObject[];
 }
 
-export const useData = ({ id, dates }: Args) => {
+export const useData = ({ id }: Args) => {
+  const [currentDate, setCurrentDate] = useState(new Date());
+
   const dispatch = useAppDispatch();
 
   const events = useSelector(eventSelectors.getFriendsItems);
 
   const range = useMemo(() => {
-    const _dates = dates[1];
+    const endDate = endOfMonth(new Date(currentDate));
 
-    if (!dates) return null;
+    endDate.setDate(6 - endDate.getDay());
 
-    const { weeks } = _dates;
+    const firstDayOfMonth = startOfMonth(new Date(currentDate));
+    const daysToAdd = (-firstDayOfMonth.getDay() % 7) + 1;
 
-    const { date: startDate } = weeks[0][0];
-    const { date: endDate } = weeks[weeks.length - 1][6];
+    const startDate = addDays(firstDayOfMonth, daysToAdd);
 
-    return { endDate, startDate };
-  }, [dates]);
+    return {
+      startDate: startDate.toISOString().split('T')[0],
+      endDate: endDate.toISOString().split('T')[0],
+    };
+  }, [currentDate]);
 
   const bootstrap = useCallback(() => {
     if (id && range) {
@@ -39,5 +45,12 @@ export const useData = ({ id, dates }: Args) => {
     bootstrap();
   }, [bootstrap]);
 
-  return { events };
+  const month = useMemo(() => {
+    return {
+      date: currentDate,
+      weeks: generateCalendarDays(currentDate.toISOString()),
+    };
+  }, [currentDate]);
+
+  return { events, setCurrentDate, month };
 };

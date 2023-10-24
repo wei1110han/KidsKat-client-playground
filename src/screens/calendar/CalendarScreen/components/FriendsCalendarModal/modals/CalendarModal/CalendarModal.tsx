@@ -7,12 +7,13 @@ import {
   Typography,
 } from '@/components';
 
-import { styles } from './styles';
+import { getStyles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 import EditIcon from '@/assets/icons/edit.svg';
-import { useScroll } from '@/hooks';
+
 import { useData } from './useData';
 import { useState } from 'react';
+import { useWindowDimensions } from 'react-native';
 
 interface Props {
   child: Child.Item | null;
@@ -21,11 +22,12 @@ interface Props {
 }
 
 export const CalendarModal = ({ child, onClose, visible }: Props) => {
-  const scroll = useScroll(visible);
-
   const [detailId, setDetailId] = useState(0);
 
-  const { events } = useData({ id: child?.id, dates: scroll.dates });
+  const { events, setCurrentDate, month } = useData({ id: child?.id });
+
+  const { height } = useWindowDimensions();
+  const styles = getStyles(height);
 
   return (
     <ActionSheetLayout
@@ -35,11 +37,12 @@ export const CalendarModal = ({ child, onClose, visible }: Props) => {
       {visible && (
         <Calendar
           onOpenFullSchedule={() => {}}
-          style={styles.wrapper}
+          wrapperStyles={styles.wrapper}
           subtrahend={276}
-          scroll={scroll}
+          month={month}
           events={events}
           onPressOnEvent={setDetailId}
+          setCurrentDate={setCurrentDate}
         />
       )}
 

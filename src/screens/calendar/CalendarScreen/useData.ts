@@ -1,19 +1,27 @@
 import { eventActions, eventSelectors } from '@/bus/event';
 import { familySelectors } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
-import { UseScrollReturn } from '@/hooks';
+
+import { generateCalendarDays } from '@/helpers';
 import { useAppDispatch } from '@/store';
+import {
+  addDays,
+  endOfMonth,
+  format,
+  getDay,
+  startOfMonth,
+  subDays,
+} from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 const ALL = { name: 'All', id: 0 };
 
-interface Args {
-  dates: UseScrollReturn['dates'];
-}
+export const useData = () => {
+  const [currentDate, setCurrentDate] = useState(new Date());
 
-export const useData = ({ dates }: Args) => {
   const dispatch = useAppDispatch();
+
   const isLoading = useSelector(uiSelectors.getLoading('event'));
   const events = useSelector(eventSelectors.getMainItems);
 
@@ -26,23 +34,24 @@ export const useData = ({ dates }: Args) => {
   );
 
   const range = useMemo(() => {
-    const startDate = dates[0].weeks[0][0].date;
-    const endDate = dates[2].weeks[dates[2].weeks.length - 1][6].date;
+    const endDate = endOfMonth(new Date(currentDate));
 
-    // const _dates = dates[1];
+    endDate.setDate(6 - endDate.getDay());
 
-    // if (!dates) return null;
+    const firstDayOfMonth = startOfMonth(new Date(currentDate));
+    const daysToAdd = (-firstDayOfMonth.getDay() % 7) + 1;
 
-    // const { weeks } = _dates;
+    const startDate = addDays(firstDayOfMonth, daysToAdd);
 
-    // const { date: startDate } = weeks[0][0];
-    // const { date: endDate } = weeks[weeks.length - 1][6];
-
-    return { endDate, startDate };
-  }, [dates]);
+    return {
+      startDate: startDate.toISOString().split('T')[0],
+      endDate: endDate.toISOString().split('T')[0],
+    };
+  }, [currentDate]);
 
   const onBootstrap = useCallback(() => {
     if (!range) return;
+
     dispatch(
       eventActions.fetchMainItemsAsync({
         ...range,
@@ -55,5 +64,21 @@ export const useData = ({ dates }: Args) => {
     onBootstrap();
   }, [onBootstrap]);
 
-  return { kids, selectedChild, setSelectedChild, isLoading, events };
+  const month = useMemo(() => {
+    return {
+      date: currentDate,
+      weeks: generateCalendarDays(currentDate.toISOString()),
+    };
+  }, [currentDate]);
+
+  return {
+    kids,
+    selectedChild,
+    setSelectedChild,
+    isLoading,
+    events,
+    setCurrentDate,
+
+    month,
+  };
 };
