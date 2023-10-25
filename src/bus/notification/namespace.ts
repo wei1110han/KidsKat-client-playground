@@ -18,4 +18,7 @@ export namespace Notification {
 
   export type ReqRemoveItems = {};
   export type ResRemoveItems = {};
+
+  export type ReqRemoveItem = { id: number };
+  export type ResRemoveItem = {};
 }

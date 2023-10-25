@@ -14,13 +14,15 @@ interface Props {
   notification: Notification.Item;
 
   onPressOnEvent: () => void;
+  onRemove: () => void;
 }
 
-export const NotificationCard = ({ notification, onPressOnEvent }: Props) => {
-  const props = useMemo(
-    () => ({ notification, onRemove: () => {} }),
-    [notification],
-  );
+export const NotificationCard = ({
+  notification,
+  onPressOnEvent,
+  onRemove,
+}: Props) => {
+  const props = useMemo(() => ({ notification, onRemove }), [notification]);
 
   const renderCard = useMemo(() => {
     switch (notification.type) {

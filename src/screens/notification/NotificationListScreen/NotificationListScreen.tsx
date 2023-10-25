@@ -1,5 +1,14 @@
-import { Container, Header, IconButton, TertiaryButton } from '@/components';
-import { SafeAreaView } from 'react-native';
+import {
+  ConfirmModal,
+  Container,
+  EventDetailModal,
+  Header,
+  IconButton,
+  Loader,
+  NotificationCard,
+  TertiaryButton,
+} from '@/components';
+import { FlatList, SafeAreaView } from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
@@ -7,12 +16,20 @@ import TrashIcon from '@/assets/icons/trash.svg';
 import palette from '@/themes/palettes/light.palette';
 import { ClientScreenProps } from '@/navigation/navigators/client';
 import { Routes } from '@/navigation';
+import { useData } from './useData';
+import { styles } from './styles';
+import { useState } from 'react';
 
 export const NotificationListScreen = ({
   navigation,
 }: ClientScreenProps<Routes.NOTIFICATION_LIST>) => {
+  const [isOpenedWarning, setIsOpenedWarning] = useState(false);
+  const [detailId, setDetailId] = useState(0);
+
+  const { isLoading, items, onClearAll, onRemove } = useData();
+
   return (
-    <SafeAreaView>
+    <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
         <Header
           leftIcon={
@@ -23,7 +40,7 @@ export const NotificationListScreen = ({
           rightIcon={
             <TertiaryButton
               rightIcon={TrashIcon}
-              onPress={() => {}}
+              onPress={() => setIsOpenedWarning(true)}
               size="small">
               Clear all
             </TertiaryButton>
@@ -31,6 +48,34 @@ export const NotificationListScreen = ({
           Notifications
         </Header>
       </Container>
+
+      <FlatList
+        style={styles.list}
+        contentContainerStyle={styles.listContainer}
+        data={items}
+        keyExtractor={({ id }) => `${id}`}
+        showsVerticalScrollIndicator={false}
+        renderItem={({ item }) => (
+          <NotificationCard
+            notification={item}
+            onPressOnEvent={() => setDetailId(0)}
+            onRemove={() => onRemove(item.id)}
+          />
+        )}
+      />
+
+      <Loader visible={isLoading} />
+      <ConfirmModal
+        visible={isOpenedWarning}
+        onClose={() => setIsOpenedWarning(false)}
+        onSubmit={onClearAll}
+        title="Clear all notifications?"
+      />
+      <EventDetailModal
+        visible={!!detailId}
+        id={detailId}
+        onClose={() => setDetailId(0)}
+      />
     </SafeAreaView>
   );
 };

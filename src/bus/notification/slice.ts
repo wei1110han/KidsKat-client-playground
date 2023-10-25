@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { NotificationState } from './types';
-import { fetchItems, removeItems } from './thunk';
+import { fetchItems, removeItem, removeItems } from './thunk';
 import { isApiError } from '@/guards';
 
 const initialState: NotificationState = {
@@ -24,6 +24,15 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        state.items = [];
+      }
+    });
+
+    builder.addCase(removeItem.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.items = state.items.filter(({ id }) => id !== data);
       }
     });
   },
@@ -35,4 +44,5 @@ export const notificationActions = {
   ...slice.actions,
   fetchItemsAsync: fetchItems,
   removeItemsAsync: removeItems,
+  removeItemAsync: removeItem,
 };

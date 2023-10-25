@@ -17,4 +17,12 @@ export const apiNotification = {
       url: '',
       method: 'delete',
     }),
+
+  removeItem: ({
+    id,
+  }: Notification.ReqRemoveItem): AxiosPromise<Notification.ResRemoveItem> =>
+    axios({
+      url: ``,
+      method: 'delete',
+    }),
 };
