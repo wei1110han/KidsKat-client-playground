@@ -12,7 +12,7 @@ export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: undefined;
   [Routes.CALENDAR]: undefined;
   [Routes.EVENT_CREATE_NAVIGATOR]: undefined;
-  [Routes.NOTIFICATION_NAVIGATOR]: undefined;
+  [Routes.NOTIFICATION_LIST]: undefined;
 };
 export interface ClientScreenProps<Route extends keyof ClientTabParamList>
   extends StackScreenProps<ClientTabParamList, Route> {}
