@@ -1,4 +1,10 @@
-import { Container, Header, IconButton, Typography } from '@/components';
+import {
+  Container,
+  Header,
+  IconButton,
+  PrimaryButton,
+  Typography,
+} from '@/components';
 import { SafeAreaView, View } from 'react-native';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import Icon from './assets/icon.svg';
@@ -6,14 +12,22 @@ import Icon from './assets/icon.svg';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { useData } from './useData';
+import { useMemo } from 'react';
+import { addMonths, format } from 'date-fns';
 
 export const SubscriptionScreen = () => {
-  const { family } = useData();
+  const { family, subscription, onSubscribe } = useData();
 
-  console.log(family);
+  const endDate = useMemo(() => {
+    if (!family) return 'Unknown';
+
+    const endDate = addMonths(new Date(family.createdAt), 6);
+
+    return format(endDate, 'LLLL do');
+  }, [family]);
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
         <Header
           leftIcon={
@@ -25,18 +39,25 @@ export const SubscriptionScreen = () => {
         </Header>
       </Container>
 
-      <View>
+      <View style={styles.content}>
         <Icon style={styles.icon} />
 
         <View style={styles.subscription}>
-          <Typography type="bodySemiBold">$9.99 / year</Typography>
+          <Typography type="bodySemiBold">
+            {' '}
+            ${subscription.price} / year
+          </Typography>
           <Typography type="caption" color="tertiary">
             You’re on a{' '}
-            <Typography type="caption">6-month free trial</Typography> until
-            November 28th
+            <Typography type="caption">6-month free trial</Typography> until{' '}
+            {endDate}
           </Typography>
         </View>
       </View>
+
+      <Container gap="small" style={styles.footer}>
+        <PrimaryButton onPress={onSubscribe}>Subscribe</PrimaryButton>
+      </Container>
     </SafeAreaView>
   );
 };

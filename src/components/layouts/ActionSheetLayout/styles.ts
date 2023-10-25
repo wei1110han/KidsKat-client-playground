@@ -1,5 +1,5 @@
 import palette from '@/themes/palettes/light.palette';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 interface Props {
   bottom: number;
@@ -8,10 +8,8 @@ interface Props {
 
 export const getStyles = ({ bottom, height }: Props) =>
   StyleSheet.create({
-    wrapper: {
-      flex: 1,
-
-      justifyContent: 'flex-end',
+    blur: {
+      ...StyleSheet.absoluteFillObject,
     },
     avoiding: {
       flex: 1,
@@ -36,9 +34,10 @@ export const getStyles = ({ bottom, height }: Props) =>
       borderTopLeftRadius: 30,
       borderTopRightRadius: 30,
 
-      paddingBottom: bottom,
+      paddingBottom: bottom + 16,
       paddingTop: 16,
 
+      // height: 100,
       maxHeight: height - 128,
     },
     header: {

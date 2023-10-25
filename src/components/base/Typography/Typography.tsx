@@ -22,7 +22,8 @@ type TypographyTypes =
   | 'smallerCaption'
   | 'smallerMediumCaption'
   | 'subHeadlineRegular'
-  | 'bodyLight';
+  | 'bodyLight'
+  | 'mediumTitle';
 
 interface Props extends TextProps {
   type?: TypographyTypes;

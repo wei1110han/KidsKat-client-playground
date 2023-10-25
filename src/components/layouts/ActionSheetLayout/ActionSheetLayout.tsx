@@ -45,31 +45,31 @@ export const ActionSheetLayout = ({
     <Modal {...rest} onRequestClose={onClose} animationType="slide" transparent>
       <KeyboardAvoidingView style={styles.avoiding} behavior={BEHAVIOR}>
         <BlurView
-          style={styles.wrapper}
+          style={styles.blur}
           overlayColor={palette.background.overlay}
-          blurAmount={2}>
-          <ToastLayout />
+          blurAmount={2}
+        />
+        <ToastLayout />
 
-          <Loader visible={isLoading} />
+        <Loader visible={isLoading} />
+        <Pressable style={styles.overlay} onPress={onClose} />
 
-          <Pressable style={styles.overlay} onPress={onClose} />
-          <View style={styles.content}>
-            <Container gap="small" style={styles.header}>
-              <View style={styles.titleWrapper}>
-                {leftIcon}
-                <Typography
-                  type="smallTitle"
-                  style={[styles.title, { color: titleColor }]}>
-                  {title}
-                </Typography>
-              </View>
-              <IconButton onPress={onClose}>
-                <CloseIcon width={14} height={14} color={palette.text.hints} />
-              </IconButton>
-            </Container>
-            {children}
-          </View>
-        </BlurView>
+        <View style={styles.content}>
+          <Container gap="small" style={styles.header}>
+            <View style={styles.titleWrapper}>
+              {leftIcon}
+              <Typography
+                type="smallTitle"
+                style={[styles.title, { color: titleColor }]}>
+                {title}
+              </Typography>
+            </View>
+            <IconButton onPress={onClose}>
+              <CloseIcon width={14} height={14} color={palette.text.hints} />
+            </IconButton>
+          </Container>
+          {children}
+        </View>
       </KeyboardAvoidingView>
     </Modal>
   );

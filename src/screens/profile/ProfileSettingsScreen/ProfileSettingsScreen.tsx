@@ -19,7 +19,7 @@ import { useState } from 'react';
 export const ProfileSettingsScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.PROFILE_SETTINGS>) => {
-  const { onLogout } = useData();
+  const { onLogout, isBought } = useData();
   const [isOpened, setIsOpened] = useState(false);
 
   return (
@@ -43,6 +43,7 @@ export const ProfileSettingsScreen = ({
             <MenuCard
               title="Subscription"
               onPress={() => navigation.navigate(Routes.SUBSCRIPTION)}
+              successful={isBought}
             />
             <MenuCard
               title="Contact us"

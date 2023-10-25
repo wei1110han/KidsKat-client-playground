@@ -4,15 +4,10 @@ export const styles = StyleSheet.create({
   wrapper: {
     flex: 1,
   },
-  container: {
-    height: '100%',
-  },
   content: {
     alignItems: 'center',
     justifyContent: 'center',
     flex: 1,
-
-    marginBottom: 40,
   },
   icon: {
     marginTop: 40,
@@ -22,17 +17,5 @@ export const styles = StyleSheet.create({
     gap: 16,
     marginTop: 40,
   },
-  select: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    gap: 8,
-
-    height: 40,
-
-    marginTop: 16,
-  },
-  footer: {
-    paddingVertical: 16,
-  },
+  footer: { marginTop: 8 },
 });

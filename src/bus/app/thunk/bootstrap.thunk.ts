@@ -6,6 +6,7 @@ import { appActions } from '../slice';
 import { Routes, reset } from '@/navigation';
 import { familyActions } from '@/bus/family';
 import { tagActions } from '@/bus/tag';
+import { subscriptionActions } from '@/bus/subscription';
 
 export const bootstrap = createAsyncThunk(
   'app/bootstrap',
@@ -19,6 +20,7 @@ export const bootstrap = createAsyncThunk(
           dispatch(userActions.fetchMeAsync()),
           dispatch(familyActions.fetchDetailAsync({})),
           dispatch(tagActions.fetchItemsAsync({})),
+          dispatch(subscriptionActions.fetchItemsAsync({})),
         ]);
       } else {
         reset({ routes: [{ name: Routes.AUTH_NAVIGATOR }] });

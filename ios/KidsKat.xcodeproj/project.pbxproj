@@ -47,6 +47,7 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = KidsKat/main.m; sourceTree = "<group>"; };
 		271B533A214143B3A855EF5B /* Poppins-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Medium.ttf"; path = "../src/assets/fonts/Poppins-Medium.ttf"; sourceTree = "<group>"; };
 		355F3B4D2AE24B650023FECB /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		3576E8D62AE9208E0025EF74 /* StoreKit.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = StoreKit.storekit; sourceTree = "<group>"; };
 		3CFAF9928C9A461EA9420EA5 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Bold.ttf"; path = "../src/assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; };
 		4FCE2872BDFABE6B0F5D07FE /* Pods-KidsKat-KidsKatTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KidsKat-KidsKatTests.release.xcconfig"; path = "Target Support Files/Pods-KidsKat-KidsKatTests/Pods-KidsKat-KidsKatTests.release.xcconfig"; sourceTree = "<group>"; };
 		67F03047E5D99A0D9C50C975 /* Pods_KidsKat_KidsKatTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_KidsKat_KidsKatTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -146,6 +147,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				3576E8D62AE9208E0025EF74 /* StoreKit.storekit */,
 				355F3B4D2AE24B650023FECB /* GoogleService-Info.plist */,
 				13B07FAE1A68108700A75B9A /* KidsKat */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,

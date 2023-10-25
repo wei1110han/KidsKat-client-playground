@@ -9,11 +9,21 @@ import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 import { AuthScreenProps, Routes } from '@/navigation';
 import { useData } from './useData';
+import { useMemo } from 'react';
+import { addMonths, format } from 'date-fns';
 
 export const FinishSignUpScreen = ({
   navigation,
 }: AuthScreenProps<Routes.FINISH_SIGN_UP>) => {
   const { family } = useData();
+
+  const endDate = useMemo(() => {
+    if (!family) return 'Unknown';
+
+    const endDate = addMonths(new Date(family.createdAt), 6);
+
+    return format(endDate, 'LLLL do');
+  }, [family]);
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -26,8 +36,8 @@ export const FinishSignUpScreen = ({
             <Typography type="bodySemiBold">$9.99 / year</Typography>
             <Typography type="caption" color="tertiary">
               You’re on a{' '}
-              <Typography type="caption">6-month free trial</Typography> until
-              November 28th
+              <Typography type="caption">6-month free trial</Typography> until{' '}
+              {endDate}
             </Typography>
           </View>
         </View>

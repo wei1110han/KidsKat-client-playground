@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     gap: 16,
   },
   footer: {
-    marginTop: 16,
+    marginVertical: 16,
   },
   buttons: {
     flexDirection: 'row',

@@ -1,0 +1,43 @@
+import { createSlice } from '@reduxjs/toolkit';
+import { SubscriptionState } from './types';
+import { createItem, fetchItems } from './thunk';
+import { isApiError } from '@/guards';
+
+const initialState: SubscriptionState = {
+  isBought: false,
+  items: [],
+};
+
+const slice = createSlice({
+  name: 'Subscription',
+  initialState,
+  reducers: {
+    reset: state => {
+      state.isBought = false;
+    },
+  },
+  extraReducers: builder => {
+    builder.addCase(fetchItems.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.items = data.subscriptions;
+      }
+    });
+    builder.addCase(createItem.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.isBought = data;
+      }
+    });
+  },
+});
+
+export default slice.reducer;
+
+export const subscriptionActions = {
+  ...slice.actions,
+  fetchItemsAsync: fetchItems,
+  createItemAsync: createItem,
+};

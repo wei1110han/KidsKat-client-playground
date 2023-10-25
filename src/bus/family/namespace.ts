@@ -16,6 +16,8 @@ export namespace Family {
     nickname: string;
     parents: User.Detail[];
     kids: Child.Item[];
+
+    createdAt: string;
   };
 
   export type ReqFetchItems = {
