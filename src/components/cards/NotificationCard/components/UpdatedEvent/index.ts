@@ -1,0 +1,1 @@
+export { UpdatedEvent } from './UpdatedEvent';
