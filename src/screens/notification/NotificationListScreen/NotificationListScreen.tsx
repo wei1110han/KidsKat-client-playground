@@ -7,17 +7,24 @@ import {
   Loader,
   NotificationCard,
   TertiaryButton,
+  Typography,
 } from '@/components';
-import { FlatList, SafeAreaView } from 'react-native';
+import {
+  FlatList,
+  SafeAreaView,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
+import EmptyIcon from './assets/icon.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { ClientScreenProps } from '@/navigation/navigators/client';
 import { Routes } from '@/navigation';
 import { useData } from './useData';
-import { styles } from './styles';
+import { getStyles } from './styles';
 import { useState } from 'react';
 
 export const NotificationListScreen = ({
@@ -27,6 +34,9 @@ export const NotificationListScreen = ({
   const [detailId, setDetailId] = useState(0);
 
   const { isLoading, items, onClearAll, onRemove } = useData();
+
+  const { height } = useWindowDimensions();
+  const styles = getStyles(height);
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -55,6 +65,16 @@ export const NotificationListScreen = ({
         data={items}
         keyExtractor={({ id }) => `${id}`}
         showsVerticalScrollIndicator={false}
+        ListEmptyComponent={
+          !isLoading ? (
+            <View style={styles.empty}>
+              <EmptyIcon />
+              <Typography color="tertiary" type="footnote">
+                Waiting for new announces.
+              </Typography>
+            </View>
+          ) : null
+        }
         renderItem={({ item }) => (
           <NotificationCard
             notification={item}

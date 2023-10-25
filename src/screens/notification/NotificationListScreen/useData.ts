@@ -64,5 +64,5 @@ export const useData = () => {
     }
   };
 
-  return { items: ITEMS, isLoading, onClearAll, onRemove };
+  return { items, isLoading, onClearAll, onRemove };
 };

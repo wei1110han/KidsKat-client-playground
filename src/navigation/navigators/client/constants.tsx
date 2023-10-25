@@ -39,7 +39,8 @@ export const TABS: Tab[] = [
   },
   {
     name: Routes.NOTIFICATION_LIST,
-    component: NotificationListScreen,
+    component: NotificationListScreen as Tab['component'],
     icon: NotificationIcon,
+    hasBadge: true,
   },
 ];
