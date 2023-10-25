@@ -10,46 +10,71 @@ export const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: '500',
+    fontFamily: Fonts.medium,
   },
   mediumTitle: {
     fontSize: 26,
     fontWeight: '500',
+    fontFamily: Fonts.medium,
   },
   smallTitle: {
     fontSize: 20,
     fontWeight: '500',
     lineHeight: 22,
+    fontFamily: Fonts.medium,
   },
   subTitle: {
     fontSize: 20,
     fontWeight: '600',
     lineHeight: 22,
+    fontFamily: Fonts.semiBold,
   },
-  headline: { fontSize: 17, fontWeight: '500' },
-  headlineMedium: { fontSize: 17, fontWeight: '400' },
+  headline: {
+    fontSize: 17,
+    fontWeight: '500',
+
+    fontFamily: Fonts.medium,
+  },
+  headlineMedium: {
+    fontSize: 17,
+    fontWeight: '400',
+
+    fontFamily: Fonts.medium,
+  },
 
   subHeadlineRegular: { fontSize: 15, fontWeight: '400' },
-  subHeadline: { fontSize: 15, fontWeight: '600' },
-  subHeadlineSemiBold: { fontSize: 15, fontWeight: '500' },
+  subHeadline: {
+    fontSize: 15,
+    fontWeight: '600',
+
+    fontFamily: Fonts.semiBold,
+  },
+  subHeadlineSemiBold: {
+    fontSize: 15,
+    fontWeight: '500',
+    fontFamily: Fonts.medium,
+  },
   body: { fontSize: 16 },
-  bodySemiBold: { fontSize: 16, fontWeight: '500' },
-  bodyLight: { fontSize: 16, fontWeight: '300' },
+  bodySemiBold: { fontSize: 16, fontWeight: '500', fontFamily: Fonts.medium },
+  bodyLight: { fontSize: 16, fontWeight: '300', fontFamily: Fonts.light },
 
   bodySmall: { fontSize: 14 },
 
   footnote: { fontSize: 13 },
-  footnoteMedium: { fontSize: 13, fontWeight: '500' },
+  footnoteMedium: { fontSize: 13, fontWeight: '500', fontFamily: Fonts.medium },
 
-  caption: { fontSize: 12, fontWeight: '500' },
-  smallCaption: { fontSize: 12, fontWeight: '400' },
+  caption: { fontSize: 12, fontWeight: '500', fontFamily: Fonts.medium },
+  smallCaption: { fontSize: 12, fontWeight: '400', fontFamily: Fonts.medium },
   smallerCaption: {
     fontSize: 11,
     fontWeight: '400',
+    fontFamily: Fonts.medium,
   },
   smallerMediumCaption: {
     fontSize: 11,
     fontWeight: '600',
+    fontFamily: Fonts.semiBold,
   },
 
-  button: { fontSize: 14, fontWeight: '500' },
+  button: { fontSize: 14, fontWeight: '500', fontFamily: Fonts.medium },
 });
