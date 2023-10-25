@@ -26,6 +26,8 @@ import { notificationReducer } from '@/bus/notification';
 import { NotificationState } from '@/bus/notification/types';
 import { OnboardingState } from '@/bus/onboarding/types';
 import { onboardingReducer } from '@/bus/onboarding';
+import { subscriptionReducer } from '@/bus/subscription';
+import { SubscriptionState } from '@/bus/subscription/types';
 
 const rootReducer = combineReducers({
   app: appReducer,
@@ -41,6 +43,7 @@ const rootReducer = combineReducers({
   support: createPersistReducer(supportReducer, 'SUPPORT'),
   notification: createPersistReducer(notificationReducer, 'NOTIFICATION'),
   onboarding: createPersistReducer(onboardingReducer, 'ONBOARDING'),
+  subscription: createPersistReducer(subscriptionReducer, 'SUBSCRIPTION'),
 });
 
 export type RootState = {
@@ -57,6 +60,7 @@ export type RootState = {
   support: SupportState;
   notification: NotificationState;
   onboarding: OnboardingState;
+  subscription: SubscriptionState;
 };
 
 export default rootReducer;

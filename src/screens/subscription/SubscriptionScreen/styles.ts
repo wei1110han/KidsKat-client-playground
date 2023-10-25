@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
   content: {
     alignItems: 'center',
     justifyContent: 'center',
+    flex: 1,
   },
   icon: {
     marginTop: 40,
@@ -16,4 +17,5 @@ export const styles = StyleSheet.create({
     gap: 16,
     marginTop: 40,
   },
+  footer: { marginTop: 8 },
 });
