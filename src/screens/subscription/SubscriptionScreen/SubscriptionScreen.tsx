@@ -45,7 +45,7 @@ export const SubscriptionScreen = () => {
         <View style={styles.subscription}>
           <Typography type="bodySemiBold">
             {' '}
-            {subscription.price}$ / year
+            ${subscription.price} / year
           </Typography>
           <Typography type="caption" color="tertiary">
             You’re on a{' '}

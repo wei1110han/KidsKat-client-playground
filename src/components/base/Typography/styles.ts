@@ -11,6 +11,10 @@ export const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: '500',
   },
+  mediumTitle: {
+    fontSize: 26,
+    fontWeight: '500',
+  },
   smallTitle: {
     fontSize: 20,
     fontWeight: '500',

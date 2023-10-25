@@ -7,6 +7,7 @@ import { useConfig } from './useConfig';
 
 import { TouchableOpacity } from 'react-native';
 import { BadgeButton, PlusButton } from './components';
+import { ReminderScreen } from '@/screens';
 
 export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: undefined;
@@ -23,25 +24,28 @@ export const ClientNavigator = () => {
   const config = useConfig();
 
   return (
-    <ClientTab.Navigator screenOptions={config}>
-      {TABS.map(({ component, icon, name, isAdd, hasBadge }) => (
-        <ClientTab.Screen
-          options={{
-            tabBarIcon: icon,
-            tabBarButton: props =>
-              isAdd ? (
-                <PlusButton {...props} />
-              ) : hasBadge ? (
-                <BadgeButton {...props} />
-              ) : (
-                <TouchableOpacity {...props} activeOpacity={0.6} />
-              ),
-          }}
-          key={name}
-          name={name}
-          component={component}
-        />
-      ))}
-    </ClientTab.Navigator>
+    <>
+      <ClientTab.Navigator screenOptions={config}>
+        {TABS.map(({ component, icon, name, isAdd, hasBadge }) => (
+          <ClientTab.Screen
+            options={{
+              tabBarIcon: icon,
+              tabBarButton: props =>
+                isAdd ? (
+                  <PlusButton {...props} />
+                ) : hasBadge ? (
+                  <BadgeButton {...props} />
+                ) : (
+                  <TouchableOpacity {...props} activeOpacity={0.6} />
+                ),
+            }}
+            key={name}
+            name={name}
+            component={component}
+          />
+        ))}
+      </ClientTab.Navigator>
+      <ReminderScreen />
+    </>
   );
 };
