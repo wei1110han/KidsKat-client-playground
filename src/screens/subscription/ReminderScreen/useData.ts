@@ -65,7 +65,7 @@ export const useData = () => {
 
     return {
       price:
-        _subscription.subscriptionOfferDetails[0].pricingPhases
+        _subscription?.subscriptionOfferDetails[0].pricingPhases
           .pricingPhaseList[0].formattedPrice,
     };
   }, [subscriptions]);

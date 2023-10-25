@@ -15,7 +15,7 @@ export const getStyles = ({ height }: Args) =>
     },
     footer: {
       gap: 8,
-      paddingTop: 8,
+      marginVertical: 16,
     },
     list: {
       flex: 1,

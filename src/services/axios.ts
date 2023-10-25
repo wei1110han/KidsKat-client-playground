@@ -3,6 +3,7 @@ import { API_BASE } from '@env';
 import { store } from '@/store';
 import { authActions, authSelectors } from '@/bus/auth';
 import { isApiError } from '@/guards';
+import { Platform } from 'react-native';
 
 const AUTH_ROUTES = [
   '/auth/sign-out',
@@ -13,6 +14,8 @@ const AUTH_ROUTES = [
 ];
 
 export const init = () => {
+  console.log(API_BASE);
+
   axios.defaults.baseURL = `${API_BASE}/api`;
   axios.defaults.timeout = 8000;
 
@@ -37,6 +40,8 @@ export const init = () => {
       return response;
     },
     function (error: AxiosError) {
+      console.log(error.request);
+
       if (
         error.response?.status === 401 &&
         !AUTH_ROUTES.includes(error.config?.url as string)

@@ -58,7 +58,7 @@ export const TypePickerForm = ({ onNext, ...rest }: Props) => {
       </Container>
 
       <CopyFromModal
-        onClose={() => {}}
+        onClose={() => setIsOpenedCopyFrom(false)}
         onNext={() => {}}
         visible={isOpenedCopyFrom}
       />

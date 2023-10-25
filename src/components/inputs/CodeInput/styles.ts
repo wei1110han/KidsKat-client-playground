@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { getBorderColor } from '../../helpers';
 import { Fonts } from '@/themes';
 import palette from '@/themes/palettes/light.palette';
@@ -7,6 +7,12 @@ interface Props {
   editable?: boolean;
   error?: string;
 }
+
+const androidCentralizer = {
+  paddingTop: 8,
+  paddingBottom: 0,
+  paddingLeft: 16,
+};
 
 export const getStyles = (props: Props) => {
   const borderColor = getBorderColor(props);
@@ -29,10 +35,13 @@ export const getStyles = (props: Props) => {
       justifyContent: 'center',
     },
     input: {
+      ...(Platform.OS === 'android' && androidCentralizer),
+
       fontSize: 20,
       fontFamily: Fonts.regular,
       fontWeight: '600',
 
+      textAlignVertical: 'center',
       color: palette.text.default,
     },
 
