@@ -25,6 +25,7 @@ const palette = {
     tertiary: '#808080',
     white: '#FAFAFA',
     disabled: '#D5D5D5',
+    darkDisabled: '#979797',
     hints: '#AAAAAA',
     error: '#FF003D',
   },

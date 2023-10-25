@@ -8,3 +8,4 @@ export * from './ParentCard';
 export * from './ShortChildCard';
 export * from './InviteCard';
 export * from './ChildOptionCard';
+export * from './NotificationCard';

@@ -6,13 +6,13 @@ import { TABS } from './constants';
 import { useConfig } from './useConfig';
 
 import { TouchableOpacity } from 'react-native';
-import { PlusButton } from './components';
+import { BadgeButton, PlusButton } from './components';
 
 export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: undefined;
   [Routes.CALENDAR]: undefined;
   [Routes.EVENT_CREATE_NAVIGATOR]: undefined;
-  [Routes.NOTIFICATION_NAVIGATOR]: undefined;
+  [Routes.NOTIFICATION_LIST]: undefined;
 };
 export interface ClientScreenProps<Route extends keyof ClientTabParamList>
   extends StackScreenProps<ClientTabParamList, Route> {}
@@ -24,13 +24,15 @@ export const ClientNavigator = () => {
 
   return (
     <ClientTab.Navigator screenOptions={config}>
-      {TABS.map(({ component, icon, name, isAdd }) => (
+      {TABS.map(({ component, icon, name, isAdd, hasBadge }) => (
         <ClientTab.Screen
           options={{
             tabBarIcon: icon,
             tabBarButton: props =>
               isAdd ? (
                 <PlusButton {...props} />
+              ) : hasBadge ? (
+                <BadgeButton {...props} />
               ) : (
                 <TouchableOpacity {...props} activeOpacity={0.6} />
               ),

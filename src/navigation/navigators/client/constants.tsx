@@ -8,7 +8,7 @@ import CalendarIcon from '@/assets/icons/navigation/calendar.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 import NotificationIcon from '@/assets/icons/navigation/notification.svg';
 import { HomeNavigator } from './navigators';
-import { CalendarScreen } from '@/screens';
+import { CalendarScreen, NotificationListScreen } from '@/screens';
 
 const Empty = () => <></>;
 
@@ -38,8 +38,9 @@ export const TABS: Tab[] = [
     isAdd: true,
   },
   {
-    name: Routes.NOTIFICATION_NAVIGATOR,
-    component: Empty,
+    name: Routes.NOTIFICATION_LIST,
+    component: NotificationListScreen as Tab['component'],
     icon: NotificationIcon,
+    hasBadge: true,
   },
 ];
