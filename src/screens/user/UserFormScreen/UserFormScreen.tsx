@@ -138,11 +138,12 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
         visible={isOpenedConfirmModal}
         onClose={() => setIsOpenedConfirmModal(false)}
         onSubmit={onRemove}
-        title={
+        subTitle={
           isLastParent
-            ? 'It will remove a family. Wants to delete?'
-            : 'Wants to delete?'
+            ? 'This will delete the family account since there must be at least one parent. Do you want to proceed? (or you can add another parent before removing this one)'
+            : undefined
         }
+        title={'Wants to delete?'}
       />
     </SafeAreaView>
   );

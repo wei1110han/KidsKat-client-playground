@@ -111,7 +111,7 @@ export const CalendarScreen = () => {
         visible={!!detailId}
       />
 
-      {/* <Loader visible={isLoading} /> */}
+      <Loader visible={isLoading} />
     </SafeAreaView>
   );
 };

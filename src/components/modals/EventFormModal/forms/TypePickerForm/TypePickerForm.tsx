@@ -10,18 +10,17 @@ import CopyFromIcon from '@/assets/icons/copy-from.svg';
 
 import { styles } from './styles';
 
-import { CopyFromModal } from './components';
 import { useState } from 'react';
 
 interface Props {
   visible: boolean;
   onClose: () => void;
+
   onNext: (type: Event.Types) => void;
+  onOpenCopy: () => void;
 }
 
-export const TypePickerForm = ({ onNext, ...rest }: Props) => {
-  const [isOpenedCopyFrom, setIsOpenedCopyFrom] = useState(false);
-
+export const TypePickerForm = ({ onNext, onOpenCopy, ...rest }: Props) => {
   return (
     <ActionSheetLayout {...rest} title="New event">
       <Container gap="small" style={styles.content}>
@@ -50,18 +49,10 @@ export const TypePickerForm = ({ onNext, ...rest }: Props) => {
           Invite
         </ColouredButton>
 
-        <SecondaryButton
-          rightIcon={CopyFromIcon}
-          onPress={() => setIsOpenedCopyFrom(true)}>
+        <SecondaryButton rightIcon={CopyFromIcon} onPress={onOpenCopy}>
           Copy existing
         </SecondaryButton>
       </Container>
-
-      <CopyFromModal
-        onClose={() => setIsOpenedCopyFrom(false)}
-        onNext={() => {}}
-        visible={isOpenedCopyFrom}
-      />
     </ActionSheetLayout>
   );
 };

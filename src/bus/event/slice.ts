@@ -76,6 +76,14 @@ const slice = createSlice({
         state.friendsItems = data.events;
       }
     });
+
+    builder.addCase(fetchLastItems.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.lastItems[data.type] = data.events;
+      }
+    });
   },
 });
 

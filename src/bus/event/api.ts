@@ -39,7 +39,7 @@ export const apiEvent = {
   fetchLastItems: (
     params: Event.ReqFetchLastItems,
   ): AxiosPromise<Event.ResFetchLastItems> =>
-    axios({ url: '/event', method: 'get', params }),
+    axios({ url: '/event/last', method: 'get', params }),
 
   fetchNewItems: (
     params: Event.ReqFetchNewItems,

@@ -8,7 +8,9 @@ type Type = [Event.Types, string];
 
 export const useData = () => {
   const dispatch = useAppDispatch();
-  const [type, setType] = useState(Object.entries(EVENT_TITLES)[0]);
+  const [type, setType] = useState<Type>(
+    Object.entries(EVENT_TITLES)[0] as Type,
+  );
 
   const items = useSelector(eventSelectors.getLastItemsByType(type[0]));
   const isLoading = useSelector(uiSelectors.getLoading('event'));
