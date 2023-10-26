@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useData } from './useData';
 import { TypePickerForm, BaseInfoForm } from './forms';
 import { Controller } from 'react-hook-form';
+import { CopyFromModal } from './components';
 
 interface Props {
   visible: boolean;
@@ -17,16 +18,15 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
     isLoading,
     confirmModalState,
     setConfirmModalState,
+    reset,
+    step,
+    setStep,
+    setDefault,
   } = useData({
     onClose,
     visible,
     id,
   });
-  const [step, setStep] = useState(0);
-
-  useEffect(() => {
-    setStep(visible ? (id ? 2 : 1) : 0);
-  }, [visible, id]);
 
   const isStep = (index: number) => index === step;
 
@@ -44,18 +44,30 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
               }}
               visible={isStep(1)}
               onClose={onClose}
+              onOpenCopy={() => setStep(3)}
             />
 
             <BaseInfoForm
               type={value}
               control={control}
               visible={isStep(2)}
-              onClose={() => (id ? onClose : setStep)(1)}
+              onClose={() => {
+                (id ? onClose : setStep)(1);
+                setDefault();
+              }}
               isValid={isValid}
               onSubmit={onSubmit}
               isLoading={isLoading}
               confirmModalState={confirmModalState}
               setConfirmModalState={setConfirmModalState}
+            />
+            <CopyFromModal
+              onClose={() => setStep(1)}
+              onNext={form => {
+                setStep(2);
+                reset(form);
+              }}
+              visible={isStep(3)}
             />
           </>
         )}

@@ -35,8 +35,7 @@ export const useData = () => {
 
   const range = useMemo(() => {
     const endDate = endOfMonth(new Date(currentDate));
-
-    endDate.setDate(6 - endDate.getDay());
+    endDate.setDate(endDate.getDate() + 6 - endDate.getDay());
 
     const firstDayOfMonth = startOfMonth(new Date(currentDate));
     const daysToAdd = (-firstDayOfMonth.getDay() % 7) + 1;

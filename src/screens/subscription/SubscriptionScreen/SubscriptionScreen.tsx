@@ -14,8 +14,12 @@ import { styles } from './styles';
 import { useData } from './useData';
 import { useMemo } from 'react';
 import { addMonths, format } from 'date-fns';
+import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
+import { Routes } from '@/navigation';
 
-export const SubscriptionScreen = () => {
+export const SubscriptionScreen = ({
+  navigation,
+}: ProfileScreenProps<Routes.SUBSCRIPTION>) => {
   const { family, subscription, onSubscribe } = useData();
 
   const endDate = useMemo(() => {
@@ -31,7 +35,7 @@ export const SubscriptionScreen = () => {
       <Container gap="small">
         <Header
           leftIcon={
-            <IconButton>
+            <IconButton onPress={navigation.goBack}>
               <BackArrowIcon color={palette.text.default} />
             </IconButton>
           }>

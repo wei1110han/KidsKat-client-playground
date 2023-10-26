@@ -1,6 +1,6 @@
 import { Event, eventActions, eventSelectors } from '@/bus/event';
 import { useAppDispatch } from '@/store';
-import { getDateObject } from './helpers';
+import { getDateObject, getFormDate } from './helpers';
 
 import { useSelector } from 'react-redux';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -17,17 +17,6 @@ interface ConfirmModalState {
   onSubmit: () => Promise<void>;
 }
 
-const getDate = (start: string, end: string) => {
-  const [date, startTime] = start.split('T');
-  const [_, endTime] = end.split('T');
-
-  return {
-    date,
-    startTime: startTime.split('.')[0],
-    endTime: endTime.split('.')[0],
-  };
-};
-
 export const useUpdate = ({ onClose, id }: Args) => {
   const dispatch = useAppDispatch();
 
@@ -39,7 +28,7 @@ export const useUpdate = ({ onClose, id }: Args) => {
     if (!detail) return null;
 
     return {
-      date: getDate(detail.startDate, detail.endDate),
+      date: getFormDate(detail.startDate, detail.endDate),
       guestKids: detail.guestKids,
       hostKids: detail.hostKids?.map(({ id }) => id),
       location: detail.location,

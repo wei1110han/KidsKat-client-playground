@@ -1,7 +1,21 @@
 {
   "identifier" : "04DB485E",
   "nonRenewingSubscriptions" : [
-
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "9AB47CDA",
+      "localizations" : [
+        {
+          "description" : "",
+          "displayName" : "",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "kidskat_yearly_2",
+      "referenceName" : "Year_subscription_2",
+      "type" : "NonRenewingSubscription"
+    }
   ],
   "products" : [
 

@@ -1,7 +1,7 @@
 import { Event, eventActions } from '@/bus/event';
 import { yupResolver } from '@hookform/resolvers/yup';
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { schema } from './validate';
 import { useAppDispatch } from '@/store';
@@ -32,6 +32,8 @@ interface Args {
 }
 
 export const useData = ({ onClose, visible, id }: Args) => {
+  const [step, setStep] = useState(0);
+
   const isLoading = useSelector(uiSelectors.getLoading('event_actions'));
 
   const { date, endTime, startTime } = useMemo(() => getDate(), [visible]);
@@ -65,11 +67,19 @@ export const useData = ({ onClose, visible, id }: Args) => {
     mode: 'onChange',
   });
 
+  const setDefault = () => {
+    reset(id ? defaultValues || DEFAULT_VALUES : DEFAULT_VALUES);
+  };
+
   useEffect(() => {
     if (visible) {
-      reset(id ? defaultValues || DEFAULT_VALUES : DEFAULT_VALUES);
+      setDefault();
     }
   }, [visible, defaultValues, id]);
+
+  useEffect(() => {
+    setStep(visible ? (id ? 2 : 1) : 0);
+  }, [visible, id]);
 
   return {
     isLoading,
@@ -78,5 +88,9 @@ export const useData = ({ onClose, visible, id }: Args) => {
     isValid,
     confirmModalState,
     setConfirmModalState,
+    reset,
+    step,
+    setStep,
+    setDefault,
   };
 };

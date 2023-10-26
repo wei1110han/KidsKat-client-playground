@@ -7,6 +7,7 @@ export namespace Event {
     type: Types;
 
     hostKids: Child.Item[];
+    guestKids?: Child.Item[];
 
     startDate: string;
     endDate: string;
@@ -114,7 +115,9 @@ export namespace Event {
   export type ReqFetchLastItems = {
     type: Types;
   };
-  export type ResFetchLastItems = {};
+  export type ResFetchLastItems = {
+    events: Item[];
+  };
 
   export type ReqAcceptItem = {
     id: number;

@@ -38,13 +38,13 @@ export const useData = () => {
     if (Platform.OS === 'ios') {
       const _subscription = subscription as SubscriptionIOS;
 
-      return { price: `${_subscription.price}` };
+      return { price: `${_subscription?.price || 0}` };
     }
     const _subscription = subscription as SubscriptionAndroid;
 
     return {
       price:
-        _subscription.subscriptionOfferDetails[0].pricingPhases
+        _subscription?.subscriptionOfferDetails[0].pricingPhases
           .pricingPhaseList[0].formattedPrice,
     };
   }, [subscriptions]);
