@@ -14,7 +14,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 import { ConfirmModal } from '../ConfirmModal';
 import { CancelEventModal } from '../CancelEventModal';
 import { EventFormModal } from '../EventFormModal';
-import { getNewArr } from '@/helpers';
+import { getEventDate, getNewArr } from '@/helpers';
 
 interface Props {
   visible: boolean;
@@ -49,12 +49,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     ];
   }, [detail]);
 
-  const date = useMemo(() => {
-    if (!detail) return '';
-    const [date] = new Date(detail.startDate).toISOString().split('T');
-
-    return date;
-  }, [detail]);
+  const date = useMemo(() => getEventDate(detail), [detail]);
 
   return (
     <ActionSheetLayout
@@ -127,14 +122,6 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
           </View>
         </Container>
       )}
-      {/* 
-      <ConfirmModal
-        onClose={() => setIsOpenedWarning(false)}
-        visible={isOpenedWarning}
-        onSubmit={onCancel}
-        title="Want to update the event?"
-        subTitle="Rescheduling to a different date will cancel this event and create a new one."
-      /> */}
 
       <CancelEventModal
         visible={modalType === 'cancel'}

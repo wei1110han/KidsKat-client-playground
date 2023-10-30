@@ -68,6 +68,7 @@ const getStories = () => {
     './.storybook/stories/modals/AvatarPickerModal/AvatarPickerModal.stories.js': require('../src/components/modals/AvatarPickerModal/AvatarPickerModal.stories.js'),
     './.storybook/stories/modals/ConfirmModal/ConfirmModal.stories.js': require('../src/components/modals/ConfirmModal/ConfirmModal.stories.js'),
     './.storybook/stories/modals/InviteFriendModal/InviteFriendModal.stories.js': require('../src/components/modals/InviteFriendModal/InviteFriendModal.stories.js'),
+    './.storybook/stories/modals/EventHostsModal/EventHostsModal.stories.js': require('../src/components/modals/EventHostsModal/EventHostsModal.stories.js'),
     // './.storybook/stories/modals/CreateEventModal/CreateEventModal.stories.js': require('../src/screens/calendar/CalendarScreen/components/CreateEventModal/CreateEventModal.stories'),
 
     //Base

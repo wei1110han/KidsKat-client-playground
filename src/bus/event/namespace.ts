@@ -50,7 +50,9 @@ export namespace Event {
     startDate: string;
     endDate: string;
   };
-  export type ResCreateItem = {};
+  export type ResCreateItem = {
+    event: Item;
+  };
 
   export type GuestKid = {
     id: number;

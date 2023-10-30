@@ -39,8 +39,6 @@ export const Day = ({
 }: Props) => {
   const family = useSelector(familySelectors.getMyDetail);
 
-  console.log(events.map(({ status }) => status));
-
   const { height } = useWindowDimensions();
   const { bottom, top } = useSafeAreaInsets();
 
