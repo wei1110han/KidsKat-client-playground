@@ -13,6 +13,9 @@ import {
 } from './thunk';
 import { isApiError } from '@/guards';
 import { fetchFriendsItems } from './thunk/fetch.thunk';
+import { Event } from './namespace';
+
+const excludeEvent = (id: number) => (event: Event.Item) => event.id !== id;
 
 const initialState: EventState = {
   mainItems: {},
@@ -40,6 +43,20 @@ const slice = createSlice({
 
       if (!isApiError(data)) {
         // state.detail = data.event;
+      }
+    });
+    builder.addCase(cancelItem.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        const { id, date, type } = data;
+
+        state.mainItems[date] = state.mainItems[date]?.filter(excludeEvent(id));
+        state.subItems[date] = state.subItems[date]?.filter(excludeEvent(id));
+        state.friendsItems[date] = state.friendsItems[date]?.filter(
+          excludeEvent(id),
+        );
+        state.lastItems[type] = state.lastItems[type]?.filter(excludeEvent(id));
       }
     });
 

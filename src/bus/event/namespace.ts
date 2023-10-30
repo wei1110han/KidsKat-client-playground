@@ -2,6 +2,7 @@ import { Child } from '../child';
 
 export namespace Event {
   export type Types = 'OPEN_HOUSE' | 'HEADING_TO' | 'INVITE';
+  export type Statuses = 'CREATED' | 'CANCELED';
   export type Item = {
     id: number;
     type: Types;
@@ -19,6 +20,7 @@ export namespace Event {
     capacity: number;
     note: string;
     hostFamily: number;
+    status: Statuses;
   };
 
   export type ItemsObject = {
@@ -72,6 +74,9 @@ export namespace Event {
   export type ReqCancelItem = {
     id: number;
     note: string;
+
+    date: string;
+    type: Types;
   };
   export type ResCancelItem = {};
 

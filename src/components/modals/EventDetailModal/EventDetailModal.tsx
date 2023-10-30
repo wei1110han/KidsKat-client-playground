@@ -34,7 +34,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     selectedChildren,
     onAccept,
     setSelectedChildren,
-  } = useData({ id });
+  } = useData({ id, onClose });
 
   const kids = useMemo(() => {
     if (!detail || !detail?.hostKids) return [];
@@ -47,6 +47,13 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
         isAccepted: child.status === 'COMING',
       })) || []),
     ];
+  }, [detail]);
+
+  const date = useMemo(() => {
+    if (!detail) return '';
+    const [date] = new Date(detail.startDate).toISOString().split('T');
+
+    return date;
   }, [detail]);
 
   return (
@@ -132,6 +139,10 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       <CancelEventModal
         visible={modalType === 'cancel'}
         onClose={() => setModalType('')}
+        id={id}
+        date={date}
+        type={detail?.type}
+        onGlobalClose={onClose}
       />
 
       <EventFormModal

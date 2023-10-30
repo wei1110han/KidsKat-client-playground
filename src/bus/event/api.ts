@@ -20,6 +20,8 @@ export const apiEvent = {
 
   cancelItem: ({
     id,
+    date,
+    type,
     ...data
   }: Event.ReqCancelItem): AxiosPromise<Event.ResCancelItem> =>
     axios({ url: `/event/${id}/cancel`, method: 'put', data }),

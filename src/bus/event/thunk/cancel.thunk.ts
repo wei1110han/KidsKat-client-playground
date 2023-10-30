@@ -12,9 +12,8 @@ export const cancelItem = createAsyncThunk(
         uiActions.toggleLoader({ name: 'event_actions', loading: true }),
       );
 
-      const response = await apiEvent.cancelItem(payload);
-
-      console.log(response.data);
+      await apiEvent.cancelItem(payload);
+      return { id: payload.id, date: payload.date, type: payload.type };
     } catch (e) {
       console.log('error cancel event item', e);
 
