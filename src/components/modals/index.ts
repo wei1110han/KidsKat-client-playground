@@ -5,3 +5,5 @@ export * from './EventFormModal';
 export * from './EventDetailModal';
 export * from './CancelEventModal';
 export * from './PickFriendsModal';
+export * from './EventHostsModal';
+export * from './EventHostsModal';

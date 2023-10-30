@@ -8,9 +8,10 @@ import EditIcon from '@/assets/icons/edit.svg';
 
 import DotsIcon from '@/assets/icons/dots.svg';
 import { IconButton } from '@/components/buttons';
-import { Dispatch, SetStateAction, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import palette from '@/themes/palettes/light.palette';
-import { Day as DayInterface } from '@/hooks';
+import { Day as DayInterface } from '@/helpers';
+
 import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
 

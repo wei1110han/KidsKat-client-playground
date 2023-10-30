@@ -57,7 +57,7 @@ export const useData = () => {
         myKidId: selectedChild.id || undefined,
       }),
     );
-  }, [range]);
+  }, [range, selectedChild]);
 
   useEffect(() => {
     onBootstrap();

@@ -14,7 +14,8 @@ import CloseIcon from '@/assets/icons/close.svg';
 import { ConfirmModal } from '../ConfirmModal';
 import { CancelEventModal } from '../CancelEventModal';
 import { EventFormModal } from '../EventFormModal';
-import { getNewArr } from '@/helpers';
+import { getEventDate, getNewArr } from '@/helpers';
+import { EventHostsModal } from '../EventHostsModal';
 
 interface Props {
   visible: boolean;
@@ -23,7 +24,7 @@ interface Props {
   id: number;
 }
 
-type ModalTypes = 'cancel' | 'form';
+type ModalTypes = 'cancel' | 'form' | 'hosts';
 
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
@@ -34,7 +35,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     selectedChildren,
     onAccept,
     setSelectedChildren,
-  } = useData({ id });
+  } = useData({ id, onClose });
 
   const kids = useMemo(() => {
     if (!detail || !detail?.hostKids) return [];
@@ -49,6 +50,8 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     ];
   }, [detail]);
 
+  const date = useMemo(() => getEventDate(detail), [detail]);
+
   return (
     <ActionSheetLayout
       isLoading={isLoading}
@@ -57,7 +60,10 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       visible={visible}>
       {detail && (
         <Container gap="small">
-          <EventCard event={detail} />
+          <EventCard
+            event={detail}
+            onExpandHosts={() => setModalType('hosts')}
+          />
 
           <View style={styles.children}>
             <Typography type="subHeadlineSemiBold">Who’s coming?</Typography>
@@ -120,24 +126,26 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
           </View>
         </Container>
       )}
-      {/* 
-      <ConfirmModal
-        onClose={() => setIsOpenedWarning(false)}
-        visible={isOpenedWarning}
-        onSubmit={onCancel}
-        title="Want to update the event?"
-        subTitle="Rescheduling to a different date will cancel this event and create a new one."
-      /> */}
 
       <CancelEventModal
         visible={modalType === 'cancel'}
         onClose={() => setModalType('')}
+        id={id}
+        date={date}
+        type={detail?.type}
+        onGlobalClose={onClose}
       />
 
       <EventFormModal
         visible={modalType === 'form'}
         onClose={() => setModalType('')}
         id={id}
+      />
+
+      <EventHostsModal
+        visible={modalType === 'hosts'}
+        onClose={() => setModalType('')}
+        kids={detail?.hostKids || []}
       />
     </ActionSheetLayout>
   );

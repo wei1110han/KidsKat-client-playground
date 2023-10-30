@@ -46,6 +46,8 @@ export const fetchMainItems = createAsyncThunk(
     try {
       dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
 
+      console.log(payload);
+
       const response = await apiEvent.fetchMainItems(payload);
 
       return response.data;

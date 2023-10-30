@@ -13,6 +13,10 @@ import {
 } from './thunk';
 import { isApiError } from '@/guards';
 import { fetchFriendsItems } from './thunk/fetch.thunk';
+import { Event } from './namespace';
+import { getEventDate } from '@/helpers';
+
+const excludeEvent = (id: number) => (event: Event.Item) => event.id !== id;
 
 const initialState: EventState = {
   mainItems: {},
@@ -34,12 +38,39 @@ const slice = createSlice({
     reset: () => initialState,
   },
   extraReducers: builder => {
-    builder.addCase(createItem.fulfilled, () => {});
+    builder.addCase(createItem.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        const date = getEventDate(data);
+
+        state.mainItems[date] = [...(state.mainItems[date] || []), data];
+        state.subItems[date] = [...(state.subItems[date] || []), data];
+        state.lastItems[data.type] = [
+          ...(state.lastItems[data.type] || []),
+          data,
+        ].slice(0, 5);
+      }
+    });
     builder.addCase(updateItem.fulfilled, (state, action) => {
       const data = action.payload;
 
       if (!isApiError(data)) {
         // state.detail = data.event;
+      }
+    });
+    builder.addCase(cancelItem.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        const { id, date, type } = data;
+
+        state.mainItems[date] = state.mainItems[date]?.filter(excludeEvent(id));
+        state.subItems[date] = state.subItems[date]?.filter(excludeEvent(id));
+        state.friendsItems[date] = state.friendsItems[date]?.filter(
+          excludeEvent(id),
+        );
+        state.lastItems[type] = state.lastItems[type]?.filter(excludeEvent(id));
       }
     });
 

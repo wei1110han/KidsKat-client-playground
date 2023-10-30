@@ -26,11 +26,6 @@ export const updateItem = createAsyncThunk(
           newGuests.push(item.id);
         });
       }
-      console.log({
-        ...data,
-        guestForRemoving,
-        newGuests,
-      });
 
       const response = await apiEvent.updateItem({
         ...payload,

@@ -13,7 +13,8 @@ export const createItem = createAsyncThunk(
       );
 
       const response = await apiEvent.createItem(payload);
-      console.log(response.data);
+
+      return response.data.event;
     } catch (e) {
       console.log('error create event item', e);
 

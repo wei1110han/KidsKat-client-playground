@@ -1,4 +1,4 @@
-import { eventActions } from '@/bus/event';
+import { Event, eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
 import { showToast } from '@/layouts';
 import { useAppDispatch } from '@/store';
@@ -6,18 +6,21 @@ import { useState } from 'react';
 
 interface Args {
   id?: number;
+  date?: string;
+  type?: Event.Types;
   onClose: () => void;
+  onGlobalClose: () => void;
 }
 
-export const useData = ({ onClose, id }: Args) => {
+export const useData = ({ onClose, id, date, type, onGlobalClose }: Args) => {
   const dispatch = useAppDispatch();
 
   const [note, setNote] = useState('');
 
   const onSubmit = async () => {
-    if (id) {
+    if (id && date && type) {
       const response = await dispatch(
-        eventActions.cancelItemAsync({ id, note }),
+        eventActions.cancelItemAsync({ id, note, date, type }),
       ).unwrap();
 
       if (isApiError(response)) {
@@ -29,6 +32,7 @@ export const useData = ({ onClose, id }: Args) => {
       }
 
       onClose();
+      onGlobalClose();
       setNote('');
     }
   };

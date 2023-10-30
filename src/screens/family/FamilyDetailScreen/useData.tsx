@@ -4,6 +4,8 @@ import { friendActions } from '@/bus/friend';
 import { uiSelectors } from '@/bus/ui';
 import { User } from '@/bus/user';
 import { ChildCard, ParentCard } from '@/components';
+import { isApiError } from '@/guards';
+import { showToast } from '@/layouts';
 import { Routes } from '@/navigation';
 import { FamilyScreenProps } from '@/navigation/navigators/client/navigators';
 import { useAppDispatch } from '@/store';
@@ -16,7 +18,7 @@ export const useData = (id: number) => {
 
   const family = useSelector(familySelectors[id ? 'getDetail' : 'getMyDetail']);
   const isLoading = useSelector(
-    uiSelectors.getLoadings(['family', 'family_actions']),
+    uiSelectors.getLoadings(['family', 'family_actions', 'friend_actions']),
   );
 
   const navigation =
@@ -84,9 +86,19 @@ export const useData = (id: number) => {
     ].filter(({ data }) => data.length);
   }, [family]);
 
-  const onUnfriend = () => {
+  const onUnfriend = async () => {
     if (id) {
-      dispatch(friendActions.removeItemAsync({ id }));
+      const response = await dispatch(
+        friendActions.removeItemAsync({ id }),
+      ).unwrap();
+
+      if (isApiError(response)) {
+        return showToast({
+          title: response.error.message,
+          position: 'bottom',
+          type: 'error',
+        });
+      }
 
       navigation.goBack();
     }

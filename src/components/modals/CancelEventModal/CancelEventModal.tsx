@@ -5,16 +5,33 @@ import { useData } from './useData';
 import { PrimaryButton } from '@/components/buttons';
 
 import CheckMark from '@/assets/icons/check-mark.svg';
+import { Event } from '@/bus/event';
 
 interface Props {
   visible: boolean;
   onClose: () => void;
+  onGlobalClose: () => void;
 
   id?: number;
+  date?: string;
+  type?: Event.Types;
 }
 
-export const CancelEventModal = ({ onClose, visible, id }: Props) => {
-  const { onSubmit, note, setNote } = useData({ onClose, id });
+export const CancelEventModal = ({
+  onGlobalClose,
+  onClose,
+  visible,
+  id,
+  date,
+  type,
+}: Props) => {
+  const { onSubmit, note, setNote } = useData({
+    onClose,
+    id,
+    date,
+    type,
+    onGlobalClose,
+  });
 
   return (
     <ActionSheetLayout

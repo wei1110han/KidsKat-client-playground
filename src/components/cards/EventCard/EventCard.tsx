@@ -17,6 +17,8 @@ interface Props {
   pressable?: boolean;
   onPress?: TouchableOpacityProps['onPress'];
   isNew?: boolean;
+
+  onExpandHosts?: () => void;
 }
 
 export const EventCard = ({
@@ -24,6 +26,7 @@ export const EventCard = ({
   onPress = () => {},
   pressable,
   isNew,
+  onExpandHosts = () => {},
 }: Props) => {
   const { styles } = getStyles(event.type);
   const Icon = EVENT_ICONS[event.type];
@@ -55,7 +58,9 @@ export const EventCard = ({
     return (
       <>
         {event.hostKids?.[0].name}
-        {event.hostKids?.length > 1 && <Text>....</Text>}
+        {event.hostKids?.length > 1 && (
+          <Text onPress={onExpandHosts}>....</Text>
+        )}
       </>
     );
   }, [event.hostKids]);
