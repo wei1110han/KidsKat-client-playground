@@ -15,6 +15,7 @@ import { ConfirmModal } from '../ConfirmModal';
 import { CancelEventModal } from '../CancelEventModal';
 import { EventFormModal } from '../EventFormModal';
 import { getEventDate, getNewArr } from '@/helpers';
+import { EventHostsModal } from '../EventHostsModal';
 
 interface Props {
   visible: boolean;
@@ -23,7 +24,7 @@ interface Props {
   id: number;
 }
 
-type ModalTypes = 'cancel' | 'form';
+type ModalTypes = 'cancel' | 'form' | 'hosts';
 
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
@@ -59,7 +60,10 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       visible={visible}>
       {detail && (
         <Container gap="small">
-          <EventCard event={detail} />
+          <EventCard
+            event={detail}
+            onExpandHosts={() => setModalType('hosts')}
+          />
 
           <View style={styles.children}>
             <Typography type="subHeadlineSemiBold">Who’s coming?</Typography>
@@ -136,6 +140,12 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
         visible={modalType === 'form'}
         onClose={() => setModalType('')}
         id={id}
+      />
+
+      <EventHostsModal
+        visible={modalType === 'hosts'}
+        onClose={() => setModalType('')}
+        kids={detail?.hostKids || []}
       />
     </ActionSheetLayout>
   );
