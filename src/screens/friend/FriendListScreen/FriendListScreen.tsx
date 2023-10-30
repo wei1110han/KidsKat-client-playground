@@ -7,6 +7,7 @@ import {
 import { useData } from './useData';
 
 import {
+  ChildCard,
   Container,
   FamilyCard,
   Header,
@@ -30,6 +31,7 @@ import { useCallback } from 'react';
 import { Friend } from '@/bus/friend';
 import { Family } from '@/bus/family';
 import { TagForm } from './components';
+import { Child } from '@/bus/child';
 
 export const FriendListScreen = ({
   navigation,
@@ -96,15 +98,24 @@ export const FriendListScreen = ({
         style={styles.list}
         data={items}
         keyExtractor={({ id }) => `${id}`}
-        renderItem={({ item }) => (
-          <FamilyCard
-            onPress={() =>
-              navigation.navigate(Routes.FAMILY_NAVIGATOR, { id: item.id })
-            }
-            onAdd={() => {}}
-            family={transformFamily(item)}
-          />
-        )}
+        renderItem={({ item }) =>
+          selectedTag ? (
+            <Container gap="small">
+              <ChildCard
+                child={item as unknown as Child.Item}
+                onPressEdit={() => {}}
+              />
+            </Container>
+          ) : (
+            <FamilyCard
+              onPress={() =>
+                navigation.navigate(Routes.FAMILY_NAVIGATOR, { id: item.id })
+              }
+              onAdd={() => {}}
+              family={transformFamily(item)}
+            />
+          )
+        }
         ListEmptyComponent={
           <View style={styles.empty}>
             <Icon />

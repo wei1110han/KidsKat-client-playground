@@ -1,7 +1,12 @@
 import { Event } from '@/bus/event';
-import { ActionSheetLayout, Container, PlateEventCard } from '@/components';
+import {
+  ActionSheetLayout,
+  Container,
+  EventDetailModal,
+  PlateEventCard,
+} from '@/components';
 import { format } from 'date-fns';
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import { styles } from './styles';
 import { ScrollView } from 'react-native';
 
@@ -18,6 +23,7 @@ export const FullDayScheduleModal = ({
   onClose,
   visible,
 }: Props) => {
+  const [detailId, setDetailId] = useState(0);
   const newEvents = [];
   const restEvents = events;
 
@@ -29,10 +35,21 @@ export const FullDayScheduleModal = ({
       <ScrollView showsVerticalScrollIndicator={false}>
         <Container gap="small" style={styles.restEvents}>
           {restEvents.map(event => (
-            <PlateEventCard key={event.id} event={event} />
+            <PlateEventCard
+              pressable
+              onPress={() => setDetailId(event.id)}
+              key={event.id}
+              event={event}
+            />
           ))}
         </Container>
       </ScrollView>
+
+      <EventDetailModal
+        onClose={() => setDetailId(0)}
+        id={detailId}
+        visible={!!detailId}
+      />
     </ActionSheetLayout>
   );
 };

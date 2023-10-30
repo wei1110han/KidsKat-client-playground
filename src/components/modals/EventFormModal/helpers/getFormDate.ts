@@ -1,4 +1,7 @@
-export const getFormDate = (start: string, end: string) => {
+export const getFormDate = (
+  start: string = new Date().toISOString(),
+  end: string = new Date().toISOString(),
+) => {
   const [date, startTime] = start.split('T');
   const [_, endTime] = end.split('T');
 

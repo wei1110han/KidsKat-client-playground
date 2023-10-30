@@ -39,7 +39,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.detail = data.event;
+        // state.detail = data.event;
       }
     });
 

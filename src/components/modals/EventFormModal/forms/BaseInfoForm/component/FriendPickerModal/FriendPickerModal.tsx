@@ -1,5 +1,6 @@
 import {
   ActionSheetLayout,
+  ChildCard,
   ChildOptionCard,
   Container,
   FamilyCard,
@@ -89,13 +90,29 @@ export const FriendPickerModal = ({
           contentContainerStyle={styles.listContainer}
           data={families}
           keyExtractor={({ id }) => `${id}`}
-          renderItem={({ item }) => (
-            <FamilyCard
-              onPress={() => setFamily(item)}
-              onAdd={() => {}}
-              family={transformFamily(item)}
-            />
-          )}
+          renderItem={({ item }) =>
+            selectedTag ? (
+              <ChildOptionCard
+                child={item as unknown as Child.Item}
+                isSelected={children.some(({ id }) => id === item.id)}
+                onPress={() =>
+                  setChildren(
+                    getNewArr({
+                      entities: children,
+                      entity: item as unknown as Child.Item,
+                      key: 'id',
+                    }),
+                  )
+                }
+              />
+            ) : (
+              <FamilyCard
+                onPress={() => setFamily(item)}
+                onAdd={() => {}}
+                family={transformFamily(item)}
+              />
+            )
+          }
         />
       )}
       <Container gap="small" style={styles.footer}>

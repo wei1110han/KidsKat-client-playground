@@ -30,13 +30,17 @@ export const EventCard = ({
   const title = EVENT_TITLES[event.type];
 
   const timeRange = useMemo(() => {
+    if (!event.endDate || !event.startDate) return '';
+
     const startTime = format(new Date(event.startDate), 'hh:mm bbb');
     const endTime = format(new Date(event.endDate), 'hh:mm bbb');
 
     return `${startTime} - ${endTime}`;
-  }, []);
+  }, [event]);
 
   const date = useMemo(() => {
+    if (!event.endDate || !event.startDate) return '';
+
     const startDate = format(new Date(event.startDate), 'EEE dd/MM');
     const endDate = format(new Date(event.endDate), 'EEE dd/MM');
 

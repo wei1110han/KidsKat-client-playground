@@ -14,9 +14,32 @@ export const updateItem = createAsyncThunk(
 
       const { guestKids, ...data } = payload.data;
 
-      console.log(guestKids);
+      const newGuests: number[] = [];
+      const guestForRemoving: number[] = [];
 
-      const response = await apiEvent.updateItem({ ...payload, data });
+      if (guestKids) {
+        guestKids.forEach(item => {
+          if (item.forRemoving) {
+            return guestForRemoving.push(item.id);
+          }
+
+          newGuests.push(item.id);
+        });
+      }
+      console.log({
+        ...data,
+        guestForRemoving,
+        newGuests,
+      });
+
+      const response = await apiEvent.updateItem({
+        ...payload,
+        data: {
+          ...data,
+          guestForRemoving,
+          newGuests,
+        },
+      });
 
       console.log(response.data.event);
 

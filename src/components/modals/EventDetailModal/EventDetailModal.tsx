@@ -40,11 +40,12 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     if (!detail || !detail?.hostKids) return [];
 
     return [
-      ...detail.hostKids.map(child => ({ ...child, isAccepted: true })),
-      ...detail.guestKids.map(child => ({
+      ...(detail.hostKids?.map(child => ({ ...child, isAccepted: true })) ||
+        []),
+      ...(detail.guestKids?.map(child => ({
         ...child,
         isAccepted: child.status === 'COMING',
-      })),
+      })) || []),
     ];
   }, [detail]);
 
