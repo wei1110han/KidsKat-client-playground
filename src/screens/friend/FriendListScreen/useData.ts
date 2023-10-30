@@ -25,8 +25,12 @@ export const useData = () => {
   const tags = useSelector(tagSelectors.getItems);
 
   const bootstrap = useCallback(() => {
-    dispatch(friendActions.fetchItemsAsync({}));
-  }, [dispatch]);
+    dispatch(
+      friendActions.fetchItemsAsync(
+        selectedTag ? { tagId: selectedTag.id } : {},
+      ),
+    );
+  }, [selectedTag]);
 
   useEffect(() => {
     bootstrap();

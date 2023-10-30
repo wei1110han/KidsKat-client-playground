@@ -6,7 +6,9 @@ export namespace Friend {
     friendshipStatus: Invite.Statuses;
   };
 
-  export type ReqFetchItems = {};
+  export type ReqFetchItems = {
+    tagId?: number;
+  };
   export type ResFetchItems = {
     friends: Item[];
   };

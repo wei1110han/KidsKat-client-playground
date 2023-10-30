@@ -121,7 +121,7 @@ export namespace Event {
 
   export type ReqAcceptItem = {
     id: number;
-    kids: number[];
+    kidsIds: number[];
   };
   export type ResAcceptItem = {};
 }

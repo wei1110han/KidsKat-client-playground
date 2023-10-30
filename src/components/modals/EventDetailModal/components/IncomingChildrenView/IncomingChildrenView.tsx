@@ -30,7 +30,7 @@ export const IncomingChildrenView = ({
 
     // return detail.guestKids.filter(() => {})
 
-    detail.guestKids.forEach(item => {
+    detail.guestKids?.forEach(item => {
       if (item.familyId === family?.id) {
         return my.push(item);
       }
@@ -39,7 +39,7 @@ export const IncomingChildrenView = ({
         return notReply.push(item);
       }
 
-      if (item.status === 'COMING' && true) {
+      if (item.status === 'COMING' && item.isFriend) {
         return known.push(item);
       }
 
@@ -68,7 +68,9 @@ export const IncomingChildrenView = ({
           onPress={() => onSelectChild(child)}
         />
       ))}
-      <View style={styles.divider} />
+      {!known.length || !unknown.length || !notReply.length || (
+        <View style={styles.divider} />
+      )}
 
       {known.map(child => (
         <ShortChildCard key={child.id} child={child} isActive />

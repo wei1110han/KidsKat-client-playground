@@ -38,9 +38,9 @@ export const useData = ({ id }: Props) => {
 
   const onAccept = () => {
     if (!detail) return;
-    const kids = selectedChildren.map(({ id }) => id);
+    const kidsIds = selectedChildren.map(({ id }) => id);
 
-    dispatch(eventActions.acceptItemAsync({ kids, id: detail.id }));
+    dispatch(eventActions.acceptItemAsync({ kidsIds, id: detail.id }));
   };
 
   return {

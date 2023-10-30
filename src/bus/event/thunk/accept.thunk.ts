@@ -12,7 +12,7 @@ export const acceptItem = createAsyncThunk(
       );
 
       const response = await apiEvent.acceptItem(payload);
-      console.log(response);
+      console.log(response.data);
     } catch (e) {
       console.log('error accept event item', e);
     } finally {

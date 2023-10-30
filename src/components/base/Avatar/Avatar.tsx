@@ -21,9 +21,9 @@ export const Avatar = ({
   disabled,
   ...rest
 }: Props) => {
-  const Variations = Avatars[type];
+  const Variations = Avatars[type || 'KID'];
 
-  const Icon = (Variations[variation] || Variations[0]) as FC<SvgProps>;
+  const Icon = (Variations?.[variation] || Variations[0]) as FC<SvgProps>;
   const styles = getStyles(size);
 
   return (

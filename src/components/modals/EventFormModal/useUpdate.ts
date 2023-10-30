@@ -29,8 +29,8 @@ export const useUpdate = ({ onClose, id }: Args) => {
 
     return {
       date: getFormDate(detail.startDate, detail.endDate),
-      guestKids: detail.guestKids,
-      hostKids: detail.hostKids?.map(({ id }) => id),
+      guestKids: detail?.guestKids || [],
+      hostKids: detail?.hostKids?.map(({ id }) => id) || [],
       location: detail.location,
       note: detail.note,
       type: detail.type,
@@ -87,6 +87,8 @@ export const useUpdate = ({ onClose, id }: Args) => {
 
       oldKids.splice(index, 1);
     });
+
+    console.log(transformedGuestKids);
 
     const { date: _date, isDifferent } = getDateObject(
       defaultValues.date,

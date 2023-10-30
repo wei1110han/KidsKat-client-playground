@@ -6,7 +6,10 @@ import { Event } from './namespace';
 
 type UpdateParams = {
   id: number;
-  data: Omit<Event.ReqUpdateItem['data'], 'guestKids'>;
+  data: Omit<Event.ReqUpdateItem['data'], 'guestKids'> & {
+    guestForRemoving: number[];
+    newGuests: number[];
+  };
 };
 
 export const apiEvent = {
