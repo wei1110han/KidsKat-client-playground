@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { SubscriptionState } from './types';
 import { createItem, fetchItems } from './thunk';
-import { isApiError } from '@/guards';
+import { isApiError, isIAPError } from '@/guards';
 
 const initialState: SubscriptionState = {
   isBought: false,
@@ -27,7 +27,7 @@ const slice = createSlice({
     builder.addCase(createItem.fulfilled, (state, action) => {
       const data = action.payload;
 
-      if (!isApiError(data)) {
+      if (!isApiError(data) && !isIAPError(data)) {
         state.isBought = data;
       }
     });

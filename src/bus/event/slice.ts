@@ -56,7 +56,33 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        // state.detail = data.event;
+        const { event, id } = data;
+        const date = getEventDate(event);
+        const prevDate = getEventDate(state.detail);
+
+        state.mainItems[prevDate] = state.mainItems[prevDate]?.filter(
+          excludeEvent(id),
+        );
+        state.subItems[prevDate] = state.subItems[prevDate]?.filter(
+          excludeEvent(id),
+        );
+        state.friendsItems[prevDate] = state.friendsItems[prevDate]?.filter(
+          excludeEvent(id),
+        );
+        if (state.detail) {
+          state.lastItems[state.detail.type] = state.lastItems[
+            state.detail.type
+          ]?.filter(excludeEvent(id));
+        }
+
+        state.mainItems[date] = [...(state.mainItems[date] || []), event];
+        state.subItems[date] = [...(state.subItems[date] || []), event];
+        state.lastItems[event.type] = [
+          ...(state.lastItems[event.type] || []),
+          event,
+        ].slice(0, 5);
+
+        state.detail = data.event;
       }
     });
     builder.addCase(cancelItem.fulfilled, (state, action) => {
@@ -94,10 +120,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.mainItems = {
-          ...state.mainItems,
-          ...data.events,
-        };
+        state.mainItems = data.events;
       }
     });
     builder.addCase(fetchFriendsItems.fulfilled, (state, action) => {

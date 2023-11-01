@@ -1,7 +1,7 @@
 import { friendActions, friendSelectors } from '@/bus/friend';
 import { Tag, tagSelectors } from '@/bus/tag';
 import { uiSelectors } from '@/bus/ui';
-import { useAppDispatch } from '@/store';
+import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 
@@ -20,8 +20,10 @@ export const useData = () => {
   const dispatch = useAppDispatch();
 
   const isLoading = useSelector(uiSelectors.getLoadings(['friend', 'tag']));
+
   const _items = useSelector(friendSelectors.getItems);
   const fullItems = useSelector(friendSelectors.getFullItems);
+
   const tags = useSelector(tagSelectors.getItems);
 
   const bootstrap = useCallback(() => {

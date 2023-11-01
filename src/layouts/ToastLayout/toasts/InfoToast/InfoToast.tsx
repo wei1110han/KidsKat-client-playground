@@ -1,6 +1,7 @@
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
-import { Container, IconButton, Typography } from '@/components';
+import { Container, Typography } from '@/components/base';
+import { IconButton } from '@/components/buttons';
 
 import CloseIcon from '@/assets/icons/close.svg';
 import { ToastConfigParams } from 'react-native-toast-message';

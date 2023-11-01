@@ -2,7 +2,7 @@ import { appActions } from '@/bus/app';
 import { onboardingActions } from '@/bus/onboarding';
 import { userSelectors } from '@/bus/user';
 import { AppScreenProps, Routes } from '@/navigation';
-import { useAppDispatch } from '@/store';
+import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
 import { useRef, useState } from 'react';
 import { ScrollView, useWindowDimensions } from 'react-native';

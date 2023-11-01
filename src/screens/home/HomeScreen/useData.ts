@@ -1,6 +1,6 @@
 import { eventActions, eventSelectors } from '@/bus/event';
 import { uiSelectors } from '@/bus/ui';
-import { useAppDispatch } from '@/store';
+import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 

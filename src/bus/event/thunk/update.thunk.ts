@@ -36,9 +36,7 @@ export const updateItem = createAsyncThunk(
         },
       });
 
-      console.log(response.data.event);
-
-      return response.data;
+      return { event: response.data.event, id: payload.id };
     } catch (e) {
       console.log('error update event item', e);
 

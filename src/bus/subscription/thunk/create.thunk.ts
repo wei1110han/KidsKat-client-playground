@@ -8,6 +8,7 @@ import {
   requestSubscription,
 } from 'react-native-iap';
 import { SUBSCRIPTIONS } from '../constants';
+import { isIAPError } from '@/guards';
 
 export const createItem = createAsyncThunk(
   'subscription/createItem',
@@ -21,6 +22,8 @@ export const createItem = createAsyncThunk(
         sku: SUBSCRIPTIONS.YEARLY,
       })) as Subscription.CreateItemResult;
 
+      console.log(purchase);
+
       if (purchase) {
         finishTransaction({ purchase, isConsumable: true });
         console.info(purchase);
@@ -31,6 +34,8 @@ export const createItem = createAsyncThunk(
       return false;
     } catch (e) {
       console.log('error create subscription item', e);
+
+      if (isIAPError(e)) return e;
 
       return getTypedError(e);
     } finally {

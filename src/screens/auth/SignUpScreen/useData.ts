@@ -1,6 +1,6 @@
 import { Auth, authActions } from '@/bus/auth';
 import { uiSelectors } from '@/bus/ui';
-import { useAppDispatch } from '@/store';
+import { useAppDispatch } from '@/hooks';
 
 import { useForm } from 'react-hook-form';
 import { useSelector } from 'react-redux';
@@ -12,7 +12,7 @@ import { COUNTRY_CODES } from '@/constants';
 import { useNavigation } from '@react-navigation/native';
 import { AuthScreenProps } from '@/navigation';
 import { Routes } from '@/navigation';
-import { showToast } from '@/layouts';
+import { showToast } from '@/helpers';
 
 export const useData = () => {
   const dispatch = useAppDispatch();

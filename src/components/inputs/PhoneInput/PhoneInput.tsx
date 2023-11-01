@@ -14,7 +14,7 @@ import palette from '@/themes/palettes/light.palette';
 import { useAnimation } from './useAnimation';
 import { COUNTRY_CODES } from '@/constants';
 import { Dispatch, SetStateAction, useEffect, useMemo } from 'react';
-import { Typography } from '@/components';
+import { Typography } from '../../base';
 
 import Input, { MaskInputProps } from 'react-native-mask-input';
 

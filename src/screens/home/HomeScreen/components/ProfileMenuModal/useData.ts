@@ -1,6 +1,6 @@
 import { childActions, childSelectors } from '@/bus/child';
 import { familySelectors } from '@/bus/family';
-import { useAppDispatch } from '@/store';
+import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 

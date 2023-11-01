@@ -4,9 +4,10 @@ import { useState } from 'react';
 
 import CheckMark from '@/assets/icons/check-mark.svg';
 import palette from '@/themes/palettes/light.palette';
-import { useAppDispatch } from '@/store';
+import { useAppDispatch } from '@/hooks';
 import { isApiError } from '@/guards';
-import { showToast } from '@/layouts';
+import { showToast } from '@/helpers';
+import { styles } from './styles';
 
 interface Props {
   family: Family.Detail | null;
@@ -39,7 +40,7 @@ export const NicknameField = ({ family }: Props) => {
   };
 
   return (
-    <Container gap="small">
+    <Container gap="small" style={styles.wrapper}>
       <Typography type="subHeadlineSemiBold">Family Nickname</Typography>
       <Input
         value={value}

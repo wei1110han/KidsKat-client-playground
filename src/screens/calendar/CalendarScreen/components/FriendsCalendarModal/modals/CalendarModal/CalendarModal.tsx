@@ -14,6 +14,8 @@ import EditIcon from '@/assets/icons/edit.svg';
 import { useData } from './useData';
 import { useState } from 'react';
 import { useWindowDimensions } from 'react-native';
+import { FullDayScheduleModal } from '../../../FullDayScheduleModal';
+import { Event } from '@/bus/event';
 
 interface Props {
   child: Child.Item | null;
@@ -21,8 +23,14 @@ interface Props {
   visible: boolean;
 }
 
+interface FullSchedule {
+  events: Event.Item[];
+  date: string;
+}
+
 export const CalendarModal = ({ child, onClose, visible }: Props) => {
   const [detailId, setDetailId] = useState(0);
+  const [fullSchedule, setFullSchedule] = useState<FullSchedule | null>(null);
 
   const { events, setCurrentDate, month } = useData({ id: child?.id });
 
@@ -36,7 +44,7 @@ export const CalendarModal = ({ child, onClose, visible }: Props) => {
       title={`Events with ${child?.name}`}>
       {visible && (
         <Calendar
-          onOpenFullSchedule={() => {}}
+          onOpenFullSchedule={setFullSchedule}
           wrapperStyles={styles.wrapper}
           subtrahend={276}
           month={month}
@@ -55,6 +63,12 @@ export const CalendarModal = ({ child, onClose, visible }: Props) => {
         id={detailId}
         visible={!!detailId}
         onClose={() => setDetailId(0)}
+      />
+      <FullDayScheduleModal
+        visible={!!fullSchedule}
+        events={fullSchedule?.events || []}
+        date={fullSchedule?.date || ''}
+        onClose={() => setFullSchedule(null)}
       />
     </ActionSheetLayout>
   );

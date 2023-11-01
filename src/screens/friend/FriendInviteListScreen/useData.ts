@@ -1,8 +1,8 @@
 import { Invite, inviteActions, inviteSelectors } from '@/bus/invite';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
-import { showToast } from '@/layouts';
-import { useAppDispatch } from '@/store';
+import { showToast } from '@/helpers';
+import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 

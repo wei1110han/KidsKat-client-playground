@@ -1,8 +1,8 @@
 import { inviteActions } from '@/bus/invite';
 import { Notification } from '@/bus/notification';
 import { isApiError } from '@/guards';
-import { showToast } from '@/layouts';
-import { useAppDispatch } from '@/store';
+import { showToast } from '@/helpers';
+import { useAppDispatch } from '@/hooks';
 
 interface Args {
   notification: Notification.Item;
