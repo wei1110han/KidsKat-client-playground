@@ -16,6 +16,7 @@ import { CancelEventModal } from '../CancelEventModal';
 import { EventFormModal } from '../EventFormModal';
 import { getEventDate, getNewArr } from '@/helpers';
 import { EventHostsModal } from '../EventHostsModal';
+import { isPast } from 'date-fns';
 
 interface Props {
   visible: boolean;
@@ -51,6 +52,12 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   }, [detail]);
 
   const date = useMemo(() => getEventDate(detail), [detail]);
+
+  const isCanEdited = useMemo(() => {
+    if (!detail) return null;
+
+    return !isPast(new Date(detail.startDate));
+  }, [detail]);
 
   return (
     <ActionSheetLayout
@@ -100,12 +107,14 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
             {isMine ? (
               <View style={styles.buttons}>
                 <SecondaryButton
+                  disabled={!isCanEdited}
                   rightIcon={EditIcon}
                   onPress={() => setModalType('form')}
                   wrapperStyle={styles.button}>
                   Edit
                 </SecondaryButton>
                 <SecondaryButton
+                  disabled={!isCanEdited}
                   rightIcon={props => (
                     <CloseIcon {...props} height={12} width={12} />
                   )}
@@ -116,6 +125,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
               </View>
             ) : (
               <PrimaryButton
+                disabled={!isCanEdited}
                 rightIcon={props => (
                   <CheckMarkIcon {...props} height={15} width={15} />
                 )}

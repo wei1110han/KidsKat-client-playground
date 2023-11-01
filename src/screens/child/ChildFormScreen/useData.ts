@@ -11,8 +11,8 @@ import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
 import { ChildScreenProps, Routes } from '@/navigation';
 import { isApiError } from '@/guards';
-import { showToast } from '@/layouts';
-import { useAppDispatch } from '@/store';
+import { showToast } from '@/helpers';
+import { useAppDispatch } from '@/hooks';
 
 interface Args {
   id?: number;

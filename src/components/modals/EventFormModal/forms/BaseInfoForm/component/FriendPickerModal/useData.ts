@@ -1,7 +1,7 @@
 import { Family } from '@/bus/family';
 import { friendActions, friendSelectors } from '@/bus/friend';
 import { Tag, tagSelectors } from '@/bus/tag';
-import { useAppDispatch } from '@/store';
+import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 

@@ -1,6 +1,6 @@
 import { authActions } from '@/bus/auth';
 import { subscriptionSelectors } from '@/bus/subscription';
-import { useAppDispatch } from '@/store';
+import { useAppDispatch } from '@/hooks';
 import { useSelector } from 'react-redux';
 
 export const useData = () => {

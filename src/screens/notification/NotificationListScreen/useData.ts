@@ -5,8 +5,8 @@ import {
 } from '@/bus/notification';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
-import { showToast } from '@/layouts';
-import { useAppDispatch } from '@/store';
+import { showToast } from '@/helpers';
+import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
@@ -64,5 +64,5 @@ export const useData = () => {
     }
   };
 
-  return { items, isLoading, onClearAll, onRemove };
+  return { items: ITEMS, isLoading, onClearAll, onRemove };
 };

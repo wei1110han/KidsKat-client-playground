@@ -3,15 +3,8 @@ import { familySelectors } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
 
 import { generateCalendarDays } from '@/helpers';
-import { useAppDispatch } from '@/store';
-import {
-  addDays,
-  endOfMonth,
-  format,
-  getDay,
-  startOfMonth,
-  subDays,
-} from 'date-fns';
+import { useAppDispatch } from '@/hooks';
+import { addDays, endOfMonth, startOfMonth } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 

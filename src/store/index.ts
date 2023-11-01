@@ -11,6 +11,4 @@ export const store = configureStore({
     getDefaultMiddleware({ serializableCheck: false, thunk: true }),
 });
 
-export const useAppDispatch = useDispatch<typeof store.dispatch>;
-
 export const persistor = persistStore(store);

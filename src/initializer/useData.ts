@@ -1,5 +1,5 @@
 import { appActions, appSelectors } from '@/bus/app';
-import { useAppDispatch } from '@/store';
+import { useAppDispatch } from '@/hooks';
 import { useEffect } from 'react';
 
 import SplashScreen from 'react-native-splash-screen';

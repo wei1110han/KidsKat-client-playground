@@ -1,11 +1,11 @@
 import { Event, eventActions, eventSelectors } from '@/bus/event';
-import { useAppDispatch } from '@/store';
+import { useAppDispatch } from '@/hooks';
 import { getDateObject, getFormDate } from './helpers';
 
 import { useSelector } from 'react-redux';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { isApiError } from '@/guards';
-import { showToast } from '@/layouts';
+import { showToast } from '@/helpers';
 
 interface Args {
   onClose: () => void;
@@ -87,8 +87,6 @@ export const useUpdate = ({ onClose, id }: Args) => {
 
       oldKids.splice(index, 1);
     });
-
-    console.log(transformedGuestKids);
 
     const { date: _date, isDifferent } = getDateObject(
       defaultValues.date,

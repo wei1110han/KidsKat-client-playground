@@ -1,11 +1,11 @@
 import { User, userActions, userSelectors } from '@/bus/user';
-import { useAppDispatch } from '@/store';
+import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
 import { parse } from 'libphonenumber-js';
 import { COUNTRY_CODES } from '@/constants';
-import { showToast } from '@/layouts';
+import { showToast } from '@/helpers';
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation';
 import { useNavigation } from '@react-navigation/native';

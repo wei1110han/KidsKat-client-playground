@@ -52,7 +52,7 @@ export const EventCard = ({
     }
 
     return `${startDate} - ${endDate}`;
-  }, []);
+  }, [event]);
 
   const name = useMemo(() => {
     return (

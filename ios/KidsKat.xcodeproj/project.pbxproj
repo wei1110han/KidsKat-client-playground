@@ -15,6 +15,7 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		336895B590D2489C8349277F /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8326B04E53BF40A5917F8DF5 /* Poppins-SemiBold.ttf */; };
+		353071642AF0DFEA0084231D /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 353071632AF0DFEA0084231D /* StoreKit.framework */; };
 		355F3B4E2AE24B650023FECB /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 355F3B4D2AE24B650023FECB /* GoogleService-Info.plist */; };
 		5B42ECE261DC4AF28B736976 /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 68FD9BA034A94EFDABD95D6A /* Poppins-ExtraLight.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
@@ -46,6 +47,8 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = KidsKat/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = KidsKat/main.m; sourceTree = "<group>"; };
 		271B533A214143B3A855EF5B /* Poppins-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Medium.ttf"; path = "../src/assets/fonts/Poppins-Medium.ttf"; sourceTree = "<group>"; };
+		353071622AF0DFC00084231D /* KidsKat.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = KidsKat.entitlements; path = KidsKat/KidsKat.entitlements; sourceTree = "<group>"; };
+		353071632AF0DFEA0084231D /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		355F3B4D2AE24B650023FECB /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		3576E8D62AE9208E0025EF74 /* StoreKit.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = StoreKit.storekit; sourceTree = "<group>"; };
 		3CFAF9928C9A461EA9420EA5 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Bold.ttf"; path = "../src/assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; };
@@ -77,6 +80,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				888A7F2C9A96CA08A09863F9 /* Pods_KidsKat.framework in Frameworks */,
+				353071642AF0DFEA0084231D /* StoreKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -103,6 +107,7 @@
 		13B07FAE1A68108700A75B9A /* KidsKat */ = {
 			isa = PBXGroup;
 			children = (
+				353071622AF0DFC00084231D /* KidsKat.entitlements */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
@@ -116,6 +121,7 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				353071632AF0DFEA0084231D /* StoreKit.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				7043C280E644D92F591B0DA5 /* Pods_KidsKat.framework */,
 				67F03047E5D99A0D9C50C975 /* Pods_KidsKat_KidsKatTests.framework */,
@@ -541,10 +547,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = KidsKat/KidsKat.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = HF2DPPACJ9;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = KidsKat/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -572,10 +579,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = KidsKat/KidsKat.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = HF2DPPACJ9;
+				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = KidsKat/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
