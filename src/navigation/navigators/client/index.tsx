@@ -9,9 +9,10 @@ import { TouchableOpacity } from 'react-native';
 import { BadgeButton, PlusButton } from './components';
 import { ReminderScreen } from '@/screens';
 import { useSelector } from 'react-redux';
-import { uiSelectors } from '@/bus/ui';
+import { uiActions, uiSelectors } from '@/bus/ui';
 import { useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
+import { useAppDispatch } from '@/hooks';
 
 export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: undefined;
@@ -29,11 +30,13 @@ export const ClientNavigator = () => {
     useNavigation<ClientScreenProps<Routes.HOME_NAVIGATOR>['navigation']>();
   const config = useConfig();
 
+  const dispatch = useAppDispatch();
   const route = useSelector(uiSelectors.getRoute);
 
   useEffect(() => {
     if (route) {
       navigation.navigate(route as keyof ClientTabParamList);
+      dispatch(uiActions.updateRoute(''));
     }
   }, [route]);
 

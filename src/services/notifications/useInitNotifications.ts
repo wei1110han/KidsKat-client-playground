@@ -1,6 +1,5 @@
-import messaging, {
-  FirebaseMessagingTypes,
-} from '@react-native-firebase/messaging';
+import notifee, { EventType } from '@notifee/react-native';
+import messaging from '@react-native-firebase/messaging';
 import { authSelectors } from '@/bus/auth';
 import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
@@ -33,15 +32,23 @@ export const useInitNotifications = () => {
     bootstrapToken();
   }, [bootstrapToken]);
 
-  const setEvents = useCallback(() => {
-    messaging().onNotificationOpenedApp(() => {
-      if (logged) {
-        dispatch(uiActions.updateRoute(Routes.NOTIFICATION_LIST));
-      }
-    });
+  const eventListener = useCallback(() => {
+    if (logged) {
+      dispatch(uiActions.updateRoute(Routes.NOTIFICATION_LIST));
+    }
   }, [logged]);
+
+  const setEvents = useCallback(() => {
+    messaging().onNotificationOpenedApp(eventListener);
+  }, [eventListener]);
 
   useEffect(() => {
     setEvents();
+
+    return notifee.onForegroundEvent(event => {
+      if (event.type === EventType.PRESS) {
+        eventListener();
+      }
+    });
   }, [setEvents]);
 };
