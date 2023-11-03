@@ -34,8 +34,6 @@ export const useData = ({ id }: Args) => {
   }, [currentDate]);
 
   const bootstrap = useCallback(() => {
-    console.log(id && range);
-
     if (id && range) {
       dispatch(
         eventActions.fetchFriendsItemsAsync({ ...range, friendKidId: id }),

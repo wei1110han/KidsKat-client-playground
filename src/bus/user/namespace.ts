@@ -48,4 +48,22 @@ export namespace User {
   export type ReqUpdateDeviceToken = {
     token: string;
   };
+
+  export type UpdateSettingsForm = {
+    eventInvitations: boolean;
+    eventReplies: boolean;
+    eventReminders: boolean;
+
+    remindersOptions: {
+      oneHour: boolean;
+      oneDay: boolean;
+      oneWeek: boolean;
+    };
+  };
+  export type ReqUpdateSettings = Omit<
+    UpdateSettingsForm,
+    'remindersOptions'
+  > & {
+    reminderTypes: string[];
+  };
 }

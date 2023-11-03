@@ -35,3 +35,16 @@ export const updateDeviceToken = createAsyncThunk(
     }
   },
 );
+
+export const updateSettings = createAsyncThunk(
+  'users/updateSettings',
+  async (payload: User.ReqUpdateSettings) => {
+    try {
+      await apiUser.updateSettings(payload);
+    } catch (e) {
+      console.log('error update user settings', e);
+
+      return getTypedError(e);
+    }
+  },
+);

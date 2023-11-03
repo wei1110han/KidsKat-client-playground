@@ -12,15 +12,30 @@ export const styles = StyleSheet.create({
     borderColor: palette.icon.stroke,
     borderRadius: 24,
   },
-  option: {
-    paddingHorizontal: 16,
-    paddingVertical: 18,
-  },
   center: {
     borderTopColor: palette.icon.stroke,
     borderTopWidth: 1,
 
     borderBottomColor: palette.icon.stroke,
     borderBottomWidth: 1,
+  },
+
+  button: {
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  circleBasis: {
+    height: 32,
+    width: 32,
+    borderRadius: 32,
+  },
+  circle: {
+    justifyContent: 'center',
+    alignItems: 'center',
+
+    backgroundColor: palette.colors.black,
   },
 });

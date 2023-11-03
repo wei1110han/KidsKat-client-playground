@@ -6,7 +6,7 @@ export const apiFriend = {
     tagId,
   }: Friend.ReqFetchItems): AxiosPromise<Friend.ResFetchItems> =>
     axios({
-      url: tagId ? `/tag/kids/${tagId}` : '/family/myFriends',
+      url: tagId ? `/tag/kids/${tagId}` : '/family/r',
       method: 'get',
     }),
 

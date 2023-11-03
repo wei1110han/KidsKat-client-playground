@@ -7,12 +7,18 @@ import {
 import { styles } from './styles';
 import { Typography } from '@/components';
 import { useEffect } from 'react';
+import { User } from '@/bus/user';
+import CheckMarkIcon from '@/assets/icons/check-mark.svg';
+import palette from '@/themes/palettes/light.palette';
 
 interface Props {
   isActive: boolean;
+
+  state: User.UpdateSettingsForm['remindersOptions'];
+  onToggle: (key: keyof User.UpdateSettingsForm['remindersOptions']) => void;
 }
 
-export const Options = ({ isActive }: Props) => {
+export const Options = ({ isActive, state, onToggle }: Props) => {
   const animation = useAnimatedValue(isActive ? 1 : 0);
 
   useEffect(() => {
@@ -31,21 +37,59 @@ export const Options = ({ isActive }: Props) => {
   return (
     <Animated.View style={[styles.wrapper, { height }]}>
       <View style={styles.content}>
-        <View style={styles.option}>
-          <TouchableOpacity activeOpacity={0.6}>
-            <Typography type="bodySmall">1 hour before</Typography>
-          </TouchableOpacity>
-        </View>
-        <View style={[styles.option, styles.center]}>
-          <TouchableOpacity activeOpacity={0.6}>
+        <TouchableOpacity
+          style={styles.button}
+          activeOpacity={0.6}
+          onPress={() => onToggle('oneHour')}>
+          <Typography type="bodySmall">1 hour before</Typography>
+          {state.oneHour ? (
+            <View style={[styles.circleBasis, styles.circle]}>
+              <CheckMarkIcon
+                color={palette.text.white}
+                height={16}
+                width={16}
+              />
+            </View>
+          ) : (
+            <View style={styles.circleBasis} />
+          )}
+        </TouchableOpacity>
+        <View style={[styles.center]}>
+          <TouchableOpacity
+            style={styles.button}
+            activeOpacity={0.6}
+            onPress={() => onToggle('oneDay')}>
             <Typography type="bodySmall">1 day before</Typography>
+            {state.oneDay ? (
+              <View style={[styles.circleBasis, styles.circle]}>
+                <CheckMarkIcon
+                  color={palette.text.white}
+                  height={16}
+                  width={16}
+                />
+              </View>
+            ) : (
+              <View style={styles.circleBasis} />
+            )}
           </TouchableOpacity>
         </View>
-        <View style={styles.option}>
-          <TouchableOpacity activeOpacity={0.6}>
-            <Typography type="bodySmall">1 week before</Typography>
-          </TouchableOpacity>
-        </View>
+        <TouchableOpacity
+          style={styles.button}
+          activeOpacity={0.6}
+          onPress={() => onToggle('oneWeek')}>
+          <Typography type="bodySmall">1 week before</Typography>
+          {state.oneWeek ? (
+            <View style={[styles.circleBasis, styles.circle]}>
+              <CheckMarkIcon
+                color={palette.text.white}
+                height={16}
+                width={16}
+              />
+            </View>
+          ) : (
+            <View style={styles.circleBasis} />
+          )}
+        </TouchableOpacity>
       </View>
     </Animated.View>
   );

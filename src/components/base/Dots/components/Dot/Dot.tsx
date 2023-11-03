@@ -14,7 +14,7 @@ export const Dot = ({ isActive }: Props) => {
     Animated.timing(animation, {
       toValue: +isActive,
       useNativeDriver: true,
-      duration: 300,
+      duration: 100,
     }).start();
   }, [isActive]);
 

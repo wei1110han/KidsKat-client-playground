@@ -18,9 +18,7 @@ export const getStyles = ({
   offset,
   subtrahend,
 }: Args) => {
-  const calculatedHeight =
-    (height - subtrahend - offset - (StatusBar.currentHeight || 0)) /
-    weeksCount;
+  const calculatedHeight = (height - subtrahend - offset) / weeksCount;
 
   return StyleSheet.create({
     wrapper: {
