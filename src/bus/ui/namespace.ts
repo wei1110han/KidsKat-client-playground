@@ -21,6 +21,7 @@ export namespace Ui {
     | 'new_event'
     | 'event_by_day'
     | 'event'
+    | 'last_event'
     | 'event_detail'
     | 'event_actions'
     | 'support'

@@ -18,6 +18,19 @@ import { getEventDate } from '@/helpers';
 
 const excludeEvent = (id: number) => (event: Event.Item) => event.id !== id;
 
+const chanceIsNotReactedEvent = (id: number, events: Event.Item[]) => {
+  const index = events.findIndex(event => event.id === id);
+
+  if (index === -1) return events;
+
+  const event = {
+    ...events[index],
+    isNotReacted: false,
+  };
+
+  return [...events.slice(0, index), event, ...events.slice(index + 1)];
+};
+
 const initialState: EventState = {
   mainItems: {},
   newItems: [],
@@ -97,6 +110,38 @@ const slice = createSlice({
           excludeEvent(id),
         );
         state.lastItems[type] = state.lastItems[type]?.filter(excludeEvent(id));
+      }
+    });
+
+    builder.addCase(acceptItem.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        const { date, id, type } = data;
+
+        state.mainItems[date] = chanceIsNotReactedEvent(
+          id,
+          state.mainItems[date] || [],
+        );
+        state.subItems[date] = chanceIsNotReactedEvent(
+          id,
+          state.subItems[date] || [],
+        );
+        state.friendsItems[date] = chanceIsNotReactedEvent(
+          id,
+          state.friendsItems[date] || [],
+        );
+        state.lastItems[type] = chanceIsNotReactedEvent(
+          id,
+          state.lastItems[type] || [],
+        );
+
+        if (state.detail?.id === id) {
+          state.detail = {
+            ...state.detail,
+            isNotReacted: false,
+          };
+        }
       }
     });
 

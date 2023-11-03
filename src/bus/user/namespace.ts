@@ -44,4 +44,8 @@ export namespace User {
   export type ReqRemoveItem = {
     id: number;
   };
+
+  export type ReqUpdateDeviceToken = {
+    token: string;
+  };
 }

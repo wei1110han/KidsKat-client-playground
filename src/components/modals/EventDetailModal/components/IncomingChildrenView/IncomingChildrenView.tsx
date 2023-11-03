@@ -28,8 +28,6 @@ export const IncomingChildrenView = ({
     const unknown: Child.Item[] = [];
     const known: Child.Item[] = [];
 
-    // return detail.guestKids.filter(() => {})
-
     detail.guestKids?.forEach(item => {
       if (item.familyId === family?.id) {
         return my.push(item);
@@ -68,7 +66,7 @@ export const IncomingChildrenView = ({
           onPress={() => onSelectChild(child)}
         />
       ))}
-      {!known.length || !unknown.length || !notReply.length || (
+      {(!!known.length || !!unknown.length || !!notReply.length) && (
         <View style={styles.divider} />
       )}
 

@@ -31,6 +31,7 @@ export const SLIDES: Slide[] = [
       note: '',
       oldEndDate: '',
       oldStartDate: '',
+      status: 'CREATED',
     },
   },
   {
@@ -58,6 +59,7 @@ export const SLIDES: Slide[] = [
       note: '',
       oldEndDate: '',
       oldStartDate: '',
+      status: 'CREATED',
     },
   },
 
@@ -79,12 +81,13 @@ export const SLIDES: Slide[] = [
       location: 'Garden st, 1235',
       endDate: '2023-06-22T17:00:00',
       startDate: '2023-06-22T13:30:00',
-      type: 'HEADING_TO',
+      type: 'INVITE',
       capacity: 0,
       hostFamily: 0,
       note: '',
       oldEndDate: '',
       oldStartDate: '',
+      status: 'CREATED',
     },
   },
 ];

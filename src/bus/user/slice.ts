@@ -5,6 +5,7 @@ import {
   fetchDetail,
   fetchMe,
   removeItem,
+  updateDeviceToken,
   updateItem,
 } from './thunk';
 import { isApiError } from '@/guards';
@@ -52,4 +53,5 @@ export const userActions = {
   fetchDetailAsync: fetchDetail,
   updateItemAsync: updateItem,
   removeItemAsync: removeItem,
+  updateDeviceTokenAsync: updateDeviceToken,
 };

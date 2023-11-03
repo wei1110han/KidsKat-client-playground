@@ -21,6 +21,8 @@ export namespace Event {
     note: string;
     hostFamily: number;
     status: Statuses;
+
+    isNotReacted?: boolean;
   };
 
   export type ItemsObject = {
@@ -129,6 +131,9 @@ export namespace Event {
   export type ReqAcceptItem = {
     id: number;
     kidsIds: number[];
+
+    date: string;
+    type: Types;
   };
   export type ResAcceptItem = {};
 }

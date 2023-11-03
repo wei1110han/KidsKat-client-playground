@@ -14,11 +14,12 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   footer: {
+    marginBottom: 16,
+  },
+  divider: {
     borderTopColor: palette.icon.stroke,
     borderTopWidth: 1,
-
     marginTop: 24,
     paddingTop: 24,
-    marginBottom: 16,
   },
 });

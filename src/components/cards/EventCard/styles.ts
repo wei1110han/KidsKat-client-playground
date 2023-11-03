@@ -2,8 +2,13 @@ import { EVENT_COLORS, Event } from '@/bus/event';
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
-export const getStyles = (type: Event.Types) => {
-  const color = EVENT_COLORS[type];
+interface Args {
+  type: Event.Types;
+  isNotReacted: boolean;
+}
+
+export const getStyles = ({ isNotReacted, type }: Args) => {
+  const color = isNotReacted ? palette.text.disabled : EVENT_COLORS[type];
 
   const styles = StyleSheet.create({
     wrapper: {
@@ -37,6 +42,30 @@ export const getStyles = (type: Event.Types) => {
     },
     title: {
       color,
+    },
+    timeRange: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 4,
+      marginTop: 4,
+    },
+    reschedule: {
+      marginVertical: 5,
+
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 4,
+    },
+    dot: {
+      height: 8,
+      width: 8,
+      borderRadius: 8,
+
+      backgroundColor: palette.colors.black,
+    },
+    rescheduleTitle: {
+      textDecorationLine: 'line-through',
     },
     footer: {
       flexDirection: 'row',

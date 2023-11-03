@@ -1,16 +1,22 @@
 import { Event } from '@/bus/event';
 import { Container } from '@/components/base';
-import { ColouredButton, SecondaryButton } from '@/components/buttons';
+import {
+  ColouredButton,
+  IconButton,
+  SecondaryButton,
+} from '@/components/buttons';
 import { ActionSheetLayout } from '@/components/layouts';
 
 import HouseHouseIcon from '@/assets/icons/events/open-house.svg';
 import HeadingToIcon from '@/assets/icons/events/heading-to.svg';
 import InviteIcon from '@/assets/icons/events/invite.svg';
 import CopyFromIcon from '@/assets/icons/copy-from.svg';
+import InfoIcon from '@/assets/icons/info.svg';
 
 import { styles } from './styles';
 
 import { useState } from 'react';
+import { HintModal } from './components';
 
 interface Props {
   visible: boolean;
@@ -21,8 +27,17 @@ interface Props {
 }
 
 export const TypePickerForm = ({ onNext, onOpenCopy, ...rest }: Props) => {
+  const [isOpenedHints, setIsOpenedHints] = useState(false);
+
   return (
-    <ActionSheetLayout {...rest} title="New event">
+    <ActionSheetLayout
+      {...rest}
+      rightIcon={
+        <IconButton padding={4} onPress={() => setIsOpenedHints(true)}>
+          <InfoIcon />
+        </IconButton>
+      }
+      title="New event">
       <Container gap="small" style={styles.content}>
         <ColouredButton
           rightIcon={props => (
@@ -53,6 +68,11 @@ export const TypePickerForm = ({ onNext, onOpenCopy, ...rest }: Props) => {
           Copy existing
         </SecondaryButton>
       </Container>
+
+      <HintModal
+        visible={isOpenedHints}
+        onClose={() => setIsOpenedHints(false)}
+      />
     </ActionSheetLayout>
   );
 };

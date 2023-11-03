@@ -54,6 +54,8 @@ export const Day = ({
 
   const cutEvents = useMemo(() => events.slice(0, 3), [events]);
 
+  const isMyEvent = (event: Event.Item) => event.hostFamily === family?.id;
+
   return (
     <View style={styles.wrapper}>
       <View style={styles.content}>
@@ -69,7 +71,14 @@ export const Day = ({
               activeOpacity={0.6}
               style={[
                 styles.event,
-                { backgroundColor: EVENT_COLORS[event.type] },
+                {
+                  backgroundColor:
+                    EVENT_COLORS[
+                      !isMyEvent(event) && event.isNotReacted
+                        ? 'NOT_ACCEPTED'
+                        : event.type
+                    ],
+                },
               ]}>
               {family?.id === event.hostFamily && (
                 <EditIcon height={12} width={12} color={palette.text.white} />

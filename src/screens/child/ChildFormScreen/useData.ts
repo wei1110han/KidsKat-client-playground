@@ -13,6 +13,7 @@ import { ChildScreenProps, Routes } from '@/navigation';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
+import { familySelectors } from '@/bus/family';
 
 interface Args {
   id?: number;
@@ -33,7 +34,7 @@ export const useData = ({ id, navigateTo }: Args) => {
   const { onCreate } = useCreate(navigateTo);
   const { onUpdate, defaultValue } = useUpdate({ id, navigateTo });
 
-  const children = useSelector(childSelectors.getItems);
+  const family = useSelector(familySelectors.getMyDetail);
   const isLoadingAction = useSelector(uiSelectors.getLoading('child_actions'));
   const isLoading = useSelector(uiSelectors.getLoading('child'));
 
@@ -83,7 +84,7 @@ export const useData = ({ id, navigateTo }: Args) => {
     isLoading: isLoading || isLoadingAction,
     isDirty,
     isValid,
-    children,
+    family,
     onRemove,
     isOpenedConfirmModal,
     setIsOpenedConfirmModal,

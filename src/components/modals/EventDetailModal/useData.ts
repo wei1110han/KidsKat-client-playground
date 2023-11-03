@@ -3,7 +3,7 @@ import { eventActions, eventSelectors } from '@/bus/event';
 import { familySelectors } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
+import { getEventDate, showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -34,6 +34,19 @@ export const useData = ({ id, onClose }: Props) => {
     bootstrap();
   }, [bootstrap]);
 
+  const accepted = useMemo(
+    () =>
+      detail?.guestKids?.filter(
+        ({ familyId, status }) =>
+          familyId === myFamily?.id && status === 'COMING',
+      ) || [],
+    [detail],
+  );
+
+  useEffect(() => {
+    setSelectedChildren(accepted);
+  }, [detail, myFamily]);
+
   const isMine = useMemo(
     () => detail?.hostFamily === myFamily?.id,
     [myFamily, detail],
@@ -44,7 +57,12 @@ export const useData = ({ id, onClose }: Props) => {
     const kidsIds = selectedChildren.map(({ id }) => id);
 
     const response = await dispatch(
-      eventActions.acceptItemAsync({ kidsIds, id: detail.id }),
+      eventActions.acceptItemAsync({
+        kidsIds,
+        id: detail.id,
+        date: getEventDate(detail),
+        type: detail.type,
+      }),
     ).unwrap();
 
     if (isApiError(response)) {

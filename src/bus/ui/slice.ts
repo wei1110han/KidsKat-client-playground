@@ -7,6 +7,8 @@ import type { Ui } from './namespace';
 const initialState: UiState = {
   loaders: [],
   forms: [],
+
+  route: '',
 };
 
 const slice = createSlice({
@@ -35,6 +37,10 @@ const slice = createSlice({
       } else {
         state.forms = [...state.forms, action.payload];
       }
+    },
+
+    updateRoute: (state, action: PayloadAction<string>) => {
+      state.route = action.payload;
     },
   },
 });

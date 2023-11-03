@@ -10,6 +10,7 @@ export const updateItem = createAsyncThunk(
   async (payload: User.ReqUpdateItem, { dispatch }) => {
     try {
       dispatch(uiActions.toggleLoader({ name: 'user_actions', loading: true }));
+
       await apiUser.updateItem(payload);
       await dispatch(familyActions.fetchDetailAsync({}));
     } catch (e) {
@@ -20,6 +21,17 @@ export const updateItem = createAsyncThunk(
       dispatch(
         uiActions.toggleLoader({ name: 'user_actions', loading: false }),
       );
+    }
+  },
+);
+
+export const updateDeviceToken = createAsyncThunk(
+  'users/updateDeviceToken',
+  async (payload: User.ReqUpdateDeviceToken) => {
+    try {
+      // await apiUser.updateDeviceToken(payload);
+    } catch (e) {
+      console.log('error update user device token', e);
     }
   },
 );

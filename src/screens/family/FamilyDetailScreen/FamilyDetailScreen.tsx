@@ -20,6 +20,7 @@ import { useData } from './useData';
 import { styles } from './styles';
 import { NewMemberTypeModal, NicknameField } from './components';
 import { useState } from 'react';
+import { ScrollView } from 'react-native-gesture-handler';
 
 interface Props extends FamilyScreenProps<Routes.FAMILY_DETAIL> {
   id: number;
@@ -64,17 +65,17 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
 
         {!id && <NicknameField family={family} />}
 
-        <SectionList
-          style={styles.list}
-          sections={sections as never}
-          renderSectionHeader={({ section: { title } }) => (
-            <Typography type="subHeadlineSemiBold">{title}</Typography>
-          )}
-          contentContainerStyle={styles.content}
-          renderItem={({ section: { renderComponent }, item }) =>
-            renderComponent(item as any, id)
-          }
-        />
+        <ScrollView style={styles.list}>
+          {sections.map(({ data, title, renderComponent }) => (
+            <View key={title} style={styles.section}>
+              <Typography type="subHeadlineSemiBold">{title}</Typography>
+
+              <View style={styles.items}>
+                {data.map(child => renderComponent(child as any, id))}
+              </View>
+            </View>
+          ))}
+        </ScrollView>
         <Loader visible={isLoading} />
 
         <NewMemberTypeModal
