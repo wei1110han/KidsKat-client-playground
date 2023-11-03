@@ -25,6 +25,8 @@ interface Props extends Omit<ModalProps, Excluded> {
 
   titleColor?: string;
   leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
+
   isLoading?: boolean;
 }
 
@@ -35,6 +37,7 @@ export const ActionSheetLayout = ({
   titleColor,
   leftIcon,
   isLoading = false,
+  rightIcon,
   ...rest
 }: Props) => {
   const { bottom } = useSafeAreaInsets();
@@ -61,9 +64,10 @@ export const ActionSheetLayout = ({
               {leftIcon}
               <Typography
                 type="smallTitle"
-                style={[styles.title, { color: titleColor }]}>
+                style={[styles.title, !!titleColor && { color: titleColor }]}>
                 {title}
               </Typography>
+              {rightIcon}
             </View>
             <IconButton onPress={onClose}>
               <CloseIcon width={14} height={14} color={palette.text.hints} />

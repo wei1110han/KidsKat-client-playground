@@ -11,13 +11,17 @@ const prevDate = new Date(currentDate);
 prevDate.setHours(prevDate.getHours() - 2);
 
 const BASE = {
-  creator: {
-    name: 'Max',
-    type: 'KID',
-    avatar: 1,
-  },
-  startTimestamp: prevDate.toISOString(),
-  endTimestamp: currentDate.toISOString(),
+  hostKids: [
+    {
+      name: 'Max',
+      type: 'KID',
+      avatar: 2,
+    },
+  ],
+  startDate: prevDate.toISOString(),
+  endDate: currentDate.toISOString(),
+  oldStartDate: prevDate.toISOString(),
+  oldEndDate: currentDate.toISOString(),
 
   location: 'Garden st, 1235',
 };
@@ -53,6 +57,10 @@ const PlateEventCardMeta = {
         <PlateEventCard event={EVENT1} />
         <PlateEventCard event={EVENT2} />
         <PlateEventCard event={EVENT3} />
+
+        <PlateEventCard event={EVENT1} isNotReacted />
+        <PlateEventCard event={EVENT2} isNotReacted />
+        <PlateEventCard event={EVENT3} isNotReacted />
       </View>
     ),
   ],

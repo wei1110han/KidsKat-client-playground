@@ -1,4 +1,4 @@
-import { EVENT_ICONS, Event } from '@/bus/event';
+import { DISABLED_EVENT_ICONS, EVENT_ICONS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import {
   ImageBackground,
@@ -14,29 +14,25 @@ import Background from './assets/bg.png';
 import { Avatar, Typography } from '@/components/base';
 
 import { format } from 'date-fns';
+import { getTimeRange } from '@/helpers';
 
 interface Props {
   event: Event.Item;
   pressable?: boolean;
   onPress?: TouchableOpacityProps['onPress'];
   wrapperStyle?: TouchableOpacityProps['style'];
+  isNotReacted?: boolean;
 }
-
-const getTimeRange = (startDate: string, endDate: string) => {
-  const startTime = format(new Date(startDate), 'hh:mm bbb');
-  const endTime = format(new Date(endDate), 'hh:mm bbb');
-
-  return `${startTime} - ${endTime}`;
-};
 
 export const PlateEventCard = ({
   event,
   onPress = () => {},
   pressable,
   wrapperStyle,
+  isNotReacted = false,
 }: Props) => {
-  const { styles } = getStyles(event.type);
-  const icon = EVENT_ICONS[event.type];
+  const { styles } = getStyles({ type: event.type, isNotReacted });
+  const icon = (isNotReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[event.type];
 
   const timeRange = useMemo(
     () => getTimeRange(event.startDate, event.endDate),
@@ -100,6 +96,7 @@ export const PlateEventCard = ({
             type={event.hostKids?.[0].type}
             size={36}
             variation={event.hostKids?.[0].avatar}
+            disabled={isNotReacted}
           />
         </View>
       </ImageBackground>

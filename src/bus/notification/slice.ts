@@ -1,7 +1,8 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { NotificationState } from './types';
 import { fetchItems, removeItem, removeItems } from './thunk';
 import { isApiError } from '@/guards';
+import { Notification } from './namespace';
 
 const initialState: NotificationState = {
   items: [],
@@ -12,6 +13,10 @@ const slice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
+
+    addNotification: (state, action: PayloadAction<Notification.Item>) => {
+      state.items = [action.payload, ...state.items];
+    },
   },
   extraReducers: builder => {
     builder.addCase(fetchItems.fulfilled, (state, action) => {

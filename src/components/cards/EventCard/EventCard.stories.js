@@ -11,11 +11,15 @@ const prevDate = new Date(currentDate);
 prevDate.setHours(prevDate.getHours() - 2);
 
 const BASE = {
-  creator: {
-    name: 'Max',
-  },
-  startTimestamp: prevDate.toISOString(),
-  endTimestamp: currentDate.toISOString(),
+  hostKids: [
+    {
+      name: 'Kelly',
+    },
+  ],
+  startDate: prevDate.toISOString(),
+  endDate: currentDate.toISOString(),
+  oldStartDate: prevDate.toISOString(),
+  oldEndDate: currentDate.toISOString(),
 
   location: 'Garden st, 1235',
 };
@@ -47,8 +51,12 @@ const EventCardMeta = {
           gap: 16,
         }}>
         <EventCard event={EVENT1} />
-        <EventCard event={EVENT2} />
+        <EventCard event={EVENT2} isNew />
         <EventCard event={EVENT3} />
+
+        <EventCard event={EVENT1} isNew isNotReacted />
+        <EventCard event={EVENT2} isNotReacted />
+        <EventCard event={EVENT3} isNotReacted />
       </View>
     ),
   ],

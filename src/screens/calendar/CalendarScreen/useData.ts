@@ -7,6 +7,7 @@ import { useAppDispatch } from '@/hooks';
 import { addDays, endOfMonth, startOfMonth } from 'date-fns';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { getDateRange } from './helpers';
 
 const ALL = { name: 'All', id: 0 };
 
@@ -26,23 +27,17 @@ export const useData = () => {
     [family],
   );
 
-  const range = useMemo(() => {
-    const endDate = endOfMonth(new Date(currentDate));
-    endDate.setDate(endDate.getDate() + 6 - endDate.getDay());
-
-    const firstDayOfMonth = startOfMonth(new Date(currentDate));
-    const daysToAdd = (-firstDayOfMonth.getDay() % 7) + 1;
-
-    const startDate = addDays(firstDayOfMonth, daysToAdd);
-
-    return {
-      startDate: startDate.toISOString().split('T')[0],
-      endDate: endDate.toISOString().split('T')[0],
-    };
-  }, [currentDate]);
+  const range = useMemo(
+    () => getDateRange(currentDate.toISOString()),
+    [currentDate],
+  );
 
   const onBootstrap = useCallback(() => {
     if (!range) return;
+    console.log({
+      ...range,
+      myKidId: selectedChild.id || undefined,
+    });
 
     dispatch(
       eventActions.fetchMainItemsAsync({

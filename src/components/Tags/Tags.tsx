@@ -36,7 +36,10 @@ export const Tags = ({
     <Container
       gap="small"
       style={[styles.wrapper, !isEditable && styles.withoutMargins]}>
-      <ScrollView horizontal contentContainerStyle={styles.list}>
+      <ScrollView
+        showsHorizontalScrollIndicator={false}
+        horizontal
+        contentContainerStyle={styles.list}>
         <TagCard isActive={!selected} onPress={() => onSelectTag(null)}>
           All
         </TagCard>

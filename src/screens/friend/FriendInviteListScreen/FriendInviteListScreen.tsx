@@ -59,7 +59,9 @@ export const FriendInviteListScreen = ({
         )}
         ListFooterComponent={
           <>
-            <Container isMargin style={styles.footer}>
+            <Container
+              isMargin
+              style={[styles.footer, !!incoming.length && styles.divider]}>
               <Typography type="subHeadlineSemiBold">Your requests</Typography>
             </Container>
             <View style={styles.section}>

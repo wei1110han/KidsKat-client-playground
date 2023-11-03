@@ -3,6 +3,8 @@ import { uiSelectors } from '@/bus/ui';
 import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { generateWeekDays } from './components/WeekCalendarWidget/helpers';
+import { familySelectors } from '@/bus/family';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -13,6 +15,7 @@ export const useData = () => {
 
   const eventsByDate = useSelector(eventSelectors.getSubItems);
   const newEvents = useSelector(eventSelectors.getNewItems);
+  const myFamily = useSelector(familySelectors.getMyDetail);
 
   const [active, setActive] = useState(new Date().toISOString().split('T')[0]);
   const [isOpenedMenu, setIsOpenedMenu] = useState(false);
@@ -24,15 +27,20 @@ export const useData = () => {
 
   const bootstrapEventsByDate = useCallback(() => {
     if (active) {
+      const week = generateWeekDays(new Date().toISOString());
+
+      const [first] = week;
+      const last = week[week.length - 1];
+
       dispatch(
         eventActions.fetchSubItemsAsync({
-          startDate: active,
-          endDate: active,
+          startDate: first,
+          endDate: last,
           myKidId: childId || undefined,
         }),
       );
     }
-  }, [active, childId]);
+  }, [childId]);
 
   // useEffect(() => {
   //   bootstrapNewEvents();
@@ -53,5 +61,6 @@ export const useData = () => {
     newEvents,
     eventsByDate,
     isLoading,
+    myFamily,
   };
 };

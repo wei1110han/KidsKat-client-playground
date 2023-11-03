@@ -9,6 +9,8 @@ import { format } from 'date-fns';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { styles } from './styles';
 import { ScrollView } from 'react-native';
+import { useSelector } from 'react-redux';
+import { familySelectors } from '@/bus/family';
 
 interface Props {
   events: Event.Item[];
@@ -24,6 +26,10 @@ export const FullDayScheduleModal = ({
   visible,
 }: Props) => {
   const [detailId, setDetailId] = useState(0);
+
+  const myFamily = useSelector(familySelectors.getMyDetail);
+  const isMyEvent = (event: Event.Item) => event.hostFamily === myFamily?.id;
+
   const newEvents = [];
   const restEvents = events;
 
@@ -40,6 +46,7 @@ export const FullDayScheduleModal = ({
               onPress={() => setDetailId(event.id)}
               key={event.id}
               event={event}
+              isNotReacted={!isMyEvent(event) && event.isNotReacted}
             />
           ))}
         </Container>

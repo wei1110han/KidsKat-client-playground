@@ -19,7 +19,7 @@ interface Props {
 type Type = [Event.Types, string];
 
 export const CopyFromModal = ({ onClose, onNext, visible }: Props) => {
-  const { type, setType, isLoading, items } = useData();
+  const { type, setType, isLoading, items } = useData(visible);
 
   const onSelect = (event: Event.Item) => {
     onClose();

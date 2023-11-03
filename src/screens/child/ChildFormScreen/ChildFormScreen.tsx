@@ -49,7 +49,7 @@ export const ChildFormScreen = ({
     isLoading,
     isValid,
     onSubmit,
-    children,
+    family,
     onRemove,
     isOpenedConfirmModal,
     setIsOpenedConfirmModal,
@@ -63,7 +63,7 @@ export const ChildFormScreen = ({
       <Container gap="small">
         <Header
           leftIcon={
-            !!children.length && (
+            !!family?.kids.length && (
               <IconButton
                 onPress={() =>
                   route.params.id
@@ -167,7 +167,7 @@ export const ChildFormScreen = ({
               Save
             </PrimaryButton>
 
-            {!!children.length && (
+            {!!family?.kids.length && (
               <SecondaryButton
                 rightIcon={props => (
                   <CloseIcon {...props} height={12} width={12} />
@@ -185,7 +185,7 @@ export const ChildFormScreen = ({
               Remove
             </SecondaryButton>
           )}
-          {!children.length && (
+          {!family?.kids.length && (
             <TertiaryButton
               onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
               I’ll do this later

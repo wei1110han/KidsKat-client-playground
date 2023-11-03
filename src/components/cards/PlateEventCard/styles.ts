@@ -2,13 +2,18 @@ import { EVENT_COLORS, Event } from '@/bus/event';
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
-export const getStyles = (type: Event.Types) => {
-  const color = EVENT_COLORS[type];
+interface Args {
+  type: Event.Types;
+  isNotReacted: boolean;
+}
+
+export const getStyles = ({ type, isNotReacted }: Args) => {
+  const color = EVENT_COLORS[isNotReacted ? 'NOT_ACCEPTED' : type];
 
   const styles = StyleSheet.create({
     wrapper: {
       borderWidth: 2,
-      borderColor: palette.border.dark,
+      borderColor: isNotReacted ? palette.icon.stroke : palette.border.dark,
       borderRadius: 12,
       borderBottomRightRadius: 0,
 

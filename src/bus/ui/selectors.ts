@@ -24,3 +24,5 @@ export const getForm = (name: Ui.FormName) =>
     [getForms],
     forms => forms.find(form => form.name === name)?.command,
   );
+
+export const getRoute = (state: RootState) => state.ui.route;

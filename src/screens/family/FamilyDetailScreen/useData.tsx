@@ -45,24 +45,26 @@ export const useData = (id: number) => {
     return [
       {
         title: 'Parents',
-        id: 0,
         data: family.parents,
-        renderComponent: (parent: User.Detail, id: number) => (
-          <ParentCard
-            isCanEdit={!id}
-            parent={parent}
-            onPressEdit={() =>
-              navigation.navigate(Routes.USER_NAVIGATOR, { id: parent.id })
-            }
-          />
-        ),
+        renderComponent: (parent: User.Detail, id: number) => {
+          return (
+            <ParentCard
+              key={parent.id}
+              isCanEdit={!id}
+              parent={parent}
+              onPressEdit={() =>
+                navigation.navigate(Routes.USER_NAVIGATOR, { id: parent.id })
+              }
+            />
+          );
+        },
       },
       {
         title: 'Kids',
-        id: 1,
         data: kids,
         renderComponent: (child: Child.Item, id: number) => (
           <ChildCard
+            key={child.id}
             isCanEdit={!id}
             child={child}
             onPressEdit={() =>
@@ -73,18 +75,22 @@ export const useData = (id: number) => {
       },
       {
         title: 'Pets',
-        id: 2,
         data: pets,
-        renderComponent: (child: Child.Item, id: number) => (
-          <ChildCard
-            isCanEdit={!id}
-            child={child}
-            onPressEdit={() => navigation.navigate(Routes.CHILD_FORM, { id })}
-          />
-        ),
+        renderComponent: (child: Child.Item, id: number) => {
+          return (
+            <ChildCard
+              key={child.id}
+              isCanEdit={!id}
+              child={child}
+              onPressEdit={() =>
+                navigation.navigate(Routes.CHILD_FORM, { id: child.id })
+              }
+            />
+          );
+        },
       },
     ].filter(({ data }) => data.length);
-  }, [family]);
+  }, [family, id]);
 
   const onUnfriend = async () => {
     if (id) {

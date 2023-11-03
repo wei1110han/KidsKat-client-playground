@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { ToastLayout } from './ToastLayout';
-import { showToast } from './showToast';
+import { showToast } from '@/helpers';
 
 const ToastLayoutMeta = {
   title: 'layouts/toasts',

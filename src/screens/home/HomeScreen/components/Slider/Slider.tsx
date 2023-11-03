@@ -31,6 +31,7 @@ export const Slider = ({ events }: Props) => {
               onExpandHosts={() => setChildren(event.hostKids)}
               isNew
               event={event}
+              isNotReacted={event.isNotReacted}
             />
           </Container>
         ))}

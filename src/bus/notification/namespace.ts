@@ -13,6 +13,11 @@ export namespace Notification {
     type: Types;
   };
 
+  export type Data = {
+    type: Types;
+    notification: string;
+  };
+
   export type ReqFetchItems = {};
   export type ResFetchItems = {};
 

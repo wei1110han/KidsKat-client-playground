@@ -18,4 +18,11 @@ export const styles = StyleSheet.create({
   sectionHeader: {
     backgroundColor: palette.background.default,
   },
+  section: {
+    marginTop: 12,
+    gap: 8,
+  },
+  items: {
+    gap: 8,
+  },
 });

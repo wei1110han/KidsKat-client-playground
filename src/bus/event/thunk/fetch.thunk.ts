@@ -84,7 +84,7 @@ export const fetchLastItems = createAsyncThunk(
   'event/fetchLastItems',
   async (payload: Event.ReqFetchLastItems, { dispatch }) => {
     try {
-      dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
+      dispatch(uiActions.toggleLoader({ name: 'last_event', loading: true }));
 
       const response = await apiEvent.fetchLastItems(payload);
 
@@ -97,7 +97,7 @@ export const fetchLastItems = createAsyncThunk(
 
       return getTypedError(e);
     } finally {
-      dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
+      dispatch(uiActions.toggleLoader({ name: 'last_event', loading: false }));
     }
   },
 );

@@ -34,4 +34,17 @@ export const apiUser = {
       url: `/parent/${id}`,
       method: 'delete',
     }),
+
+  updateDeviceToken: (data: User.ReqUpdateDeviceToken): AxiosPromise =>
+    axios({
+      url: '/parent/device-token',
+      method: 'put',
+      data,
+    }),
+  updateSettings: (data: User.ReqUpdateSettings) =>
+    axios({
+      url: '/parent',
+      method: 'put',
+      data,
+    }),
 };

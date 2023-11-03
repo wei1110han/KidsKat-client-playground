@@ -3,13 +3,15 @@ import { generateWeekDays } from './helpers';
 import { View } from 'react-native';
 import { DayCard } from './components';
 import { styles } from './styles';
+import { Event } from '@/bus/event';
 
 interface Props {
   setActive: Dispatch<SetStateAction<string>>;
   active: string;
+  events: Event.ItemsObject;
 }
 
-export const WeekCalendarWidget = ({ active, setActive }: Props) => {
+export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
   const weekDays = useMemo(
     () => generateWeekDays(new Date().toISOString()),
     [],
@@ -31,7 +33,7 @@ export const WeekCalendarWidget = ({ active, setActive }: Props) => {
           onPress={() => setActive(timestamp)}
           timestamp={timestamp}
           isActive={timestamp === active}
-          hasEvents={false}
+          hasEvents={!!events?.[timestamp]?.length}
           disabled={_index < index}
         />
       ))}

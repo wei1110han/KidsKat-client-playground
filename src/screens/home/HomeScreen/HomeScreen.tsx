@@ -28,6 +28,7 @@ import FriendsIcon from '@/assets/icons/friends.svg';
 import DropdownIcon from '@/assets/icons/dropdown-arrow.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useState } from 'react';
+import { Event } from '@/bus/event';
 
 export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
   const [detailId, setDetailId] = useState(0);
@@ -42,7 +43,10 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     eventsByDate,
     newEvents,
     isLoading,
+    myFamily,
   } = useData();
+
+  const isMyEvent = (event: Event.Item) => event.hostFamily === myFamily?.id;
 
   const { width, height } = useWindowDimensions();
   const styles = getStyles({ width, height });
@@ -72,21 +76,38 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         ) : (
           <Container gap="small" style={styles.emptyAnnouncement}>
             <EmptyAnnouncementIcon />
-            <Typography type="footnote">Waiting for new announces.</Typography>
+            <Typography type="footnote" color="tertiary">
+              Waiting for new announces.
+            </Typography>
           </Container>
         )}
         <Container gap="small">
-          <WeekCalendarWidget active={active} setActive={setActive} />
+          <WeekCalendarWidget
+            events={eventsByDate}
+            active={active}
+            setActive={setActive}
+          />
           <View style={styles.eventsByDate}>
-            {eventsByDate[active]?.map(event => (
-              <PlateEventCard
-                key={event.id}
-                event={event}
-                wrapperStyle={styles.eventByDate}
-                onPress={() => setDetailId(event.id)}
-                pressable
-              />
-            ))}
+            {eventsByDate[active]?.length ? (
+              eventsByDate[active]?.map(event => (
+                <PlateEventCard
+                  key={event.id}
+                  event={event}
+                  isNotReacted={!isMyEvent(event) && event?.isNotReacted}
+                  wrapperStyle={styles.eventByDate}
+                  onPress={() => setDetailId(event.id)}
+                  pressable
+                />
+              ))
+            ) : (
+              <View style={styles.emptyScheduled}>
+                <EmptyScheduledIcon />
+
+                <Typography type="footnote" color="tertiary">
+                  Nothing planed yet
+                </Typography>
+              </View>
+            )}
           </View>
         </Container>
       </ScrollView>

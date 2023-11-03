@@ -31,5 +31,7 @@ export const getStyles = ({ width, height }: Args) =>
       justifyContent: 'center',
       gap: 8,
       height: 360,
+
+      width: '100%',
     },
   });

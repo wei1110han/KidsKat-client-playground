@@ -6,18 +6,20 @@ import { useSelector } from 'react-redux';
 
 type Type = [Event.Types, string];
 
-export const useData = () => {
+export const useData = (visible: boolean) => {
   const dispatch = useAppDispatch();
   const [type, setType] = useState<Type>(
     Object.entries(EVENT_TITLES)[0] as Type,
   );
 
   const items = useSelector(eventSelectors.getLastItemsByType(type[0]));
-  const isLoading = useSelector(uiSelectors.getLoading('event'));
+  const isLoading = useSelector(uiSelectors.getLoading('last_event'));
 
   const bootstrap = useCallback(() => {
-    dispatch(eventActions.fetchLastItemsAsync({ type: type[0] as Type[0] }));
-  }, [type]);
+    if (visible) {
+      dispatch(eventActions.fetchLastItemsAsync({ type: type[0] as Type[0] }));
+    }
+  }, [type, visible]);
 
   useEffect(() => {
     bootstrap();

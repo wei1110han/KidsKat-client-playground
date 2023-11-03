@@ -18,7 +18,7 @@ import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 export const NotificationSettingsScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.NOTIFICATION_SETTINGS>) => {
-  const { form, onChange } = useData();
+  const { form, onChange, onChangeReminderOptions } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -38,23 +38,33 @@ export const NotificationSettingsScreen = ({
               Event invitations
             </Typography>
             <Switch
-              onChange={onChange('invitations')}
-              value={form.invitations}
+              onChange={onChange('eventInvitations')}
+              value={form.eventInvitations}
             />
           </View>
 
           <View style={styles.field}>
             <Typography type="subHeadlineSemiBold">Event replies</Typography>
-            <Switch onChange={onChange('replies')} value={form.replies} />
+            <Switch
+              onChange={onChange('eventReplies')}
+              value={form.eventReplies}
+            />
           </View>
 
           <View style={styles.field}>
             <Typography type="subHeadlineSemiBold">Event reminders</Typography>
-            <Switch onChange={onChange('reminders')} value={form.reminders} />
+            <Switch
+              onChange={onChange('eventReminders')}
+              value={form.eventReminders}
+            />
           </View>
         </View>
 
-        <Options isActive={form.reminders} />
+        <Options
+          state={form.remindersOptions}
+          onToggle={onChangeReminderOptions}
+          isActive={form.eventReminders}
+        />
       </Container>
     </SafeAreaView>
   );
