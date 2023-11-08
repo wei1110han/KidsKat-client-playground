@@ -2,12 +2,11 @@ import { eventActions, eventSelectors } from '@/bus/event';
 import { familySelectors } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
 
-import { generateCalendarDays } from '@/helpers';
+import { generateCalendarDays, getDateRange } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
-import { addDays, endOfMonth, startOfMonth } from 'date-fns';
+
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { getDateRange } from './helpers';
 
 const ALL = { name: 'All', id: 0 };
 
@@ -34,10 +33,6 @@ export const useData = () => {
 
   const onBootstrap = useCallback(() => {
     if (!range) return;
-    console.log({
-      ...range,
-      myKidId: selectedChild.id || undefined,
-    });
 
     dispatch(
       eventActions.fetchMainItemsAsync({

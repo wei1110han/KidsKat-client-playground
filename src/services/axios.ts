@@ -14,8 +14,6 @@ const AUTH_ROUTES = [
 ];
 
 export const init = () => {
-  console.log(API_BASE);
-
   axios.defaults.baseURL = `${API_BASE}/api`;
   axios.defaults.timeout = 8000;
 
@@ -40,8 +38,6 @@ export const init = () => {
       return response;
     },
     function (error: AxiosError) {
-      console.log(error.request);
-
       if (
         error.response?.status === 401 &&
         !AUTH_ROUTES.includes(error.config?.url as string)
@@ -49,7 +45,9 @@ export const init = () => {
         store.dispatch(authActions.signOutAsync());
       }
       if (error.response?.status === 400 && isApiError(error.response.data)) {
-        console.log(error.response.data.error);
+        console.info(error.response.data.error);
+        console.info(error.request);
+        console.info(error.response);
       }
       return Promise.reject(error);
     },

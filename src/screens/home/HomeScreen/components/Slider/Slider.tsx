@@ -1,15 +1,19 @@
 import { Event } from '@/bus/event';
 import { Container, Dots, EventCard, EventHostsModal } from '@/components';
-import { useState } from 'react';
-import { ScrollView, View, useWindowDimensions } from 'react-native';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { FlatList, ScrollView, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Child } from '@/bus/child';
 
+const LIMIT = 10;
+
 interface Props {
   events: Event.Item[];
+  setDetailId: Dispatch<SetStateAction<number>>;
+  setPage: Dispatch<SetStateAction<number>>;
 }
 
-export const Slider = ({ events }: Props) => {
+export const Slider = ({ events, setDetailId, setPage }: Props) => {
   const [children, setChildren] = useState<Child.Item[] | null>(null);
   const [active, setActive] = useState(0);
 
@@ -18,24 +22,33 @@ export const Slider = ({ events }: Props) => {
 
   return (
     <View style={styles.wrapper}>
-      <ScrollView
+      <FlatList
         onMomentumScrollEnd={({ nativeEvent }) =>
           setActive(nativeEvent.contentOffset.x / width)
         }
-        pagingEnabled
-        horizontal
-        showsHorizontalScrollIndicator={false}>
-        {events.map(event => (
+        data={events}
+        keyExtractor={({ id }) => `${id}`}
+        renderItem={({ item }) => (
           <Container gap="small" style={styles.slide}>
             <EventCard
-              onExpandHosts={() => setChildren(event.hostKids)}
+              onExpandHosts={() => setChildren(item.hostKids)}
               isNew
-              event={event}
-              isNotReacted={event.isNotReacted}
+              event={item}
+              isNotReacted={item.isNotReacted}
+              pressable
+              onPress={() => setDetailId(item.id)}
             />
           </Container>
-        ))}
-      </ScrollView>
+        )}
+        pagingEnabled
+        disableIntervalMomentum
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        onEndReachedThreshold={1}
+        onEndReached={() => {
+          setPage(page => (events.length % LIMIT ? page : page + 1));
+        }}
+      />
 
       <Container gap="small">
         <Dots active={active} align="center" count={events.length} />

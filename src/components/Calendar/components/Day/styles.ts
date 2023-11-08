@@ -1,5 +1,5 @@
 import palette from '@/themes/palettes/light.palette';
-import { StatusBar, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 interface Args {
   isActive: boolean;

@@ -1,4 +1,4 @@
-import { StatusBar, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   wrapper: {
@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
 
-    marginTop: StatusBar.currentHeight,
     paddingVertical: 8,
   },
   title: {
