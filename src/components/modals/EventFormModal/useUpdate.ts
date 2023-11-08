@@ -58,7 +58,6 @@ export const useUpdate = ({ onClose, id }: Args) => {
     ).unwrap();
 
     if (isApiError(response)) {
-      console.log(response.error);
       return showToast({
         title: response.error.message,
         type: 'error',

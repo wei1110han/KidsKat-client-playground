@@ -64,7 +64,5 @@ export const useData = () => {
     }
   };
 
-  console.log(items);
-
   return { items, isLoading, onClearAll, onRemove };
 };

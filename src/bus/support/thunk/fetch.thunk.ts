@@ -10,8 +10,6 @@ export const fetchPrivacyAndTerms = createAsyncThunk(
       dispatch(uiActions.toggleLoader({ name: 'support', loading: true }));
 
       const response = await apiSupport.fetchPrivacyAndTerms();
-
-      console.log(response);
     } catch (e) {
       console.log('error fetch support privacy and terms', e);
 

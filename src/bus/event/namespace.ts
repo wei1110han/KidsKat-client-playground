@@ -118,8 +118,16 @@ export namespace Event {
     events: ItemsObject;
   };
 
-  export type ReqFetchNewItems = {};
-  export type ResFetchNewItems = {};
+  export type ReqFetchNewItems = {
+    offset: number;
+    limit: number;
+    startDate?: string;
+    endDate?: string;
+    myKidId?: number;
+  };
+  export type ResFetchNewItems = {
+    events: Item[];
+  };
 
   export type ReqFetchLastItems = {
     type: Types;

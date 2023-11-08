@@ -1,6 +1,6 @@
 import 'react-native-gesture-handler';
 
-import { ThemeLayout, ToastLayout } from '@/layouts';
+import { ToastLayout } from '@/layouts';
 
 import { Provider } from 'react-redux';
 import { store, persistor } from './store';
@@ -16,6 +16,7 @@ import messaging from '@react-native-firebase/messaging';
 
 import { withIAPContext } from 'react-native-iap';
 import { notificationListenerService } from './services/notifications/listener';
+import { View } from 'react-native';
 
 init();
 
@@ -29,12 +30,10 @@ export const App = withIAPContext(() => {
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
         <Initializer>
-          <ThemeLayout>
-            <StatusBarProvider>
-              <AppNavigator />
-              <ToastLayout />
-            </StatusBarProvider>
-          </ThemeLayout>
+          <StatusBarProvider>
+            <AppNavigator />
+            <ToastLayout />
+          </StatusBarProvider>
         </Initializer>
       </PersistGate>
     </Provider>

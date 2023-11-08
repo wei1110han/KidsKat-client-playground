@@ -168,6 +168,15 @@ const slice = createSlice({
         state.mainItems = data.events;
       }
     });
+
+    builder.addCase(fetchNewItems.fulfilled, (state, action) => {
+      const data = action.payload;
+      if (!isApiError(data)) {
+        state.newItems = data.offset
+          ? [...state.newItems, ...data.events]
+          : data.events;
+      }
+    });
     builder.addCase(fetchFriendsItems.fulfilled, (state, action) => {
       const data = action.payload;
 

@@ -17,6 +17,8 @@ export const notificationListenerService = new (class Listener {
     message: FirebaseMessagingTypes.RemoteMessage,
     data: Notification.Data,
   ) => {
+    const notification = JSON.parse(data.notification);
+
     await notifee.requestPermission();
 
     const channelId = await notifee.createChannel({
@@ -26,8 +28,8 @@ export const notificationListenerService = new (class Listener {
 
     await notifee.displayNotification({
       android: { channelId },
-      title: message.notification?.title,
-      body: message.notification?.body,
+      title: notification?.title,
+      body: notification?.body,
     });
   };
 

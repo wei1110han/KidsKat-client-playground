@@ -3,6 +3,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Event } from '../namespace';
 import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
+import { addMonths } from 'date-fns';
 
 export const fetchDetail = createAsyncThunk(
   'event/fetchDetail',
@@ -31,9 +32,22 @@ export const fetchNewItems = createAsyncThunk(
     try {
       dispatch(uiActions.toggleLoader({ name: 'new_event', loading: true }));
 
-      const response = await apiEvent.fetchNewItems(payload);
+      const date = new Date();
+      const startDate = date.toISOString().split('T')[0];
+
+      const endDate = addMonths(date, 1).toISOString().split('T')[0];
+
+      const response = await apiEvent.fetchNewItems({
+        ...payload,
+        startDate,
+        endDate,
+      });
+
+      return { ...response.data, offset: payload.offset };
     } catch (e) {
       console.log('error fetch event main items', e);
+
+      return getTypedError(e);
     } finally {
       dispatch(uiActions.toggleLoader({ name: 'new_event', loading: false }));
     }
@@ -47,6 +61,8 @@ export const fetchMainItems = createAsyncThunk(
       dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
 
       const response = await apiEvent.fetchMainItems(payload);
+
+      console.log(response.data);
 
       return response.data;
     } catch (e) {

@@ -44,6 +44,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     newEvents,
     isLoading,
     myFamily,
+    setPage,
   } = useData();
 
   const isMyEvent = (event: Event.Item) => event.hostFamily === myFamily?.id;
@@ -72,7 +73,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
       </Container>
       <ScrollView>
         {newEvents.length ? (
-          <Slider events={newEvents} />
+          <Slider
+            setPage={setPage}
+            setDetailId={setDetailId}
+            events={newEvents}
+          />
         ) : (
           <Container gap="small" style={styles.emptyAnnouncement}>
             <EmptyAnnouncementIcon />

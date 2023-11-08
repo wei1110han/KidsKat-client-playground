@@ -5,7 +5,7 @@ import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from '@/hooks';
 import { userActions } from '@/bus/user';
-import { Routes, reset } from '@/navigation';
+import { Routes } from '@/navigation';
 import { uiActions } from '@/bus/ui';
 
 export const useInitNotifications = () => {

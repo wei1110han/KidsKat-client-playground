@@ -5,9 +5,14 @@ import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { generateWeekDays } from './components/WeekCalendarWidget/helpers';
 import { familySelectors } from '@/bus/family';
+import { useFocusEffect } from '@react-navigation/native';
+
+const LIMIT = 5;
 
 export const useData = () => {
   const dispatch = useAppDispatch();
+
+  const [page, setPage] = useState(0);
 
   const isLoading = useSelector(
     uiSelectors.getLoadings(['event_by_day', 'new_event']),
@@ -21,9 +26,19 @@ export const useData = () => {
   const [isOpenedMenu, setIsOpenedMenu] = useState(false);
   const [childId, setChildId] = useState<number | null>(null);
 
+  useEffect(() => {
+    setPage(0);
+  }, [childId]);
+
   const bootstrapNewEvents = useCallback(() => {
-    dispatch(eventActions.fetchNewItemsAsync({}));
-  }, []);
+    dispatch(
+      eventActions.fetchNewItemsAsync({
+        offset: page * LIMIT,
+        limit: LIMIT,
+        myKidId: childId || undefined,
+      }),
+    );
+  }, [childId]);
 
   const bootstrapEventsByDate = useCallback(() => {
     if (active) {
@@ -42,9 +57,7 @@ export const useData = () => {
     }
   }, [childId]);
 
-  // useEffect(() => {
-  //   bootstrapNewEvents();
-  // }, [bootstrapNewEvents]);
+  useFocusEffect(bootstrapNewEvents);
 
   useEffect(() => {
     bootstrapEventsByDate();
@@ -57,7 +70,7 @@ export const useData = () => {
     setIsOpenedMenu,
     childId,
     setChildId,
-
+    setPage,
     newEvents,
     eventsByDate,
     isLoading,

@@ -40,8 +40,6 @@ export const removeItem = createAsyncThunk(
 
       const response = await apiNotification.removeItem(payload);
 
-      console.log(response);
-
       return payload.id;
     } catch (e) {
       console.log('error remove notification item', e);

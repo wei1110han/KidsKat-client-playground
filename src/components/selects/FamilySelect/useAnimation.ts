@@ -1,11 +1,6 @@
 import palette from '@/themes/palettes/light.palette';
-import { Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react';
-import {
-  Animated,
-  StatusBar,
-  useAnimatedValue,
-  useWindowDimensions,
-} from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Animated, useAnimatedValue, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface Args {
@@ -23,8 +18,7 @@ export const useAnimation = ({ length, maxHeight }: Args) => {
   const { height: _height } = useWindowDimensions();
 
   const maxHeightInternal = useMemo(() => {
-    const height =
-      maxHeight ?? _height - bottom - top - (StatusBar.currentHeight || 0) - 80;
+    const height = maxHeight ?? _height - bottom - top - 80;
     let _length = length;
 
     while (_length * MULTIPLAYER > height) {
