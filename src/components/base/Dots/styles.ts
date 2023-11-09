@@ -5,4 +5,13 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 4,
   },
+
+  scroll: {
+    alignSelf: 'center',
+
+    width: 32,
+  },
+  scrollContainer: {
+    gap: 4,
+  },
 });

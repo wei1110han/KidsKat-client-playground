@@ -1,7 +1,7 @@
 import { Event } from '@/bus/event';
-import { Container, Dots, EventCard, EventHostsModal } from '@/components';
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { FlatList, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Container, EventCard, EventHostsModal, Dots } from '@/components';
+import { Dispatch, SetStateAction, useState } from 'react';
+import { FlatList, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Child } from '@/bus/child';
 
@@ -51,7 +51,7 @@ export const Slider = ({ events, setDetailId, setPage }: Props) => {
       />
 
       <Container gap="small">
-        <Dots active={active} align="center" count={events.length} />
+        <Dots scroll align="center" active={active} count={events.length} />
       </Container>
 
       <EventHostsModal

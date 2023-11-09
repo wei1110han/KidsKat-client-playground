@@ -1,6 +1,6 @@
 import { Dispatch, SetStateAction, useMemo } from 'react';
 import { generateWeekDays } from './helpers';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { DayCard } from './components';
 import { styles } from './styles';
 import { Event } from '@/bus/event';
@@ -27,16 +27,21 @@ export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
 
   return (
     <View style={styles.wrapper}>
-      {weekDays.map((timestamp, _index) => (
-        <DayCard
-          key={timestamp}
-          onPress={() => setActive(timestamp)}
-          timestamp={timestamp}
-          isActive={timestamp === active}
-          hasEvents={!!events?.[timestamp]?.length}
-          disabled={_index < index}
-        />
-      ))}
+      <ScrollView
+        horizontal
+        contentContainerStyle={styles.container}
+        showsHorizontalScrollIndicator={false}>
+        {weekDays.map((timestamp, _index) => (
+          <DayCard
+            key={timestamp}
+            onPress={() => setActive(timestamp)}
+            timestamp={timestamp}
+            isActive={timestamp === active}
+            hasEvents={!!events?.[timestamp]?.length}
+            disabled={_index < index}
+          />
+        ))}
+      </ScrollView>
     </View>
   );
 };

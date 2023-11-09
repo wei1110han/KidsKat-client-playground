@@ -3,6 +3,7 @@ import { Event } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
+import { eventActions } from '../slice';
 
 export const createItem = createAsyncThunk(
   'event/createItem',
