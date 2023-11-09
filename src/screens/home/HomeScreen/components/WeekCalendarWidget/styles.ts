@@ -8,7 +8,8 @@ export const styles = StyleSheet.create({
     borderColor: palette.border.default,
 
     padding: 8,
-
+  },
+  container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
