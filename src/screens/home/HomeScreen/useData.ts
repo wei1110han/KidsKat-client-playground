@@ -38,7 +38,7 @@ export const useData = () => {
         myKidId: childId || undefined,
       }),
     );
-  }, [childId]);
+  }, [childId, page]);
 
   const bootstrapEventsByDate = useCallback(() => {
     if (active) {
