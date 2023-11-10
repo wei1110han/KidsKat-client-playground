@@ -25,10 +25,10 @@ export const Dots = ({
     if (scroll) {
       scrollRef.current?.scrollTo({
         animated: true,
-        x: (active === 1 ? 0 : active) * 8,
+        x: (active === 1 ? 0 : active - 1) * 12,
       });
     }
-  }, [active, scroll]);
+  }, [active, scroll, count]);
 
   const render = (children: ReactNode[]) =>
     scroll ? (

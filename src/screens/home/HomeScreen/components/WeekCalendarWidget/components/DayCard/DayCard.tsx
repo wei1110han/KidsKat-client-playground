@@ -1,4 +1,4 @@
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Typography } from '@/components/base';
 import { format } from 'date-fns';
@@ -18,7 +18,9 @@ export const DayCard = ({
   timestamp,
   disabled,
 }: Props) => {
-  const styles = getStyles({ isActive, disabled });
+  const { width } = useWindowDimensions();
+
+  const styles = getStyles({ isActive, disabled, width });
 
   return (
     <TouchableOpacity

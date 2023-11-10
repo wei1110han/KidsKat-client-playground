@@ -5,7 +5,7 @@ import { FlatList, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Child } from '@/bus/child';
 
-const LIMIT = 10;
+const LIMIT = 5;
 
 interface Props {
   events: Event.Item[];

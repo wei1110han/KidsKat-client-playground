@@ -7,6 +7,7 @@ import type { Ui } from './namespace';
 const initialState: UiState = {
   loaders: [],
   forms: [],
+  refresh: [],
 
   route: '',
 };
@@ -36,6 +37,19 @@ const slice = createSlice({
         );
       } else {
         state.forms = [...state.forms, action.payload];
+      }
+    },
+
+    toggleRefresh: (state: UiState, action: PayloadAction<Ui.Refresh>) => {
+      const index = state.refresh.findIndex(
+        refresh => refresh === action.payload,
+      );
+      if (index !== -1) {
+        state.refresh = state.refresh.filter(
+          refresh => refresh === action.payload,
+        );
+      } else {
+        state.refresh = [...state.refresh, action.payload];
       }
     },
 

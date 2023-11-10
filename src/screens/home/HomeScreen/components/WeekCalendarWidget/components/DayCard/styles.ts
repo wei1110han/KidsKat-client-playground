@@ -4,13 +4,14 @@ import { StyleSheet } from 'react-native';
 interface Args {
   isActive: boolean;
   disabled: boolean;
+  width: number;
 }
 
-export const getStyles = ({ isActive, disabled }: Args) =>
+export const getStyles = ({ isActive, disabled, width }: Args) =>
   StyleSheet.create({
     wrapper: {
-      height: 52,
-      width: 52,
+      height: (width - 52) / 7,
+      width: (width - 52) / 7,
 
       alignItems: 'center',
       justifyContent: 'center',

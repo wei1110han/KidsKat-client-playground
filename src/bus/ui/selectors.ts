@@ -25,4 +25,10 @@ export const getForm = (name: Ui.FormName) =>
     forms => forms.find(form => form.name === name)?.command,
   );
 
+export const getRefreshers = (state: RootState) => state.ui.refresh;
+export const getRefresh = (name: Ui.Refresh) =>
+  createSelector([getRefreshers], refresh =>
+    refresh.find(refresh => refresh === name),
+  );
+
 export const getRoute = (state: RootState) => state.ui.route;

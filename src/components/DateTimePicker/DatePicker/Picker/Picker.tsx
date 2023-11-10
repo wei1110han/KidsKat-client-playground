@@ -56,7 +56,10 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
   ) : (
     isOpened && (
       <NativePicker
-        onChange={() => {
+        onChange={(e, date) => {
+          if (date) {
+            onChange(date);
+          }
           onClose();
         }}
         locale="en"

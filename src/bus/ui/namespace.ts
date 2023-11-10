@@ -44,4 +44,6 @@ export namespace Ui {
     name: FormName;
     command: 'reset' | 'next';
   };
+
+  export type Refresh = 'new_events';
 }
