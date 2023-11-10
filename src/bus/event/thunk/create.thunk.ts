@@ -15,6 +15,9 @@ export const createItem = createAsyncThunk(
 
       const response = await apiEvent.createItem(payload);
 
+      dispatch(uiActions.toggleRefresh('new_events'));
+      dispatch(uiActions.toggleRefresh('new_events'));
+
       return response.data.event;
     } catch (e) {
       console.log('error create event item', e);

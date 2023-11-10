@@ -62,7 +62,11 @@ export const Picker = ({
   ) : (
     isOpened && (
       <NativePicker
-        onChange={() => {
+        onChange={(e, date) => {
+          if (date) {
+            onChange(date);
+          }
+
           onClose();
         }}
         value={value}

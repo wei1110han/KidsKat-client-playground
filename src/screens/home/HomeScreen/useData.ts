@@ -26,11 +26,15 @@ export const useData = () => {
   const [isOpenedMenu, setIsOpenedMenu] = useState(false);
   const [childId, setChildId] = useState<number | null>(null);
 
+  const refresh = useSelector(uiSelectors.getRefresh('new_events'));
+
   useEffect(() => {
     setPage(0);
   }, [childId]);
 
   const bootstrapNewEvents = useCallback(() => {
+    console.log(page);
+
     dispatch(
       eventActions.fetchNewItemsAsync({
         offset: page * LIMIT,
@@ -57,7 +61,17 @@ export const useData = () => {
     }
   }, [childId]);
 
-  useFocusEffect(bootstrapNewEvents);
+  useEffect(() => {
+    bootstrapNewEvents();
+  }, [bootstrapNewEvents]);
+
+  // useEffect(() => {
+  //   console.log(refresh);
+
+  //   if (refresh === 'new_events') {
+  //     bootstrapNewEvents();
+  //   }
+  // }, [bootstrapNewEvents, refresh]);
 
   useEffect(() => {
     bootstrapEventsByDate();

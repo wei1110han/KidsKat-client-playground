@@ -12,6 +12,10 @@ type UpdateParams = {
   };
 };
 
+const RESPONSE_SHAPE = {
+  responseShape: 'splitByDate',
+};
+
 export const apiEvent = {
   createItem: (data: Event.ReqCreateItem): AxiosPromise<Event.ResCreateItem> =>
     axios({ url: '/event', method: 'post', data }),
@@ -34,12 +38,20 @@ export const apiEvent = {
   fetchMainItems: (
     params: Event.ReqFetchMainItems,
   ): AxiosPromise<Event.ResFetchMainItems> =>
-    axios({ url: '/event', method: 'get', params }),
+    axios({
+      url: '/event',
+      method: 'get',
+      params: { ...RESPONSE_SHAPE, ...params },
+    }),
 
   fetchSubItems: (
     params: Event.ReqFetchSubItems,
   ): AxiosPromise<Event.ResFetchSubItems> =>
-    axios({ url: '/event', method: 'get', params }),
+    axios({
+      url: '/event',
+      method: 'get',
+      params: { ...RESPONSE_SHAPE, ...params },
+    }),
 
   fetchLastItems: (
     params: Event.ReqFetchLastItems,
@@ -54,7 +66,11 @@ export const apiEvent = {
   fetchFriendsItems: (
     params: Event.ReqFetchFriendsItems,
   ): AxiosPromise<Event.ResFetchFriendsItems> =>
-    axios({ url: '/event', method: 'get', params }),
+    axios({
+      url: '/event',
+      method: 'get',
+      params: { ...RESPONSE_SHAPE, ...params },
+    }),
 
   acceptItem: ({
     id,

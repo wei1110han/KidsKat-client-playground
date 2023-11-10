@@ -59,7 +59,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const {
     control,
     reset,
-    formState: { isValid },
+    formState: { isValid, errors },
     handleSubmit,
   } = useForm<Event.Form>({
     defaultValues: DEFAULT_VALUES,
@@ -92,5 +92,6 @@ export const useData = ({ onClose, visible, id }: Args) => {
     step,
     setStep,
     setDefault,
+    handleSubmit,
   };
 };

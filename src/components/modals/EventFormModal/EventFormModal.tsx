@@ -22,6 +22,7 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
     step,
     setStep,
     setDefault,
+    handleSubmit,
   } = useData({
     onClose,
     visible,
@@ -65,7 +66,9 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
               onClose={() => setStep(1)}
               onNext={form => {
                 setStep(2);
+
                 reset(form);
+                handleSubmit(() => {})();
               }}
               visible={isStep(3)}
             />

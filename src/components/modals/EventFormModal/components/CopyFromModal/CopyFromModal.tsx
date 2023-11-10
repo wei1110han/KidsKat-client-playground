@@ -30,7 +30,7 @@ export const CopyFromModal = ({ onClose, onNext, visible }: Props) => {
       location: event.location,
       note: event.note,
       type: event.type,
-      capacity: event.capacity,
+      capacity: event.capacity || 0,
       guestKids: event.guestKids || [],
     };
 
