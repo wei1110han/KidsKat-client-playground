@@ -1,25 +1,38 @@
+import { Event } from '../event';
+import { Family } from '../family';
+import { Friend } from '../friend';
+import { User } from '../user';
+
 export namespace Notification {
   export type Types =
     | 'CREATED_EVENT'
     | 'UPDATED_EVENT'
     | 'REQUEST_ACCEPTED'
     | 'CANCELED_EVENT'
-    | 'NEW_INCOMING_REQUEST'
+    | 'FRIENDSHIP_CONNECTION'
     | 'REQUEST_NOT_ACCEPTED'
     | 'REPLIED_EVENT';
 
   export type Item = {
     id: number;
     type: Types;
+    event: Event.Item | null;
+    friendship: Friend.Item;
+    family: Family.Item;
   };
 
   export type Data = {
     type: Types;
     notification: string;
+    name?: string;
+    body?: string;
+    title?: string;
   };
 
   export type ReqFetchItems = {};
-  export type ResFetchItems = {};
+  export type ResFetchItems = {
+    notifications: Item[];
+  };
 
   export type ReqRemoveItems = {};
   export type ResRemoveItems = {};

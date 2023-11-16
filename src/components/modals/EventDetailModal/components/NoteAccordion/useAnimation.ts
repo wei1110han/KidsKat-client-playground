@@ -29,5 +29,5 @@ export const useAnimation = () => {
     outputRange: [0, height || 0],
   });
 
-  return { onToggle, rotate, height, animatedHeight, setHeight };
+  return { onToggle, rotate, height, animatedHeight, setHeight, isOpened };
 };

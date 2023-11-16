@@ -70,6 +70,12 @@ export const styles = StyleSheet.create({
     fontWeight: '400',
     fontFamily: Fonts.medium,
   },
+  badge: {
+    fontSize: 11,
+    fontWeight: '400',
+    fontFamily: Fonts.medium,
+    lineHeight: 14,
+  },
   smallerMediumCaption: {
     fontSize: 11,
     fontWeight: '600',

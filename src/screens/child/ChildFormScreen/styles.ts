@@ -5,6 +5,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   avoiding: {
+    // height: '100%',
     flex: 1,
   },
   scroll: {

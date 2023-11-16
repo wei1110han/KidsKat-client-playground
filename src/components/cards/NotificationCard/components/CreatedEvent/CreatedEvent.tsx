@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import { Layout } from '../Layout';
 import { Notification } from '@/bus/notification';
 import { Typography } from '@/components/base';
@@ -10,32 +10,57 @@ import { styles } from './styles';
 import { EVENT_COLORS } from '@/bus/event';
 import { useMemo } from 'react';
 import { format } from 'date-fns';
+import { Child } from '@/bus/child';
+import { getTimeRange } from '@/helpers';
 
 interface Props {
   notification: Notification.Item;
   onPress: () => void;
+  onOpenFullChildrenList: (children: Child.Item[]) => void;
 
   onRemove: () => void;
 }
 
-const currentDate = new Date();
-
-const nextDate = new Date();
-nextDate.setHours(nextDate.getHours() + 1);
-
-export const CreatedEvent = ({ notification, onPress, onRemove }: Props) => {
+export const CreatedEvent = ({
+  notification,
+  onPress,
+  onRemove,
+  onOpenFullChildrenList,
+}: Props) => {
   const range = useMemo(() => {
-    return `${format(new Date(currentDate), 'hh:mm aaa')} - ${format(
-      new Date(nextDate),
-      'hh:mm aaa',
-    )}`;
-  }, []);
+    if (!notification.event) return '';
+
+    return getTimeRange(
+      notification.event.startDate,
+      notification.event.endDate,
+    );
+  }, [notification]);
+
+  const name = useMemo(() => {
+    if (!notification.event) return;
+
+    return (
+      <>
+        {notification.event.hostKids[0].name}
+        {notification.event.hostKids.length > 1 ? (
+          <Text
+            onPress={() =>
+              onOpenFullChildrenList(notification.event?.hostKids || [])
+            }>
+            ...
+          </Text>
+        ) : (
+          ''
+        )}
+      </>
+    );
+  }, [notification]);
 
   return (
     <Layout onPress={onPress}>
       <View style={styles.wrapper}>
         <Typography style={{ color: EVENT_COLORS.INVITE }} type="headline">
-          Jessie
+          {name}
         </Typography>
         <Typography
           style={styles.subTitle}
@@ -50,7 +75,8 @@ export const CreatedEvent = ({ notification, onPress, onRemove }: Props) => {
       </View>
       <View style={styles.footer}>
         <Typography color="tertiary" type="footnote">
-          {format(new Date(currentDate), 'MM/dd')}
+          {!!notification.event?.startDate &&
+            format(new Date(notification.event.startDate), 'MM/dd')}
         </Typography>
         <Typography type="subHeadlineSemiBold">{range}</Typography>
       </View>

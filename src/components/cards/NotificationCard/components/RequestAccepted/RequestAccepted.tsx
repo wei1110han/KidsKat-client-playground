@@ -18,7 +18,7 @@ export const RequestAccepted = ({ notification, onRemove }: Props) => {
   return (
     <Layout>
       <View style={styles.wrapper}>
-        <Typography type="headline">Spencers</Typography>
+        <Typography type="headline">{notification.family?.nickname}</Typography>
         <Typography
           style={styles.subTitle}
           type="smallCaption"

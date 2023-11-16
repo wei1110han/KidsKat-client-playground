@@ -38,7 +38,7 @@ export const getStyles = ({ bottom, height }: Props) =>
       paddingTop: 16,
 
       // height: 100,
-      maxHeight: height - 128,
+      maxHeight: height - 64,
     },
     header: {
       flexDirection: 'row',

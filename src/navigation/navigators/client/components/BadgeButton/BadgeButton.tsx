@@ -18,7 +18,7 @@ export const BadgeButton = ({ children, ...rest }: Props) => {
         {children}
         {!!count && (
           <View style={styles.badge}>
-            <Typography type="smallerCaption" color="white">
+            <Typography type="badge" color="white">
               {count}
             </Typography>
           </View>

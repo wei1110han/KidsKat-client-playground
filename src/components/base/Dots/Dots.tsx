@@ -48,6 +48,8 @@ export const Dots = ({
     );
 
   return render(
-    arr.map(index => <Dot key={index} isActive={active === index} />),
+    arr.map(index => (
+      <Dot key={index} isActive={Math.ceil(active) === index} />
+    )),
   );
 };

@@ -9,6 +9,14 @@ import { name as appName } from './app.json';
 import { App } from '@/App';
 // import App from './.storybook';
 
+import { notificationListenerService } from './src/services/notifications/listener';
+import messaging from '@react-native-firebase/messaging';
+
+messaging().setBackgroundMessageHandler(
+  notificationListenerService.backgroundListener,
+);
+messaging().onMessage(notificationListenerService.frontListener);
+
 LogBox.ignoreLogs(['Require cycle:']);
 
 AppRegistry.registerComponent(appName, () => App);

@@ -9,18 +9,21 @@ import {
   RequestNotAccepted,
   UpdatedEvent,
 } from './components';
+import { Child } from '@/bus/child';
 
 interface Props {
   notification: Notification.Item;
 
   onPressOnEvent: () => void;
   onRemove: () => void;
+  onOpenFullChildrenList: (children: Child.Item[]) => void;
 }
 
 export const NotificationCard = ({
   notification,
   onPressOnEvent,
   onRemove,
+  onOpenFullChildrenList,
 }: Props) => {
   const props = useMemo(() => ({ notification, onRemove }), [notification]);
 
@@ -30,18 +33,27 @@ export const NotificationCard = ({
         return <RequestAccepted {...props} />;
       case 'REQUEST_NOT_ACCEPTED':
         return <RequestNotAccepted {...props} />;
-      case 'NEW_INCOMING_REQUEST':
+      case 'FRIENDSHIP_CONNECTION':
         return <NewIncomingRequest {...props} />;
-
       case 'CREATED_EVENT':
-        return <CreatedEvent {...props} onPress={onPressOnEvent} />;
+        return (
+          <CreatedEvent
+            {...props}
+            onOpenFullChildrenList={onOpenFullChildrenList}
+            onPress={onPressOnEvent}
+          />
+        );
       case 'REPLIED_EVENT':
         return <RepliedEvent {...props} onPress={onPressOnEvent} />;
       case 'UPDATED_EVENT':
         return <UpdatedEvent {...props} onPress={onPressOnEvent} />;
       case 'CANCELED_EVENT':
-        return <CanceledEvent {...props} onPress={onPressOnEvent} />;
-
+        return (
+          <CanceledEvent
+            {...props}
+            onOpenFullChildrenList={onOpenFullChildrenList}
+          />
+        );
       default:
         return <></>;
     }

@@ -1,5 +1,5 @@
 import { eventActions, eventSelectors } from '@/bus/event';
-import { DateObject, generateCalendarDays } from '@/helpers';
+import { DateObject, generateCalendarDays, getDateRange } from '@/helpers';
 
 import { useAppDispatch } from '@/hooks';
 import { addDays, endOfMonth, startOfMonth } from 'date-fns';
@@ -17,21 +17,10 @@ export const useData = ({ id }: Args) => {
 
   const events = useSelector(eventSelectors.getFriendsItems);
 
-  const range = useMemo(() => {
-    const endDate = endOfMonth(new Date(currentDate));
-
-    endDate.setDate(6 - endDate.getDay());
-
-    const firstDayOfMonth = startOfMonth(new Date(currentDate));
-    const daysToAdd = (-firstDayOfMonth.getDay() % 7) + 1;
-
-    const startDate = addDays(firstDayOfMonth, daysToAdd);
-
-    return {
-      startDate: startDate.toISOString().split('T')[0],
-      endDate: endDate.toISOString().split('T')[0],
-    };
-  }, [currentDate]);
+  const range = useMemo(
+    () => getDateRange(currentDate.toISOString()),
+    [currentDate],
+  );
 
   const bootstrap = useCallback(() => {
     if (id && range) {

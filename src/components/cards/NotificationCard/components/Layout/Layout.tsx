@@ -7,11 +7,13 @@ interface Props extends PropsWithChildren {
 }
 
 export const Layout = ({ children, onPress }: Props) => {
-  return onPress ? (
-    <TouchableOpacity style={styles.wrapper} activeOpacity={0.6}>
+  return (
+    <TouchableOpacity
+      disabled={!onPress}
+      onPress={onPress}
+      style={styles.wrapper}
+      activeOpacity={0.6}>
       {children}
     </TouchableOpacity>
-  ) : (
-    <View style={styles.wrapper}>{children}</View>
   );
 };

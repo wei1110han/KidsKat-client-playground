@@ -23,11 +23,10 @@ export const NewIncomingRequest = ({ notification, onRemove }: Props) => {
   return (
     <Layout>
       <View style={styles.wrapper}>
-        <Typography type="headline">Rogersons</Typography>
-        <Typography
-          style={styles.subTitle}
-          type="smallCaption"
-          color="tertiary">
+        <Typography numberOfLines={1} style={styles.title} type="headline">
+          {notification.family?.nickname}
+        </Typography>
+        <Typography type="smallCaption" color="tertiary">
           Want to be your friend
         </Typography>
 
@@ -35,7 +34,7 @@ export const NewIncomingRequest = ({ notification, onRemove }: Props) => {
           <CloseIcon height={16} width={16} color={palette.text.hints} />
         </IconButton>
       </View>
-      <Typography type="bodySmall">Hi! It’s Linda from school</Typography>
+      <Typography type="bodySmall">{notification.friendship?.note}</Typography>
       <View style={styles.footer}>
         <SecondaryButton
           wrapperStyle={styles.button}

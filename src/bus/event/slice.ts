@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { PayloadAction, createSlice } from '@reduxjs/toolkit';
 import { EventState } from './types';
 import {
   createItem,
@@ -49,6 +49,34 @@ const slice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
+    clearDetail: state => {
+      state.detail = null;
+    },
+    createItem: (state, action: PayloadAction<Event.Item>) => {
+      const data = action.payload;
+
+      const date = getEventDate(data);
+
+      state.mainItems[date] = [...(state.mainItems[date] || []), data];
+      state.subItems[date] = [...(state.subItems[date] || []), data];
+      state.lastItems[data.type] = [
+        ...(state.lastItems[data.type] || []),
+        data,
+      ].slice(0, 5);
+      state.newItems = [...state.newItems, data];
+    },
+    removeItem: (state, action: PayloadAction<Event.Item>) => {
+      const { type, id } = action.payload;
+      const date = getEventDate(action.payload);
+
+      state.mainItems[date] = state.mainItems[date]?.filter(excludeEvent(id));
+      state.subItems[date] = state.subItems[date]?.filter(excludeEvent(id));
+      state.friendsItems[date] = state.friendsItems[date]?.filter(
+        excludeEvent(id),
+      );
+      state.lastItems[type] = state.lastItems[type]?.filter(excludeEvent(id));
+      state.newItems = state.newItems.filter(excludeEvent(id));
+    },
   },
   extraReducers: builder => {
     builder.addCase(createItem.fulfilled, (state, action) => {
@@ -63,6 +91,7 @@ const slice = createSlice({
           ...(state.lastItems[data.type] || []),
           data,
         ].slice(0, 5);
+        state.newItems = [...state.newItems, data];
       }
     });
     builder.addCase(updateItem.fulfilled, (state, action) => {
@@ -82,6 +111,7 @@ const slice = createSlice({
         state.friendsItems[prevDate] = state.friendsItems[prevDate]?.filter(
           excludeEvent(id),
         );
+
         if (state.detail) {
           state.lastItems[state.detail.type] = state.lastItems[
             state.detail.type
@@ -94,6 +124,9 @@ const slice = createSlice({
           ...(state.lastItems[event.type] || []),
           event,
         ].slice(0, 5);
+        state.newItems = state.newItems.map(_event =>
+          event.id === id ? event : _event,
+        );
 
         state.detail = data.event;
       }
@@ -110,6 +143,7 @@ const slice = createSlice({
           excludeEvent(id),
         );
         state.lastItems[type] = state.lastItems[type]?.filter(excludeEvent(id));
+        state.newItems = state.newItems.filter(excludeEvent(id));
       }
     });
 
@@ -135,6 +169,8 @@ const slice = createSlice({
           id,
           state.lastItems[type] || [],
         );
+
+        state.newItems = chanceIsNotReactedEvent(id, state.newItems || []);
 
         if (state.detail?.id === id) {
           state.detail = {
