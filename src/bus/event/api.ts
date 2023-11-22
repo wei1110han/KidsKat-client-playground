@@ -1,14 +1,11 @@
-// import { Event } from './namespace';
-// import axios from '@/services/axios';
-
 import axios, { AxiosPromise } from 'axios';
 import { Event } from './namespace';
 
 type UpdateParams = {
   id: number;
   data: Omit<Event.ReqUpdateItem['data'], 'guestKids'> & {
-    guestForRemoving: number[];
-    newGuests: number[];
+    guestForRemoving?: number[];
+    newGuests?: number[];
   };
 };
 

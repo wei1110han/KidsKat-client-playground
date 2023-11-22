@@ -65,6 +65,7 @@ const slice = createSlice({
       ].slice(0, 5);
       state.newItems = [...state.newItems, data];
     },
+
     removeItem: (state, action: PayloadAction<Event.Item>) => {
       const { type, id } = action.payload;
       const date = getEventDate(action.payload);

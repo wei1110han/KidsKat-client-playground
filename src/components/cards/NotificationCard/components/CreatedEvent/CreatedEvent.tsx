@@ -59,9 +59,13 @@ export const CreatedEvent = ({
   return (
     <Layout onPress={onPress}>
       <View style={styles.wrapper}>
-        <Typography style={{ color: EVENT_COLORS.INVITE }} type="headline">
+        <Typography
+          numberOfLines={1}
+          style={[styles.title, { color: EVENT_COLORS.INVITE }]}
+          type="headline">
           {name}
         </Typography>
+
         <Typography
           style={styles.subTitle}
           type="smallCaption"

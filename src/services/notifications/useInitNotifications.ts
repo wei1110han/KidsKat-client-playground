@@ -23,6 +23,8 @@ export const useInitNotifications = () => {
 
     dispatch(userActions.updateDeviceTokenAsync({ token }));
 
+    console.log(token);
+
     messaging().onTokenRefresh(token => {
       dispatch(userActions.updateDeviceTokenAsync({ token }));
     });

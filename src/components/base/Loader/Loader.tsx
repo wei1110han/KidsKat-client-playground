@@ -13,7 +13,7 @@ export const Loader = ({ visible = false }: Props) => {
   const { rotate } = useAnimation();
 
   return (
-    <Modal visible={visible} transparent>
+    <Modal visible={false} transparent>
       <BlurView
         overlayColor={palette.background.overlay}
         blurAmount={2}

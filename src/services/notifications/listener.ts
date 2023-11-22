@@ -56,7 +56,37 @@ export const notificationListenerService = new (class Listener {
         );
 
         return {
-          title: `New invite from ${name}`,
+          title: `New event from ${name}`,
+          subtitle: `${format(new Date(date), 'MM/dd')} ${range}`,
+          body: `${notification.event?.note} `,
+        };
+      }
+      case 'UPDATED_EVENT': {
+        const name = `${notification.event?.hostKids[0].name}${
+          (notification.event?.hostKids.length || 0) > 1 ? ' and other' : ''
+        }`;
+
+        const date = getEventDate(notification.event);
+        const range = getTimeRange(
+          notification.event?.startDate || '',
+          notification.event?.endDate || '',
+        );
+
+        return {
+          title: `Updated event from ${name}`,
+          subtitle: `${format(new Date(date), 'MM/dd')} ${range}`,
+          body: `${notification.event?.note} `,
+        };
+      }
+      case 'REPLIED_EVENT': {
+        const date = getEventDate(notification.event);
+        const range = getTimeRange(
+          notification.event?.startDate || '',
+          notification.event?.endDate || '',
+        );
+
+        return {
+          title: `${''} replied to your event`,
           subtitle: `${format(new Date(date), 'MM/dd')} ${range}`,
           body: `${notification.event?.note} `,
         };
@@ -133,6 +163,16 @@ export const notificationListenerService = new (class Listener {
               isNotReacted: true,
             }),
           );
+        }
+        case 'UPDATED_EVENT': {
+          if (!notification.event) return;
+
+          // return this.dispatch(
+          //   eventActions.updateItem({
+          //     ...notification.event,
+          //     isNotReacted: true,
+          //   }),
+          // );
         }
 
         case 'CANCELED_EVENT': {
