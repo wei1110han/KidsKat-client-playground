@@ -1,6 +1,7 @@
-import { User, userActions } from '@/bus/user';
+import { User, userActions, userSelectors } from '@/bus/user';
 import { useAppDispatch, useDebounce } from '@/hooks';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
 
 const DEFAULT_VALUES: User.UpdateSettingsForm = {
   eventInvitations: false,
@@ -13,19 +14,57 @@ const DEFAULT_VALUES: User.UpdateSettingsForm = {
   },
 };
 
+const getForm = (
+  user: User.Detail | null,
+): Partial<User.UpdateSettingsForm> => ({
+  eventInvitations: user?.notificationSettings.eventInvitations,
+  eventReminders: user?.notificationSettings.eventReminders,
+  eventReplies: user?.notificationSettings.eventReplies,
+  remindersOptions: {
+    oneHour: !!user?.notificationSettings.reminderTypes?.includes('hour'),
+    oneDay: !!user?.notificationSettings.reminderTypes?.includes('day'),
+    oneWeek: !!user?.notificationSettings.reminderTypes?.includes('week'),
+  },
+});
+
 export const useData = () => {
   const dispatch = useAppDispatch();
 
-  const [form, setForm] = useState<User.UpdateSettingsForm>(DEFAULT_VALUES);
+  const user = useSelector(userSelectors.getMe);
+
+  const [form, setForm] = useState<User.UpdateSettingsForm>({
+    ...DEFAULT_VALUES,
+    ...getForm(user),
+  });
+
+  const wasUpdated = useMemo(() => {
+    const initialForm = getForm(user);
+
+    try {
+      return JSON.stringify(initialForm) !== JSON.stringify(form);
+    } catch (e) {
+      console.log('stringify error', e);
+    }
+
+    return false;
+  }, [user, form]);
 
   const debouncedForm = useDebounce(form, 1000);
 
   useEffect(() => {
+    if (!wasUpdated) return;
+
     const { remindersOptions, ...rest } = debouncedForm;
+
+    const KEYS = {
+      oneHour: 'hour',
+      oneDay: 'day',
+      oneWeek: 'week',
+    };
 
     const reminderTypes = Object.entries(remindersOptions)
       .filter(([_, value]) => value)
-      .map(([key]) => key);
+      .map(([key]) => KEYS[key as keyof typeof KEYS]);
 
     const data: User.ReqUpdateSettings = {
       ...rest,

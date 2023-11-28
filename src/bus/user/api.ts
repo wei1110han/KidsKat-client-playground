@@ -43,7 +43,7 @@ export const apiUser = {
     }),
   updateSettings: (data: User.ReqUpdateSettings) =>
     axios({
-      url: '/parent',
+      url: '/parent/settings',
       method: 'put',
       data,
     }),

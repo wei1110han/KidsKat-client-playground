@@ -20,8 +20,6 @@ export const notificationListenerService = new (class Listener {
   }
 
   private generateTitle = (notification: Notification.Item) => {
-    console.log(notification);
-
     switch (notification.type) {
       case 'FRIENDSHIP_CONNECTION': {
         return {
@@ -84,9 +82,12 @@ export const notificationListenerService = new (class Listener {
           notification.event?.startDate || '',
           notification.event?.endDate || '',
         );
+        const name = `${notification.event?.guestKids?.[0].name || ''}${
+          (notification.event?.guestKids?.length || 0) > 1 ? ' and other' : ''
+        }`;
 
         return {
-          title: `${''} replied to your event`,
+          title: `${name} replied to your event`,
           subtitle: `${format(new Date(date), 'MM/dd')} ${range}`,
           body: `${notification.event?.note} `,
         };

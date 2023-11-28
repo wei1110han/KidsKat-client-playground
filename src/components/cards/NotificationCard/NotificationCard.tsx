@@ -44,9 +44,20 @@ export const NotificationCard = ({
           />
         );
       case 'REPLIED_EVENT':
-        return <RepliedEvent {...props} onPress={onPressOnEvent} />;
+        return (
+          <RepliedEvent
+            {...props}
+            onOpenFullChildrenList={onOpenFullChildrenList}
+          />
+        );
       case 'UPDATED_EVENT':
-        return <UpdatedEvent {...props} onPress={onPressOnEvent} />;
+        return (
+          <UpdatedEvent
+            {...props}
+            onOpenFullChildrenList={onOpenFullChildrenList}
+            onPress={onPressOnEvent}
+          />
+        );
       case 'CANCELED_EVENT':
         return (
           <CanceledEvent

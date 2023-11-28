@@ -7,6 +7,7 @@ import { useAppDispatch } from '@/hooks';
 import { userActions } from '@/bus/user';
 import { Routes } from '@/navigation';
 import { uiActions } from '@/bus/ui';
+import { Platform } from 'react-native';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
@@ -23,7 +24,7 @@ export const useInitNotifications = () => {
 
     dispatch(userActions.updateDeviceTokenAsync({ token }));
 
-    console.log(token);
+    console.info(Platform.OS, token);
 
     messaging().onTokenRefresh(token => {
       dispatch(userActions.updateDeviceTokenAsync({ token }));

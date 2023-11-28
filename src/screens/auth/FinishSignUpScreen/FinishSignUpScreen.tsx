@@ -15,7 +15,7 @@ import { addMonths, format } from 'date-fns';
 export const FinishSignUpScreen = ({
   navigation,
 }: AuthScreenProps<Routes.FINISH_SIGN_UP>) => {
-  const { family } = useData();
+  const { family, wasOnBoarded } = useData();
 
   const endDate = useMemo(() => {
     if (!family) return 'Unknown';
@@ -48,7 +48,16 @@ export const FinishSignUpScreen = ({
         </View>
         <View style={styles.footer}>
           <PrimaryButton
-            onPress={() => navigation.navigate(Routes.ONBOARDING)}
+            onPress={() => {
+              if (!wasOnBoarded) {
+                return navigation.navigate(Routes.ONBOARDING);
+              }
+
+              navigation.reset({
+                index: 0,
+                routes: [{ name: Routes.CLIENT_NAVIGATOR }],
+              });
+            }}
             rightIcon={props => (
               <CheckMarkIcon {...props} height={16} width={16} />
             )}>

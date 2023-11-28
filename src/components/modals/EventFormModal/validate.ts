@@ -2,6 +2,15 @@ import { Event } from '@/bus/event';
 import { isPast, isToday } from 'date-fns';
 import { ObjectSchema, array, mixed, number, object, ref, string } from 'yup';
 
+const removeTimezone = (date: Date) => {
+  // const newDate = new Date(date);
+  // newDate.setHours(newDate.getHours() - newDate.getTimezoneOffset() / 60);
+
+  // return newDate;
+
+  return date;
+};
+
 export const schema = object({
   type: string().oneOf(
     ['OPEN_HOUSE', 'HEADING_TO', 'INVITE'],
@@ -24,9 +33,10 @@ export const schema = object({
         'End time must be greater than start time',
         function (endTime) {
           const startTime = this.resolve(ref('startTime'));
+
           return (
-            new Date(`2000-01-01 ${endTime}`) >
-            new Date(`2000-01-01 ${startTime}`)
+            removeTimezone(new Date(`2000-01-01 ${endTime}`)) >
+            removeTimezone(new Date(`2000-01-01 ${startTime}`))
           );
         },
       ),

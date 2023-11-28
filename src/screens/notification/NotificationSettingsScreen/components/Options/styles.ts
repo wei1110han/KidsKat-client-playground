@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
   circleBasis: {
     height: 32,
     width: 32,
-    borderRadius: 32,
+    borderRadius: 64,
   },
   circle: {
     justifyContent: 'center',
