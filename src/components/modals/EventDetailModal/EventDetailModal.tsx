@@ -61,7 +61,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
   return (
     <ActionSheetLayout
-      isLoading={false}
+      isLoading={isLoading}
       title=""
       onClose={onClose}
       visible={visible}>

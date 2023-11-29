@@ -11,7 +11,10 @@ export namespace Notification {
     | 'CANCELED_EVENT'
     | 'FRIENDSHIP_CONNECTION'
     | 'REQUEST_NOT_ACCEPTED'
-    | 'REPLIED_EVENT';
+    | 'REPLIED_EVENT'
+
+    //Internal
+    | 'EVENT_REMINDER';
 
   export type Item = {
     id: number;

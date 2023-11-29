@@ -1,15 +1,13 @@
-import notifee, { AndroidImportance } from '@notifee/react-native';
-import messaging, {
-  FirebaseMessagingTypes,
-} from '@react-native-firebase/messaging';
+import notifee from '@notifee/react-native';
+import { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
 import { store } from '@/store';
 import { Notification, notificationActions } from '@/bus/notification';
-import { Platform } from 'react-native';
+
 import { getEventDate, getTimeRange } from '@/helpers';
 import { format } from 'date-fns';
 import { inviteActions } from '@/bus/invite';
 import { friendActions } from '@/bus/friend';
-import { eventActions } from '@/bus/event';
+import { Event, eventActions } from '@/bus/event';
 
 export const notificationListenerService = new (class Listener {
   private channel?: string;
@@ -18,6 +16,17 @@ export const notificationListenerService = new (class Listener {
   constructor() {
     notifee.onBackgroundEvent(async () => {});
   }
+
+  private getEventProperties = (event: Event.Item) => {
+    const name = `${event?.hostKids[0].name}${
+      (event?.hostKids.length || 0) > 1 ? ' and other' : ''
+    }`;
+
+    const date = getEventDate(event);
+    const range = getTimeRange(event?.startDate || '', event?.endDate || '');
+
+    return { date, range, name };
+  };
 
   private generateTitle = (notification: Notification.Item) => {
     switch (notification.type) {
@@ -41,16 +50,20 @@ export const notificationListenerService = new (class Listener {
           title: `${notification.family.nickname || ''} request not accepted`,
         };
       }
+      case 'EVENT_REMINDER': {
+        const { range, date, name } = this.getEventProperties(
+          notification.event as Event.Item,
+        );
 
+        return {
+          title: `Remind for event with ${name}`,
+          subtitle: `${format(new Date(date), 'MM/dd')} ${range}`,
+          body: `${notification.event?.note} `,
+        };
+      }
       case 'CREATED_EVENT': {
-        const name = `${notification.event?.hostKids[0].name}${
-          (notification.event?.hostKids.length || 0) > 1 ? ' and other' : ''
-        }`;
-
-        const date = getEventDate(notification.event);
-        const range = getTimeRange(
-          notification.event?.startDate || '',
-          notification.event?.endDate || '',
+        const { range, date, name } = this.getEventProperties(
+          notification.event as Event.Item,
         );
 
         return {
@@ -60,14 +73,8 @@ export const notificationListenerService = new (class Listener {
         };
       }
       case 'UPDATED_EVENT': {
-        const name = `${notification.event?.hostKids[0].name}${
-          (notification.event?.hostKids.length || 0) > 1 ? ' and other' : ''
-        }`;
-
-        const date = getEventDate(notification.event);
-        const range = getTimeRange(
-          notification.event?.startDate || '',
-          notification.event?.endDate || '',
+        const { range, date, name } = this.getEventProperties(
+          notification.event as Event.Item,
         );
 
         return {
@@ -94,14 +101,8 @@ export const notificationListenerService = new (class Listener {
       }
 
       case 'CANCELED_EVENT': {
-        const name = `${notification.event?.hostKids[0].name}${
-          (notification.event?.hostKids.length || 0) > 1 ? ' and other' : ''
-        }`;
-
-        const date = getEventDate(notification.event);
-        const range = getTimeRange(
-          notification.event?.startDate || '',
-          notification.event?.endDate || '',
+        const { range, date, name } = this.getEventProperties(
+          notification.event as Event.Item,
         );
 
         return {
@@ -134,6 +135,8 @@ export const notificationListenerService = new (class Listener {
   }: Notification.Data) => {
     try {
       const notification = JSON.parse(notificationJSON) as Notification.Item;
+
+      if (notification.type === 'EVENT_REMINDER') return;
 
       this.dispatch(notificationActions.addNotification(notification));
 
@@ -198,8 +201,6 @@ export const notificationListenerService = new (class Listener {
 
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
     const data = message.data as Notification.Data;
-
-    console.log(data);
 
     this.showNotification(data);
     this.handleReceiving(data);

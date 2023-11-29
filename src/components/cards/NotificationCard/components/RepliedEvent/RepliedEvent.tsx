@@ -39,8 +39,6 @@ export const RepliedEvent = ({
   }, [notification]);
 
   const name = useMemo(() => {
-    console.log(notification.event?.guestKids);
-
     if (!notification.event) return;
 
     return (
