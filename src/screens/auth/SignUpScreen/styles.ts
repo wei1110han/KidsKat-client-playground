@@ -15,9 +15,7 @@ export const styles = StyleSheet.create({
   form: {
     marginTop: 16,
   },
-  scroll: {
-    gap: 4,
-  },
+  scroll: {},
   highlight: {
     fontWeight: '600',
   },

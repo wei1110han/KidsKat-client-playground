@@ -3,7 +3,6 @@ import { API_BASE } from '@env';
 import { store } from '@/store';
 import { authActions, authSelectors } from '@/bus/auth';
 import { isApiError } from '@/guards';
-import { Platform } from 'react-native';
 
 const AUTH_ROUTES = [
   '/auth/sign-out',
@@ -32,6 +31,8 @@ export const init = () => {
       return Promise.reject(error);
     },
   );
+
+  console.log(API_BASE);
 
   axios.interceptors.response.use(
     function (response) {

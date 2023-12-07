@@ -1,4 +1,4 @@
-import { Animated, Modal } from 'react-native';
+import { Animated, Modal, StyleSheet, View } from 'react-native';
 import SpinnerIcon from './assets/spinner.svg';
 import { styles } from './styles';
 import { useAnimation } from './useAnimation';
@@ -12,16 +12,16 @@ interface Props {
 export const Loader = ({ visible = false }: Props) => {
   const { rotate } = useAnimation();
 
+  if (!visible) return;
+
   return (
-    <Modal visible={visible} transparent>
-      <BlurView
-        overlayColor={palette.background.overlay}
-        blurAmount={2}
-        style={styles.content}>
-        <Animated.View style={[styles.loader, { transform: [{ rotate }] }]}>
-          <SpinnerIcon />
-        </Animated.View>
-      </BlurView>
-    </Modal>
+    <BlurView
+      overlayColor={palette.background.overlay}
+      blurAmount={2}
+      style={[styles.content, StyleSheet.absoluteFillObject]}>
+      <Animated.View style={[styles.loader, { transform: [{ rotate }] }]}>
+        <SpinnerIcon />
+      </Animated.View>
+    </BlurView>
   );
 };

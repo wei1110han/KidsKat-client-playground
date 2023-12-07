@@ -13,6 +13,5 @@ export const styles = StyleSheet.create({
   scroll: {
     flex: 0.8,
     justifyContent: 'center',
-    gap: 8,
   },
 });

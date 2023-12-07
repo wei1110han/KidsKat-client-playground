@@ -1,4 +1,4 @@
-import notifee from '@notifee/react-native';
+import notifee, { AndroidLaunchActivityFlag } from '@notifee/react-native';
 import { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
 import { store } from '@/store';
 import { Notification, notificationActions } from '@/bus/notification';
@@ -29,6 +29,10 @@ export const notificationListenerService = new (class Listener {
   };
 
   private generateTitle = (notification: Notification.Item) => {
+    return {
+      title: `${'Penis'} request not accepted`,
+    };
+
     switch (notification.type) {
       case 'FRIENDSHIP_CONNECTION': {
         return {
@@ -126,7 +130,14 @@ export const notificationListenerService = new (class Listener {
 
     await notifee.displayNotification({
       ...this.generateTitle(notification),
-      android: { channelId },
+      android: {
+        channelId,
+        pressAction: {
+          id: 'default',
+          launchActivity: 'default',
+          launchActivityFlags: [AndroidLaunchActivityFlag.SINGLE_TOP],
+        },
+      },
     });
   };
 

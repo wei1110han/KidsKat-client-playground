@@ -28,10 +28,11 @@ export const getStyles = (props: Partial<Props>) => {
     },
     error: {
       marginHorizontal: 16,
-      marginVertical: 4,
+
       color: palette.system.error,
       fontSize: 11,
       lineHeight: 16,
+      height: 18,
     },
   });
 };
