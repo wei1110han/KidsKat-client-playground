@@ -27,7 +27,7 @@ export const getStyles = (props: Partial<Args>) => {
 
       borderRadius: 50,
       borderWidth: 1,
-      borderColor,
+      borderColor: palette.text.hints,
     },
     input: {
       flex: 1,
@@ -48,6 +48,8 @@ export const getStyles = (props: Partial<Args>) => {
       color: palette.system.error,
       fontSize: 11,
       lineHeight: 16,
+
+      marginLeft: 72,
     },
     select: {
       overflow: 'hidden',
@@ -59,11 +61,11 @@ export const getStyles = (props: Partial<Args>) => {
 
       borderRadius: 24,
       borderWidth: 1,
-      borderColor,
+      borderColor: palette.text.hints,
     },
     option: {
       borderBottomWidth: 1,
-      borderColor,
+      borderColor: palette.text.hints,
 
       flex: 0.2,
 

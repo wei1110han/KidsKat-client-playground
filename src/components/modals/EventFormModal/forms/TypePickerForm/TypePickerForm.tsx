@@ -50,7 +50,7 @@ export const TypePickerForm = ({ onNext, onOpenCopy, ...rest }: Props) => {
 
         <ColouredButton
           rightIcon={props => (
-            <HeadingToIcon {...props} height={24} width={24} />
+            <HeadingToIcon {...props} height={32} width={32} />
           )}
           onPress={() => onNext('HEADING_TO')}
           color="yellow">

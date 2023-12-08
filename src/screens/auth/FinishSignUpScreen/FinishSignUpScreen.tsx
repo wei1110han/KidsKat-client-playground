@@ -29,7 +29,7 @@ export const FinishSignUpScreen = ({
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small" style={styles.container}>
         <View style={styles.content}>
-          <Typography type="title">Your account is ready!</Typography>
+          <Typography type="mediumTitle">Your account is ready!</Typography>
           <Icon style={styles.icon} />
 
           <View style={styles.subscription}>

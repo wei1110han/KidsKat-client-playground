@@ -44,5 +44,5 @@ export const useData = () => {
     });
   };
 
-  return { active, ref, onNext };
+  return { active, ref, onNext, setActive };
 };

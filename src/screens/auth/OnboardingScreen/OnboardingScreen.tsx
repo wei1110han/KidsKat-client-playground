@@ -18,7 +18,7 @@ import ChevronIcon from '@/assets/icons/chevron.svg';
 import { getStyles } from './styles';
 
 export const OnboardingScreen = () => {
-  const { active, ref, onNext } = useData();
+  const { active, ref, onNext, setActive } = useData();
 
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
@@ -26,26 +26,32 @@ export const OnboardingScreen = () => {
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small" style={styles.title}>
-        <Typography type="bodySmall" color="hints">
-          Discover 3 event options
-        </Typography>
+        <Container>
+          <Typography type="bodySmall" color="hints">
+            Discover 3 event options
+          </Typography>
+        </Container>
       </Container>
 
       <ScrollView
         ref={ref}
-        scrollEnabled={false}
+        onMomentumScrollEnd={({ nativeEvent }) =>
+          setActive(Math.round(nativeEvent.contentOffset.x / width))
+        }
         showsHorizontalScrollIndicator={false}
         pagingEnabled
         horizontal
         style={styles.scroll}>
         {SLIDES.map(({ description, event, title }) => (
           <Container gap="small" key={title} style={styles.slideWrapper}>
-            <Typography style={styles.slideTitle} type="title">
-              {title}
-            </Typography>
-            <Typography color="tertiary" type="bodySmall">
-              {description}
-            </Typography>
+            <Container>
+              <Typography style={styles.slideTitle} type="title">
+                {title}
+              </Typography>
+              <Typography color="tertiary" type="bodySmall">
+                {description}
+              </Typography>
+            </Container>
 
             <View style={styles.eventWrapper}>
               <EventCard event={event} />

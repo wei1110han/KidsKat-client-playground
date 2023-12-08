@@ -3,7 +3,12 @@ import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
-import { parse } from 'libphonenumber-js';
+import {
+  parse,
+  isValidNumber,
+  isPossiblePhoneNumber,
+  isValidNumberForRegion,
+} from 'libphonenumber-js';
 import { COUNTRY_CODES } from '@/constants';
 import { showToast } from '@/helpers';
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
@@ -32,7 +37,10 @@ export const useUpdate = (id: number) => {
     if (!detail) {
       return null;
     }
+
     const parsed = parse(detail.phoneNumber);
+
+    console.log(parsed);
 
     const country =
       COUNTRY_CODES.find(({ country }) => country === parsed?.country) ||

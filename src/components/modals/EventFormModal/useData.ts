@@ -1,16 +1,14 @@
-import { Event, eventActions } from '@/bus/event';
+import { Event } from '@/bus/event';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { schema } from './validate';
-import { useAppDispatch } from '@/hooks';
-import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
 import { useCreate } from './useCreate';
 import { useUpdate } from './useUpdate';
 import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
+import { removeTimezone } from '@/helpers';
 
 const getDate = () => {
   const dateObject = new Date();

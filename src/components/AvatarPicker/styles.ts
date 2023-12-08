@@ -6,4 +6,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
+
+  buttonWrapper: {
+    position: 'absolute',
+    right: -52,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });
