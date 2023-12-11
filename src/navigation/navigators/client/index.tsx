@@ -6,19 +6,21 @@ import { TABS } from './constants';
 import { useConfig } from './useConfig';
 
 import { TouchableOpacity } from 'react-native';
-import { BadgeButton, PlusButton } from './components';
+import { PlusButton } from './components';
 import { ReminderScreen } from '@/screens';
 import { useSelector } from 'react-redux';
 import { uiActions, uiSelectors } from '@/bus/ui';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useAppDispatch } from '@/hooks';
+import { notificationSelectors } from '@/bus/notification';
+import { BadgeButton } from './components';
 
 export type ClientTabParamList = {
-  [Routes.HOME_NAVIGATOR]: undefined;
-  [Routes.CALENDAR]: undefined;
-  [Routes.EVENT_CREATE_NAVIGATOR]: undefined;
-  [Routes.NOTIFICATION_LIST]: undefined;
+  [Routes.HOME_NAVIGATOR]: { screen?: Routes.HOME };
+  [Routes.CALENDAR]: {};
+  [Routes.EVENT_CREATE_NAVIGATOR]: {};
+  [Routes.NOTIFICATION_LIST]: {};
 };
 export interface ClientScreenProps<Route extends keyof ClientTabParamList>
   extends StackScreenProps<ClientTabParamList, Route> {}
@@ -33,9 +35,16 @@ export const ClientNavigator = () => {
   const dispatch = useAppDispatch();
   const route = useSelector(uiSelectors.getRoute);
 
+  const notifications = useSelector(notificationSelectors.getItems);
+
+  const count = useMemo(
+    () => (notifications.length > 99 ? '99+' : notifications.length),
+    [notifications],
+  );
+
   useEffect(() => {
     if (route) {
-      navigation.navigate(route as keyof ClientTabParamList);
+      navigation.navigate(route as keyof ClientTabParamList, {});
       dispatch(uiActions.updateRoute(''));
     }
   }, [route]);
@@ -53,7 +62,18 @@ export const ClientNavigator = () => {
                 ) : hasBadge ? (
                   <BadgeButton {...props} />
                 ) : (
-                  <TouchableOpacity {...props} activeOpacity={0.6} />
+                  <TouchableOpacity
+                    {...props}
+                    onPress={
+                      name === Routes.HOME_NAVIGATOR
+                        ? () =>
+                            navigation.navigate(Routes.HOME_NAVIGATOR, {
+                              screen: Routes.HOME,
+                            })
+                        : props.onPress
+                    }
+                    activeOpacity={0.6}
+                  />
                 ),
             }}
             key={name}

@@ -59,14 +59,18 @@ export const ActionSheetLayout = ({
         <Pressable style={styles.overlay} onPress={onClose} />
 
         <View style={styles.content}>
-          <Container gap="small" style={styles.header}>
+          <Container
+            gap="small"
+            style={[styles.header, !title && { marginBottom: 0 }]}>
             <View style={styles.titleWrapper}>
               {leftIcon}
-              <Typography
-                type="smallTitle"
-                style={[styles.title, !!titleColor && { color: titleColor }]}>
-                {title}
-              </Typography>
+              {!!title && (
+                <Typography
+                  type="smallTitle"
+                  style={[styles.title, !!titleColor && { color: titleColor }]}>
+                  {title}
+                </Typography>
+              )}
               {rightIcon}
             </View>
             <IconButton onPress={onClose}>

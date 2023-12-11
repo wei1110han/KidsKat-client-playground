@@ -8,6 +8,7 @@ import { familyActions } from '@/bus/family';
 import { tagActions } from '@/bus/tag';
 import { subscriptionActions } from '@/bus/subscription';
 import { notificationActions } from '@/bus/notification';
+import { inviteActions } from '@/bus/invite';
 
 export const bootstrap = createAsyncThunk(
   'app/bootstrap',
@@ -23,6 +24,7 @@ export const bootstrap = createAsyncThunk(
           dispatch(tagActions.fetchItemsAsync({})),
           dispatch(subscriptionActions.fetchItemsAsync({})),
           dispatch(notificationActions.fetchItemsAsync({})),
+          dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' })),
         ]);
       } else {
         reset({ routes: [{ name: Routes.AUTH_NAVIGATOR }] });

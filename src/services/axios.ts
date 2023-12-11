@@ -32,8 +32,6 @@ export const init = () => {
     },
   );
 
-  console.log(API_BASE);
-
   axios.interceptors.response.use(
     function (response) {
       return response;

@@ -7,6 +7,8 @@ import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
 import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { parse } from 'libphonenumber-js';
+import { COUNTRY_CODES } from '@/constants';
 
 const MINUTE = 60000;
 
@@ -44,11 +46,15 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     dispatch(authActions.resendCodeAsync({ phoneNumber: phone }));
   };
   const onConfirm = async (verificationCode: string) => {
+    const [code, ...phoneNumberArr] = phone.split(' ');
+    const phoneNumber = phoneNumberArr.join('');
+
     const response = await dispatch(
       authActions.validateCodeAsync({
         verificationCode: +verificationCode,
-        phoneNumber: phone,
+        phoneNumber: `${code} ${phoneNumber.replace(/\D/g, '')}`,
         parentId,
+        isFromUser,
       }),
     ).unwrap();
 
@@ -57,8 +63,6 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     }
 
     if (isFromUser) {
-      dispatch(familyActions.fetchDetailAsync({}));
-
       navigation.goBack();
       return navigation.goBack();
     }

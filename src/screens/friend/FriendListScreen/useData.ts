@@ -1,4 +1,5 @@
 import { friendActions, friendSelectors } from '@/bus/friend';
+import { inviteSelectors } from '@/bus/invite';
 import { Tag, tagSelectors } from '@/bus/tag';
 import { uiSelectors } from '@/bus/ui';
 import { useAppDispatch } from '@/hooks';
@@ -23,7 +24,7 @@ export const useData = () => {
 
   const _items = useSelector(friendSelectors.getItems);
   const fullItems = useSelector(friendSelectors.getFullItems);
-
+  const invites = useSelector(inviteSelectors.getItems);
   const tags = useSelector(tagSelectors.getItems);
 
   const bootstrap = useCallback(() => {
@@ -46,5 +47,6 @@ export const useData = () => {
     tags,
     selectedTag,
     setSelectedTag,
+    invites,
   };
 };

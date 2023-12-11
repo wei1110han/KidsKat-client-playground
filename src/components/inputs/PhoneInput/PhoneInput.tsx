@@ -71,18 +71,20 @@ export const PhoneInput = ({
             <ArrowIcon color={palette.text.default} />
           </Animated.View>
         </TouchableOpacity>
-        <Input
-          {...rest}
-          style={styles.input}
-          value={value?.number || ''}
-          onChangeText={onChangeCountryNumber}
-          placeholder={currentCode?.placeholder}
-          placeholderTextColor={palette.text.hints}
-          mask={currentCode?.mask}
-          keyboardType="phone-pad"
-        />
+        <View style={styles.inputWrapper}>
+          <Input
+            {...rest}
+            style={styles.input}
+            value={value?.number || ''}
+            onChangeText={onChangeCountryNumber}
+            placeholder={currentCode?.placeholder}
+            placeholderTextColor={palette.text.hints}
+            mask={currentCode?.mask}
+            keyboardType="phone-pad"
+          />
+          <Text style={styles.error}>{error}</Text>
+        </View>
       </View>
-      <Text style={styles.error}>{error}</Text>
       <Animated.View style={[styles.select, { height }]}>
         <View style={styles.options}>
           {COUNTRY_CODES.map(({ code, name, id }, index) => (

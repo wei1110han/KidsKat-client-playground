@@ -29,9 +29,10 @@ export const getStyles = (props: Partial<Args>) => {
       borderWidth: 1,
       borderColor: palette.text.hints,
     },
-    input: {
+    inputWrapper: {
       flex: 1,
-
+    },
+    input: {
       paddingHorizontal: 16,
       paddingVertical: 12,
       borderRadius: 50,
@@ -49,7 +50,7 @@ export const getStyles = (props: Partial<Args>) => {
       fontSize: 11,
       lineHeight: 16,
 
-      marginLeft: 72,
+      textAlign: 'left',
     },
     select: {
       overflow: 'hidden',

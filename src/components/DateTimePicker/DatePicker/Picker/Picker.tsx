@@ -24,7 +24,7 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
   }, [value]);
 
   return Platform.OS === 'ios' ? (
-    <ActionSheetLayout visible={isOpened} title="Pick time" onClose={onClose}>
+    <ActionSheetLayout visible={isOpened} title="Pick date" onClose={onClose}>
       <Container gap="small" style={styles.content}>
         <NativePicker
           onChange={(e, date) => {

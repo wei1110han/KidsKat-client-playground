@@ -22,19 +22,14 @@ export const IncomingChildrenView = ({
   selectedChildren,
 }: Props) => {
   const family = useSelector(familySelectors.getMyDetail);
-  const { my, known, notReply, unknown } = useMemo(() => {
+  const { my, known, unknown } = useMemo(() => {
     const my: Child.Item[] = [];
-    const notReply: Child.Item[] = [];
     const unknown: Child.Item[] = [];
     const known: Child.Item[] = [];
 
     detail.guestKids?.forEach(item => {
       if (item.familyId === family?.id) {
         return my.push(item);
-      }
-
-      if (item.status === 'NO_REPLY') {
-        return notReply.push(item);
       }
 
       if (item.status === 'COMING' && item.isFriend) {
@@ -48,7 +43,6 @@ export const IncomingChildrenView = ({
       my,
       unknown,
       known,
-      notReply,
     };
   }, [detail, family]);
 
@@ -66,9 +60,7 @@ export const IncomingChildrenView = ({
           onPress={() => onSelectChild(child)}
         />
       ))}
-      {(!!known.length || !!unknown.length || !!notReply.length) && (
-        <View style={styles.divider} />
-      )}
+      {(!!known.length || !!unknown.length) && <View style={styles.divider} />}
 
       {known.map(child => (
         <ShortChildCard key={child.id} child={child} isActive />
@@ -78,14 +70,6 @@ export const IncomingChildrenView = ({
           color={palette.background.dark}
           number={unknown.length}
           title="Unknown"
-        />
-      )}
-
-      {!!notReply.length && (
-        <CountCard
-          color={palette.text.disabled}
-          number={notReply.length}
-          title="Not reply"
         />
       )}
     </ScrollView>

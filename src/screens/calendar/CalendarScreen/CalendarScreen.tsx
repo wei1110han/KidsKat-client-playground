@@ -23,7 +23,7 @@ import { useState } from 'react';
 
 import { Event } from '@/bus/event';
 
-type ModalTypes = 'create-event' | 'friends-calendar';
+type ModalTypes = 'friends-calendar';
 
 interface FullSchedule {
   events: Event.Item[];
@@ -40,7 +40,6 @@ export const CalendarScreen = () => {
     selectedChild,
     setSelectedChild,
     events,
-    isLoading,
     month,
     setCurrentDate,
   } = useData();
@@ -48,16 +47,7 @@ export const CalendarScreen = () => {
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
-        <Header
-          rightIcon={
-            <IconButton
-              padding={0}
-              onPress={() => setModalType('create-event')}>
-              <PlusIcon color={palette.text.default} />
-            </IconButton>
-          }>
-          Calendar
-        </Header>
+        <Header>Calendar</Header>
       </Container>
       <Container gap="small">
         <TypeSelectors
@@ -77,23 +67,13 @@ export const CalendarScreen = () => {
       <View style={styles.content}>
         <Calendar
           onOpenFullSchedule={setFullSchedule}
-          subtrahend={292}
+          subtrahend={242}
           month={month}
           events={events}
           onPressOnEvent={setDetailId}
           setCurrentDate={setCurrentDate}
         />
       </View>
-
-      <Container style={styles.footer}>
-        <EditIcon color={palette.text.default} />
-        <Typography type="footnote">Event hosted by you</Typography>
-      </Container>
-
-      <EventFormModal
-        visible={modalType === 'create-event'}
-        onClose={() => setModalType('')}
-      />
 
       <FriendsCalendarModal
         visible={modalType === 'friends-calendar'}

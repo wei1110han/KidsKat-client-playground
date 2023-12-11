@@ -13,7 +13,7 @@ interface Args {
 
 export const EventHostsModal = ({ kids, ...rest }: Args) => {
   return (
-    <ActionSheetLayout {...rest} title="Host`s kids">
+    <ActionSheetLayout {...rest} title="Hosts">
       <FlatList
         style={styles.container}
         contentContainerStyle={styles.content}

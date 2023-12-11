@@ -11,12 +11,11 @@ import { uiSelectors } from '@/bus/ui';
 import { removeTimezone } from '@/helpers';
 
 const getDate = () => {
-  const dateObject = new Date();
-
-  dateObject.setHours(dateObject.getHours() + 1);
-
+  const dateObject = new Date(
+    `${new Date().toISOString().split('T')[0]}T15:00:00`,
+  );
   const [date, startTime] = dateObject.toISOString().split('T');
-  dateObject.setHours(dateObject.getHours() + 1);
+  dateObject.setHours(dateObject.getHours() + 2);
 
   const [_, endTime] = dateObject.toISOString().split('T');
 
@@ -48,7 +47,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
       startTime: startTime.split('.')[0],
       endTime: endTime.split('.')[0],
     },
-    capacity: 0,
+    capacity: 1,
     note: '',
     hostKids: [],
     guestKids: [],

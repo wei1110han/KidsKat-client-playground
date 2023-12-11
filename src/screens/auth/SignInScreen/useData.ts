@@ -37,13 +37,13 @@ export const useData = () => {
 
     if (!country) return;
 
-    const phoneNumber = `${country.code}${phone.number}`;
-
     const response = await dispatch(
       authActions.signInAsync({
-        phoneNumber,
+        phoneNumber: `${country.code} ${phone.number?.replace(/\D/g, '')}`,
       }),
     ).unwrap();
+
+    const phoneNumber = `${country.code} ${phone.number}`;
 
     if (!response) {
       return navigation.navigate(Routes.CONFIRM_PHONE, {

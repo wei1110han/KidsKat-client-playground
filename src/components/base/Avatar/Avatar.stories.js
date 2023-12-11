@@ -15,13 +15,13 @@ const AvatarMeta = {
           marginHorizontal: 24,
         }}>
         <Avatar />
-        <Avatar type={1} />
-        <Avatar type={2} />
-        <Avatar type={3} />
-        <Avatar type={4} />
-        <Avatar type={5} />
-        <Avatar type={6} />
-        <Avatar type={7} />
+        <Avatar variation={1} />
+        <Avatar variation={2} />
+        <Avatar variation={3} />
+        <Avatar variation={4} />
+        <Avatar variation={5} />
+        <Avatar variation={6} />
+        <Avatar variation={7} />
       </View>
     ),
   ],

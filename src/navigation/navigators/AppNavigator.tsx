@@ -13,7 +13,6 @@ import {
 import { AuthNavigator } from './AuthNavigator';
 import { OnboardingScreen } from '@/screens';
 import { useSelector } from 'react-redux';
-import { appSelectors } from '@/bus/app';
 import { userSelectors } from '@/bus/user';
 import { ClientNavigator } from './client';
 import { onboardingSelectors } from '@/bus/onboarding';
@@ -33,9 +32,6 @@ const AppStack = createStackNavigator<AppStackParamList>();
 export const AppNavigator = () => {
   const { palette } = useTheme();
   const user = useSelector(userSelectors.getMe);
-  const wasOnBoarded = useSelector(
-    onboardingSelectors.getWasOnBoarded(user?.id || 0),
-  );
 
   return (
     <NavigationContainer
@@ -51,22 +47,16 @@ export const AppNavigator = () => {
       <AppStack.Navigator
         screenOptions={OPTIONS}
         initialRouteName={
-          user
-            ? !wasOnBoarded
-              ? Routes.ONBOARDING
-              : Routes.CLIENT_NAVIGATOR
-            : Routes.AUTH_NAVIGATOR
+          user ? Routes.CLIENT_NAVIGATOR : Routes.AUTH_NAVIGATOR
         }>
         <AppStack.Screen
           name={Routes.AUTH_NAVIGATOR}
           component={AuthNavigator}
         />
-        {!wasOnBoarded && (
-          <AppStack.Screen
-            name={Routes.ONBOARDING}
-            component={OnboardingScreen}
-          />
-        )}
+        <AppStack.Screen
+          name={Routes.ONBOARDING}
+          component={OnboardingScreen}
+        />
         <AppStack.Screen
           name={Routes.CLIENT_NAVIGATOR}
           component={ClientNavigator}

@@ -40,8 +40,6 @@ export const useUpdate = (id: number) => {
 
     const parsed = parse(detail.phoneNumber);
 
-    console.log(parsed);
-
     const country =
       COUNTRY_CODES.find(({ country }) => country === parsed?.country) ||
       COUNTRY_CODES[0];
@@ -71,7 +69,10 @@ export const useUpdate = (id: number) => {
     const data: User.ReqUpdateItem['data'] = phoneWasChanged
       ? {
           ...rest,
-          phone: { code: country?.code || '', number: phone.number || '' },
+          phone: {
+            code: country?.code || '',
+            number: phone.number?.replace(/\D/g, '') || '',
+          },
         }
       : rest;
 
@@ -86,7 +87,7 @@ export const useUpdate = (id: number) => {
 
     if (!response) {
       if (phoneWasChanged) {
-        const phoneNumber = `${country?.code}${phone.number}`;
+        const phoneNumber = `${country?.code} ${phone.number}`;
 
         return navigation.navigate(Routes.CONFIRM_PHONE, {
           phone: phoneNumber,

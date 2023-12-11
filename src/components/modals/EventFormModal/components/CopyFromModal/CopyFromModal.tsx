@@ -22,8 +22,6 @@ export const CopyFromModal = ({ onClose, onNext, visible }: Props) => {
   const { type, setType, isLoading, items } = useData(visible);
 
   const onSelect = (event: Event.Item) => {
-    onClose();
-
     const form: Event.Form = {
       date: getFormDate(event.startDate, event.endDate),
       hostKids: event.hostKids.map(({ id }) => id),

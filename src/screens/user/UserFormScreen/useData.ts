@@ -51,7 +51,11 @@ export const useData = ({ id }: Args) => {
   });
 
   useEffect(() => {
-    reset(defaultValues || DEFAULT_VALUES);
+    if (id) {
+      return reset(defaultValues || DEFAULT_VALUES);
+    }
+
+    reset(DEFAULT_VALUES);
   }, [defaultValues]);
 
   const isLastParent = useMemo(() => family?.parents.length === 1, [family]);

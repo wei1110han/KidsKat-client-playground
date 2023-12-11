@@ -1,4 +1,5 @@
 import {
+  BadgeButton,
   Container,
   EventDetailModal,
   Header,
@@ -45,6 +46,8 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     isLoading,
     myFamily,
     setPage,
+    child,
+    invites,
   } = useData();
 
   const isMyEvent = (event: Event.Item) => event.hostFamily === myFamily?.id;
@@ -61,14 +64,16 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
               <DropdownIcon color={palette.text.default} />
             </IconButton>
           }
-          rightIcon={
-            <IconButton
-              padding={4}
-              onPress={() => navigation.navigate(Routes.FRIEND_NAVIGATOR)}>
-              <FriendsIcon />
-            </IconButton>
-          }>
-          Family
+          // rightIcon={
+          //   <BadgeButton
+          //     padding={4}
+          //     icon={<FriendsIcon />}
+          //     count={invites.incoming.length}
+          //     onPress={() => navigation.navigate(Routes.FRIEND_NAVIGATOR)}
+          //   />
+          // }
+        >
+          {child ? child.name : 'Family'}
         </Header>
       </Container>
       <ScrollView>

@@ -48,7 +48,7 @@ export const useData = () => {
     const data = {
       ...rest,
       phone: {
-        number: phone.number || '',
+        number: phone.number?.replace(/\D/g, '') || '',
         code: country.code,
       },
     };

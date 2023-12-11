@@ -7,6 +7,7 @@ import {
 import { useData } from './useData';
 
 import {
+  BadgeButton,
   ChildCard,
   Container,
   FamilyCard,
@@ -44,6 +45,7 @@ export const FriendListScreen = ({
     tags,
     selectedTag,
     setSelectedTag,
+    invites,
   } = useData();
 
   const { height } = useWindowDimensions();
@@ -69,11 +71,13 @@ export const FriendListScreen = ({
           }
           rightIcon={
             <View style={styles.icons}>
-              <IconButton
-                padding={8}
-                onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}>
-                <NotificationIcon color={palette.text.hints} />
-              </IconButton>
+              <BadgeButton
+                padding={4}
+                icon={<NotificationIcon color={palette.text.hints} />}
+                count={invites.incoming.length}
+                onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}
+              />
+
               <IconButton
                 padding={0}
                 onPress={() => navigation.navigate(Routes.AUTH_FRIEND_LIST)}>

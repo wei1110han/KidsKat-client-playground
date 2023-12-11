@@ -57,8 +57,8 @@ export const EventCard = ({
   const date = useMemo(() => {
     if (!event.endDate || !event.startDate) return '';
 
-    const startDate = format(new Date(event.startDate), 'EEE dd/MM');
-    const endDate = format(new Date(event.endDate), 'EEE dd/MM');
+    const startDate = format(new Date(event.startDate), 'EEE MM/dd');
+    const endDate = format(new Date(event.endDate), 'EEE MM/dd');
 
     if (endDate === startDate) {
       return startDate;

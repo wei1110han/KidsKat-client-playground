@@ -29,10 +29,6 @@ export const notificationListenerService = new (class Listener {
   };
 
   private generateTitle = (notification: Notification.Item) => {
-    return {
-      title: `${'Penis'} request not accepted`,
-    };
-
     switch (notification.type) {
       case 'FRIENDSHIP_CONNECTION': {
         return {

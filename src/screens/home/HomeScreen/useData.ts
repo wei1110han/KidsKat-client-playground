@@ -1,11 +1,11 @@
 import { eventActions, eventSelectors } from '@/bus/event';
 import { uiSelectors } from '@/bus/ui';
 import { useAppDispatch } from '@/hooks';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { generateWeekDays } from './components/WeekCalendarWidget/helpers';
 import { familySelectors } from '@/bus/family';
-import { useFocusEffect } from '@react-navigation/native';
+import { inviteSelectors } from '@/bus/invite';
 
 const LIMIT = 5;
 
@@ -26,15 +26,15 @@ export const useData = () => {
   const [isOpenedMenu, setIsOpenedMenu] = useState(false);
   const [childId, setChildId] = useState<number | null>(null);
 
-  const refresh = useSelector(uiSelectors.getRefresh('new_events'));
+  const invites = useSelector(inviteSelectors.getItems);
+
+  const family = useSelector(familySelectors.getMyDetail);
 
   useEffect(() => {
     setPage(0);
   }, [childId]);
 
   const bootstrapNewEvents = useCallback(() => {
-    console.log(page);
-
     dispatch(
       eventActions.fetchNewItemsAsync({
         offset: page * LIMIT,
@@ -65,17 +65,14 @@ export const useData = () => {
     bootstrapNewEvents();
   }, [bootstrapNewEvents]);
 
-  // useEffect(() => {
-  //   console.log(refresh);
-
-  //   if (refresh === 'new_events') {
-  //     bootstrapNewEvents();
-  //   }
-  // }, [bootstrapNewEvents, refresh]);
-
   useEffect(() => {
     bootstrapEventsByDate();
   }, [bootstrapEventsByDate]);
+
+  const child = useMemo(
+    () => family?.kids.find(({ id }) => id === childId),
+    [family, childId],
+  );
 
   return {
     active,
@@ -89,5 +86,7 @@ export const useData = () => {
     eventsByDate,
     isLoading,
     myFamily,
+    child,
+    invites,
   };
 };

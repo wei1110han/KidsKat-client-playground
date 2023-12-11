@@ -2,11 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Subscription } from '../namespace';
 import { getTypedError } from '@/helpers';
 import { uiActions } from '@/bus/ui';
-import {
-  SubscriptionPurchase,
-  finishTransaction,
-  requestSubscription,
-} from 'react-native-iap';
+import { finishTransaction, requestSubscription } from 'react-native-iap';
 import { SUBSCRIPTIONS } from '../constants';
 import { isIAPError } from '@/guards';
 
@@ -25,10 +21,13 @@ export const createItem = createAsyncThunk(
       console.log(purchase);
 
       if (purchase) {
-        finishTransaction({ purchase, isConsumable: true });
-        console.info(purchase);
+        const response = await finishTransaction({
+          purchase,
+          isConsumable: true,
+        });
+        console.info(purchase, response);
 
-        return true;
+        return false;
       }
 
       return false;
