@@ -1,15 +1,12 @@
 import {
-  BadgeButton,
   Container,
   EventDetailModal,
   Header,
   IconButton,
-  Loader,
   PlateEventCard,
   Typography,
 } from '@/components';
 import {
-  FlatList,
   SafeAreaView,
   ScrollView,
   View,
@@ -28,8 +25,9 @@ import EmptyScheduledIcon from './assets/empty-scheduled.svg';
 import FriendsIcon from '@/assets/icons/friends.svg';
 import DropdownIcon from '@/assets/icons/dropdown-arrow.svg';
 import palette from '@/themes/palettes/light.palette';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Event } from '@/bus/event';
+import { badgeStyles } from '@/themes/badgeStyles';
 
 export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
   const [detailId, setDetailId] = useState(0);
@@ -50,6 +48,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     invites,
   } = useData();
 
+  const count = useMemo(
+    () => (invites.incoming.length > 99 ? '99+' : invites.incoming.length),
+    [invites],
+  );
+
   const isMyEvent = (event: Event.Item) => event.hostFamily === myFamily?.id;
 
   const { width, height } = useWindowDimensions();
@@ -64,15 +67,23 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
               <DropdownIcon color={palette.text.default} />
             </IconButton>
           }
-          // rightIcon={
-          //   <BadgeButton
-          //     padding={4}
-          //     icon={<FriendsIcon />}
-          //     count={invites.incoming.length}
-          //     onPress={() => navigation.navigate(Routes.FRIEND_NAVIGATOR)}
-          //   />
-          // }
-        >
+          rightIcon={
+            <IconButton
+              padding={4}
+              onPress={() => navigation.navigate(Routes.FRIEND_NAVIGATOR)}
+              style={badgeStyles.wrapper}>
+              <View style={badgeStyles.content}>
+                <FriendsIcon />
+                {!!count && (
+                  <View style={badgeStyles.badge}>
+                    <Typography type="badge" color="white">
+                      {count}
+                    </Typography>
+                  </View>
+                )}
+              </View>
+            </IconButton>
+          }>
           {child ? child.name : 'Family'}
         </Header>
       </Container>
@@ -136,7 +147,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         setChildId={setChildId}
         childId={childId}
       />
-      <Loader visible={isLoading} />
+
       <EventDetailModal
         id={detailId}
         onClose={() => setDetailId(0)}

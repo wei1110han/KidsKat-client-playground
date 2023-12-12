@@ -9,7 +9,9 @@ export const fetchItems = createAsyncThunk(
   'family/fetchItems',
   async (payload: Family.ReqFetchItems, { dispatch }) => {
     try {
-      dispatch(uiActions.toggleLoader({ name: 'family', loading: true }));
+      dispatch(
+        uiActions.toggleLoader({ name: 'family', loading: true, global: true }),
+      );
 
       const response = await apiFamily.fetchItems(payload);
 
@@ -17,7 +19,13 @@ export const fetchItems = createAsyncThunk(
     } catch (e) {
       console.log('error fetch family items thunk', e);
     } finally {
-      dispatch(uiActions.toggleLoader({ name: 'family', loading: false }));
+      dispatch(
+        uiActions.toggleLoader({
+          name: 'family',
+          loading: false,
+          global: true,
+        }),
+      );
     }
   },
 );

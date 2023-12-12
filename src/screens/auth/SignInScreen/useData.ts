@@ -24,7 +24,7 @@ export const useData = () => {
   } = useForm<Auth.SignInForm>({
     defaultValues: {
       phone: {
-        id: 1,
+        id: 0,
         number: '',
       },
     },

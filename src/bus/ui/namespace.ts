@@ -34,6 +34,7 @@ export namespace Ui {
   export type Loader = {
     name: FormName;
     loading: boolean;
+    global?: boolean;
   };
 
   export type ProjectId = {

@@ -17,6 +17,7 @@ interface Props {
   notification: Notification.Item;
   onOpenFullChildrenList: (children: Child.Item[]) => void;
   onRemove: () => void;
+  onPress: (id: number) => void;
 }
 
 const currentDate = new Date();
@@ -28,6 +29,7 @@ export const RepliedEvent = ({
   notification,
   onRemove,
   onOpenFullChildrenList,
+  onPress,
 }: Props) => {
   const range = useMemo(() => {
     if (!notification.event) return '';
@@ -59,7 +61,7 @@ export const RepliedEvent = ({
   }, [notification]);
 
   return (
-    <Layout>
+    <Layout onPress={() => onPress(notification.event?.id || 0)}>
       <View style={styles.wrapper}>
         <Typography style={{ color: EVENT_COLORS.OPEN_HOUSE }} type="headline">
           {name}

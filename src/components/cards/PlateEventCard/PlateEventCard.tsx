@@ -51,7 +51,7 @@ export const PlateEventCard = ({
     return (
       <>
         {event.hostKids?.[0].name}
-        {event.hostKids?.length > 1 && <Text>....</Text>}
+        {event.hostKids?.length > 1 && <Text>...</Text>}
       </>
     );
   }, [event.hostKids]);

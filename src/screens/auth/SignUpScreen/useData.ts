@@ -57,7 +57,7 @@ export const useData = () => {
 
     if (!response) {
       return navigation.navigate(Routes.CONFIRM_PHONE, {
-        phone: `${data.phone.code}${data.phone.number}`,
+        phone: `${data.phone.code} ${phone.number}`,
         isSignUp: true,
       });
     }

@@ -10,11 +10,12 @@ import { PlusButton } from './components';
 import { ReminderScreen } from '@/screens';
 import { useSelector } from 'react-redux';
 import { uiActions, uiSelectors } from '@/bus/ui';
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useAppDispatch } from '@/hooks';
-import { notificationSelectors } from '@/bus/notification';
+
 import { BadgeButton } from './components';
+import { Loader } from '@/components';
 
 export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: { screen?: Routes.HOME };
@@ -32,15 +33,12 @@ export const ClientNavigator = () => {
     useNavigation<ClientScreenProps<Routes.HOME_NAVIGATOR>['navigation']>();
   const config = useConfig();
 
+  const isGlobalLoading = useSelector(uiSelectors.getGlobalLoading());
+
+  console.log(isGlobalLoading);
+
   const dispatch = useAppDispatch();
   const route = useSelector(uiSelectors.getRoute);
-
-  const notifications = useSelector(notificationSelectors.getItems);
-
-  const count = useMemo(
-    () => (notifications.length > 99 ? '99+' : notifications.length),
-    [notifications],
-  );
 
   useEffect(() => {
     if (route) {
@@ -51,6 +49,8 @@ export const ClientNavigator = () => {
 
   return (
     <>
+      <Loader visible={isGlobalLoading} />
+
       <ClientTab.Navigator screenOptions={config}>
         {TABS.map(({ component, icon, name, isAdd, hasBadge }) => (
           <ClientTab.Screen

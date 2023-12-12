@@ -4,7 +4,6 @@ import {
   Header,
   IconButton,
   InviteCard,
-  Loader,
   Typography,
 } from '@/components';
 import { FlatList, SafeAreaView, View } from 'react-native';
@@ -80,7 +79,6 @@ export const FriendInviteListScreen = ({
           ) : null
         }
       />
-      <Loader visible={isLoading} />
     </SafeAreaView>
   );
 };

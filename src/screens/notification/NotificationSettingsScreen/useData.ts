@@ -17,13 +17,16 @@ const DEFAULT_VALUES: User.UpdateSettingsForm = {
 const getForm = (
   user: User.Detail | null,
 ): Partial<User.UpdateSettingsForm> => ({
-  eventInvitations: user?.notificationSettings.eventInvitations,
-  eventReminders: user?.notificationSettings.eventReminders,
-  eventReplies: user?.notificationSettings.eventReplies,
+  eventInvitations: user?.notificationSettings?.eventInvitations || false,
+  eventReminders: user?.notificationSettings?.eventReminders || false,
+  eventReplies: user?.notificationSettings?.eventReplies || false,
   remindersOptions: {
-    oneHour: !!user?.notificationSettings.reminderTypes?.includes('hour'),
-    oneDay: !!user?.notificationSettings.reminderTypes?.includes('day'),
-    oneWeek: !!user?.notificationSettings.reminderTypes?.includes('week'),
+    oneHour:
+      !!user?.notificationSettings?.reminderTypes?.includes('hour') || false,
+    oneDay:
+      !!user?.notificationSettings?.reminderTypes?.includes('day') || false,
+    oneWeek:
+      !!user?.notificationSettings?.reminderTypes?.includes('week') || false,
   },
 });
 

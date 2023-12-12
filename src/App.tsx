@@ -13,9 +13,7 @@ import { Initializer } from './initializer';
 import { init } from '@/services/axios';
 
 import { withIAPContext } from 'react-native-iap';
-import { useEffect } from 'react';
-
-import notifee from '@notifee/react-native';
+import { useCallback, useEffect } from 'react';
 
 init();
 

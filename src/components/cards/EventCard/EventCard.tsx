@@ -67,13 +67,13 @@ export const EventCard = ({
     return `${startDate} - ${endDate}`;
   }, [event]);
 
+  console.log(event.hostKids);
+
   const name = useMemo(() => {
     return (
       <>
         {event.hostKids?.[0].name}
-        {event.hostKids?.length > 1 && (
-          <Text onPress={onExpandHosts}>....</Text>
-        )}
+        {event.hostKids?.length > 1 && <Text onPress={onExpandHosts}>...</Text>}
       </>
     );
   }, [event.hostKids]);
