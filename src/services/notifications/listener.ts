@@ -209,6 +209,8 @@ export const notificationListenerService = new (class Listener {
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
     const data = message.data as Notification.Data;
 
+    console.log(data);
+
     this.showNotification(data);
     this.handleReceiving(data);
   };

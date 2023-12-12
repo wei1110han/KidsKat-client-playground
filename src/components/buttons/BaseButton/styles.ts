@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { Props } from './BaseButton';
 import palette from '@/themes/palettes/light.palette';
+import { SIZES } from '../constants';
 
 interface Args extends Partial<Props> {
   height: number;
@@ -30,7 +31,7 @@ export const getStyles = (props: Args) => {
       gap: 8,
     },
     text: {
-      fontSize: 14,
+      fontSize: SIZES.small === props.height ? 12 : 14,
       fontWeight: '600',
 
       opacity: props.disabled ? 0.8 : 1,

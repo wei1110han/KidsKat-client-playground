@@ -8,3 +8,4 @@ export { showToast } from './showToast';
 export { getTimeRange } from './getTimeRange';
 export { getDateRange } from './getDateRange';
 export { removeTimezone } from './removeTimezone';
+export { openSubscriptionManagement } from './openSubscriptionManagement';

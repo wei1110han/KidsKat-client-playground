@@ -41,7 +41,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     setChildId,
     eventsByDate,
     newEvents,
-    isLoading,
     myFamily,
     setPage,
     child,

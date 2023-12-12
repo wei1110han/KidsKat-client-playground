@@ -67,8 +67,6 @@ export const EventCard = ({
     return `${startDate} - ${endDate}`;
   }, [event]);
 
-  console.log(event.hostKids);
-
   const name = useMemo(() => {
     return (
       <>

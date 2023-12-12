@@ -22,7 +22,7 @@ export const FinishSignUpScreen = ({
 
     const endDate = addMonths(new Date(family.createdAt), 6);
 
-    return format(endDate, 'LLLL do');
+    return format(endDate, 'LLLL do yyyy');
   }, [family]);
 
   return (

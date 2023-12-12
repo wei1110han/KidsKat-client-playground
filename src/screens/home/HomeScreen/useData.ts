@@ -6,6 +6,7 @@ import { useSelector } from 'react-redux';
 import { generateWeekDays } from './components/WeekCalendarWidget/helpers';
 import { familySelectors } from '@/bus/family';
 import { inviteSelectors } from '@/bus/invite';
+import { dateActions } from '@/bus/date';
 
 const LIMIT = 5;
 
@@ -73,6 +74,10 @@ export const useData = () => {
     () => family?.kids.find(({ id }) => id === childId),
     [family, childId],
   );
+
+  useEffect(() => {
+    dispatch(dateActions.saveHome(active));
+  }, [active]);
 
   return {
     active,

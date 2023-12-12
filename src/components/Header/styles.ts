@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   title: {
-    height: 28,
+    height: 32,
     lineHeight: 28,
   },
   titleWrapper: {

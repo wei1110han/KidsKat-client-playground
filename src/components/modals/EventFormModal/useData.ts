@@ -9,10 +9,14 @@ import { useUpdate } from './useUpdate';
 import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
 import { removeTimezone } from '@/helpers';
+import { dateSelectors } from '@/bus/date';
+import { Routes, getCurrentRoute } from '@/navigation';
 
-const getDate = () => {
+const getDate = (selectedDate: string) => {
+  console.log(selectedDate);
+
   const dateObject = new Date(
-    `${new Date().toISOString().split('T')[0]}T15:00:00`,
+    `${selectedDate || new Date().toISOString().split('T')[0]}T15:00:00`,
   );
   const [date, startTime] = dateObject.toISOString().split('T');
   dateObject.setHours(dateObject.getHours() + 2);
@@ -30,10 +34,24 @@ interface Args {
 
 export const useData = ({ onClose, visible, id }: Args) => {
   const [step, setStep] = useState(0);
+  const dateFromCalendar = useSelector(dateSelectors.getCalendar);
+  const dateFromHome = useSelector(dateSelectors.getHome);
 
   const isLoading = useSelector(uiSelectors.getLoading('event_actions'));
 
-  const { date, endTime, startTime } = useMemo(() => getDate(), [visible]);
+  const selectedDate = useMemo(() => {
+    const currentRoute = getCurrentRoute();
+
+    if (currentRoute === Routes.HOME) return dateFromHome;
+    if (currentRoute === Routes.CALENDAR) return dateFromCalendar;
+
+    return '';
+  }, [visible, dateFromCalendar, dateFromHome]);
+
+  const { date, endTime, startTime } = useMemo(
+    () => getDate(selectedDate),
+    [selectedDate],
+  );
 
   const { onCreate } = useCreate(onClose);
   const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =

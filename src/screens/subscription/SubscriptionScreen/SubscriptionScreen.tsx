@@ -27,8 +27,10 @@ export const SubscriptionScreen = ({
 
     const endDate = addMonths(new Date(family.createdAt), 6);
 
-    return format(endDate, 'LLLL do');
+    return format(endDate, 'LLLL do yyyy');
   }, [family]);
+
+  console.log(subscription);
 
   return (
     <SafeAreaView style={styles.wrapper}>
