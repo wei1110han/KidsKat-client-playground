@@ -6,6 +6,7 @@ import { getTypedError } from '@/helpers';
 import { userActions } from '@/bus/user';
 import { authActions } from '../slice';
 import { familyActions } from '@/bus/family';
+import { notificationActions } from '@/bus/notification';
 
 export const resendCode = createAsyncThunk(
   'auth/resendCode',
@@ -37,7 +38,10 @@ export const validateCode = createAsyncThunk(
       }
 
       dispatch(userActions.saveMe(response.data.user));
-      await dispatch(familyActions.fetchDetailAsync({}));
+      await Promise.all([
+        dispatch(familyActions.fetchDetailAsync({})),
+        dispatch(notificationActions.fetchItemsAsync({})),
+      ]);
 
       return { ...response.data, isFromUser: payload.isFromUser };
     } catch (e) {

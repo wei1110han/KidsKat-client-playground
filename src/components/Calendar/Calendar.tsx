@@ -91,28 +91,4 @@ export const Calendar = ({
       </View>
     </PanGestureHandler>
   );
-
-  // return (
-  // <VirtualizedList
-  //   ref={scroll.ref}
-  //   style={style}
-  //   initialScrollIndex={1}
-  //   showsHorizontalScrollIndicator={false}
-  //   horizontal
-  //   pagingEnabled
-  //   onMomentumScrollEnd={scroll.onMomentumScrollEnd}
-  //   getItem={() => scroll.dates}
-  //   getItemCount={() => 3}
-  //   keyExtractor={(_, index) => scroll.dates[index].date}
-  //   renderItem={({ index }) => (
-  //     <Month
-  //       onOpenFullSchedule={onOpenFullSchedule}
-  //       subtrahend={subtrahend}
-  //       date={scroll.dates[index]}
-  //       events={events}
-  //       onPressOnEvent={onPressOnEvent}
-  //     />
-  //   )}
-  // />
-  // );
 };

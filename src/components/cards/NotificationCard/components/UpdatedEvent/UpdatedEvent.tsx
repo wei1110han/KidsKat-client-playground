@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import { Layout } from '../Layout';
 import { Notification } from '@/bus/notification';
 import { Typography } from '@/components/base';
@@ -10,9 +10,13 @@ import { styles } from './styles';
 import { EVENT_COLORS } from '@/bus/event';
 import { useMemo } from 'react';
 import { format } from 'date-fns';
+import { getTimeRange } from '@/helpers';
+import { Child } from '@/bus/child';
 
 interface Props {
   notification: Notification.Item;
+  onOpenFullChildrenList: (children: Child.Item[]) => void;
+
   onPress: () => void;
 
   onRemove: () => void;
@@ -23,19 +27,47 @@ const currentDate = new Date();
 const nextDate = new Date();
 nextDate.setHours(nextDate.getHours() + 1);
 
-export const UpdatedEvent = ({ notification, onPress, onRemove }: Props) => {
+export const UpdatedEvent = ({
+  notification,
+  onPress,
+  onRemove,
+  onOpenFullChildrenList,
+}: Props) => {
   const range = useMemo(() => {
-    return `${format(new Date(currentDate), 'hh:mm aaa')} - ${format(
-      new Date(nextDate),
-      'hh:mm aaa',
-    )}`;
-  }, []);
+    if (!notification.event) return '';
 
+    return getTimeRange(
+      notification.event.startDate,
+      notification.event.endDate,
+    );
+  }, [notification]);
+
+  const name = useMemo(() => {
+    if (!notification.event) return;
+
+    return (
+      <>
+        {notification.event.hostKids[0].name}
+        {notification.event.hostKids.length > 1 ? (
+          <Text
+            onPress={() =>
+              onOpenFullChildrenList(notification.event?.hostKids || [])
+            }>
+            ...
+          </Text>
+        ) : (
+          ''
+        )}
+      </>
+    );
+  }, [notification]);
   return (
     <Layout onPress={onPress}>
       <View style={styles.wrapper}>
-        <Typography style={{ color: EVENT_COLORS.HEADING_TO }} type="headline">
-          Katy
+        <Typography
+          style={[styles.title, { color: EVENT_COLORS.INVITE }]}
+          type="headline">
+          {name}
         </Typography>
         <Typography
           style={styles.subTitle}

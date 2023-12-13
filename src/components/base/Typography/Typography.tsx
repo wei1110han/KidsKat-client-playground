@@ -4,6 +4,7 @@ import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 
 type TypographyTypes =
+  | 'badge'
   | 'title'
   | 'headline'
   | 'headlineMedium'

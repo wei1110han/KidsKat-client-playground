@@ -58,22 +58,26 @@ export const FriendInviteListScreen = ({
           />
         )}
         ListFooterComponent={
-          <>
-            <Container
-              isMargin
-              style={[styles.footer, !!incoming.length && styles.divider]}>
-              <Typography type="subHeadlineSemiBold">Your requests</Typography>
-            </Container>
-            <View style={styles.section}>
-              {outgoing.map(family => (
-                <FamilyCard
-                  key={family.id}
-                  onAdd={() => {}}
-                  family={transformObject(family)}
-                />
-              ))}
-            </View>
-          </>
+          outgoing.length ? (
+            <>
+              <Container
+                isMargin
+                style={[styles.footer, !!incoming.length && styles.divider]}>
+                <Typography type="subHeadlineSemiBold">
+                  Your requests
+                </Typography>
+              </Container>
+              <View style={styles.section}>
+                {outgoing.map(family => (
+                  <FamilyCard
+                    key={family.id}
+                    onAdd={() => {}}
+                    family={transformObject(family)}
+                  />
+                ))}
+              </View>
+            </>
+          ) : null
         }
       />
       <Loader visible={isLoading} />

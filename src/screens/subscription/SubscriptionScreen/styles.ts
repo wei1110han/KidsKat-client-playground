@@ -1,8 +1,9 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   wrapper: {
     flex: 1,
+    paddingBottom: Platform.OS === 'android' ? 16 : 0,
   },
   content: {
     alignItems: 'center',

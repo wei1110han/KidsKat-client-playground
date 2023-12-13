@@ -22,7 +22,8 @@ export const getStyles = (props: Partial<Args>) => {
       gap: 4,
 
       paddingHorizontal: 16,
-      paddingVertical: 12,
+      // paddingVertical: 12,
+      height: 44,
 
       borderRadius: 50,
       borderWidth: 1,

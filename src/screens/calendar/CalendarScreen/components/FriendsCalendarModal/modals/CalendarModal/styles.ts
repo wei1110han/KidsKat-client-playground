@@ -1,10 +1,10 @@
 import palette from '@/themes/palettes/light.palette';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 export const getStyles = (height: number) =>
   StyleSheet.create({
     wrapper: {
-      height: height - 296,
+      height: height - (Platform.OS === 'ios' ? 200 : 194),
     },
     footer: {
       flexDirection: 'row',

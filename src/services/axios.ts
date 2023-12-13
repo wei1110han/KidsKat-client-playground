@@ -38,6 +38,8 @@ export const init = () => {
       return response;
     },
     function (error: AxiosError) {
+      console.log(error.config);
+
       if (
         error.response?.status === 401 &&
         !AUTH_ROUTES.includes(error.config?.url as string)

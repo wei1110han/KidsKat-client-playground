@@ -78,121 +78,119 @@ export const ChildFormScreen = ({
           {route.params?.id ? 'Kid profile' : 'Add kid'}
         </Header>
       </Container>
-      <KeyboardAvoidingView behavior={BEHAVIOR} style={styles.avoiding}>
-        <ScrollView style={styles.scroll}>
+
+      <ScrollView style={styles.scroll}>
+        <Controller
+          control={control}
+          name="avatar"
+          render={({ field: { onChange, value } }) => (
+            <Controller
+              control={control}
+              name="type"
+              render={({ field: { onChange: onChangeType, value: type } }) => (
+                <Container gap="small">
+                  <View style={styles.avatar}>
+                    <AvatarPicker
+                      onChange={onChange}
+                      value={value}
+                      type={type?.id || 'KID'}
+                    />
+                  </View>
+
+                  <PrimarySelect
+                    data={TYPES}
+                    idKey="id"
+                    onChange={item => {
+                      onChangeType(item);
+                      onChange(0);
+                    }}
+                    renderItem={({ value }) => (
+                      <Typography type="bodySmall">{value}</Typography>
+                    )}
+                    renderTitle={<Typography>{type?.value}</Typography>}
+                    selectedId={type?.id}
+                    setIsOpened={setIsOpened}
+                  />
+                </Container>
+              )}
+            />
+          )}
+        />
+
+        <Container gap="small" style={{ opacity }}>
           <Controller
             control={control}
-            name="avatar"
-            render={({ field: { onChange, value } }) => (
-              <Controller
-                control={control}
-                name="type"
-                render={({
-                  field: { onChange: onChangeType, value: type },
-                }) => (
-                  <Container gap="small">
-                    <View style={styles.avatar}>
-                      <AvatarPicker
-                        onChange={onChange}
-                        value={value}
-                        type={type?.id || 'KID'}
-                      />
-                    </View>
-
-                    <PrimarySelect
-                      data={TYPES}
-                      idKey="id"
-                      onChange={item => {
-                        onChangeType(item);
-                        onChange(0);
-                      }}
-                      renderItem={({ value }) => (
-                        <Typography type="bodySmall">{value}</Typography>
-                      )}
-                      renderTitle={<Typography>{type?.value}</Typography>}
-                      selectedId={type?.id}
-                      setIsOpened={setIsOpened}
-                    />
-                  </Container>
-                )}
+            name="name"
+            render={({
+              field: { onChange, value, onBlur },
+              fieldState: { error },
+            }) => (
+              <Input
+                onChangeText={onChange}
+                value={value}
+                error={error?.message}
+                onBlur={onBlur}
+                placeholder="Name*"
               />
             )}
           />
-
-          <Container gap="small" style={{ opacity }}>
-            <Controller
-              control={control}
-              name="name"
-              render={({
-                field: { onChange, value, onBlur },
-                fieldState: { error },
-              }) => (
-                <Input
-                  onChangeText={onChange}
-                  value={value}
-                  error={error?.message}
-                  onBlur={onBlur}
-                  placeholder="Name*"
-                />
-              )}
-            />
-            <Controller
-              control={control}
-              name="age"
-              render={({
-                field: { onChange, value, onBlur },
-                fieldState: { error },
-              }) => (
-                <Input
-                  onChangeText={onChange}
-                  value={`${value || ''}`}
-                  error={error?.message}
-                  onBlur={onBlur}
-                  placeholder="Age*"
-                  keyboardType="number-pad"
-                />
-              )}
-            />
-          </Container>
-        </ScrollView>
-        <Container gap="small" style={styles.footer}>
-          <View style={styles.buttons}>
-            <PrimaryButton
-              wrapperStyle={styles.button}
-              rightIcon={props => (
-                <CheckMarkIcon {...props} height={16} width={16} />
-              )}
-              onPress={onSubmit}
-              disabled={!isDirty || !isValid}>
-              Save
-            </PrimaryButton>
-
-            {!!family?.kids.length && (
-              <SecondaryButton
-                rightIcon={props => (
-                  <CloseIcon {...props} height={12} width={12} />
-                )}
-                wrapperStyle={styles.button}
-                onPress={navigation.goBack}>
-                Cancel
-              </SecondaryButton>
+          <Controller
+            control={control}
+            name="age"
+            render={({
+              field: { onChange, value, onBlur },
+              fieldState: { error },
+            }) => (
+              <Input
+                onChangeText={onChange}
+                value={`${value || ''}`}
+                error={error?.message}
+                onBlur={onBlur}
+                placeholder="Age*"
+                keyboardType="number-pad"
+              />
             )}
-          </View>
-          {!!route.params?.id && (
+          />
+        </Container>
+      </ScrollView>
+      <Container gap="small" style={styles.footer}>
+        <View style={styles.buttons}>
+          <PrimaryButton
+            wrapperStyle={styles.button}
+            rightIcon={props => (
+              <CheckMarkIcon {...props} height={16} width={16} />
+            )}
+            onPress={onSubmit}
+            disabled={!isDirty || !isValid}>
+            Save
+          </PrimaryButton>
+
+          {!!family?.kids.length && (
             <SecondaryButton
-              rightIcon={TrashIcon}
-              onPress={() => setIsOpenedConfirmModal(true)}>
-              Remove
+              rightIcon={props => (
+                <CloseIcon {...props} height={12} width={12} />
+              )}
+              wrapperStyle={styles.button}
+              onPress={navigation.goBack}>
+              Cancel
             </SecondaryButton>
           )}
-          {!family?.kids.length && (
-            <TertiaryButton
-              onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
-              I’ll do this later
-            </TertiaryButton>
-          )}
-        </Container>
-      </KeyboardAvoidingView>
+        </View>
+        {!!route.params?.id && (
+          <SecondaryButton
+            rightIcon={TrashIcon}
+            onPress={() => setIsOpenedConfirmModal(true)}>
+            Remove
+          </SecondaryButton>
+        )}
+        {!family?.kids.length && (
+          <TertiaryButton
+            onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
+            I’ll do this later
+          </TertiaryButton>
+        )}
+      </Container>
+
       <Loader visible={isLoading} />
 
       <ConfirmModal

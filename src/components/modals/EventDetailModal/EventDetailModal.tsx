@@ -65,79 +65,81 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       title=""
       onClose={onClose}
       visible={visible}>
-      {detail && (
-        <Container gap="small">
-          <EventCard
-            event={detail}
-            onExpandHosts={() => setModalType('hosts')}
-            isNotReacted={!isMine && detail?.isNotReacted}
-          />
+      <Container gap="small" style={styles.wrapper}>
+        {detail && (
+          <>
+            <EventCard
+              event={detail}
+              onExpandHosts={() => setModalType('hosts')}
+              isNotReacted={!isMine && detail?.isNotReacted}
+            />
 
-          <View style={styles.children}>
-            <Typography type="subHeadlineSemiBold">Who’s coming?</Typography>
-            {isMine ? (
-              <FlatList
-                style={styles.list}
-                contentContainerStyle={styles.listContainer}
-                data={kids}
-                horizontal
-                keyExtractor={({ id }) => `${id}`}
-                renderItem={({ item }) => (
-                  <ShortChildCard isActive={item.isAccepted} child={item} />
-                )}
-              />
-            ) : (
-              <IncomingChildrenView
-                detail={detail}
-                onSelectChild={child =>
-                  detail?.isNotReacted &&
-                  setSelectedChildren(
-                    getNewArr({
-                      entities: selectedChildren,
-                      entity: child,
-                      key: 'id',
-                    }),
-                  )
-                }
-                selectedChildren={selectedChildren}
-              />
-            )}
-          </View>
-
-          <NoteAccordion>{detail.note}</NoteAccordion>
-          <View style={styles.footer}>
-            {isMine ? (
-              <View style={styles.buttons}>
-                <SecondaryButton
-                  disabled={!isCanEdited}
-                  rightIcon={EditIcon}
-                  onPress={() => setModalType('form')}
-                  wrapperStyle={styles.button}>
-                  Edit
-                </SecondaryButton>
-                <SecondaryButton
-                  disabled={!isCanEdited}
-                  rightIcon={props => (
-                    <CloseIcon {...props} height={12} width={12} />
+            <View style={styles.children}>
+              <Typography type="subHeadlineSemiBold">Who’s coming?</Typography>
+              {isMine ? (
+                <FlatList
+                  style={styles.list}
+                  contentContainerStyle={styles.listContainer}
+                  data={kids}
+                  horizontal
+                  keyExtractor={({ id }) => `${id}`}
+                  renderItem={({ item }) => (
+                    <ShortChildCard isActive={item.isAccepted} child={item} />
                   )}
-                  onPress={() => setModalType('cancel')}
-                  wrapperStyle={styles.button}>
-                  Cancel event
-                </SecondaryButton>
-              </View>
-            ) : (
-              <PrimaryButton
-                disabled={!isCanEdited || !detail?.isNotReacted}
-                rightIcon={props => (
-                  <CheckMarkIcon {...props} height={15} width={15} />
-                )}
-                onPress={onAccept}>
-                Save
-              </PrimaryButton>
-            )}
-          </View>
-        </Container>
-      )}
+                />
+              ) : (
+                <IncomingChildrenView
+                  detail={detail}
+                  onSelectChild={child =>
+                    detail?.isNotReacted &&
+                    setSelectedChildren(
+                      getNewArr({
+                        entities: selectedChildren,
+                        entity: child,
+                        key: 'id',
+                      }),
+                    )
+                  }
+                  selectedChildren={selectedChildren}
+                />
+              )}
+            </View>
+
+            <NoteAccordion>{detail.note}</NoteAccordion>
+            <View style={styles.footer}>
+              {isMine ? (
+                <View style={styles.buttons}>
+                  <SecondaryButton
+                    disabled={!isCanEdited}
+                    rightIcon={EditIcon}
+                    onPress={() => setModalType('form')}
+                    wrapperStyle={styles.button}>
+                    Edit
+                  </SecondaryButton>
+                  <SecondaryButton
+                    disabled={!isCanEdited}
+                    rightIcon={props => (
+                      <CloseIcon {...props} height={12} width={12} />
+                    )}
+                    onPress={() => setModalType('cancel')}
+                    wrapperStyle={styles.button}>
+                    Cancel event
+                  </SecondaryButton>
+                </View>
+              ) : (
+                <PrimaryButton
+                  disabled={!isCanEdited || !detail?.isNotReacted}
+                  rightIcon={props => (
+                    <CheckMarkIcon {...props} height={15} width={15} />
+                  )}
+                  onPress={onAccept}>
+                  Save
+                </PrimaryButton>
+              )}
+            </View>
+          </>
+        )}
+      </Container>
 
       <CancelEventModal
         visible={modalType === 'cancel'}

@@ -1,8 +1,16 @@
 export namespace User {
+  type ReminderTypes = 'day' | 'hour' | 'week';
+
   export type Detail = {
     phoneNumber: string;
     name: string;
     id: number;
+    notificationSettings: {
+      eventReminders: boolean;
+      eventReplies: boolean;
+      eventInvitations: boolean;
+      reminderTypes: ReminderTypes[];
+    };
   };
 
   export type ResFetchMe = {

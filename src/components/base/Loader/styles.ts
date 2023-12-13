@@ -13,5 +13,8 @@ export const styles = StyleSheet.create({
   loader: {
     alignItems: 'center',
     justifyContent: 'center',
+
+    height: '100%',
+    width: '100%',
   },
 });

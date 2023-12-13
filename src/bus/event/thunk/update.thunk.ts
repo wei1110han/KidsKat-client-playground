@@ -31,8 +31,8 @@ export const updateItem = createAsyncThunk(
         ...payload,
         data: {
           ...data,
-          guestForRemoving,
-          newGuests,
+          ...(guestForRemoving.length ? { guestForRemoving } : {}),
+          ...(newGuests.length ? { newGuests } : {}),
         },
       });
 

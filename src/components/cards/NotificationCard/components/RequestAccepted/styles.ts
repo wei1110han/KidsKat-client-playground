@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
-  subTitle: {
+  title: {
     flex: 1,
   },
 });

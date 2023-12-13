@@ -37,6 +37,8 @@ export const TimePicker = ({
 
   const date = useMemo(() => makeDateObject(value), [value]);
   const formatted = useMemo(() => {
+    console.log(date.toISOString());
+
     return format(date, 'hh:mm aaa');
   }, [date]);
 
@@ -65,7 +67,7 @@ export const TimePicker = ({
             newDate.getHours() + newDate.getTimezoneOffset() / 60,
           );
 
-          onChange(format(newDate, 'hh:mm:ss'));
+          onChange(format(newDate, 'HH:mm:ss'));
         }}
         onClose={() => setIsOpened(false)}
         value={date}

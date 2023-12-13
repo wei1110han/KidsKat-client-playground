@@ -9,8 +9,7 @@ import { useAnimation } from './useAnimation';
 interface Props extends PropsWithChildren {}
 
 export const NoteAccordion = ({ children }: Props) => {
-  const { onToggle, rotate, animatedHeight, height, setHeight } =
-    useAnimation();
+  const { onToggle, rotate, isOpened, height, setHeight } = useAnimation();
 
   useEffect(() => {
     setHeight(undefined);
@@ -30,7 +29,7 @@ export const NoteAccordion = ({ children }: Props) => {
 
       <Animated.View
         style={{
-          height: height !== undefined ? animatedHeight : 'auto',
+          height: isOpened ? 'auto' : 0,
           overflow: 'hidden',
         }}>
         <Typography

@@ -12,7 +12,7 @@ export const declineItem = createAsyncThunk(
         uiActions.toggleLoader({ name: 'invite_actions', loading: true }),
       );
 
-      await apiInvite.acceptItem(payload);
+      await apiInvite.declineItem(payload);
 
       return payload.id;
     } catch (e) {

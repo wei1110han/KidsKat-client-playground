@@ -32,6 +32,7 @@ const slice = createSlice({
   extraReducers: builder => {
     builder.addCase(fetchMe.fulfilled, (state, action) => {
       const payload = action.payload;
+
       if (!isApiError(payload)) {
         state.me = payload.user;
       }

@@ -38,12 +38,12 @@ export const apiUser = {
   updateDeviceToken: (data: User.ReqUpdateDeviceToken): AxiosPromise =>
     axios({
       url: '/parent/device-token',
-      method: 'put',
+      method: 'post',
       data,
     }),
   updateSettings: (data: User.ReqUpdateSettings) =>
     axios({
-      url: '/parent',
+      url: '/parent/settings',
       method: 'put',
       data,
     }),

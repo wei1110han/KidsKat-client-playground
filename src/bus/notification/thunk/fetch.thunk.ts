@@ -11,6 +11,8 @@ export const fetchItems = createAsyncThunk(
       dispatch(uiActions.toggleLoader({ name: 'notification', loading: true }));
 
       const response = await apiNotification.fetchItems(payload);
+
+      return response.data;
     } catch (e) {
       console.log('error fetch notification items', e);
 

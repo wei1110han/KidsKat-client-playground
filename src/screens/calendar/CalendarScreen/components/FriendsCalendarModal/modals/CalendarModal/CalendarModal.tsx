@@ -13,9 +13,10 @@ import EditIcon from '@/assets/icons/edit.svg';
 
 import { useData } from './useData';
 import { useState } from 'react';
-import { useWindowDimensions } from 'react-native';
+import { Platform, View, useWindowDimensions } from 'react-native';
 import { FullDayScheduleModal } from '../../../FullDayScheduleModal';
 import { Event } from '@/bus/event';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 interface Props {
   child: Child.Item | null;
@@ -42,22 +43,24 @@ export const CalendarModal = ({ child, onClose, visible }: Props) => {
       onClose={onClose}
       visible={visible}
       title={`Events with ${child?.name}`}>
-      {visible && (
-        <Calendar
-          onOpenFullSchedule={setFullSchedule}
-          wrapperStyles={styles.wrapper}
-          subtrahend={276}
-          month={month}
-          events={events}
-          onPressOnEvent={setDetailId}
-          setCurrentDate={setCurrentDate}
-        />
-      )}
+      <GestureHandlerRootView style={{ height: height - 64 }}>
+        {visible && (
+          <Calendar
+            onOpenFullSchedule={setFullSchedule}
+            wrapperStyles={styles.wrapper}
+            subtrahend={Platform.OS === 'ios' ? 180 : 256}
+            month={month}
+            events={events}
+            onPressOnEvent={setDetailId}
+            setCurrentDate={setCurrentDate}
+          />
+        )}
 
-      <Container style={styles.footer}>
-        <EditIcon color={palette.text.default} />
-        <Typography type="footnote">Event hosted by you</Typography>
-      </Container>
+        <Container style={styles.footer}>
+          <EditIcon color={palette.text.default} />
+          <Typography type="footnote">Event hosted by you</Typography>
+        </Container>
+      </GestureHandlerRootView>
 
       <EventDetailModal
         id={detailId}

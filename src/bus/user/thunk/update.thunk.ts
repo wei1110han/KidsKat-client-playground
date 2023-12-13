@@ -29,7 +29,7 @@ export const updateDeviceToken = createAsyncThunk(
   'users/updateDeviceToken',
   async (payload: User.ReqUpdateDeviceToken) => {
     try {
-      // await apiUser.updateDeviceToken(payload);
+      await apiUser.updateDeviceToken(payload);
     } catch (e) {
       console.log('error update user device token', e);
     }

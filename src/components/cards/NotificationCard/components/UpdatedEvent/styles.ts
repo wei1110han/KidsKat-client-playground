@@ -11,6 +11,9 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 16,
   },
+  title: {
+    maxWidth: 100,
+  },
   subTitle: {
     flex: 1,
   },
