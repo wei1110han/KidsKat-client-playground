@@ -17,12 +17,12 @@ export const useCreate = () => {
 
     if (!country) return;
 
-    const phoneNumber = `${country.code}${phone.number}`;
+    const phoneNumber = `${country.code} ${phone.number}`;
 
     const data = {
       ...rest,
       phone: {
-        number: phone.number as string,
+        number: phone.number?.replace(/\D/g, '') || '',
         code: country.code,
       },
     };

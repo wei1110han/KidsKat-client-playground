@@ -9,7 +9,9 @@ export const bootstrapItems = createAsyncThunk(
   'invite/bootstrapItems',
   async (_, { dispatch }) => {
     try {
-      dispatch(uiActions.toggleLoader({ name: 'invite', loading: true }));
+      dispatch(
+        uiActions.toggleLoader({ name: 'invite', loading: true, global: true }),
+      );
 
       await Promise.all([
         dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' })),
@@ -22,7 +24,14 @@ export const bootstrapItems = createAsyncThunk(
 
       return getTypedError(e);
     } finally {
-      dispatch(uiActions.toggleLoader({ name: 'invite', loading: false }));
+      dispatch(
+        uiActions.toggleLoader({
+          name: 'invite',
+          loading: false,
+
+          global: true,
+        }),
+      );
     }
   },
 );

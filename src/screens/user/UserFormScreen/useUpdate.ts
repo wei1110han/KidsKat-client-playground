@@ -3,7 +3,12 @@ import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
-import { parse } from 'libphonenumber-js';
+import {
+  parse,
+  isValidNumber,
+  isPossiblePhoneNumber,
+  isValidNumberForRegion,
+} from 'libphonenumber-js';
 import { COUNTRY_CODES } from '@/constants';
 import { showToast } from '@/helpers';
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
@@ -32,6 +37,7 @@ export const useUpdate = (id: number) => {
     if (!detail) {
       return null;
     }
+
     const parsed = parse(detail.phoneNumber);
 
     const country =
@@ -63,7 +69,10 @@ export const useUpdate = (id: number) => {
     const data: User.ReqUpdateItem['data'] = phoneWasChanged
       ? {
           ...rest,
-          phone: { code: country?.code || '', number: phone.number || '' },
+          phone: {
+            code: country?.code || '',
+            number: phone.number?.replace(/\D/g, '') || '',
+          },
         }
       : rest;
 
@@ -78,7 +87,7 @@ export const useUpdate = (id: number) => {
 
     if (!response) {
       if (phoneWasChanged) {
-        const phoneNumber = `${country?.code}${phone.number}`;
+        const phoneNumber = `${country?.code} ${phone.number}`;
 
         return navigation.navigate(Routes.CONFIRM_PHONE, {
           phone: phoneNumber,

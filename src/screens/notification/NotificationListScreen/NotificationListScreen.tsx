@@ -4,8 +4,6 @@ import {
   EventDetailModal,
   EventHostsModal,
   Header,
-  IconButton,
-  Loader,
   NotificationCard,
   TertiaryButton,
   Typography,
@@ -17,11 +15,9 @@ import {
   useWindowDimensions,
 } from 'react-native';
 
-import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 import EmptyIcon from './assets/icon.svg';
 
-import palette from '@/themes/palettes/light.palette';
 import { ClientScreenProps } from '@/navigation/navigators/client';
 import { Routes } from '@/navigation';
 import { useData } from './useData';
@@ -45,11 +41,6 @@ export const NotificationListScreen = ({
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
         <Header
-          leftIcon={
-            <IconButton onPress={navigation.goBack}>
-              <BackArrowIcon color={palette.text.default} />
-            </IconButton>
-          }
           rightIcon={
             <TertiaryButton
               rightIcon={TrashIcon}
@@ -88,7 +79,6 @@ export const NotificationListScreen = ({
         )}
       />
 
-      <Loader visible={isLoading} />
       <ConfirmModal
         visible={isOpenedWarning}
         onClose={() => setIsOpenedWarning(false)}

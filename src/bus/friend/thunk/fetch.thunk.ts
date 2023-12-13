@@ -7,7 +7,9 @@ export const fetchItems = createAsyncThunk(
   'friend/fetchItems',
   async (payload: Friend.ReqFetchItems, { dispatch }) => {
     try {
-      dispatch(uiActions.toggleLoader({ name: 'friend', loading: true }));
+      dispatch(
+        uiActions.toggleLoader({ name: 'friend', loading: true, global: true }),
+      );
 
       const response = await apiFriend.fetchItems(payload);
 
@@ -18,7 +20,13 @@ export const fetchItems = createAsyncThunk(
     } catch (e) {
       console.log('error fetch friend items thunk', e);
     } finally {
-      dispatch(uiActions.toggleLoader({ name: 'friend', loading: false }));
+      dispatch(
+        uiActions.toggleLoader({
+          name: 'friend',
+          loading: false,
+          global: true,
+        }),
+      );
     }
   },
 );

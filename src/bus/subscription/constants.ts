@@ -1,3 +1,3 @@
 export const SUBSCRIPTIONS = {
-  YEARLY: 'kidskat_yearly_2',
+  YEARLY: 'kidskat_yearly',
 };

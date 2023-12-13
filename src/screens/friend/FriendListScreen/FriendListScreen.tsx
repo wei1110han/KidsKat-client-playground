@@ -12,7 +12,6 @@ import {
   FamilyCard,
   Header,
   IconButton,
-  Loader,
   Tags,
   Typography,
 } from '@/components';
@@ -27,11 +26,12 @@ import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
 import { getStyles } from './styles';
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Friend } from '@/bus/friend';
 import { Family } from '@/bus/family';
 import { TagForm } from './components';
 import { Child } from '@/bus/child';
+import { badgeStyles } from '@/themes/badgeStyles';
 
 export const FriendListScreen = ({
   navigation,
@@ -44,6 +44,7 @@ export const FriendListScreen = ({
     tags,
     selectedTag,
     setSelectedTag,
+    invites,
   } = useData();
 
   const { height } = useWindowDimensions();
@@ -58,6 +59,11 @@ export const FriendListScreen = ({
     [],
   );
 
+  const count = useMemo(
+    () => (invites.incoming.length > 99 ? '99+' : invites.incoming.length),
+    [invites],
+  );
+
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
@@ -70,10 +76,21 @@ export const FriendListScreen = ({
           rightIcon={
             <View style={styles.icons}>
               <IconButton
-                padding={8}
-                onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}>
-                <NotificationIcon color={palette.text.hints} />
+                padding={4}
+                onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}
+                style={badgeStyles.wrapper}>
+                <View style={badgeStyles.content}>
+                  <NotificationIcon color={palette.text.hints} />
+                  {!!count && (
+                    <View style={badgeStyles.badge}>
+                      <Typography type="badge" color="white">
+                        {count}
+                      </Typography>
+                    </View>
+                  )}
+                </View>
               </IconButton>
+
               <IconButton
                 padding={0}
                 onPress={() => navigation.navigate(Routes.AUTH_FRIEND_LIST)}>
@@ -130,8 +147,6 @@ export const FriendListScreen = ({
           </View>
         }
       />
-
-      <Loader visible={isLoading} />
 
       <TagForm
         {...modalState}

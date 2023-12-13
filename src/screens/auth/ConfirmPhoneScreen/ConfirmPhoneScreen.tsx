@@ -7,7 +7,7 @@ import {
   TertiaryButton,
   Typography,
 } from '@/components';
-import { SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView, ScrollView } from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import { AuthScreenProps } from '@/navigation';

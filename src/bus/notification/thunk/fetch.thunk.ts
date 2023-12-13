@@ -8,7 +8,13 @@ export const fetchItems = createAsyncThunk(
   'notification/fetchItems',
   async (payload: Notification.ReqFetchItems, { dispatch }) => {
     try {
-      dispatch(uiActions.toggleLoader({ name: 'notification', loading: true }));
+      dispatch(
+        uiActions.toggleLoader({
+          name: 'notification',
+          loading: true,
+          global: true,
+        }),
+      );
 
       const response = await apiNotification.fetchItems(payload);
 
@@ -19,7 +25,11 @@ export const fetchItems = createAsyncThunk(
       return getTypedError(e);
     } finally {
       dispatch(
-        uiActions.toggleLoader({ name: 'notification', loading: false }),
+        uiActions.toggleLoader({
+          name: 'notification',
+          loading: false,
+          global: true,
+        }),
       );
     }
   },

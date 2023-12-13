@@ -1,4 +1,4 @@
-import notifee from '@notifee/react-native';
+import notifee, { AndroidLaunchActivityFlag } from '@notifee/react-native';
 import { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
 import { store } from '@/store';
 import { Notification, notificationActions } from '@/bus/notification';
@@ -126,7 +126,14 @@ export const notificationListenerService = new (class Listener {
 
     await notifee.displayNotification({
       ...this.generateTitle(notification),
-      android: { channelId },
+      android: {
+        channelId,
+        pressAction: {
+          id: 'default',
+          launchActivity: 'default',
+          launchActivityFlags: [AndroidLaunchActivityFlag.SINGLE_TOP],
+        },
+      },
     });
   };
 
@@ -201,6 +208,8 @@ export const notificationListenerService = new (class Listener {
 
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
     const data = message.data as Notification.Data;
+
+    console.log(data);
 
     this.showNotification(data);
     this.handleReceiving(data);

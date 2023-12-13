@@ -53,7 +53,7 @@ export const Tags = ({
         ))}
         {isEditable && (
           <SecondaryButton size="small" onPress={onPressAddTag}>
-            + Add
+            + Tag
           </SecondaryButton>
         )}
       </ScrollView>

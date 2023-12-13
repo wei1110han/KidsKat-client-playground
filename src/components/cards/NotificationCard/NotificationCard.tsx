@@ -48,6 +48,7 @@ export const NotificationCard = ({
           <RepliedEvent
             {...props}
             onOpenFullChildrenList={onOpenFullChildrenList}
+            onPress={onPressOnEvent}
           />
         );
       case 'UPDATED_EVENT':

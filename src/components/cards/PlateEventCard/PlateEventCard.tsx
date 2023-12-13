@@ -13,7 +13,6 @@ import Background from './assets/bg.png';
 
 import { Avatar, Typography } from '@/components/base';
 
-import { format } from 'date-fns';
 import { getTimeRange } from '@/helpers';
 
 interface Props {
@@ -51,7 +50,7 @@ export const PlateEventCard = ({
     return (
       <>
         {event.hostKids?.[0].name}
-        {event.hostKids?.length > 1 && <Text>....</Text>}
+        {event.hostKids?.length > 1 && <Text>...</Text>}
       </>
     );
   }, [event.hostKids]);

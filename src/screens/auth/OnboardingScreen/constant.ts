@@ -22,7 +22,7 @@ export const SLIDES: Slide[] = [
         },
       ],
 
-      location: 'Garden st, 1235',
+      location: 'Katy’s house',
       endDate: '2023-06-22T17:00:00',
       startDate: '2023-06-22T13:30:00',
       type: 'OPEN_HOUSE',
@@ -37,7 +37,7 @@ export const SLIDES: Slide[] = [
   {
     title: 'Heading to',
     description:
-      'Heading to a playground or museum? Let your friends know! They might  join you:-)',
+      'Heading to a playground or museum? Let your friends know! They might join you:-)',
 
     event: {
       id: 2,
@@ -50,7 +50,7 @@ export const SLIDES: Slide[] = [
           id: 1,
         },
       ],
-      location: 'Garden st, 1235',
+      location: 'Corner Playground',
       endDate: '2023-06-22T17:00:00',
       startDate: '2023-06-22T13:30:00',
       type: 'HEADING_TO',
@@ -78,7 +78,7 @@ export const SLIDES: Slide[] = [
           id: 1,
         },
       ],
-      location: 'Garden st, 1235',
+      location: 'Trampoline park',
       endDate: '2023-06-22T17:00:00',
       startDate: '2023-06-22T13:30:00',
       type: 'INVITE',

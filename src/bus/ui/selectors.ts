@@ -32,3 +32,10 @@ export const getRefresh = (name: Ui.Refresh) =>
   );
 
 export const getRoute = (state: RootState) => state.ui.route;
+
+export const getGlobalLoading = () =>
+  createSelector(
+    [getLoaders],
+    loaders =>
+      loaders.find(loader => loader.global && loader.loading)?.loading || false,
+  );

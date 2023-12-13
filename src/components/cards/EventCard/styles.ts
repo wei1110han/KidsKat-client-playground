@@ -12,7 +12,7 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
 
   const styles = StyleSheet.create({
     wrapper: {
-      borderWidth: 1,
+      borderWidth: 2,
       borderColor: palette.icon.strokeLight,
       borderRadius: 24,
       borderBottomRightRadius: 0,

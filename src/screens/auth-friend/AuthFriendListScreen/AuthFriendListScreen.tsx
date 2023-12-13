@@ -87,7 +87,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           }
           style={styles.list}
           contentContainerStyle={styles.listContainer}
-          data={items}
+          data={value ? items : []}
           keyExtractor={({ id }) => `${id}`}
           renderItem={({ item }) => (
             <FamilyCard family={item} onAdd={() => setFamily(item)} />

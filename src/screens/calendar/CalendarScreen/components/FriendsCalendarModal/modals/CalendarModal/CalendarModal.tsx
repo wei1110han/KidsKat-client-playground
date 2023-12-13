@@ -55,11 +55,6 @@ export const CalendarModal = ({ child, onClose, visible }: Props) => {
             setCurrentDate={setCurrentDate}
           />
         )}
-
-        <Container style={styles.footer}>
-          <EditIcon color={palette.text.default} />
-          <Typography type="footnote">Event hosted by you</Typography>
-        </Container>
       </GestureHandlerRootView>
 
       <EventDetailModal

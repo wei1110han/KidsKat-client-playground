@@ -29,10 +29,10 @@ export const DayCard = ({
       disabled={disabled}
       activeOpacity={0.6}>
       <Typography type={isActive ? 'smallerMediumCaption' : 'smallerCaption'}>
-        {format(new Date(timestamp), 'iiiii')}
+        {format(new Date(`${timestamp}T00:00:00`), 'iiiii')}
       </Typography>
       <Typography type={isActive ? 'footnoteMedium' : 'smallCaption'}>
-        {format(new Date(timestamp), 'dd')}
+        {format(new Date(`${timestamp}T00:00:00`), 'dd')}
       </Typography>
 
       {hasEvents && !isActive ? (

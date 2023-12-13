@@ -5,9 +5,10 @@ import {
   PrimaryButton,
   Typography,
 } from '@/components';
-import { SafeAreaView, View } from 'react-native';
+import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import Icon from './assets/icon.svg';
+import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
@@ -16,6 +17,8 @@ import { useMemo } from 'react';
 import { addMonths, format } from 'date-fns';
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation';
+
+import { SUBSCRIPTION_POLICY_URL } from '@env';
 
 export const SubscriptionScreen = ({
   navigation,
@@ -27,7 +30,7 @@ export const SubscriptionScreen = ({
 
     const endDate = addMonths(new Date(family.createdAt), 6);
 
-    return format(endDate, 'LLLL do');
+    return format(endDate, 'LLLL do yyyy');
   }, [family]);
 
   return (
@@ -58,6 +61,17 @@ export const SubscriptionScreen = ({
           </Typography>
         </View>
       </View>
+
+      <Container gap="small">
+        <TouchableOpacity
+          activeOpacity={0.6}
+          onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}
+          style={styles.select}>
+          <Typography type="button">Subscription Policy</Typography>
+
+          <ArrowIcon color={palette.text.default} />
+        </TouchableOpacity>
+      </Container>
 
       <Container gap="small" style={styles.footer}>
         <PrimaryButton onPress={onSubscribe}>Subscribe</PrimaryButton>

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { getStyles } from './styles';
 import { Picker } from './Picker';
+import { addTimezone } from '@/helpers';
 
 interface Props {
   value: string;
@@ -26,7 +27,9 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
 
   const date = useMemo(() => makeDateObject(value), [value]);
 
-  const formatted = useMemo(() => format(date, 'MMM do'), [date]);
+  const formatted = useMemo(() => {
+    return format(addTimezone(date), 'MMM do');
+  }, [date]);
 
   return (
     <>

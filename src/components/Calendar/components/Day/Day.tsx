@@ -10,10 +10,12 @@ import DotsIcon from '@/assets/icons/dots.svg';
 import { IconButton } from '@/components/buttons';
 import { useMemo } from 'react';
 import palette from '@/themes/palettes/light.palette';
-import { Day as DayInterface } from '@/helpers';
+import { Day as DayInterface, addTimezone, removeTimezone } from '@/helpers';
 
 import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
+import { dateActions, dateSelectors } from '@/bus/date';
+import { useAppDispatch } from '@/hooks';
 
 interface Props {
   day: DayInterface;
@@ -26,9 +28,6 @@ interface Props {
   onPressOnEvent: (id: number) => void;
 }
 
-const checkIsActive = (date: string) =>
-  new Date().toISOString().split('T')[0] === date;
-
 export const Day = ({
   events,
   day,
@@ -37,7 +36,12 @@ export const Day = ({
   onOpenFullSchedule,
   onPressOnEvent,
 }: Props) => {
+  const dispatch = useAppDispatch();
+
   const family = useSelector(familySelectors.getMyDetail);
+  const selectedDate = useSelector(dateSelectors.getCalendar);
+
+  const checkIsActive = (date: string) => selectedDate === date;
 
   const { height } = useWindowDimensions();
   const { bottom, top } = useSafeAreaInsets();
@@ -57,10 +61,13 @@ export const Day = ({
   const isMyEvent = (event: Event.Item) => event.hostFamily === family?.id;
 
   return (
-    <View style={styles.wrapper}>
+    <TouchableOpacity
+      activeOpacity={0.6}
+      onPress={() => dispatch(dateActions.saveCalendar(day.date))}
+      style={styles.wrapper}>
       <View style={styles.content}>
         <Typography type="caption">
-          {format(new Date(day.date), 'dd')}
+          {format(new Date(`${day.date}T00:00:00`), 'dd')}
         </Typography>
 
         <View style={styles.events}>
@@ -96,6 +103,6 @@ export const Day = ({
           )}
         </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };

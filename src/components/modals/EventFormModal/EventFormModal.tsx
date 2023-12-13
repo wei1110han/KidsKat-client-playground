@@ -47,23 +47,8 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
               onClose={onClose}
               onOpenCopy={() => setStep(3)}
             />
-
-            <BaseInfoForm
-              type={value}
-              control={control}
-              visible={isStep(2)}
-              onClose={() => {
-                (id ? onClose : setStep)(1);
-                setDefault();
-              }}
-              isValid={isValid}
-              onSubmit={onSubmit}
-              isLoading={isLoading}
-              confirmModalState={confirmModalState}
-              setConfirmModalState={setConfirmModalState}
-            />
             <CopyFromModal
-              onClose={() => setStep(1)}
+              onClose={onClose}
               onNext={form => {
                 setStep(2);
 
@@ -71,6 +56,20 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
                 handleSubmit(() => {})();
               }}
               visible={isStep(3)}
+            />
+            <BaseInfoForm
+              type={value}
+              control={control}
+              visible={isStep(2)}
+              onClose={() => {
+                onClose();
+                setDefault();
+              }}
+              isValid={isValid}
+              onSubmit={onSubmit}
+              isLoading={isLoading}
+              confirmModalState={confirmModalState}
+              setConfirmModalState={setConfirmModalState}
             />
           </>
         )}

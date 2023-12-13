@@ -5,6 +5,7 @@ import { TouchableOpacity, View } from 'react-native';
 
 import { getStyles } from './styles';
 import { Picker } from './Picker';
+import { removeTimezone } from '@/helpers';
 
 interface Props {
   value: string;
@@ -37,8 +38,6 @@ export const TimePicker = ({
 
   const date = useMemo(() => makeDateObject(value), [value]);
   const formatted = useMemo(() => {
-    console.log(date.toISOString());
-
     return format(date, 'hh:mm aaa');
   }, [date]);
 

@@ -30,7 +30,7 @@ export const WelcomeScreen = ({
           Create account
         </PrimaryButton>
         <SecondaryButton onPress={() => navigation.navigate(Routes.SIGN_IN)}>
-          I already have an account
+          Sign in
         </SecondaryButton>
       </Container>
     </SafeAreaView>

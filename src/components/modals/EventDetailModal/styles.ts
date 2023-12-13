@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   },
   children: {
     marginVertical: 16,
+    marginTop: 36,
   },
   list: {
     marginTop: 24,

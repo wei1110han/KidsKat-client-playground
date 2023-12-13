@@ -1,28 +1,27 @@
-import { Event, eventActions } from '@/bus/event';
+import { Event } from '@/bus/event';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { schema } from './validate';
-import { useAppDispatch } from '@/hooks';
-import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
 import { useCreate } from './useCreate';
 import { useUpdate } from './useUpdate';
 import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
+import { removeTimezone } from '@/helpers';
+import { dateSelectors } from '@/bus/date';
+import { Routes, getCurrentRoute } from '@/navigation';
 
-const getDate = () => {
-  const dateObject = new Date();
-
-  dateObject.setHours(dateObject.getHours() + 1);
-
+const getDate = (selectedDate: string) => {
+  const dateObject = new Date(
+    `${selectedDate || new Date().toISOString().split('T')[0]}T15:00:00`,
+  );
   const [date, startTime] = dateObject.toISOString().split('T');
-  dateObject.setHours(dateObject.getHours() + 1);
+  dateObject.setHours(dateObject.getHours() + 2);
 
   const [_, endTime] = dateObject.toISOString().split('T');
 
-  return { date, startTime, endTime };
+  return { date: selectedDate, startTime, endTime };
 };
 
 interface Args {
@@ -33,10 +32,24 @@ interface Args {
 
 export const useData = ({ onClose, visible, id }: Args) => {
   const [step, setStep] = useState(0);
+  const dateFromCalendar = useSelector(dateSelectors.getCalendar);
+  const dateFromHome = useSelector(dateSelectors.getHome);
 
   const isLoading = useSelector(uiSelectors.getLoading('event_actions'));
 
-  const { date, endTime, startTime } = useMemo(() => getDate(), [visible]);
+  const selectedDate = useMemo(() => {
+    const currentRoute = getCurrentRoute();
+
+    if (currentRoute === Routes.HOME) return dateFromHome;
+    if (currentRoute === Routes.CALENDAR) return dateFromCalendar;
+
+    return '';
+  }, [visible, dateFromCalendar, dateFromHome]);
+
+  const { date, endTime, startTime } = useMemo(
+    () => getDate(selectedDate),
+    [selectedDate],
+  );
 
   const { onCreate } = useCreate(onClose);
   const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =
@@ -50,7 +63,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
       startTime: startTime.split('.')[0],
       endTime: endTime.split('.')[0],
     },
-    capacity: 0,
+    capacity: 1,
     note: '',
     hostKids: [],
     guestKids: [],
