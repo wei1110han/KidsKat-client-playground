@@ -6,7 +6,7 @@ const OPERATIONS = {
 export const removeTimezone = (date: Date) => {
   const newDate = new Date(date);
 
-  const func = OPERATIONS['-'];
+  const func = OPERATIONS['+'];
 
   newDate.setHours(func(newDate.getHours(), newDate.getTimezoneOffset() / 60));
   newDate.setHours(func(newDate.getHours(), newDate.getTimezoneOffset() / 60));

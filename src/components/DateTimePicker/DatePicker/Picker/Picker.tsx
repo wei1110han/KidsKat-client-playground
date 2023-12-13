@@ -8,7 +8,7 @@ import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
-import { addTimezone } from '@/helpers';
+import { addTimezone, removeTimezone } from '@/helpers';
 
 interface Props {
   isOpened: boolean;
@@ -21,8 +21,12 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
   const [selectedValue, setSelectedValue] = useState(value);
 
   useEffect(() => {
-    setSelectedValue(new Date(value));
+    console.log(value, removeTimezone(new Date(value)));
+
+    setSelectedValue(removeTimezone(value));
   }, [value]);
+
+  console.info(selectedValue);
 
   return Platform.OS === 'ios' ? (
     <ActionSheetLayout visible={isOpened} title="Pick date" onClose={onClose}>
@@ -33,13 +37,12 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
               setSelectedValue(date);
             }
           }}
-          value={addTimezone(value)}
+          value={selectedValue}
           mode="date"
           display="inline"
           locale="en"
           accentColor={palette.colors.blue}
           minimumDate={new Date()}
-          timeZoneName="UTC"
         />
 
         <PrimaryButton
