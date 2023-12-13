@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { SubscriptionState } from './types';
-import { createItem, fetchItems } from './thunk';
+import { createItem, fetchItems, updateTrial } from './thunk';
 import { isApiError, isIAPError } from '@/guards';
 
 const initialState: SubscriptionState = {
@@ -40,4 +40,5 @@ export const subscriptionActions = {
   ...slice.actions,
   fetchItemsAsync: fetchItems,
   createItemAsync: createItem,
+  updateTrialAsync: updateTrial,
 };

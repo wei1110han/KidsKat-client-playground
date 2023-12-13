@@ -23,15 +23,16 @@ import { SUBSCRIPTION_POLICY_URL } from '@env';
 export const SubscriptionScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.SUBSCRIPTION>) => {
-  const { family, subscription, onSubscribe } = useData();
+  const { user, subscription, onSubscribe } = useData();
 
   const endDate = useMemo(() => {
-    if (!family) return 'Unknown';
+    if (!user) return 'Unknown';
 
-    const endDate = addMonths(new Date(family.createdAt), 6);
-
-    return format(endDate, 'LLLL do yyyy');
-  }, [family]);
+    return format(
+      new Date(user.family.subscription.endOfTrial),
+      'LLLL do yyyy',
+    );
+  }, [user]);
 
   return (
     <SafeAreaView style={styles.wrapper}>

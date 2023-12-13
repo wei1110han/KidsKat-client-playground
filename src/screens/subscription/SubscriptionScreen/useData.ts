@@ -1,18 +1,18 @@
-import { familySelectors } from '@/bus/family';
 import { subscriptionActions, subscriptionSelectors } from '@/bus/subscription';
+import { userSelectors } from '@/bus/user';
 import { isApiError, isIAPError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Platform } from 'react-native';
-import { SubscriptionAndroid, SubscriptionIOS, useIAP } from 'react-native-iap';
+import { SubscriptionAndroid, SubscriptionIOS } from 'react-native-iap';
 import { useSelector } from 'react-redux';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
 
-  const family = useSelector(familySelectors.getMyDetail);
+  const user = useSelector(userSelectors.getMe);
   const subscriptions = useSelector(subscriptionSelectors.getItems);
 
   const navigation = useNavigation();
@@ -52,5 +52,5 @@ export const useData = () => {
     };
   }, [subscriptions]);
 
-  return { family, subscription, onSubscribe };
+  return { user, subscription, onSubscribe };
 };

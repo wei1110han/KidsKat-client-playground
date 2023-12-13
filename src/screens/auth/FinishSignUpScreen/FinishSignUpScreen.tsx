@@ -17,15 +17,16 @@ import { SUBSCRIPTION_POLICY_URL } from '@env';
 export const FinishSignUpScreen = ({
   navigation,
 }: AuthScreenProps<Routes.FINISH_SIGN_UP>) => {
-  const { family, wasOnBoarded } = useData();
+  const { user, wasOnBoarded } = useData();
 
   const endDate = useMemo(() => {
-    if (!family) return 'Unknown';
+    if (!user) return 'Unknown';
 
-    const endDate = addMonths(new Date(family.createdAt), 6);
-
-    return format(endDate, 'LLLL do yyyy');
-  }, [family]);
+    return format(
+      new Date(user.family.subscription.endOfTrial),
+      'LLLL do yyyy',
+    );
+  }, [user]);
 
   return (
     <SafeAreaView style={styles.wrapper}>

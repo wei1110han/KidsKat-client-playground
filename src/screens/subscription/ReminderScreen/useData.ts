@@ -1,9 +1,9 @@
-import { familySelectors } from '@/bus/family';
 import { subscriptionActions, subscriptionSelectors } from '@/bus/subscription';
+import { userActions, userSelectors } from '@/bus/user';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
-import { addMonths, isPast } from 'date-fns';
+import { isPast } from 'date-fns';
 import { useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 import { SubscriptionAndroid, SubscriptionIOS } from 'react-native-iap';
@@ -15,29 +15,22 @@ export const useData = () => {
   const [isOpened, setIsOpened] = useState(false);
 
   const subscriptions = useSelector(subscriptionSelectors.getItems);
-
-  const family = useSelector(familySelectors.getMyDetail);
+  const user = useSelector(userSelectors.getMe);
   const isBought = useSelector(subscriptionSelectors.getIsBought);
 
-  const isBlocked = useMemo(() => {
-    if (!family) return false;
-
-    const date = addMonths(new Date(family.createdAt), 6);
-
-    if (isPast(date) && !isBought) return true;
-
-    return false;
-  }, [family]);
-
   useEffect(() => {
-    if (!family) {
+    if (!user) {
       return;
     }
 
-    if (isBlocked) {
+    if (
+      isPast(new Date(user.family.subscription.nextTrialReminder)) &&
+      !isBought
+    ) {
+      dispatch(subscriptionActions.updateTrialAsync());
       setIsOpened(true);
     }
-  }, [isBlocked]);
+  }, [user]);
 
   const onSubscribe = async () => {
     const response = await dispatch(
@@ -71,18 +64,17 @@ export const useData = () => {
   }, [subscriptions]);
 
   const onClose = () => {
-    if (!isBlocked) {
-      setIsOpened(false);
-    }
+    setIsOpened(false);
+
+    dispatch(userActions.fetchMeAsync());
   };
 
   return {
-    family,
+    user,
     isOpened,
 
     subscription,
     onSubscribe,
     onClose,
-    isBlocked,
   };
 };
