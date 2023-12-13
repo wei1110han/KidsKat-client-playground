@@ -8,6 +8,7 @@ import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
+import { addTimezone } from '@/helpers';
 
 interface Props {
   isOpened: boolean;
@@ -32,13 +33,13 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
               setSelectedValue(date);
             }
           }}
-          value={value}
+          value={addTimezone(value)}
           mode="date"
           display="inline"
           locale="en"
           accentColor={palette.colors.blue}
-          textColor={palette.text.default}
           minimumDate={new Date()}
+          timeZoneName="UTC"
         />
 
         <PrimaryButton

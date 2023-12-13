@@ -11,6 +11,7 @@ import {
 } from '@/components';
 import {
   KeyboardAvoidingView,
+  Linking,
   SafeAreaView,
   ScrollView,
   Text,
@@ -28,6 +29,8 @@ import { isPhoneError } from '@/guards';
 import { BEHAVIOR } from '@/constants';
 import { AuthScreenProps } from '@/navigation';
 import { Routes } from '@/navigation';
+
+import { PRIVACY_POLICY_URL, TERMS_OF_USAGE_URL } from '@env';
 
 export const SignUpScreen = ({
   navigation,
@@ -113,8 +116,17 @@ export const SignUpScreen = ({
                     type="footnote"
                     color={!!error?.message ? 'error' : 'default'}>
                     I accept{' '}
-                    <Text style={styles.highlight}>Privacy Policy</Text> and{' '}
-                    <Text style={styles.highlight}>Term & Conditions</Text>
+                    <Text
+                      style={styles.highlight}
+                      onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}>
+                      Privacy Policy
+                    </Text>{' '}
+                    and{' '}
+                    <Text
+                      style={styles.highlight}
+                      onPress={() => Linking.openURL(TERMS_OF_USAGE_URL)}>
+                      Term & Conditions
+                    </Text>
                   </Typography>
                 </View>
               )}

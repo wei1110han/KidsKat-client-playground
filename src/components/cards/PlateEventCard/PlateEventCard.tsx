@@ -13,7 +13,6 @@ import Background from './assets/bg.png';
 
 import { Avatar, Typography } from '@/components/base';
 
-import { format } from 'date-fns';
 import { getTimeRange } from '@/helpers';
 
 interface Props {

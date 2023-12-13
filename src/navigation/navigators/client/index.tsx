@@ -35,8 +35,6 @@ export const ClientNavigator = () => {
 
   const isGlobalLoading = useSelector(uiSelectors.getGlobalLoading());
 
-  console.log(isGlobalLoading);
-
   const dispatch = useAppDispatch();
   const route = useSelector(uiSelectors.getRoute);
 

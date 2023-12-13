@@ -13,8 +13,6 @@ import { dateSelectors } from '@/bus/date';
 import { Routes, getCurrentRoute } from '@/navigation';
 
 const getDate = (selectedDate: string) => {
-  console.log(selectedDate);
-
   const dateObject = new Date(
     `${selectedDate || new Date().toISOString().split('T')[0]}T15:00:00`,
   );
@@ -23,7 +21,7 @@ const getDate = (selectedDate: string) => {
 
   const [_, endTime] = dateObject.toISOString().split('T');
 
-  return { date, startTime, endTime };
+  return { date: selectedDate, startTime, endTime };
 };
 
 interface Args {

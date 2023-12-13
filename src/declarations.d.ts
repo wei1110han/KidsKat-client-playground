@@ -14,4 +14,8 @@ declare module '*.png' {
 
 declare module '@env' {
   export const API_BASE: string;
+
+  export const PRIVACY_POLICY_URL: string;
+  export const TERMS_OF_USAGE_URL: string;
+  export const SUBSCRIPTION_POLICY_URL: string;
 }

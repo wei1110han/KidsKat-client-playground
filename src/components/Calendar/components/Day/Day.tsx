@@ -10,7 +10,7 @@ import DotsIcon from '@/assets/icons/dots.svg';
 import { IconButton } from '@/components/buttons';
 import { useMemo } from 'react';
 import palette from '@/themes/palettes/light.palette';
-import { Day as DayInterface } from '@/helpers';
+import { Day as DayInterface, addTimezone, removeTimezone } from '@/helpers';
 
 import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
@@ -67,7 +67,7 @@ export const Day = ({
       style={styles.wrapper}>
       <View style={styles.content}>
         <Typography type="caption">
-          {format(new Date(day.date), 'dd')}
+          {format(new Date(`${day.date}T00:00:00`), 'dd')}
         </Typography>
 
         <View style={styles.events}>

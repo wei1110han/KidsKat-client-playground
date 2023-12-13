@@ -31,8 +31,6 @@ export const validateCode = createAsyncThunk(
         uiActions.toggleLoader({ name: 'validate_code', loading: true }),
       );
 
-      console.log(payload);
-
       const response = await apiAuth.validateCode(payload);
 
       if (!payload.isFromUser) {

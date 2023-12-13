@@ -18,5 +18,16 @@ export const styles = StyleSheet.create({
     gap: 16,
     marginTop: 40,
   },
+  select: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 8,
+
+    height: 40,
+
+    marginTop: 16,
+    marginBottom: 32,
+  },
   footer: { marginTop: 8 },
 });

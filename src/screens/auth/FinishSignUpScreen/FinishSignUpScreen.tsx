@@ -1,4 +1,4 @@
-import { SafeAreaView, View } from 'react-native';
+import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
 
 import Icon from './assets/icon.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
@@ -11,6 +11,8 @@ import { AuthScreenProps, Routes } from '@/navigation';
 import { useData } from './useData';
 import { useMemo } from 'react';
 import { addMonths, format } from 'date-fns';
+
+import { SUBSCRIPTION_POLICY_URL } from '@env';
 
 export const FinishSignUpScreen = ({
   navigation,
@@ -41,11 +43,14 @@ export const FinishSignUpScreen = ({
             </Typography>
           </View>
         </View>
-        <View style={styles.select}>
+        <TouchableOpacity
+          activeOpacity={0.6}
+          onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}
+          style={styles.select}>
           <Typography type="button">Subscription Policy</Typography>
 
           <ArrowIcon color={palette.text.default} />
-        </View>
+        </TouchableOpacity>
         <View style={styles.footer}>
           <PrimaryButton
             onPress={() => {

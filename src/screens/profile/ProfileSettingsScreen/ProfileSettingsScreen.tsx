@@ -6,7 +6,7 @@ import {
   MenuCard,
   Typography,
 } from '@/components';
-import { SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import palette from '@/themes/palettes/light.palette';
@@ -15,6 +15,8 @@ import { Routes } from '@/navigation';
 import { useData } from './useData';
 import { styles } from './styles';
 import { useState } from 'react';
+
+import { PRIVACY_POLICY_URL } from '@env';
 
 export const ProfileSettingsScreen = ({
   navigation,
@@ -60,7 +62,7 @@ export const ProfileSettingsScreen = ({
 
         <TouchableOpacity
           activeOpacity={0.6}
-          onPress={() => navigation.navigate(Routes.PRIVACY_AND_TERMS)}
+          onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
           style={styles.button}>
           <Typography color="tertiary" type="footnoteMedium">
             Privacy and Terms

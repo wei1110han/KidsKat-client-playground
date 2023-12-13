@@ -17,7 +17,7 @@ import { useMemo } from 'react';
 
 import { format } from 'date-fns';
 import palette from '@/themes/palettes/light.palette';
-import { getTimeRange } from '@/helpers';
+import { getTimeRange, removeTimezone } from '@/helpers';
 
 interface Props {
   event: Event.Item;
@@ -57,8 +57,11 @@ export const EventCard = ({
   const date = useMemo(() => {
     if (!event.endDate || !event.startDate) return '';
 
-    const startDate = format(new Date(event.startDate), 'EEE MM/dd');
-    const endDate = format(new Date(event.endDate), 'EEE MM/dd');
+    const getDate = (date: string) =>
+      `${`${date.split('T')[0]}T00:00:00`.split('T')[0]}T00:00:00`;
+
+    const startDate = format(new Date(getDate(event.startDate)), 'EEE MM/dd');
+    const endDate = format(new Date(getDate(event.endDate)), 'EEE MM/dd');
 
     if (endDate === startDate) {
       return startDate;

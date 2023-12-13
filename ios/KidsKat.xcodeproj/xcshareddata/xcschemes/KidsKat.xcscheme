@@ -60,6 +60,13 @@
             ReferencedContainer = "container:KidsKat.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
+      <EnvironmentVariables>
+         <EnvironmentVariable
+            key = "TZ"
+            value = "Etc/GMT+12"
+            isEnabled = "YES">
+         </EnvironmentVariable>
+      </EnvironmentVariables>
       <StoreKitConfigurationFileReference
          identifier = "../StoreKit.storekit">
       </StoreKitConfigurationFileReference>

@@ -7,5 +7,5 @@ export { getEventDate } from './getEventDate';
 export { showToast } from './showToast';
 export { getTimeRange } from './getTimeRange';
 export { getDateRange } from './getDateRange';
-export { removeTimezone } from './removeTimezone';
+export { removeTimezone, addTimezone } from './timezone';
 export { openSubscriptionManagement } from './openSubscriptionManagement';
