@@ -2,7 +2,7 @@ import { EVENT_COLORS, Event } from '@/bus/event';
 import { Typography } from '@/components/base';
 import { TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
-import { format } from 'date-fns';
+import { format, isPast } from 'date-fns';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EditIcon from '@/assets/icons/edit.svg';
 
@@ -64,6 +64,7 @@ export const Day = ({
     <TouchableOpacity
       activeOpacity={0.6}
       onPress={() => dispatch(dateActions.saveCalendar(day.date))}
+      disabled={isPast(new Date(`${day.date}T23:59:59`))}
       style={styles.wrapper}>
       <View style={styles.content}>
         <Typography type="caption">

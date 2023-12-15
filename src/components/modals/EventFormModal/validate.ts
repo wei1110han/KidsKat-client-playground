@@ -60,9 +60,9 @@ export const schema = object({
 
   note: string(),
   hostKids: array()
-    .required('At least one sender is required')
-    .min(1, 'At least one sender is required'),
+    .required('At least one host is required')
+    .min(1, 'At least one host is required'),
   guestKids: array()
-    .required('At least one receiver is required')
-    .min(1, 'At least one receiver is required'),
+    .required('At least one guest is required')
+    .min(1, 'At least one guest is required'),
 }) as ObjectSchema<Event.Form>;

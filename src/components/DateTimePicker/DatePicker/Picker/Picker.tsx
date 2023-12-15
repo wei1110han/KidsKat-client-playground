@@ -26,10 +26,8 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
     setSelectedValue(removeTimezone(value));
   }, [value]);
 
-  console.info(selectedValue);
-
   return Platform.OS === 'ios' ? (
-    <ActionSheetLayout visible={isOpened} title="Pick date" onClose={onClose}>
+    <ActionSheetLayout visible={isOpened} title="" onClose={onClose}>
       <Container gap="small" style={styles.content}>
         <NativePicker
           onChange={(e, date) => {
@@ -42,7 +40,10 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
           display="inline"
           locale="en"
           accentColor={palette.colors.blue}
+          textColor={palette.text.default}
+          accessibilityIgnoresInvertColors
           minimumDate={new Date()}
+          themeVariant="light"
         />
 
         <PrimaryButton

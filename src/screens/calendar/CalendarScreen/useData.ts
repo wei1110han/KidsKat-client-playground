@@ -26,10 +26,7 @@ export const useData = () => {
     [family],
   );
 
-  const range = useMemo(
-    () => getDateRange(currentDate.toISOString()),
-    [currentDate],
-  );
+  const range = useMemo(() => getDateRange(currentDate.toISOString()), []);
 
   const onBootstrap = useCallback(() => {
     if (!range) return;

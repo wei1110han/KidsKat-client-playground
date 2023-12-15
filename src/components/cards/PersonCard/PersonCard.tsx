@@ -33,7 +33,10 @@ export const PersonCard = ({ person, isActive, onPress }: Props) => {
           />
         </View>
       )}
-      <Typography style={styles.title} type="subHeadlineSemiBold">
+      <Typography
+        numberOfLines={1}
+        style={styles.title}
+        type="subHeadlineSemiBold">
         {person.title}
       </Typography>
       {isActive ? (

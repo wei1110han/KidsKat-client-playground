@@ -7,7 +7,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
-import { EVENT_COLORS } from '@/bus/event';
+import { EVENT_COLORS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import { format } from 'date-fns';
 import { Child } from '@/bus/child';
@@ -16,17 +16,11 @@ import { getTimeRange } from '@/helpers';
 interface Props {
   notification: Notification.Item;
   onPress: () => void;
-  onOpenFullChildrenList: (children: Child.Item[]) => void;
 
   onRemove: () => void;
 }
 
-export const CreatedEvent = ({
-  notification,
-  onPress,
-  onRemove,
-  onOpenFullChildrenList,
-}: Props) => {
+export const CreatedEvent = ({ notification, onPress, onRemove }: Props) => {
   const range = useMemo(() => {
     if (!notification.event) return '';
 
@@ -42,16 +36,7 @@ export const CreatedEvent = ({
     return (
       <>
         {notification.event.hostKids[0].name}
-        {notification.event.hostKids.length > 1 ? (
-          <Text
-            onPress={() =>
-              onOpenFullChildrenList(notification.event?.hostKids || [])
-            }>
-            ...
-          </Text>
-        ) : (
-          ''
-        )}
+        {notification.event.hostKids.length > 1 ? <Text>...</Text> : ''}
       </>
     );
   }, [notification]);
@@ -61,7 +46,10 @@ export const CreatedEvent = ({
       <View style={styles.wrapper}>
         <Typography
           numberOfLines={1}
-          style={[styles.title, { color: EVENT_COLORS.INVITE }]}
+          style={[
+            styles.title,
+            { color: EVENT_COLORS[notification.event?.type as Event.Types] },
+          ]}
           type="headline">
           {name}
         </Typography>

@@ -13,9 +13,15 @@ interface Props extends Omit<ModalProps, ExcludedProps> {
   title: string;
   subTitle?: string;
   onSubmit?: () => void;
+  buttonTitle?: string;
 }
 
-export const ConfirmModal = ({ onSubmit, subTitle, ...rest }: Props) => {
+export const ConfirmModal = ({
+  onSubmit,
+  subTitle,
+  buttonTitle = 'Yes',
+  ...rest
+}: Props) => {
   const onInternalSubmit = () => {
     onSubmit?.();
     rest.onClose();
@@ -35,7 +41,7 @@ export const ConfirmModal = ({ onSubmit, subTitle, ...rest }: Props) => {
           rightIcon={props => (
             <CheckMarkIcon {...props} height={16} width={16} />
           )}>
-          Yes
+          {buttonTitle}
         </SecondaryButton>
       </Container>
     </ActionSheetLayout>

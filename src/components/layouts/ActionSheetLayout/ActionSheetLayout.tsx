@@ -3,6 +3,7 @@ import {
   Modal,
   ModalProps,
   Pressable,
+  Text,
   View,
   useWindowDimensions,
 } from 'react-native';
@@ -16,6 +17,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 import { BEHAVIOR } from '@/constants';
 import { ReactNode } from 'react';
 import { ToastLayout } from '@/layouts';
+import { Fonts } from '@/themes';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
@@ -77,6 +79,7 @@ export const ActionSheetLayout = ({
               <CloseIcon width={14} height={14} color={palette.text.hints} />
             </IconButton>
           </Container>
+
           {children}
         </View>
       </KeyboardAvoidingView>

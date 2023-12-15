@@ -16,14 +16,12 @@ interface Props {
 
   onPressOnEvent: () => void;
   onRemove: () => void;
-  onOpenFullChildrenList: (children: Child.Item[]) => void;
 }
 
 export const NotificationCard = ({
   notification,
   onPressOnEvent,
   onRemove,
-  onOpenFullChildrenList,
 }: Props) => {
   const props = useMemo(() => ({ notification, onRemove }), [notification]);
 
@@ -36,36 +34,13 @@ export const NotificationCard = ({
       case 'FRIENDSHIP_CONNECTION':
         return <NewIncomingRequest {...props} />;
       case 'CREATED_EVENT':
-        return (
-          <CreatedEvent
-            {...props}
-            onOpenFullChildrenList={onOpenFullChildrenList}
-            onPress={onPressOnEvent}
-          />
-        );
+        return <CreatedEvent {...props} onPress={onPressOnEvent} />;
       case 'REPLIED_EVENT':
-        return (
-          <RepliedEvent
-            {...props}
-            onOpenFullChildrenList={onOpenFullChildrenList}
-            onPress={onPressOnEvent}
-          />
-        );
+        return <RepliedEvent {...props} onPress={onPressOnEvent} />;
       case 'UPDATED_EVENT':
-        return (
-          <UpdatedEvent
-            {...props}
-            onOpenFullChildrenList={onOpenFullChildrenList}
-            onPress={onPressOnEvent}
-          />
-        );
+        return <UpdatedEvent {...props} onPress={onPressOnEvent} />;
       case 'CANCELED_EVENT':
-        return (
-          <CanceledEvent
-            {...props}
-            onOpenFullChildrenList={onOpenFullChildrenList}
-          />
-        );
+        return <CanceledEvent {...props} />;
       default:
         return <></>;
     }
