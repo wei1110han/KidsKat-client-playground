@@ -13,6 +13,8 @@ export const createContactUs = createAsyncThunk(
       );
 
       const response = await apiSupport.createContactUs(payload);
+
+      console.log(response.data);
     } catch (e) {
       console.log('error create support contact us', e);
 

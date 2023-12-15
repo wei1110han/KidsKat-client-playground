@@ -3,6 +3,7 @@ import {
   Header,
   IconButton,
   Input,
+  Loader,
   MultilineInput,
   PrimaryButton,
 } from '@/components';
@@ -22,10 +23,12 @@ import { Controller } from 'react-hook-form';
 export const SupportFormScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.SUPPORT_FORM>) => {
-  const { control, isDirty, isValid, onSubmit } = useData();
+  const { control, isDirty, isValid, onSubmit, isLoading } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
+      <Loader visible={isLoading} />
+
       <Container gap="small">
         <Header
           leftIcon={
@@ -41,7 +44,7 @@ export const SupportFormScreen = ({
           <Container style={styles.container} gap="small">
             <Controller
               control={control}
-              name="reason"
+              name="message"
               render={({
                 field: { value, onChange },
                 fieldState: { error },
@@ -68,6 +71,8 @@ export const SupportFormScreen = ({
                   error={error?.message}
                   onChangeText={onChange}
                   value={value}
+                  autoCapitalize="none"
+                  keyboardType="email-address"
                 />
               )}
             />

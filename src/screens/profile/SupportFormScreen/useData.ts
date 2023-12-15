@@ -8,14 +8,18 @@ import { showToast } from '@/helpers';
 import { useNavigation } from '@react-navigation/native';
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation';
+import { useSelector } from 'react-redux';
+import { uiSelectors } from '@/bus/ui';
 
 const DEFAULT_VALUES: Support.Form = {
   email: '',
-  reason: '',
+  message: '',
 };
 
 export const useData = () => {
   const dispatch = useAppDispatch();
+
+  const isLoading = useSelector(uiSelectors.getLoading('support_actions'));
 
   const navigation =
     useNavigation<ProfileScreenProps<Routes.SUPPORT_FORM>['navigation']>();
@@ -52,5 +56,6 @@ export const useData = () => {
     isDirty,
     onSubmit: handleSubmit(onSubmit),
     control,
+    isLoading,
   };
 };
