@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useMemo } from 'react';
+import { Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react';
 import { generateWeekDays } from './helpers';
 import { ScrollView, View } from 'react-native';
 import { DayCard } from './components';
@@ -12,10 +12,15 @@ interface Props {
 }
 
 export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
-  const weekDays = useMemo(
-    () => generateWeekDays(new Date().toISOString()),
-    [],
-  );
+  const [offsetIndex, setOffsetIndex] = useState(0);
+
+  const weekDays = useMemo(() => {
+    const date = new Date();
+
+    date.setDate(date.getDate() + offsetIndex * 7);
+
+    return generateWeekDays(date.toISOString());
+  }, [offsetIndex]);
 
   const index = useMemo(
     () =>
@@ -27,10 +32,7 @@ export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
 
   return (
     <View style={styles.wrapper}>
-      <ScrollView
-        horizontal
-        contentContainerStyle={styles.container}
-        showsHorizontalScrollIndicator={false}>
+      <View style={styles.container}>
         {weekDays.map((timestamp, _index) => (
           <DayCard
             key={timestamp}
@@ -38,10 +40,10 @@ export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
             timestamp={timestamp}
             isActive={timestamp === active}
             hasEvents={!!events?.[timestamp]?.length}
-            disabled={_index < index}
+            disabled={index === -1 || _index < index}
           />
         ))}
-      </ScrollView>
+      </View>
     </View>
   );
 };

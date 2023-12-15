@@ -1,12 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Subscription } from '../namespace';
-import { getTypedError, openSubscriptionManagement } from '@/helpers';
+import { getTypedError } from '@/helpers';
 import { uiActions } from '@/bus/ui';
-import {
-  finishTransaction,
-  requestSubscription,
-  validateReceiptIos,
-} from 'react-native-iap';
+import { finishTransaction, requestSubscription } from 'react-native-iap';
 import { SUBSCRIPTIONS } from '../constants';
 import { isIAPError } from '@/guards';
 

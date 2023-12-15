@@ -9,7 +9,11 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   capacityTitle: {
-    marginBottom: 20,
+    marginBottom: 10,
+
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2,
   },
   capacityInput: {
     flex: 1,
@@ -17,6 +21,11 @@ export const styles = StyleSheet.create({
   childrenWrapper: {
     paddingHorizontal: 8,
     marginVertical: 16,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
   children: {
     flexDirection: 'row',

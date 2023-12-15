@@ -32,7 +32,7 @@ export const Picker = ({
   }, [value]);
 
   return Platform.OS === 'ios' ? (
-    <ActionSheetLayout visible={isOpened} title="Pick time" onClose={onClose}>
+    <ActionSheetLayout visible={isOpened} title="" onClose={onClose}>
       <Container gap="small">
         <NativePicker
           onChange={(e, date) => {
@@ -45,6 +45,7 @@ export const Picker = ({
           display="spinner"
           maximumDate={maximumDate}
           minimumDate={minimumDate}
+          themeVariant="light"
         />
 
         <PrimaryButton

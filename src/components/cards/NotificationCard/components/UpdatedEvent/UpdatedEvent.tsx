@@ -7,7 +7,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
-import { EVENT_COLORS } from '@/bus/event';
+import { EVENT_COLORS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import { format } from 'date-fns';
 import { getTimeRange } from '@/helpers';
@@ -15,7 +15,6 @@ import { Child } from '@/bus/child';
 
 interface Props {
   notification: Notification.Item;
-  onOpenFullChildrenList: (children: Child.Item[]) => void;
 
   onPress: () => void;
 
@@ -27,12 +26,7 @@ const currentDate = new Date();
 const nextDate = new Date();
 nextDate.setHours(nextDate.getHours() + 1);
 
-export const UpdatedEvent = ({
-  notification,
-  onPress,
-  onRemove,
-  onOpenFullChildrenList,
-}: Props) => {
+export const UpdatedEvent = ({ notification, onPress, onRemove }: Props) => {
   const range = useMemo(() => {
     if (!notification.event) return '';
 
@@ -48,16 +42,7 @@ export const UpdatedEvent = ({
     return (
       <>
         {notification.event.hostKids[0].name}
-        {notification.event.hostKids.length > 1 ? (
-          <Text
-            onPress={() =>
-              onOpenFullChildrenList(notification.event?.hostKids || [])
-            }>
-            ...
-          </Text>
-        ) : (
-          ''
-        )}
+        {notification.event.hostKids.length > 1 ? <Text>...</Text> : ''}
       </>
     );
   }, [notification]);
@@ -65,7 +50,10 @@ export const UpdatedEvent = ({
     <Layout onPress={onPress}>
       <View style={styles.wrapper}>
         <Typography
-          style={[styles.title, { color: EVENT_COLORS.INVITE }]}
+          style={[
+            styles.title,
+            { color: EVENT_COLORS[notification.event?.type as Event.Types] },
+          ]}
           type="headline">
           {name}
         </Typography>

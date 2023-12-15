@@ -3,11 +3,12 @@ import { Event } from '@/bus/event';
 import { familySelectors } from '@/bus/family';
 import { ShortChildCard } from '@/components/cards';
 import { useMemo } from 'react';
-import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { styles } from './styles';
 import { CountCard } from './components';
 import palette from '@/themes/palettes/light.palette';
+import { isPast } from 'date-fns';
 
 interface Props {
   detail: Event.Detail;
@@ -36,7 +37,9 @@ export const IncomingChildrenView = ({
         return known.push(item);
       }
 
-      unknown.push(item);
+      if (item.status === 'COMING') {
+        unknown.push(item);
+      }
     });
 
     return {
@@ -45,6 +48,8 @@ export const IncomingChildrenView = ({
       known,
     };
   }, [detail, family]);
+
+  const isInPast = useMemo(() => isPast(new Date(detail.startDate)), [detail]);
 
   return (
     <ScrollView
@@ -57,7 +62,7 @@ export const IncomingChildrenView = ({
           key={child.id}
           child={child}
           isActive={selectedChildren.some(({ id }) => id === child.id)}
-          onPress={() => onSelectChild(child)}
+          onPress={isInPast ? undefined : () => onSelectChild(child)}
         />
       ))}
       {(!!known.length || !!unknown.length) && <View style={styles.divider} />}

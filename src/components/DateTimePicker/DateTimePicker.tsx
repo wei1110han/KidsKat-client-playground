@@ -5,6 +5,7 @@ import palette from '@/themes/palettes/light.palette';
 import { TimePicker } from './TimePicker';
 import { styles } from './styles';
 import { DatePicker } from './DatePicker';
+import { addHours, compareAsc, format } from 'date-fns';
 
 interface Props {
   value: {
@@ -16,6 +17,21 @@ interface Props {
   onChange: (value: Props['value']) => void;
 }
 
+const compare = (startTime: string, endTime: string) => {
+  const startDate = new Date(`2023-12-13T${startTime}`);
+  const endDate = new Date(`2023-12-13T${endTime}`);
+
+  return compareAsc(startDate, endDate);
+};
+
+const addHourAmount = (time: string, amount: number) => {
+  const date = new Date(`2023-12-13T${time}`);
+
+  const newDate = addHours(date, amount);
+
+  return format(newDate, 'HH:mm:ss');
+};
+
 export const DateTimePicker = ({ value, onChange, error }: Props) => {
   return (
     <View>
@@ -24,18 +40,26 @@ export const DateTimePicker = ({ value, onChange, error }: Props) => {
           <TimePicker
             error={error}
             value={value.startTime}
-            maxDate={value.endTime}
             onChange={startTime => {
-              onChange({ ...value, startTime });
+              const endTime =
+                compare(startTime, value.endTime) === 1
+                  ? addHourAmount(startTime, 2)
+                  : value.endTime;
+
+              onChange({ ...value, endTime, startTime });
             }}
           />
           <MinusIcon color={palette.text.default} />
           <TimePicker
             error={error}
-            minDate={value.startTime}
             value={value.endTime}
             onChange={endTime => {
-              onChange({ ...value, endTime });
+              const startTime =
+                compare(value.startTime, endTime) === -1
+                  ? addHourAmount(endTime, -2)
+                  : value.startTime;
+
+              onChange({ ...value, startTime, endTime });
             }}
           />
         </View>

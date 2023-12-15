@@ -23,6 +23,8 @@ import { FriendPickerModal } from './component';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 import CloseIcon from '@/assets/icons/close.svg';
+import InfoIcon from '@/assets/icons/info.svg';
+
 import palette from '@/themes/palettes/light.palette';
 
 interface ConfirmModalState {
@@ -42,6 +44,8 @@ interface Props {
   confirmModalState: ConfirmModalState | undefined;
 }
 
+type ModalTypes = 'friend-picker' | 'hints';
+
 export const BaseInfoForm = ({
   control,
   isValid,
@@ -53,7 +57,7 @@ export const BaseInfoForm = ({
   confirmModalState,
   setConfirmModalState,
 }: Props) => {
-  const [isOpened, setIsOpened] = useState(false);
+  const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
   const { children } = useData();
 
@@ -96,12 +100,15 @@ export const BaseInfoForm = ({
           />
           {type === 'OPEN_HOUSE' && (
             <View style={styles.capacityWrapper}>
-              <Typography
-                style={styles.capacityTitle}
-                color="tertiary"
-                type="footnote">
-                Max number of guests
-              </Typography>
+              <View style={styles.capacityTitle}>
+                <Typography color="tertiary" type="footnote">
+                  Max number of guests
+                </Typography>
+                <IconButton padding={4} onPress={() => setModalType('hints')}>
+                  <InfoIcon height={13} width={13} />
+                </IconButton>
+              </View>
+
               <Controller
                 control={control}
                 name="capacity"
@@ -122,15 +129,22 @@ export const BaseInfoForm = ({
             </View>
           )}
 
-          <View style={styles.childrenWrapper}>
-            <Typography color="tertiary" type="footnote">
-              From
-            </Typography>
+          <Controller
+            control={control}
+            name="hostKids"
+            render={({ field: { onChange, value }, fieldState: { error } }) => (
+              <View style={styles.childrenWrapper}>
+                <View style={styles.header}>
+                  <Typography color={'tertiary'} type="footnote">
+                    From
+                  </Typography>
+                  {!!error && (
+                    <Typography color="error" type="smallerCaption">
+                      {error.message}
+                    </Typography>
+                  )}
+                </View>
 
-            <Controller
-              control={control}
-              name="hostKids"
-              render={({ field: { onChange, value } }) => (
                 <View style={styles.children}>
                   {children.map(child => (
                     <ShortChildCard
@@ -145,70 +159,75 @@ export const BaseInfoForm = ({
                     />
                   ))}
                 </View>
-              )}
-            />
-          </View>
+              </View>
+            )}
+          />
 
-          <View style={styles.childrenWrapper}>
-            <Typography color="tertiary" type="footnote">
-              To
-            </Typography>
+          <Controller
+            control={control}
+            name="guestKids"
+            render={({ field: { onChange, value }, fieldState: { error } }) => (
+              <View style={styles.childrenWrapper}>
+                <View style={styles.header}>
+                  <Typography color="tertiary" type="footnote">
+                    To
+                  </Typography>
 
-            <Controller
-              control={control}
-              name="guestKids"
-              render={({ field: { onChange, value } }) => (
-                <>
-                  <ScrollView
-                    horizontal
-                    contentContainerStyle={styles.receivers}>
-                    <IconButton padding={0} onPress={() => setIsOpened(true)}>
-                      <PlusIcon color={palette.text.tertiary} />
-                    </IconButton>
+                  {!!error && (
+                    <Typography color="error" type="smallerCaption">
+                      {error.message}
+                    </Typography>
+                  )}
+                </View>
+                <ScrollView horizontal contentContainerStyle={styles.receivers}>
+                  <IconButton
+                    padding={0}
+                    onPress={() => setModalType('friend-picker')}>
+                    <PlusIcon color={palette.text.tertiary} />
+                  </IconButton>
 
-                    {value.map(child => (
-                      <View key={child.id} style={styles.receiver}>
-                        <ShortChildCard
-                          child={child}
-                          isActive
-                          onPress={() =>
-                            onChange(
-                              getNewArr({
-                                entities: value,
-                                entity: child,
-                                key: 'id',
-                              }),
-                            )
-                          }
-                        />
-                        <IconButton
-                          style={styles.receiverClose}
-                          padding={4}
-                          onPress={() =>
-                            onChange(
-                              getNewArr({
-                                entities: value,
-                                entity: child,
-                                key: 'id',
-                              }),
-                            )
-                          }>
-                          <CloseIcon color={palette.text.hints} />
-                        </IconButton>
-                      </View>
-                    ))}
-                  </ScrollView>
+                  {value.map(child => (
+                    <View key={child.id} style={styles.receiver}>
+                      <ShortChildCard
+                        child={child}
+                        isActive
+                        onPress={() =>
+                          onChange(
+                            getNewArr({
+                              entities: value,
+                              entity: child,
+                              key: 'id',
+                            }),
+                          )
+                        }
+                      />
+                      <IconButton
+                        style={styles.receiverClose}
+                        padding={4}
+                        onPress={() =>
+                          onChange(
+                            getNewArr({
+                              entities: value,
+                              entity: child,
+                              key: 'id',
+                            }),
+                          )
+                        }>
+                        <CloseIcon color={palette.text.hints} />
+                      </IconButton>
+                    </View>
+                  ))}
+                </ScrollView>
 
-                  <FriendPickerModal
-                    visible={isOpened}
-                    onClose={() => setIsOpened(false)}
-                    onChange={onChange}
-                    value={value}
-                  />
-                </>
-              )}
-            />
-          </View>
+                <FriendPickerModal
+                  visible={modalType === 'friend-picker'}
+                  onClose={() => setModalType('')}
+                  onChange={onChange}
+                  value={value}
+                />
+              </View>
+            )}
+          />
           <Controller
             control={control}
             name="note"
@@ -239,6 +258,15 @@ export const BaseInfoForm = ({
         onSubmit={confirmModalState?.onSubmit}
         title="Want to update the event?"
         subTitle="Rescheduling to a different date will cancel this event and create a new one."
+      />
+
+      <ConfirmModal
+        visible={modalType === 'hints'}
+        onClose={() => setModalType('')}
+        onSubmit={() => {}}
+        buttonTitle="Ok"
+        title="Max number of guests"
+        subTitle="Once the number of accepted guests reaches this limit, this Open House will no longer be visible to additional guests."
       />
     </ActionSheetLayout>
   );

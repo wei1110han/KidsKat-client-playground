@@ -7,7 +7,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
-import { EVENT_COLORS } from '@/bus/event';
+import { EVENT_COLORS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import { format } from 'date-fns';
 import { getTimeRange } from '@/helpers';
@@ -17,14 +17,9 @@ interface Props {
   notification: Notification.Item;
 
   onRemove: () => void;
-  onOpenFullChildrenList: (children: Child.Item[]) => void;
 }
 
-export const CanceledEvent = ({
-  notification,
-  onRemove,
-  onOpenFullChildrenList,
-}: Props) => {
+export const CanceledEvent = ({ notification, onRemove }: Props) => {
   const range = useMemo(() => {
     if (!notification.event) return '';
 
@@ -40,16 +35,7 @@ export const CanceledEvent = ({
     return (
       <>
         {notification.event.hostKids[0].name}
-        {notification.event.hostKids.length > 1 ? (
-          <Text
-            onPress={() =>
-              onOpenFullChildrenList(notification.event?.hostKids || [])
-            }>
-            ...
-          </Text>
-        ) : (
-          ''
-        )}
+        {notification.event.hostKids.length > 1 ? <Text>...</Text> : ''}
       </>
     );
   }, [notification]);
@@ -58,7 +44,9 @@ export const CanceledEvent = ({
     <Layout>
       <View style={styles.wrapper}>
         <Typography
-          style={{ color: EVENT_COLORS.INVITE }}
+          style={{
+            color: EVENT_COLORS[notification.event?.type as Event.Types],
+          }}
           color="darkDisabled"
           type="headline">
           {name}

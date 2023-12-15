@@ -65,10 +65,10 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
       <View style={styles.content}>
         <Container>
           <Input
-            value={value}
-            onChangeText={setValue}
+            returnKeyType="search"
             placeholder="Phone number"
             rightIcon={<SearchIcon color={palette.text.hints} />}
+            onSubmitEditing={({ nativeEvent: { text } }) => setValue(text)}
           />
         </Container>
 

@@ -21,7 +21,7 @@ export const getDateRange = (date: string) => {
   currentDate.setMonth(currentDate.getMonth() - 1);
   const { startDate } = getDateBasedOnPassedDates(currentDate.toISOString());
 
-  currentDate.setMonth(currentDate.getMonth() + 2);
+  currentDate.setMonth(currentDate.getMonth() + 3);
   const { endDate } = getDateBasedOnPassedDates(currentDate.toISOString());
 
   return {

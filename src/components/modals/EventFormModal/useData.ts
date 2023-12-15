@@ -63,7 +63,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
       startTime: startTime.split('.')[0],
       endTime: endTime.split('.')[0],
     },
-    capacity: 1,
+    capacity: 9,
     note: '',
     hostKids: [],
     guestKids: [],
@@ -72,7 +72,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const {
     control,
     reset,
-    formState: { isValid, errors },
+    formState: { errors },
     handleSubmit,
   } = useForm<Event.Form>({
     defaultValues: DEFAULT_VALUES,
@@ -98,7 +98,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     isLoading,
     control,
     onSubmit: handleSubmit(id ? onUpdate : onCreate),
-    isValid,
+    isValid: !Object.keys(errors).length,
     confirmModalState,
     setConfirmModalState,
     reset,

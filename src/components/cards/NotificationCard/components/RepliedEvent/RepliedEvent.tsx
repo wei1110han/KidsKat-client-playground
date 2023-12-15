@@ -7,7 +7,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
-import { EVENT_COLORS } from '@/bus/event';
+import { EVENT_COLORS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import { format } from 'date-fns';
 import { getTimeRange } from '@/helpers';
@@ -15,7 +15,6 @@ import { Child } from '@/bus/child';
 
 interface Props {
   notification: Notification.Item;
-  onOpenFullChildrenList: (children: Child.Item[]) => void;
   onRemove: () => void;
   onPress: (id: number) => void;
 }
@@ -25,12 +24,7 @@ const currentDate = new Date();
 const nextDate = new Date();
 nextDate.setHours(nextDate.getHours() + 1);
 
-export const RepliedEvent = ({
-  notification,
-  onRemove,
-  onOpenFullChildrenList,
-  onPress,
-}: Props) => {
+export const RepliedEvent = ({ notification, onRemove, onPress }: Props) => {
   const range = useMemo(() => {
     if (!notification.event) return '';
 
@@ -47,12 +41,7 @@ export const RepliedEvent = ({
       <>
         {notification.event.guestKids?.[0].name}
         {(notification.event.guestKids?.length || 0) > 1 ? (
-          <Text
-            onPress={() =>
-              onOpenFullChildrenList(notification.event?.hostKids || [])
-            }>
-            ...
-          </Text>
+          <Text>...</Text>
         ) : (
           ''
         )}
@@ -63,7 +52,11 @@ export const RepliedEvent = ({
   return (
     <Layout onPress={() => onPress(notification.event?.id || 0)}>
       <View style={styles.wrapper}>
-        <Typography style={{ color: EVENT_COLORS.OPEN_HOUSE }} type="headline">
+        <Typography
+          style={{
+            color: EVENT_COLORS[notification.event?.type as Event.Types],
+          }}
+          type="headline">
           {name}
         </Typography>
         <Typography

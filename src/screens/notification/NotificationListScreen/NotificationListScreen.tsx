@@ -2,7 +2,6 @@ import {
   ConfirmModal,
   Container,
   EventDetailModal,
-  EventHostsModal,
   Header,
   NotificationCard,
   TertiaryButton,
@@ -23,14 +22,12 @@ import { Routes } from '@/navigation';
 import { useData } from './useData';
 import { getStyles } from './styles';
 import { useState } from 'react';
-import { Child } from '@/bus/child';
 
 export const NotificationListScreen = ({
   navigation,
 }: ClientScreenProps<Routes.NOTIFICATION_LIST>) => {
   const [isOpenedWarning, setIsOpenedWarning] = useState(false);
   const [detailId, setDetailId] = useState(0);
-  const [children, setChildren] = useState<Child.Item[] | null>(null);
 
   const { isLoading, items, onClearAll, onRemove } = useData();
 
@@ -74,7 +71,6 @@ export const NotificationListScreen = ({
             notification={item}
             onPressOnEvent={() => item.event && setDetailId(item.event.id)}
             onRemove={() => onRemove(item.id)}
-            onOpenFullChildrenList={children => setChildren(children)}
           />
         )}
       />
@@ -89,11 +85,6 @@ export const NotificationListScreen = ({
         visible={!!detailId}
         id={detailId}
         onClose={() => setDetailId(0)}
-      />
-      <EventHostsModal
-        visible={!!children}
-        onClose={() => setChildren(null)}
-        kids={children || []}
       />
     </SafeAreaView>
   );

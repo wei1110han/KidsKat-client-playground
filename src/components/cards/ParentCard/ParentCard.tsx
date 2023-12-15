@@ -19,7 +19,9 @@ export const ParentCard = ({ onPressEdit, parent, isCanEdit }: Props) => {
     <View style={styles.wrapper}>
       <Avatar variation={1} size={40} type={'PARENT'} />
       <View style={styles.content}>
-        <Typography type="subHeadline">{parent.name}</Typography>
+        <Typography type="subHeadline" numberOfLines={1}>
+          {parent.name}
+        </Typography>
       </View>
       {isCanEdit && (
         <IconButton onPress={onPressEdit} padding={4}>

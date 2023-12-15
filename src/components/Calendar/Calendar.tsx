@@ -7,6 +7,7 @@ import { PanGestureHandler } from 'react-native-gesture-handler';
 import { getStyles } from './styles';
 import { Day, Layout } from './components';
 import { Day as DayInterface } from '@/helpers';
+import { format } from 'date-fns';
 
 interface FullSchedule {
   events: Event.Item[];
@@ -31,6 +32,8 @@ interface Props {
   wrapperStyles?: ViewStyle;
 }
 
+const getDate = (date: Date) => format(date, 'yyyy-MM');
+
 export const Calendar = ({
   subtrahend,
 
@@ -52,15 +55,29 @@ export const Calendar = ({
         if (isSwipeToNext) {
           setCurrentDate(prev => {
             const date = new Date(prev);
+            const currentDate = new Date();
 
             date.setMonth(date.getMonth() + 1);
+            currentDate.setMonth(currentDate.getMonth() + 3);
+
+            if (getDate(currentDate) === getDate(date)) {
+              return prev;
+            }
+
             return date;
           });
         } else if (isSwipeToPrev) {
           setCurrentDate(prev => {
             const date = new Date(prev);
+            const currentDate = new Date();
 
             date.setMonth(date.getMonth() - 1);
+            currentDate.setMonth(currentDate.getMonth() - 2);
+
+            if (getDate(currentDate) === getDate(date)) {
+              return prev;
+            }
+
             return date;
           });
         }

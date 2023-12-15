@@ -10,8 +10,7 @@ import { removeTimezone } from '@/helpers';
 interface Props {
   value: string;
   onChange: (value: string) => void;
-  maxDate?: string;
-  minDate?: string;
+
   error?: string;
 }
 
@@ -28,8 +27,7 @@ const makeDateObject = (value: string) => {
 export const TimePicker = ({
   value,
   onChange,
-  maxDate,
-  minDate,
+
   error,
 }: Props) => {
   const [isOpened, setIsOpened] = useState(false);
@@ -40,15 +38,6 @@ export const TimePicker = ({
   const formatted = useMemo(() => {
     return format(date, 'hh:mm aaa');
   }, [date]);
-
-  const maximumDate = useMemo(
-    () => (maxDate && makeDateObject(maxDate)) || undefined,
-    [],
-  );
-  const minimumDate = useMemo(
-    () => (minDate && makeDateObject(minDate)) || undefined,
-    [],
-  );
 
   return (
     <View style={styles.wrapper}>
@@ -70,8 +59,6 @@ export const TimePicker = ({
         }}
         onClose={() => setIsOpened(false)}
         value={date}
-        maximumDate={maximumDate}
-        minimumDate={minimumDate}
       />
     </View>
   );
