@@ -26,10 +26,10 @@ export const SubscriptionScreen = ({
   const { user, subscription, onSubscribe } = useData();
 
   const endDate = useMemo(() => {
-    if (!user) return 'Unknown';
+    if (!user?.family.subscription) return 'Unknown';
 
     return format(
-      new Date(user.family.subscription.endOfTrial),
+      new Date(user.family.subscription?.endOfTrial),
       'LLLL do yyyy',
     );
   }, [user]);
@@ -52,8 +52,7 @@ export const SubscriptionScreen = ({
 
         <View style={styles.subscription}>
           <Typography type="bodySemiBold">
-            {' '}
-            ${subscription.price} / year
+            {subscription.price} / year
           </Typography>
           <Typography type="caption" color="tertiary">
             You’re on a{' '}

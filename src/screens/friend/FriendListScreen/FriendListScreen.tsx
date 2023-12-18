@@ -134,17 +134,19 @@ export const FriendListScreen = ({
           )
         }
         ListEmptyComponent={
-          <View style={styles.empty}>
-            <Icon />
-            <Typography type="headline">No friends yet!</Typography>
-            <Typography
-              style={styles.emptySubTitle}
-              type="footnote"
-              color="tertiary">
-              Click “+” in the upper right corner to{'\n'}connect with other
-              families!
-            </Typography>
-          </View>
+          isLoading ? null : (
+            <View style={styles.empty}>
+              <Icon />
+              <Typography type="headline">No friends yet!</Typography>
+              <Typography
+                style={styles.emptySubTitle}
+                type="footnote"
+                color="tertiary">
+                Click “+” in the upper right corner to{'\n'}connect with other
+                families!
+              </Typography>
+            </View>
+          )
         }
       />
 

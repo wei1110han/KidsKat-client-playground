@@ -23,10 +23,10 @@ export const ReminderScreen = () => {
   const { user, isOpened, subscription, onSubscribe, onClose } = useData();
 
   const endDate = useMemo(() => {
-    if (!user?.family.subscription.endOfTrial) return 'Unknown';
+    if (!user?.family.subscription?.endOfTrial) return 'Unknown';
 
     return format(
-      new Date(user.family.subscription.endOfTrial),
+      new Date(user.family.subscription?.endOfTrial),
       'LLLL do yyyy',
     );
   }, [user]);

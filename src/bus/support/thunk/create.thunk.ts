@@ -1,6 +1,6 @@
 import { uiActions } from '@/bus/ui';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { apiSupport } from '../api';
+import { supportApi } from '../api';
 import { getTypedError } from '@/helpers';
 import { Support } from '../namespace';
 
@@ -12,7 +12,7 @@ export const createContactUs = createAsyncThunk(
         uiActions.toggleLoader({ name: 'support_actions', loading: true }),
       );
 
-      const response = await apiSupport.createContactUs(payload);
+      const response = await supportApi.createContactUs(payload);
 
       console.log(response.data);
     } catch (e) {

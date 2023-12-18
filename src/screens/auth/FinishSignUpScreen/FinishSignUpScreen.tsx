@@ -23,7 +23,7 @@ export const FinishSignUpScreen = ({
     if (!user) return 'Unknown';
 
     return format(
-      new Date(user.family.subscription.endOfTrial),
+      new Date(user.family.subscription?.endOfTrial),
       'LLLL do yyyy',
     );
   }, [user]);

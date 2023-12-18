@@ -17,6 +17,8 @@ export const useData = () => {
 
   const navigation = useNavigation();
 
+  console.log(subscriptions);
+
   const onSubscribe = async () => {
     const response = await dispatch(
       subscriptionActions.createItemAsync({}),
@@ -41,7 +43,7 @@ export const useData = () => {
     if (Platform.OS === 'ios') {
       const _subscription = subscription as SubscriptionIOS;
 
-      return { price: `${_subscription?.price || 0}` };
+      return { price: `${_subscription?.localizedPrice || 0}` };
     }
     const _subscription = subscription as SubscriptionAndroid;
 

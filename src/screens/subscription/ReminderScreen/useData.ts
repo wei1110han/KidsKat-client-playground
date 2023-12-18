@@ -24,7 +24,7 @@ export const useData = () => {
     }
 
     if (
-      isPast(new Date(user.family.subscription.nextTrialReminder)) &&
+      isPast(new Date(user.family.subscription?.nextTrialReminder)) &&
       !isBought
     ) {
       dispatch(subscriptionActions.updateTrialAsync());

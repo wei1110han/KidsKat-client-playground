@@ -5,6 +5,8 @@ import { uiActions } from '@/bus/ui';
 import { finishTransaction, requestSubscription } from 'react-native-iap';
 import { SUBSCRIPTIONS } from '../constants';
 import { isIAPError } from '@/guards';
+import { subscriptionApi } from '../api';
+import { Platform } from 'react-native';
 
 export const createItem = createAsyncThunk(
   'subscription/createItem',
@@ -24,7 +26,10 @@ export const createItem = createAsyncThunk(
           isConsumable: true,
         });
 
-        // await openSubscriptionManagement();
+        await subscriptionApi.createItem({
+          info: purchase,
+          device: Platform.OS,
+        });
 
         return false;
       }
