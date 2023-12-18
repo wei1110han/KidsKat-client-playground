@@ -13,7 +13,7 @@ import { Initializer } from './initializer';
 import { init } from '@/services/axios';
 
 import { withIAPContext } from 'react-native-iap';
-import { useCallback, useEffect } from 'react';
+import { firebase } from '@react-native-firebase/messaging';
 
 init();
 
