@@ -33,7 +33,7 @@ export const useData = () => {
     if (phoneNumber) {
       dispatch(
         familyActions.fetchItemsAsync({
-          phoneNumber: phoneNumber.replace(/\D/g, ''),
+          phoneNumber: phoneNumber,
         }),
       );
     }

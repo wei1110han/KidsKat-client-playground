@@ -9,26 +9,34 @@ import { Routes } from '@/navigation';
 import { uiActions } from '@/bus/ui';
 import { Platform } from 'react-native';
 
+import { APNS } from '@env';
+
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
   const logged = useSelector(authSelectors.getToken);
 
   const bootstrapToken = useCallback(async () => {
-    if (!logged) return;
+    try {
+      if (!logged) return;
 
-    const permission = await messaging().requestPermission();
-    if (permission !== 1) return;
+      const permission = await messaging().requestPermission();
+      if (permission !== 1) return;
 
-    const token = await messaging().getToken();
-    if (!token) return;
+      await messaging().setAPNSToken(APNS);
 
-    dispatch(userActions.updateDeviceTokenAsync({ token }));
+      const token = await messaging().getToken();
+      if (!token) return;
 
-    console.info(Platform.OS, token);
+      console.info(Platform.OS, token);
 
-    messaging().onTokenRefresh(token => {
       dispatch(userActions.updateDeviceTokenAsync({ token }));
-    });
+
+      messaging().onTokenRefresh(token => {
+        dispatch(userActions.updateDeviceTokenAsync({ token }));
+      });
+    } catch (e) {
+      console.log('error set up notifications', e);
+    }
   }, [logged]);
 
   useEffect(() => {
