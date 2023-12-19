@@ -9,7 +9,7 @@ export const apiSupport = {
     }),
   createContactUs: (data: Support.ReqCreateContactUs): AxiosPromise =>
     axios({
-      url: '',
+      url: '/parent/contact-us',
       method: 'post',
       data,
     }),

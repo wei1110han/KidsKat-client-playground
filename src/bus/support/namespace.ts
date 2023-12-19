@@ -3,7 +3,7 @@ export namespace Support {
 
   export type Form = {
     email: string;
-    reason: string;
+    message: string;
   };
 
   export type ResFetchPrivacyAndTerms = {};

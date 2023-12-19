@@ -589,6 +589,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+
 				MARKETING_VERSION = 1.010;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
