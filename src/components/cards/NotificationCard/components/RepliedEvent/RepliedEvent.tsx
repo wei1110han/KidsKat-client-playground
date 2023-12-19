@@ -11,18 +11,12 @@ import { EVENT_COLORS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import { format } from 'date-fns';
 import { getTimeRange } from '@/helpers';
-import { Child } from '@/bus/child';
 
 interface Props {
   notification: Notification.Item;
   onRemove: () => void;
   onPress: (id: number) => void;
 }
-
-const currentDate = new Date();
-
-const nextDate = new Date();
-nextDate.setHours(nextDate.getHours() + 1);
 
 export const RepliedEvent = ({ notification, onRemove, onPress }: Props) => {
   const range = useMemo(() => {
@@ -72,7 +66,7 @@ export const RepliedEvent = ({ notification, onRemove, onPress }: Props) => {
       </View>
       <View style={styles.footer}>
         <Typography color="tertiary" type="footnote">
-          {format(new Date(currentDate), 'MM/dd')}
+          {format(new Date(notification.event?.startDate as string), 'MM/dd')}
         </Typography>
         <Typography type="subHeadlineSemiBold">{range}</Typography>
       </View>

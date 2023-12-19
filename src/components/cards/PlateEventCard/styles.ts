@@ -58,6 +58,9 @@ export const getStyles = ({ type, isNotReacted }: Args) => {
       justifyContent: 'space-between',
       flex: 1,
     },
+    childName: {
+      paddingRight: 48,
+    },
   });
 
   return { styles };

@@ -1,25 +1,48 @@
-import { familySelectors } from '@/bus/family';
 import { subscriptionActions, subscriptionSelectors } from '@/bus/subscription';
+import { userSelectors } from '@/bus/user';
 import { isApiError, isIAPError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Platform } from 'react-native';
-import { SubscriptionAndroid, SubscriptionIOS, useIAP } from 'react-native-iap';
+import { SubscriptionAndroid, SubscriptionIOS } from 'react-native-iap';
 import { useSelector } from 'react-redux';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
 
-  const family = useSelector(familySelectors.getMyDetail);
+  const user = useSelector(userSelectors.getMe);
   const subscriptions = useSelector(subscriptionSelectors.getItems);
 
   const navigation = useNavigation();
 
+  const subscription = useMemo(() => {
+    const [subscription] = subscriptions;
+
+    if (Platform.OS === 'ios') {
+      const _subscription = subscription as SubscriptionIOS;
+
+      return { price: `${_subscription?.localizedPrice || 0}` };
+    }
+
+    const { subscriptionOfferDetails } = subscription as SubscriptionAndroid;
+
+    return {
+      price: (subscriptionOfferDetails[1] || subscriptionOfferDetails[0])
+        .pricingPhases.pricingPhaseList[0].formattedPrice,
+      offer: {
+        token: (subscriptionOfferDetails[1] || subscriptionOfferDetails[0])
+          .offerToken,
+      },
+    };
+  }, [subscriptions]);
+
   const onSubscribe = async () => {
     const response = await dispatch(
-      subscriptionActions.createItemAsync({}),
+      subscriptionActions.createItemAsync({
+        offer: subscription?.offer,
+      }),
     ).unwrap();
 
     if (isApiError(response)) {
@@ -35,22 +58,5 @@ export const useData = () => {
     navigation.goBack();
   };
 
-  const subscription = useMemo(() => {
-    const [subscription] = subscriptions;
-
-    if (Platform.OS === 'ios') {
-      const _subscription = subscription as SubscriptionIOS;
-
-      return { price: `${_subscription?.price || 0}` };
-    }
-    const _subscription = subscription as SubscriptionAndroid;
-
-    return {
-      price:
-        _subscription?.subscriptionOfferDetails[0].pricingPhases
-          .pricingPhaseList[0].formattedPrice,
-    };
-  }, [subscriptions]);
-
-  return { family, subscription, onSubscribe };
+  return { user, subscription, onSubscribe };
 };

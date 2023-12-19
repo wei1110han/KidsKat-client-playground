@@ -1,8 +1,9 @@
 import { PropsWithChildren } from 'react';
-import { ScrollView, View, useWindowDimensions } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Typography } from '@/components';
 import { format } from 'date-fns';
+import { ScrollView } from 'react-native-gesture-handler';
 
 interface Props extends PropsWithChildren {
   date: string;
@@ -29,6 +30,7 @@ export const Layout = ({ date, children }: Props) => {
           </View>
         ))}
       </View>
+
       <ScrollView style={styles.list} showsVerticalScrollIndicator={false}>
         {children}
       </ScrollView>

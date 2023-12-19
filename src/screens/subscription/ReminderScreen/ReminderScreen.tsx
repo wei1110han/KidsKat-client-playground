@@ -17,18 +17,19 @@ import { useData } from './useData';
 import { useMemo } from 'react';
 import { addMonths, format } from 'date-fns';
 import { ToastLayout } from '@/layouts';
+import { removeTimezone } from '@/helpers';
 
 export const ReminderScreen = () => {
-  const { family, isOpened, subscription, onSubscribe, onClose, isBlocked } =
-    useData();
+  const { user, isOpened, subscription, onSubscribe, onClose } = useData();
 
   const endDate = useMemo(() => {
-    if (!family) return 'Unknown';
+    if (!user?.family.subscription?.endOfTrial) return 'Unknown';
 
-    const endDate = addMonths(new Date(family.createdAt), 6);
-
-    return format(endDate, 'LLLL do yyyy');
-  }, [family]);
+    return format(
+      new Date(user.family.subscription?.endOfTrial),
+      'LLLL do yyyy',
+    );
+  }, [user]);
 
   return (
     <Modal
@@ -38,19 +39,17 @@ export const ReminderScreen = () => {
       animationType="fade">
       <SafeAreaView style={styles.wrapper}>
         <Container style={styles.container} gap="small">
-          {!isBlocked && (
-            <Header
-              rightIcon={
-                <IconButton padding={8} onPress={onClose}>
-                  <CloseIcon
-                    color={palette.text.tertiary}
-                    height={15}
-                    width={15}
-                  />
-                </IconButton>
-              }
-            />
-          )}
+          <Header
+            rightIcon={
+              <IconButton padding={8} onPress={onClose}>
+                <CloseIcon
+                  color={palette.text.tertiary}
+                  height={15}
+                  width={15}
+                />
+              </IconButton>
+            }
+          />
 
           <Typography style={styles.title} type="mediumTitle">
             Subscription
@@ -75,11 +74,9 @@ export const ReminderScreen = () => {
           <View style={styles.footer}>
             <PrimaryButton onPress={onSubscribe}>Subscribe</PrimaryButton>
 
-            {!isBlocked && (
-              <TertiaryButton onPress={onClose}>
-                I'll do this later
-              </TertiaryButton>
-            )}
+            <TertiaryButton onPress={onClose}>
+              I'll do this later
+            </TertiaryButton>
           </View>
         </Container>
       </SafeAreaView>

@@ -1,15 +1,38 @@
+import { Platform } from 'react-native';
 import { Subscription as ISubscription } from 'react-native-iap';
 
 export namespace Subscription {
+  export type InternalItemTypes = 'TRIAL' | 'ACTIVE';
+
+  export type InternalItem = {
+    endOfTrial: string;
+    nextTrialReminder: string;
+    status: InternalItemTypes;
+  };
   export type Item = ISubscription;
 
-  export type ReqCreateItem = {};
+  export type ReqCreateItem = {
+    offer?: {
+      token: string;
+    };
+  };
+
   export type CreateItemResult = {
     productId: string;
     transactionDate: number;
     transactionId: string;
     transactionReceipt: string;
   };
+  export type ReqCreatePayload = {
+    info: {
+      productId: string;
+      transactionDate: number;
+      transactionId: string;
+      transactionReceipt: string;
+    };
+    device: typeof Platform.OS;
+  };
+
   export type ResCreateItem = {};
 
   export type ReqFetchItem = {};

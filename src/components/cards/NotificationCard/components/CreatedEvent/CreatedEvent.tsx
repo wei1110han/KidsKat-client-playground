@@ -10,7 +10,7 @@ import { styles } from './styles';
 import { EVENT_COLORS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import { format } from 'date-fns';
-import { Child } from '@/bus/child';
+
 import { getTimeRange } from '@/helpers';
 
 interface Props {

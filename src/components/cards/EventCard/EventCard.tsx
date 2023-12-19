@@ -16,8 +16,8 @@ import { Typography } from '@/components/base';
 import { useMemo } from 'react';
 
 import { format } from 'date-fns';
-import palette from '@/themes/palettes/light.palette';
-import { getTimeRange, removeTimezone } from '@/helpers';
+
+import { getTimeRange } from '@/helpers';
 
 interface Props {
   event: Event.Item;
@@ -79,6 +79,8 @@ export const EventCard = ({
     );
   }, [event.hostKids]);
 
+  console.log(title);
+
   return (
     <TouchableOpacity
       style={styles.wrapper}
@@ -100,7 +102,10 @@ export const EventCard = ({
           <Typography color="hints" type="caption">
             from
           </Typography>
-          <Typography style={styles.title} type="headlineMedium">
+          <Typography
+            style={[styles.title, styles.childName]}
+            numberOfLines={1}
+            type="headlineMedium">
             {name}
           </Typography>
         </View>

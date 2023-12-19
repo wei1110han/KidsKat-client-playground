@@ -1,3 +1,5 @@
+import { Subscription } from '../subscription';
+
 export namespace User {
   type ReminderTypes = 'day' | 'hour' | 'week';
 
@@ -10,6 +12,10 @@ export namespace User {
       eventReplies: boolean;
       eventInvitations: boolean;
       reminderTypes: ReminderTypes[];
+    };
+    family: {
+      id: number;
+      subscription: Subscription.InternalItem;
     };
   };
 

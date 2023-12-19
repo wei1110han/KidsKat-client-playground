@@ -19,10 +19,11 @@ export const NicknameField = ({ family }: Props) => {
 
   const validator = () => {
     if (!value) return "Nickname can't be empty";
+    if (value.length > 20) return 'Nickname is too long';
   };
 
   const isCanBeSaved = () => {
-    if (family?.nickname !== value && !!value) return true;
+    if (family?.nickname !== value && !!value && value.length < 20) return true;
   };
 
   const onSave = async () => {

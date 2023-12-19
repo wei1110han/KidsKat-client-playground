@@ -39,9 +39,14 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,
+
+      flex: 1,
     },
     title: {
       color,
+    },
+    childName: {
+      flex: 1,
     },
     timeRange: {
       flexDirection: 'row',

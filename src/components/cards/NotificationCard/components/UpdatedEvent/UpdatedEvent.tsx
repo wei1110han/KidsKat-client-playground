@@ -21,11 +21,6 @@ interface Props {
   onRemove: () => void;
 }
 
-const currentDate = new Date();
-
-const nextDate = new Date();
-nextDate.setHours(nextDate.getHours() + 1);
-
 export const UpdatedEvent = ({ notification, onPress, onRemove }: Props) => {
   const range = useMemo(() => {
     if (!notification.event) return '';
@@ -70,7 +65,7 @@ export const UpdatedEvent = ({ notification, onPress, onRemove }: Props) => {
       </View>
       <View style={styles.footer}>
         <Typography color="tertiary" type="footnote">
-          {format(new Date(currentDate), 'MM/dd')}
+          {format(new Date(notification.event?.startDate as string), 'MM/dd')}
         </Typography>
         <Typography type="subHeadlineSemiBold">{range}</Typography>
       </View>

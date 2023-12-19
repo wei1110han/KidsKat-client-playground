@@ -1,7 +1,7 @@
 import axios, { AxiosPromise } from 'axios';
 import { Support } from './namespace';
 
-export const apiSupport = {
+export const supportApi = {
   fetchPrivacyAndTerms: (): AxiosPromise<Support.ResFetchPrivacyAndTerms> =>
     axios({
       url: '',

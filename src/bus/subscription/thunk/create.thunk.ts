@@ -5,6 +5,8 @@ import { uiActions } from '@/bus/ui';
 import { finishTransaction, requestSubscription } from 'react-native-iap';
 import { SUBSCRIPTIONS } from '../constants';
 import { isIAPError } from '@/guards';
+import { subscriptionApi } from '../api';
+import { Platform } from 'react-native';
 
 export const createItem = createAsyncThunk(
   'subscription/createItem',
@@ -14,7 +16,19 @@ export const createItem = createAsyncThunk(
         uiActions.toggleLoader({ name: 'subscription_actions', loading: true }),
       );
 
+      if (Platform.OS === 'android' && !payload?.offer) {
+        throw new Error('Payload is missing on android');
+      }
+
       const purchase = (await requestSubscription({
+        ...(Platform.OS === 'android' && {
+          subscriptionOffers: [
+            {
+              sku: SUBSCRIPTIONS.YEARLY,
+              offerToken: payload.offer?.token || '',
+            },
+          ],
+        }),
         sku: SUBSCRIPTIONS.YEARLY,
       })) as Subscription.CreateItemResult;
 
@@ -24,7 +38,10 @@ export const createItem = createAsyncThunk(
           isConsumable: true,
         });
 
-        // await openSubscriptionManagement();
+        await subscriptionApi.createItem({
+          info: purchase,
+          device: Platform.OS,
+        });
 
         return false;
       }

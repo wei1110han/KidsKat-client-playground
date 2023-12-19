@@ -21,7 +21,7 @@ import { styles } from './styles';
 export const FriendInviteListScreen = ({
   navigation,
 }: FriendScreenProps<Routes.FRIEND_INVITE_LIST>) => {
-  const { incoming, outgoing, isLoading, onAccept, onDecline } = useData();
+  const { incoming, outgoing, onAccept, onDecline } = useData();
 
   const transformObject = useCallback(
     (invite: Invite.Item): Family.Item => ({
