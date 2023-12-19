@@ -17,11 +17,32 @@ export const useData = () => {
 
   const navigation = useNavigation();
 
-  console.log(subscriptions);
+  const subscription = useMemo(() => {
+    const [subscription] = subscriptions;
+
+    if (Platform.OS === 'ios') {
+      const _subscription = subscription as SubscriptionIOS;
+
+      return { price: `${_subscription?.localizedPrice || 0}` };
+    }
+
+    const { subscriptionOfferDetails } = subscription as SubscriptionAndroid;
+
+    return {
+      price: (subscriptionOfferDetails[1] || subscriptionOfferDetails[0])
+        .pricingPhases.pricingPhaseList[0].formattedPrice,
+      offer: {
+        token: (subscriptionOfferDetails[1] || subscriptionOfferDetails[0])
+          .offerToken,
+      },
+    };
+  }, [subscriptions]);
 
   const onSubscribe = async () => {
     const response = await dispatch(
-      subscriptionActions.createItemAsync({}),
+      subscriptionActions.createItemAsync({
+        offer: subscription?.offer,
+      }),
     ).unwrap();
 
     if (isApiError(response)) {
@@ -36,23 +57,6 @@ export const useData = () => {
 
     navigation.goBack();
   };
-
-  const subscription = useMemo(() => {
-    const [subscription] = subscriptions;
-
-    if (Platform.OS === 'ios') {
-      const _subscription = subscription as SubscriptionIOS;
-
-      return { price: `${_subscription?.localizedPrice || 0}` };
-    }
-    const _subscription = subscription as SubscriptionAndroid;
-
-    return {
-      price:
-        _subscription?.subscriptionOfferDetails[0].pricingPhases
-          .pricingPhaseList[0].formattedPrice,
-    };
-  }, [subscriptions]);
 
   return { user, subscription, onSubscribe };
 };

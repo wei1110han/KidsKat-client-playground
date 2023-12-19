@@ -16,7 +16,19 @@ export const createItem = createAsyncThunk(
         uiActions.toggleLoader({ name: 'subscription_actions', loading: true }),
       );
 
+      if (Platform.OS === 'android' && !payload?.offer) {
+        throw new Error('Payload is missing on android');
+      }
+
       const purchase = (await requestSubscription({
+        ...(Platform.OS === 'android' && {
+          subscriptionOffers: [
+            {
+              sku: SUBSCRIPTIONS.YEARLY,
+              offerToken: payload.offer?.token || '',
+            },
+          ],
+        }),
         sku: SUBSCRIPTIONS.YEARLY,
       })) as Subscription.CreateItemResult;
 

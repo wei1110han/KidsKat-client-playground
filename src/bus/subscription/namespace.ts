@@ -11,7 +11,11 @@ export namespace Subscription {
   };
   export type Item = ISubscription;
 
-  export type ReqCreateItem = {};
+  export type ReqCreateItem = {
+    offer?: {
+      token: string;
+    };
+  };
 
   export type CreateItemResult = {
     productId: string;

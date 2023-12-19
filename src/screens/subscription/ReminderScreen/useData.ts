@@ -32,6 +32,33 @@ export const useData = () => {
     }
   }, [user]);
 
+  const subscription = useMemo(() => {
+    const [subscription] = subscriptions;
+
+    if (Platform.OS === 'ios') {
+      const _subscription = subscription as SubscriptionIOS;
+
+      return { price: `${_subscription?.price || 0}` };
+    }
+    const { subscriptionOfferDetails } = subscription as SubscriptionAndroid;
+
+    return {
+      price:
+        (subscriptionOfferDetails[1] || subscriptionOfferDetails[0])
+          .pricingPhases.pricingPhaseList[0].formattedPrice || 0,
+      offer: {
+        token: (subscriptionOfferDetails[1] || subscriptionOfferDetails[0])
+          .offerToken,
+      },
+    };
+  }, [subscriptions]);
+
+  const onClose = () => {
+    setIsOpened(false);
+
+    dispatch(userActions.fetchMeAsync());
+  };
+
   const onSubscribe = async () => {
     const response = await dispatch(
       subscriptionActions.createItemAsync({}),
@@ -44,29 +71,8 @@ export const useData = () => {
         position: 'bottom',
       });
     }
-  };
 
-  const subscription = useMemo(() => {
-    const [subscription] = subscriptions;
-
-    if (Platform.OS === 'ios') {
-      const _subscription = subscription as SubscriptionIOS;
-
-      return { price: `${_subscription?.price || 0}` };
-    }
-    const _subscription = subscription as SubscriptionAndroid;
-
-    return {
-      price:
-        _subscription?.subscriptionOfferDetails[0].pricingPhases
-          .pricingPhaseList[0].formattedPrice || 0,
-    };
-  }, [subscriptions]);
-
-  const onClose = () => {
-    setIsOpened(false);
-
-    dispatch(userActions.fetchMeAsync());
+    onClose();
   };
 
   return {
