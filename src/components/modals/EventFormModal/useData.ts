@@ -8,14 +8,19 @@ import { useCreate } from './useCreate';
 import { useUpdate } from './useUpdate';
 import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
-import { removeTimezone } from '@/helpers';
+
 import { dateSelectors } from '@/bus/date';
 import { Routes, getCurrentRoute } from '@/navigation';
 
 const getDate = (selectedDate: string) => {
-  const dateObject = new Date(
+  let dateObject = new Date(
     `${selectedDate || new Date().toISOString().split('T')[0]}T15:00:00`,
   );
+
+  if (isNaN(+dateObject)) {
+    dateObject = new Date();
+  }
+
   const [date, startTime] = dateObject.toISOString().split('T');
   dateObject.setHours(dateObject.getHours() + 2);
 

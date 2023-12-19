@@ -15,7 +15,8 @@ import { OnboardingScreen } from '@/screens';
 import { useSelector } from 'react-redux';
 import { userSelectors } from '@/bus/user';
 import { ClientNavigator } from './client';
-import { onboardingSelectors } from '@/bus/onboarding';
+
+import { useInitNotifications } from '@/services/notifications';
 
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;
@@ -32,6 +33,8 @@ const AppStack = createStackNavigator<AppStackParamList>();
 export const AppNavigator = () => {
   const { palette } = useTheme();
   const user = useSelector(userSelectors.getMe);
+
+  useInitNotifications();
 
   return (
     <NavigationContainer
