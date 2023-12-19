@@ -7,7 +7,7 @@ import {
   MultilineInput,
   PrimaryButton,
 } from '@/components';
-import { Routes } from '@/navigation';
+
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 import { KeyboardAvoidingView, SafeAreaView, ScrollView } from 'react-native';
 
@@ -19,6 +19,7 @@ import { BEHAVIOR } from '@/constants';
 import { styles } from './styles';
 import { useData } from './useData';
 import { Controller } from 'react-hook-form';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const SupportFormScreen = ({
   navigation,

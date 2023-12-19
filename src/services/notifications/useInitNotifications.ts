@@ -1,19 +1,20 @@
 import notifee, { EventType } from '@notifee/react-native';
 import messaging from '@react-native-firebase/messaging';
-import { authSelectors } from '@/bus/auth';
+
 import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from '@/hooks';
 import { userActions } from '@/bus/user';
-import { Routes } from '@/navigation';
+import { Routes } from '@/navigation/helpers/Routes';
 import { uiActions } from '@/bus/ui';
 import { Platform } from 'react-native';
 
 import { APNS } from '@env';
+import { getToken } from '@/bus/auth/selectors';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
-  const logged = useSelector(authSelectors.getToken);
+  const logged = useSelector(getToken);
 
   const bootstrapToken = useCallback(async () => {
     try {

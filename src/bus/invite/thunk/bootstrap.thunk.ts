@@ -1,9 +1,9 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { Invite } from '../namespace';
+
 import { uiActions } from '@/bus/ui';
-import { apiInvite } from '../api';
+
 import { getTypedError } from '@/helpers';
-import { inviteActions } from '../slice';
+import { fetchItems } from '../thunk';
 
 export const bootstrapItems = createAsyncThunk(
   'invite/bootstrapItems',
@@ -14,8 +14,8 @@ export const bootstrapItems = createAsyncThunk(
       );
 
       await Promise.all([
-        dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' })),
-        dispatch(inviteActions.fetchItemsAsync({ type: 'outgoing' })),
+        dispatch(fetchItems({ type: 'incoming' })),
+        dispatch(fetchItems({ type: 'outgoing' })),
       ]);
 
       return;

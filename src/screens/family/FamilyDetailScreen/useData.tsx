@@ -6,12 +6,13 @@ import { User } from '@/bus/user';
 import { ChildCard, ParentCard } from '@/components';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { Routes } from '@/navigation';
+
 import { FamilyScreenProps } from '@/navigation/navigators/client/navigators';
 import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const useData = (id: number) => {
   const dispatch = useAppDispatch();

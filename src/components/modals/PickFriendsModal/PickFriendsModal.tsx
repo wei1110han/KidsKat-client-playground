@@ -1,9 +1,7 @@
-import {
-  ActionSheetLayout,
-  Container,
-  FamilySelect,
-  PrimaryButton,
-} from '@/components';
+import { Container } from '@/components/base';
+import { ActionSheetLayout } from '@/components/layouts';
+import { FamilySelect } from '@/components/selects';
+import { PrimaryButton } from '@/components/buttons';
 import { useData } from './useData';
 import { FlatList, useWindowDimensions } from 'react-native';
 

@@ -11,12 +11,13 @@ import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import palette from '@/themes/palettes/light.palette';
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
-import { Routes } from '@/navigation';
+
 import { useData } from './useData';
 import { styles } from './styles';
 import { useState } from 'react';
 
 import { PRIVACY_POLICY_URL } from '@env';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const ProfileSettingsScreen = ({
   navigation,

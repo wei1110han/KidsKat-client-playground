@@ -12,8 +12,9 @@ import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { Options } from './components';
 import { useData } from './useData';
-import { Routes } from '@/navigation';
+
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const NotificationSettingsScreen = ({
   navigation,

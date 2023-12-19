@@ -1,12 +1,6 @@
-import {
-  ActionSheetLayout,
-  ChildCard,
-  ChildOptionCard,
-  Container,
-  FamilyCard,
-  PrimaryButton,
-  Tags,
-} from '@/components';
+import { Container } from '@/components/base';
+import { ActionSheetLayout } from '@/components/layouts';
+import { FamilyCard, ChildOptionCard } from '@/components/cards';
 import { useData } from './useData';
 import { FlatList } from 'react-native';
 import { useCallback, useEffect, useState } from 'react';
@@ -15,6 +9,8 @@ import { Friend } from '@/bus/friend';
 import { styles } from './styles';
 import { Child } from '@/bus/child';
 import { getNewArr } from '@/helpers';
+import { Tags } from '@/components/Tags';
+import { PrimaryButton } from '@/components/buttons';
 
 interface Props {
   onClose: () => void;

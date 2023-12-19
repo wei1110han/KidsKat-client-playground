@@ -1,4 +1,4 @@
-import { OPTIONS, Routes } from '@/navigation/helpers';
+import { OPTIONS } from '@/navigation/helpers';
 import { ChildFormScreen, FamilyDetailScreen } from '@/screens';
 import {
   StackScreenProps,
@@ -6,6 +6,7 @@ import {
 } from '@react-navigation/stack';
 import { HomeScreenProps } from './HomeNavigator';
 import { UserNavigator } from './UserNavigator';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export type FamilyStackParamList = {
   [Routes.FAMILY_DETAIL]: undefined;

@@ -9,7 +9,7 @@ import {
   SecondaryButton,
   Typography,
 } from '@/components';
-import { Routes } from '@/navigation';
+
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
 import {
   KeyboardAvoidingView,
@@ -29,6 +29,7 @@ import { Controller } from 'react-hook-form';
 import { isPhoneError } from '@/guards';
 import { styles } from './styles';
 import { BEHAVIOR } from '@/constants';
+import { Routes } from '@/navigation/helpers/Routes';
 
 interface Props extends UserScreenProps<Routes.USER_FORM> {
   id: number;

@@ -14,6 +14,7 @@ export const useData = () => {
     if (initialized) {
       SplashScreen.hide();
     } else {
+      dispatch(appActions.toggleInitialize(true));
       dispatch(appActions.bootstrapAsync());
     }
   }, [initialized]);

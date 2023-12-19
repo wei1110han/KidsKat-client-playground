@@ -7,9 +7,10 @@ import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useNavigation } from '@react-navigation/native';
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
-import { Routes } from '@/navigation';
+
 import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
+import { Routes } from '@/navigation/helpers/Routes';
 
 const DEFAULT_VALUES: Support.Form = {
   email: '',

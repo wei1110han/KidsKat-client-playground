@@ -11,8 +11,9 @@ import { schema } from './validate';
 import { COUNTRY_CODES } from '@/constants';
 import { useNavigation } from '@react-navigation/native';
 import { AuthScreenProps } from '@/navigation';
-import { Routes } from '@/navigation';
+
 import { showToast } from '@/helpers';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const useData = () => {
   const dispatch = useAppDispatch();

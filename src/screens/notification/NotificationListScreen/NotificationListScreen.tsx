@@ -18,10 +18,11 @@ import TrashIcon from '@/assets/icons/trash.svg';
 import EmptyIcon from './assets/icon.svg';
 
 import { ClientScreenProps } from '@/navigation/navigators/client';
-import { Routes } from '@/navigation';
+
 import { useData } from './useData';
 import { getStyles } from './styles';
 import { useState } from 'react';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const NotificationListScreen = ({
   navigation,

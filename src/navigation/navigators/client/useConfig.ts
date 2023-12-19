@@ -1,4 +1,5 @@
-import { OPTIONS, Routes, getCurrentRoute } from '@/navigation/helpers';
+import { OPTIONS, getCurrentRoute } from '@/navigation/helpers';
+import { Routes } from '@/navigation/helpers/Routes';
 import palette from '@/themes/palettes/light.palette';
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

@@ -1,8 +1,9 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { apiAuth } from '../api';
 
-import { Routes, reset } from '@/navigation';
+import { reset } from '@/navigation/helpers';
 import { appActions } from '@/bus/app';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const signOut = createAsyncThunk(
   'auth/signOut',

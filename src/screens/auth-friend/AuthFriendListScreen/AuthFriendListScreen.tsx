@@ -24,10 +24,11 @@ import SearchIcon from '@/assets/icons/search.svg';
 import EmptyIcon from './assets/empty-state.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 
-import { AuthFriendScreenProps, Routes } from '@/navigation';
+import { AuthFriendScreenProps } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
 import { getStyles } from './styles';
 import { useData } from './useData';
+import { Routes } from '@/navigation/helpers/Routes';
 
 interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {
   isClient?: boolean;

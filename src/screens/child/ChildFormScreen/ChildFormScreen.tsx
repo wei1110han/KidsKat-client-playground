@@ -5,7 +5,7 @@ import {
   View,
 } from 'react-native';
 import { useData } from './useData';
-import { ChildScreenProps, ChildStackParamList, Routes } from '@/navigation';
+import { ChildScreenProps } from '@/navigation';
 import {
   AvatarPicker,
   ConfirmModal,
@@ -32,6 +32,7 @@ import { Controller } from 'react-hook-form';
 import { styles } from './styles';
 import { TYPES } from './constants';
 import { useAnimation } from './useAnimation';
+import { Routes } from '@/navigation/helpers/Routes';
 
 interface Props extends ChildScreenProps<Routes.CHILD_FORM> {
   navigateTo?: keyof typeof Routes;

@@ -4,14 +4,12 @@ import { Event } from '../namespace';
 import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
 import { addMonths } from 'date-fns';
-import { eventActions } from '../slice';
 
 export const fetchDetail = createAsyncThunk(
   'event/fetchDetail',
   async (payload: Event.ReqFetchDetail, { dispatch }) => {
     try {
       dispatch(uiActions.toggleLoader({ name: 'event_detail', loading: true }));
-      dispatch(eventActions.clearDetail());
 
       const response = await apiEvent.fetchDetail(payload);
 

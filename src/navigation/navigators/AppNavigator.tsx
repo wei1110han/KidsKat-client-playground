@@ -1,10 +1,10 @@
 import React from 'react';
 
-import { DefaultTheme, Route } from '@react-navigation/native';
+import { DefaultTheme } from '@react-navigation/native';
 
 import { NavigationContainer } from '@react-navigation/native';
 import { useTheme } from '@/hooks';
-import { Routes, OPTIONS, navigationRef } from '../helpers';
+import { OPTIONS, navigationRef } from '../helpers';
 import {
   createStackNavigator,
   StackScreenProps,
@@ -17,6 +17,7 @@ import { userSelectors } from '@/bus/user';
 import { ClientNavigator } from './client';
 
 import { useInitNotifications } from '@/services/notifications';
+import { Routes } from '../helpers/Routes';
 
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;

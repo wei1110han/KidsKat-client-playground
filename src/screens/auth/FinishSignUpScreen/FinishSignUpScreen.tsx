@@ -7,12 +7,13 @@ import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
 import { Container, PrimaryButton, Typography } from '@/components';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
-import { AuthScreenProps, Routes } from '@/navigation';
+import { AuthScreenProps } from '@/navigation';
 import { useData } from './useData';
 import { useMemo } from 'react';
-import { addMonths, format } from 'date-fns';
+import { format } from 'date-fns';
 
 import { SUBSCRIPTION_POLICY_URL } from '@env';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const FinishSignUpScreen = ({
   navigation,

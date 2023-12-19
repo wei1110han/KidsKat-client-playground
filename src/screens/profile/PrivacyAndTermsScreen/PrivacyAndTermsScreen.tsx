@@ -1,11 +1,12 @@
 import { Container, Header, IconButton, Typography } from '@/components';
-import { Routes } from '@/navigation';
+
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 import palette from '@/themes/palettes/light.palette';
 import { SafeAreaView, ScrollView } from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import { styles } from './styles';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const PrivacyAndTermsScreen = ({
   navigation,

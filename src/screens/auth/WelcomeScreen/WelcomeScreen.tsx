@@ -11,7 +11,7 @@ import ChevronIcon from '@/assets/icons/chevron.svg';
 
 import { styles } from './styles';
 import { AuthScreenProps } from '@/navigation';
-import { Routes } from '@/navigation';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const WelcomeScreen = ({
   navigation,

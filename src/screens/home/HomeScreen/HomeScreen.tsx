@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 
 import { HomeScreenProps } from '@/navigation/navigators/client/navigators';
-import { Routes } from '@/navigation';
+
 import { ProfileMenuModal, Slider, WeekCalendarWidget } from './components';
 import { useData } from './useData';
 
@@ -28,6 +28,7 @@ import palette from '@/themes/palettes/light.palette';
 import { useMemo, useState } from 'react';
 import { Event } from '@/bus/event';
 import { badgeStyles } from '@/themes/badgeStyles';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
   const [detailId, setDetailId] = useState(0);

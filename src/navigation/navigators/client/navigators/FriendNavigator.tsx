@@ -1,7 +1,6 @@
-import { OPTIONS, Routes } from '@/navigation/helpers';
+import { OPTIONS } from '@/navigation/helpers';
 import {
   AuthFriendListScreen,
-  FamilyDetailScreen,
   FriendInviteListScreen,
   FriendListScreen,
 } from '@/screens';
@@ -9,7 +8,8 @@ import {
   StackScreenProps,
   createStackNavigator,
 } from '@react-navigation/stack';
-import { FamilyNavigator, FamilyScreenProps } from './FamilyNavigator';
+import { FamilyNavigator } from './FamilyNavigator';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export type FriendStackParamList = {
   [Routes.FRIEND_LIST]: undefined;

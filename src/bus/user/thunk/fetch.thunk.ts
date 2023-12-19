@@ -3,7 +3,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { apiUser } from '../api';
 import { uiActions } from '@/bus/ui';
 import { User } from '../namespace';
-import { userActions } from '../slice';
+
 import { familyActions } from '@/bus/family';
 
 export const fetchMe = createAsyncThunk(
@@ -32,7 +32,6 @@ export const fetchDetail = createAsyncThunk(
   async (payload: User.ReqFetchDetail, { dispatch }) => {
     try {
       dispatch(uiActions.toggleLoader({ name: 'user', loading: true }));
-      dispatch(userActions.clearDetail());
 
       const response = await apiUser.fetchDetail(payload);
 

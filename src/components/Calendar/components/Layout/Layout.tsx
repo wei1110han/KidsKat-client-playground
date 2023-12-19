@@ -1,7 +1,7 @@
 import { PropsWithChildren } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
-import { Typography } from '@/components';
+import { Typography } from '@/components/base/Typography';
 import { format } from 'date-fns';
 import { ScrollView } from 'react-native-gesture-handler';
 

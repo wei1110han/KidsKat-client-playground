@@ -1,4 +1,3 @@
-import { Routes } from '@/navigation/helpers';
 import { ClientScreenProps, ClientTabParamList } from '.';
 import { FC } from 'react';
 import { SvgProps } from 'react-native-svg';
@@ -9,6 +8,7 @@ import PlusIcon from '@/assets/icons/plus.svg';
 import NotificationIcon from '@/assets/icons/navigation/notification.svg';
 import { HomeNavigator } from './navigators';
 import { CalendarScreen, NotificationListScreen } from '@/screens';
+import { Routes } from '@/navigation/helpers/Routes';
 
 const Empty = () => <></>;
 

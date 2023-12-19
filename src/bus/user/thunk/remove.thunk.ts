@@ -6,8 +6,9 @@ import { User } from '../namespace';
 import { familyActions } from '@/bus/family';
 import { userSelectors } from '..';
 import { RootState } from '@/store/rootReducer';
-import { Routes, reset } from '@/navigation';
+
 import { authActions } from '@/bus/auth';
+import { getMe } from '../selectors';
 
 export const removeItem = createAsyncThunk(
   'users/removeItem',
@@ -17,7 +18,7 @@ export const removeItem = createAsyncThunk(
 
       await apiUser.removeItem(payload);
 
-      const user = userSelectors.getMe(getState() as RootState);
+      const user = getMe(getState() as RootState);
 
       if (user?.id === payload.id) {
         dispatch(authActions.signOutAsync());

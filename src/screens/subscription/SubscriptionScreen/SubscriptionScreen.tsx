@@ -14,11 +14,11 @@ import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { useData } from './useData';
 import { useMemo } from 'react';
-import { addMonths, format } from 'date-fns';
+import { format } from 'date-fns';
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
-import { Routes } from '@/navigation';
 
 import { SUBSCRIPTION_POLICY_URL } from '@env';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const SubscriptionScreen = ({
   navigation,
