@@ -87,7 +87,11 @@ export const PlateEventCard = ({
         </Typography>
 
         <View style={styles.footer}>
-          <Typography type="headlineMedium" color="secondary">
+          <Typography
+            style={styles.childName}
+            numberOfLines={1}
+            type="headlineMedium"
+            color="secondary">
             {name}
           </Typography>
           <Avatar

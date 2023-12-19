@@ -1,6 +1,5 @@
-import { COUNTRY_CODES, CountryCode } from '@/constants';
 import { phone } from '@/validations';
-import { boolean, number, object, string } from 'yup';
+import { boolean, object, string } from 'yup';
 
 export const schema = object({
   name: string().required('Name is required'),
