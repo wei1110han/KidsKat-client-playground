@@ -41,7 +41,6 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
           locale="en"
           accentColor={palette.colors.blue}
           textColor={palette.text.default}
-          accessibilityIgnoresInvertColors
           minimumDate={new Date()}
           themeVariant="light"
         />

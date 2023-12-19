@@ -45,7 +45,7 @@ export const ProfileSettingsScreen = ({
             <MenuCard
               title="Subscription"
               onPress={() => navigation.navigate(Routes.SUBSCRIPTION)}
-              successful={isBought}
+              successful={!!isBought}
             />
             <MenuCard
               title="Contact us"

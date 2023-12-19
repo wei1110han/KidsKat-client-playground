@@ -27,7 +27,7 @@ const slice = createSlice({
     builder.addCase(createItem.fulfilled, (state, action) => {
       const data = action.payload;
 
-      if (!isApiError(data) && !isIAPError(data)) {
+      if (!isApiError(data) && !isIAPError(data) && typeof data === 'boolean') {
         state.isBought = data;
       }
     });
