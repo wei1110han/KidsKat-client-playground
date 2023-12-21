@@ -46,6 +46,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
     isLoading,
     wasSent,
     setWasSent,
+    myFamily,
   } = useData();
 
   const { height } = useWindowDimensions();
@@ -91,7 +92,11 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           data={value ? items : []}
           keyExtractor={({ id }) => `${id}`}
           renderItem={({ item }) => (
-            <FamilyCard family={item} onAdd={() => setFamily(item)} />
+            <FamilyCard
+              family={item}
+              isMine={item.id === myFamily?.id}
+              onAdd={() => setFamily(item)}
+            />
           )}
         />
       </View>

@@ -92,7 +92,6 @@ const slice = createSlice({
           ...(state.lastItems[data.type] || []),
           data,
         ].slice(0, 5);
-        state.newItems = [...state.newItems, data];
       }
     });
     builder.addCase(updateItem.fulfilled, (state, action) => {

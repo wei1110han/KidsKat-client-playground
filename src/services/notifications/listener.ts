@@ -89,8 +89,13 @@ export const notificationListenerService = new (class Listener {
           notification.event?.startDate || '',
           notification.event?.endDate || '',
         );
-        const name = `${notification.event?.guestKids?.[0].name || ''}${
-          (notification.event?.guestKids?.length || 0) > 1 ? ' and other' : ''
+
+        const guestKids = notification.event?.guestKids?.filter(
+          ({ familyId }) => familyId === notification.family.id,
+        );
+
+        const name = `${guestKids?.[0].name || ''}${
+          (guestKids?.length || 0) > 1 ? ' and other' : ''
         }`;
 
         return {

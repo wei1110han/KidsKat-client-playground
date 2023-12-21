@@ -16,6 +16,7 @@ interface Props {
   family: Family.Item;
   onAdd: () => void;
   onPress?: () => void;
+  isMine?: boolean;
 }
 type Icon = {
   [key in Family.Statuses | 'NEW']: ReactNode;
@@ -24,10 +25,10 @@ type Icon = {
 const getCount = (count: number, word: string) =>
   count ? `${count} ${word}` : '';
 
-export const FamilyCard = ({ family, onAdd, onPress }: Props) => {
+export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
   const Icons: Icon = {
     NEW: (
-      <IconButton onPress={onAdd} padding={1}>
+      <IconButton disabled={isMine} onPress={onAdd} padding={1}>
         <PlusIcon color={palette.text.default} />
       </IconButton>
     ),

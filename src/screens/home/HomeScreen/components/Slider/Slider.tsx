@@ -4,16 +4,18 @@ import { Dispatch, SetStateAction, useState } from 'react';
 import { FlatList, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Child } from '@/bus/child';
+import { Family } from '@/bus/family';
 
 const LIMIT = 5;
 
 interface Props {
   events: Event.Item[];
+  myFamily: Family.Detail | null;
   setDetailId: Dispatch<SetStateAction<number>>;
   setPage: Dispatch<SetStateAction<number>>;
 }
 
-export const Slider = ({ events, setDetailId, setPage }: Props) => {
+export const Slider = ({ events, setDetailId, setPage, myFamily }: Props) => {
   const [children, setChildren] = useState<Child.Item[] | null>(null);
   const [active, setActive] = useState(0);
 
@@ -34,7 +36,9 @@ export const Slider = ({ events, setDetailId, setPage }: Props) => {
               onExpandHosts={() => setChildren(item.hostKids)}
               isNew
               event={item}
-              isNotReacted={item.isNotReacted}
+              isNotReacted={
+                events[0].hostFamily !== myFamily?.id || item.isNotReacted
+              }
               pressable
               onPress={() => setDetailId(item.id)}
             />

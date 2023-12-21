@@ -1,7 +1,7 @@
 import { BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { Typography, BadgeButton as NativeBadgeButton } from '@/components';
+import { Typography } from '@/components';
 import { useData } from './useData';
 
 interface Props extends BottomTabBarButtonProps {}

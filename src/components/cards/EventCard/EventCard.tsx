@@ -79,8 +79,6 @@ export const EventCard = ({
     );
   }, [event.hostKids]);
 
-  console.log(title);
-
   return (
     <TouchableOpacity
       style={styles.wrapper}

@@ -31,14 +31,14 @@ export const RepliedEvent = ({ notification, onRemove, onPress }: Props) => {
   const name = useMemo(() => {
     if (!notification.event) return;
 
+    const guestKids = notification.event.guestKids?.filter(
+      ({ familyId }) => familyId === notification.family.id,
+    );
+
     return (
       <>
-        {notification.event.guestKids?.[0].name}
-        {(notification.event.guestKids?.length || 0) > 1 ? (
-          <Text>...</Text>
-        ) : (
-          ''
-        )}
+        {guestKids?.[0].name}
+        {(guestKids?.length || 0) > 1 ? <Text>...</Text> : ''}
       </>
     );
   }, [notification]);

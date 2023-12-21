@@ -93,6 +93,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             setPage={setPage}
             setDetailId={setDetailId}
             events={newEvents}
+            myFamily={myFamily}
           />
         ) : (
           <Container gap="small" style={styles.emptyAnnouncement}>
