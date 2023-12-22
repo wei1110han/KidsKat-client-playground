@@ -68,8 +68,6 @@ export const apiEvent = {
       endDate,
     };
 
-    console.log(params);
-
     return axios({
       url: '/event',
       method: 'get',

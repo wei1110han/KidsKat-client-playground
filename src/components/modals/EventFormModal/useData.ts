@@ -28,7 +28,7 @@ const getDate = (selectedDate: string) => {
 
   const [_, endTime] = dateObject.toISOString().split('T');
 
-  return { date: selectedDate, startTime, endTime };
+  return { date: dateObject.toISOString().split('T')[0], startTime, endTime };
 };
 
 interface Args {

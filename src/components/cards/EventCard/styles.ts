@@ -29,7 +29,7 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
 
       borderRadius: 24,
 
-      backgroundColor: palette.colors.black,
+      backgroundColor: palette.colors.darkOrange,
     },
     header: {
       flexDirection: 'row',
@@ -76,6 +76,13 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+    },
+    footerForNew: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+
+      marginTop: 8,
     },
   });
 

@@ -15,7 +15,7 @@ import { getStyles } from './styles';
 import { Typography } from '@/components/base';
 import { useMemo } from 'react';
 
-import { format } from 'date-fns';
+import { format, isPast } from 'date-fns';
 
 import { getTimeRange } from '@/helpers';
 
@@ -79,6 +79,10 @@ export const EventCard = ({
     );
   }, [event.hostKids]);
 
+  if (isNew && isPast(new Date(event.startDate))) {
+    return null;
+  }
+
   return (
     <TouchableOpacity
       style={styles.wrapper}
@@ -108,39 +112,41 @@ export const EventCard = ({
           </Typography>
         </View>
       </View>
-      <View style={styles.timeRange}>
-        <Typography color="secondary" type="subHeadlineSemiBold">
-          {timeRange}
-        </Typography>
-        {isNew ? (
-          <Typography type="footnoteMedium" color="tertiary">
-            {date}
-          </Typography>
-        ) : (
-          !!oldTimeRange && (
-            <View style={styles.reschedule}>
-              <Typography
-                style={styles.rescheduleTitle}
-                type="smallCaption"
-                color="tertiary">
-                {oldTimeRange}
-              </Typography>
-              <View style={styles.dot} />
-            </View>
-          )
-        )}
-      </View>
-
-      {!isNew && (
-        <View style={styles.footer}>
-          <Typography type="footnoteMedium" color="tertiary">
-            {event.location}
-          </Typography>
-
+      {isNew ? (
+        <View style={styles.footerForNew}>
           <Typography type="footnoteMedium" color="tertiary">
             {date}
           </Typography>
         </View>
+      ) : (
+        <>
+          <View style={styles.timeRange}>
+            <Typography color="secondary" type="subHeadlineSemiBold">
+              {timeRange}
+            </Typography>
+            {!!oldTimeRange && (
+              <View style={styles.reschedule}>
+                <Typography
+                  style={styles.rescheduleTitle}
+                  type="smallCaption"
+                  color="tertiary">
+                  {oldTimeRange}
+                </Typography>
+                <View style={styles.dot} />
+              </View>
+            )}
+          </View>
+
+          <View style={styles.footer}>
+            <Typography type="footnoteMedium" color="tertiary">
+              {event.location}
+            </Typography>
+
+            <Typography type="footnoteMedium" color="tertiary">
+              {date}
+            </Typography>
+          </View>
+        </>
       )}
     </TouchableOpacity>
   );
