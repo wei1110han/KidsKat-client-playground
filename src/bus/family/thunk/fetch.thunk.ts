@@ -4,6 +4,7 @@ import { Family } from '../namespace';
 import { apiFamily } from '../api';
 import { familyActions } from '../slice';
 import { getTypedError } from '@/helpers';
+import { inviteActions } from '@/bus/invite';
 
 export const fetchItems = createAsyncThunk(
   'family/fetchItems',
@@ -38,6 +39,10 @@ export const fetchDetail = createAsyncThunk(
       dispatch(familyActions[payload.id ? 'clearDetail' : 'clearMyDetail']());
 
       const response = await apiFamily.fetchDetail(payload);
+
+      if (!payload.id) {
+        await dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' }));
+      }
 
       return { id: payload?.id, data: response.data };
     } catch (e) {

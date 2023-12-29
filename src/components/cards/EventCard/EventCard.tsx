@@ -15,9 +15,9 @@ import { getStyles } from './styles';
 import { Typography } from '@/components/base';
 import { useMemo } from 'react';
 
-import { format, isPast } from 'date-fns';
+import { format } from 'date-fns';
 
-import { getTimeRange } from '@/helpers';
+import { addTimezone, getTimeRange } from '@/helpers';
 
 interface Props {
   event: Event.Item;
@@ -42,7 +42,7 @@ export const EventCard = ({
   const title = EVENT_TITLES[event.type];
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate),
+    () => getTimeRange(event.startDate, event.endDate, true),
     [event],
   );
 
@@ -50,7 +50,7 @@ export const EventCard = ({
     () =>
       event.oldStartDate &&
       event.oldEndDate &&
-      getTimeRange(event.oldStartDate, event.oldEndDate),
+      getTimeRange(event.oldStartDate, event.oldEndDate, true),
     [event],
   );
 
@@ -60,10 +60,14 @@ export const EventCard = ({
     const getDate = (date: string) =>
       `${`${date.split('T')[0]}T00:00:00`.split('T')[0]}T00:00:00`;
 
-    const startDate = format(new Date(getDate(event.startDate)), 'EEE MM/dd');
-    const endDate = format(new Date(getDate(event.endDate)), 'EEE MM/dd');
+    const startDate = format(
+      addTimezone(new Date(event.startDate)),
+      'EEE MM/dd',
+    );
 
-    if (endDate === startDate) {
+    const endDate = format(addTimezone(new Date(event.endDate)), 'EEE MM/dd');
+
+    if (getDate(endDate) === getDate(startDate)) {
       return startDate;
     }
 
@@ -78,10 +82,6 @@ export const EventCard = ({
       </>
     );
   }, [event.hostKids]);
-
-  if (isNew && isPast(new Date(event.startDate))) {
-    return null;
-  }
 
   return (
     <TouchableOpacity

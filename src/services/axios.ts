@@ -39,7 +39,7 @@ export const init = () => {
       return response;
     },
     function (error: AxiosError) {
-      console.log(error.config);
+      console.log(error.response);
 
       if (
         error.response?.status === 401 &&

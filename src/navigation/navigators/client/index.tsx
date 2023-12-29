@@ -80,7 +80,7 @@ export const ClientNavigator = () => {
           />
         ))}
       </ClientTab.Navigator>
-      <ReminderScreen />
+      {/* <ReminderScreen /> */}
     </>
   );
 };

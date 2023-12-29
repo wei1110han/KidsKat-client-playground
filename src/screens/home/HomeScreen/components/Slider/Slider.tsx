@@ -1,10 +1,11 @@
 import { Event } from '@/bus/event';
 import { Container, EventCard, EventHostsModal, Dots } from '@/components';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useMemo, useState } from 'react';
 import { FlatList, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Child } from '@/bus/child';
 import { Family } from '@/bus/family';
+import { isPast } from 'date-fns';
 
 const LIMIT = 5;
 

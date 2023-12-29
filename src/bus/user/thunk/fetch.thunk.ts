@@ -5,6 +5,7 @@ import { uiActions } from '@/bus/ui';
 import { User } from '../namespace';
 
 import { familyActions } from '@/bus/family';
+import { inviteActions } from '@/bus/invite';
 
 export const fetchMe = createAsyncThunk(
   'users/fetchMe',

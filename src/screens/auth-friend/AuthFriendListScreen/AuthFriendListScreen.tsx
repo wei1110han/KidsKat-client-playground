@@ -114,7 +114,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
             Done
           </PrimaryButton>
         )}
-        <SecondaryButton rightIcon={MessageIcon} onPress={onShare}>
+        <SecondaryButton disabled rightIcon={MessageIcon} onPress={onShare}>
           Invite friend to KidsKat
         </SecondaryButton>
 

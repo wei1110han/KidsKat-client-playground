@@ -7,6 +7,7 @@ import { generateWeekDays } from './components/WeekCalendarWidget/helpers';
 import { familySelectors } from '@/bus/family';
 import { inviteSelectors } from '@/bus/invite';
 import { dateActions } from '@/bus/date';
+import { isPast } from 'date-fns';
 
 const LIMIT = 5;
 
@@ -79,6 +80,11 @@ export const useData = () => {
     dispatch(dateActions.saveHome(active));
   }, [active]);
 
+  const _newEvents = useMemo(
+    () => newEvents.filter(event => !isPast(new Date(event.startDate))),
+    [newEvents],
+  );
+
   return {
     active,
     setActive,
@@ -87,7 +93,7 @@ export const useData = () => {
     childId,
     setChildId,
     setPage,
-    newEvents,
+    newEvents: _newEvents,
     eventsByDate,
     isLoading,
     myFamily,

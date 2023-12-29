@@ -7,6 +7,8 @@ import { userActions } from '@/bus/user';
 import { authActions } from '../slice';
 import { familyActions } from '@/bus/family';
 import { notificationActions } from '@/bus/notification';
+import { tagActions } from '@/bus/tag';
+import { inviteActions } from '@/bus/invite';
 
 export const resendCode = createAsyncThunk(
   'auth/resendCode',
@@ -41,6 +43,8 @@ export const validateCode = createAsyncThunk(
       await Promise.all([
         dispatch(familyActions.fetchDetailAsync({})),
         dispatch(notificationActions.fetchItemsAsync({})),
+        dispatch(tagActions.fetchItemsAsync({})),
+        dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' })),
       ]);
 
       return { ...response.data, isFromUser: payload.isFromUser };

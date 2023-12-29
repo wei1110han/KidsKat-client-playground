@@ -21,7 +21,7 @@ export const FinishSignUpScreen = ({
   const { user, wasOnBoarded } = useData();
 
   const endDate = useMemo(() => {
-    if (!user) return 'Unknown';
+    if (!user?.family.subscription?.endOfTrial) return 'Unknown';
 
     return format(
       new Date(user.family.subscription?.endOfTrial),

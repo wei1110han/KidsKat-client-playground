@@ -10,6 +10,7 @@ import { subscriptionActions } from '@/bus/subscription';
 import { notificationActions } from '@/bus/notification';
 import { inviteActions } from '@/bus/invite';
 import { Routes } from '@/navigation/helpers/Routes';
+import SplashScreen from 'react-native-splash-screen';
 
 export const bootstrap = createAsyncThunk(
   'app/bootstrap',
@@ -22,9 +23,8 @@ export const bootstrap = createAsyncThunk(
           dispatch(userActions.fetchMeAsync()),
           dispatch(familyActions.fetchDetailAsync({})),
           dispatch(tagActions.fetchItemsAsync({})),
-          dispatch(subscriptionActions.fetchItemsAsync({})),
+          // dispatch(subscriptionActions.fetchItemsAsync({})),
           dispatch(notificationActions.fetchItemsAsync({})),
-          dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' })),
         ]);
       } else {
         reset({ routes: [{ name: Routes.AUTH_NAVIGATOR }] });
@@ -32,6 +32,8 @@ export const bootstrap = createAsyncThunk(
       }
     } catch (e) {
       console.log('error app bootstrap thunk', e);
+    } finally {
+      SplashScreen.hide();
     }
   },
 );

@@ -61,10 +61,12 @@ export const AppNavigator = () => {
           name={Routes.ONBOARDING}
           component={OnboardingScreen}
         />
-        <AppStack.Screen
-          name={Routes.CLIENT_NAVIGATOR}
-          component={ClientNavigator}
-        />
+        {!!user && (
+          <AppStack.Screen
+            name={Routes.CLIENT_NAVIGATOR}
+            component={ClientNavigator}
+          />
+        )}
       </AppStack.Navigator>
     </NavigationContainer>
   );

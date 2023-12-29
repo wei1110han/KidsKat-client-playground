@@ -17,23 +17,30 @@ import {
 import TrashIcon from '@/assets/icons/trash.svg';
 import EmptyIcon from './assets/icon.svg';
 
-import { ClientScreenProps } from '@/navigation/navigators/client';
-
 import { useData } from './useData';
 import { getStyles } from './styles';
 import { useState } from 'react';
-import { Routes } from '@/navigation/helpers/Routes';
 
-export const NotificationListScreen = ({
-  navigation,
-}: ClientScreenProps<Routes.NOTIFICATION_LIST>) => {
+import { Notification } from '@/bus/notification';
+
+export const NotificationListScreen = () => {
   const [isOpenedWarning, setIsOpenedWarning] = useState(false);
   const [detailId, setDetailId] = useState(0);
+  const [isOpenedAlert, setIsOpenedAlert] = useState(false);
 
   const { isLoading, items, onClearAll, onRemove } = useData();
 
   const { height } = useWindowDimensions();
   const styles = getStyles(height);
+
+  const onPressOnEvent = (item: Notification.Item) => {
+    if (item.event) {
+      if (item.event.status === 'CANCELED') {
+        return setIsOpenedWarning(true);
+      }
+      setDetailId(item.event.id);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -70,7 +77,9 @@ export const NotificationListScreen = ({
         renderItem={({ item }) => (
           <NotificationCard
             notification={item}
-            onPressOnEvent={() => item.event && setDetailId(item.event.id)}
+            onPressOnEvent={() => {
+              item.event && setDetailId(item.event.id);
+            }}
             onRemove={() => onRemove(item.id)}
           />
         )}
@@ -86,6 +95,13 @@ export const NotificationListScreen = ({
         visible={!!detailId}
         id={detailId}
         onClose={() => setDetailId(0)}
+      />
+
+      <ConfirmModal
+        visible={isOpenedAlert}
+        title="This event has been canceled"
+        onClose={() => setIsOpenedAlert(false)}
+        buttonTitle="Ok"
       />
     </SafeAreaView>
   );

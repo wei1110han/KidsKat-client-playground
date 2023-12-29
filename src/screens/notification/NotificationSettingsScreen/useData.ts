@@ -40,6 +40,8 @@ export const useData = () => {
     ...getForm(user),
   });
 
+  console.log(user);
+
   const wasUpdated = useMemo(() => {
     const initialForm = getForm(user);
 
