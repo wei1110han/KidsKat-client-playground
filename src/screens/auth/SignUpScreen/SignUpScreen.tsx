@@ -28,9 +28,9 @@ import { Controller } from 'react-hook-form';
 import { isPhoneError } from '@/guards';
 import { BEHAVIOR } from '@/constants';
 import { AuthScreenProps } from '@/navigation';
-import { Routes } from '@/navigation';
 
 import { PRIVACY_POLICY_URL, TERMS_OF_USAGE_URL } from '@env';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const SignUpScreen = ({
   navigation,

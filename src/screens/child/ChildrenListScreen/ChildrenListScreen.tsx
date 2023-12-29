@@ -8,7 +8,7 @@ import {
   TertiaryButton,
 } from '@/components';
 import { FlatList, SafeAreaView, View } from 'react-native';
-import { ChildScreenProps, Routes } from '@/navigation';
+import { ChildScreenProps } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
 
 import ArrowBackIcon from '@/assets/icons/back-arrow.svg';
@@ -17,6 +17,7 @@ import PlusIcon from '@/assets/icons/plus.svg';
 
 import { styles } from './styles';
 import { useData } from './useData';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const ChildrenListScreen = ({
   navigation,

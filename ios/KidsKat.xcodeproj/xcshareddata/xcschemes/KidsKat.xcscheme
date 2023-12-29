@@ -64,7 +64,7 @@
          <EnvironmentVariable
             key = "TZ"
             value = "Etc/GMT-14"
-            isEnabled = "NO">
+            isEnabled = "YES">
          </EnvironmentVariable>
          <EnvironmentVariable
             key = "TZ"

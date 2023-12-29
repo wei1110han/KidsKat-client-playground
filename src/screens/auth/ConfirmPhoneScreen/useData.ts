@@ -1,14 +1,13 @@
 import { authActions } from '@/bus/auth';
-import { familyActions } from '@/bus/family';
+
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
-import { AuthScreenProps, AuthStackParamList, Routes } from '@/navigation';
+import { AuthScreenProps, AuthStackParamList } from '@/navigation';
 import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
 import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { parse } from 'libphonenumber-js';
-import { COUNTRY_CODES } from '@/constants';
+import { Routes } from '@/navigation/helpers/Routes';
 
 const MINUTE = 60000;
 

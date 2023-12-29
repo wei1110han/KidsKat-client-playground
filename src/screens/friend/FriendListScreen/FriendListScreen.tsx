@@ -23,7 +23,7 @@ import PlusIcon from '@/assets/icons/plus.svg';
 import Icon from './assets/icon.svg';
 
 import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
-import { Routes } from '@/navigation';
+
 import palette from '@/themes/palettes/light.palette';
 import { getStyles } from './styles';
 import { useCallback, useMemo } from 'react';
@@ -32,6 +32,7 @@ import { Family } from '@/bus/family';
 import { TagForm } from './components';
 import { Child } from '@/bus/child';
 import { badgeStyles } from '@/themes/badgeStyles';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const FriendListScreen = ({
   navigation,

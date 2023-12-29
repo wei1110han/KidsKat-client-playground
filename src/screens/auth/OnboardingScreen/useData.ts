@@ -1,12 +1,12 @@
-import { appActions } from '@/bus/app';
 import { onboardingActions } from '@/bus/onboarding';
 import { userSelectors } from '@/bus/user';
-import { AppScreenProps, Routes } from '@/navigation';
+import { AppScreenProps } from '@/navigation';
 import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
 import { useRef, useState } from 'react';
 import { ScrollView, useWindowDimensions } from 'react-native';
 import { useSelector } from 'react-redux';
+import { Routes } from '@/navigation/helpers/Routes';
 
 const LAST_SLIDE_INDEX = 3;
 

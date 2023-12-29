@@ -9,6 +9,8 @@ import { inviteActions } from '@/bus/invite';
 import { friendActions } from '@/bus/friend';
 import { Event, eventActions } from '@/bus/event';
 
+import messaging from '@react-native-firebase/messaging';
+
 export const notificationListenerService = new (class Listener {
   private channel?: string;
   private dispatch = store.dispatch;
@@ -21,11 +23,7 @@ export const notificationListenerService = new (class Listener {
     const name = `${event?.hostKids[0].name}${
       (event?.hostKids.length || 0) > 1 ? ' and other' : ''
     }`;
-
-    const date = getEventDate(event);
-    const range = getTimeRange(event?.startDate || '', event?.endDate || '');
-
-    return { date, range, name };
+    return { name };
   };
 
   private generateTitle = (notification: Notification.Item) => {
@@ -51,63 +49,57 @@ export const notificationListenerService = new (class Listener {
         };
       }
       case 'EVENT_REMINDER': {
-        const { range, date, name } = this.getEventProperties(
+        const { name } = this.getEventProperties(
           notification.event as Event.Item,
         );
 
         return {
           title: `Remind for event with ${name}`,
-          subtitle: `${format(new Date(date), 'MM/dd')} ${range}`,
           body: `${notification.event?.note} `,
         };
       }
       case 'CREATED_EVENT': {
-        const { range, date, name } = this.getEventProperties(
+        const { name } = this.getEventProperties(
           notification.event as Event.Item,
         );
 
         return {
           title: `New event from ${name}`,
-          subtitle: `${format(new Date(date), 'MM/dd')} ${range}`,
           body: `${notification.event?.note} `,
         };
       }
       case 'UPDATED_EVENT': {
-        const { range, date, name } = this.getEventProperties(
+        const { name } = this.getEventProperties(
           notification.event as Event.Item,
         );
 
         return {
           title: `Updated event from ${name}`,
-          subtitle: `${format(new Date(date), 'MM/dd')} ${range}`,
           body: `${notification.event?.note} `,
         };
       }
       case 'REPLIED_EVENT': {
-        const date = getEventDate(notification.event);
-        const range = getTimeRange(
-          notification.event?.startDate || '',
-          notification.event?.endDate || '',
+        const guestKids = notification.event?.guestKids?.filter(
+          ({ familyId }) => familyId === notification.family.id,
         );
-        const name = `${notification.event?.guestKids?.[0].name || ''}${
-          (notification.event?.guestKids?.length || 0) > 1 ? ' and other' : ''
+
+        const name = `${guestKids?.[0].name || ''}${
+          (guestKids?.length || 0) > 1 ? ' and other' : ''
         }`;
 
         return {
           title: `${name} replied to your event`,
-          subtitle: `${format(new Date(date), 'MM/dd')} ${range}`,
           body: `${notification.event?.note} `,
         };
       }
 
       case 'CANCELED_EVENT': {
-        const { range, date, name } = this.getEventProperties(
+        const { name } = this.getEventProperties(
           notification.event as Event.Item,
         );
 
         return {
           title: `Event from ${name} was canceled`,
-          subtitle: `${format(new Date(date), 'MM/dd')} ${range}`,
           body: `${notification.event?.note} `,
         };
       }
@@ -200,16 +192,16 @@ export const notificationListenerService = new (class Listener {
   backgroundListener = async (
     message: FirebaseMessagingTypes.RemoteMessage,
   ) => {
+    console.log(message);
+
     const data = message.data as Notification.Data;
 
-    this.showNotification(data);
+    // this.showNotification(data);
     this.handleReceiving(data);
   };
 
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
     const data = message.data as Notification.Data;
-
-    console.log(data);
 
     this.showNotification(data);
     this.handleReceiving(data);

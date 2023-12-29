@@ -11,7 +11,7 @@ export const createContactUs = createAsyncThunk(
       dispatch(
         uiActions.toggleLoader({ name: 'support_actions', loading: true }),
       );
-      
+
       const response = await supportApi.createContactUs(payload);
 
       console.log(response.data);

@@ -10,16 +10,6 @@ import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
-const ITEMS: Notification.Item[] = [
-  { id: 0, type: 'CANCELED_EVENT' },
-  { id: 1, type: 'CREATED_EVENT' },
-  { id: 2, type: 'NEW_INCOMING_REQUEST' },
-  { id: 3, type: 'REPLIED_EVENT' },
-  { id: 4, type: 'REQUEST_ACCEPTED' },
-  { id: 5, type: 'REQUEST_NOT_ACCEPTED' },
-  { id: 6, type: 'UPDATED_EVENT' },
-];
-
 export const useData = () => {
   const dispatch = useAppDispatch();
 

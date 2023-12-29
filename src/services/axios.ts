@@ -15,7 +15,7 @@ const AUTH_ROUTES = [
 export const init = () => {
   console.log(API_BASE);
 
-  axios.defaults.baseURL = `${'https://kidskat.net'}/api`;
+  axios.defaults.baseURL = `${API_BASE}/api`;
   axios.defaults.timeout = 8000;
 
   axios.interceptors.request.use(
@@ -39,7 +39,7 @@ export const init = () => {
       return response;
     },
     function (error: AxiosError) {
-      console.log(error.config);
+      console.log(error.response);
 
       if (
         error.response?.status === 401 &&

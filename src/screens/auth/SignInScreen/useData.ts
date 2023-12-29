@@ -7,8 +7,9 @@ import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
 import { COUNTRY_CODES } from '@/constants';
 import { useNavigation } from '@react-navigation/native';
-import { AuthScreenProps, Routes } from '@/navigation';
+import { AuthScreenProps } from '@/navigation';
 import { showToast } from '@/helpers';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const useData = () => {
   const dispatch = useAppDispatch();

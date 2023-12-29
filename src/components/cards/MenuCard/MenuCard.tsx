@@ -11,19 +11,20 @@ interface Props {
   title: string;
   onPress: () => void;
   successful?: boolean;
+  disabled?: boolean;
 }
 
-export const MenuCard = ({ onPress, title, successful }: Props) => {
+export const MenuCard = ({ onPress, title, successful, disabled }: Props) => {
   return (
     <TouchableOpacity
       onPress={onPress}
       activeOpacity={0.6}
-      disabled={successful}
+      disabled={disabled || successful}
       style={styles.wrapper}>
       <Typography style={styles.title} type="footnoteMedium">
         {title}
       </Typography>
-      {successful ? (
+      {disabled ? null : successful ? (
         <CheckMarkIcon height={16} width={16} color={palette.text.default} />
       ) : (
         <ChevronIcon color={palette.text.hints} />

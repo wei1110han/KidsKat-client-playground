@@ -5,10 +5,9 @@ import { isApiError } from '@/guards';
 import { useDebounce } from '@/hooks';
 import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Share } from 'react-native';
 import { useSelector } from 'react-redux';
-import { parse } from 'libphonenumber-js';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -19,6 +18,8 @@ export const useData = () => {
 
   const items = useSelector(familySelectors.getItems);
   const isLoading = useSelector(uiSelectors.getLoading('family'));
+
+  const myFamily = useSelector(familySelectors.getMyDetail);
 
   const phoneNumber = useDebounce(value);
 
@@ -33,7 +34,7 @@ export const useData = () => {
     if (phoneNumber) {
       dispatch(
         familyActions.fetchItemsAsync({
-          phoneNumber: phoneNumber,
+          phoneNumber: phoneNumber.replace(/\D/g, ''),
         }),
       );
     }
@@ -81,5 +82,6 @@ export const useData = () => {
     onCreate,
     wasSent,
     setWasSent,
+    myFamily,
   };
 };

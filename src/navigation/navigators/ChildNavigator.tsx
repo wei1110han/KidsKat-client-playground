@@ -2,8 +2,9 @@ import {
   StackScreenProps,
   createStackNavigator,
 } from '@react-navigation/stack';
-import { Routes, OPTIONS } from '../helpers';
+import { OPTIONS } from '../helpers';
 import { ChildFormScreen, ChildrenListScreen } from '@/screens';
+import { Routes } from '../helpers/Routes';
 
 export type ChildStackParamList = {
   [Routes.CHILDREN_LIST]: undefined;

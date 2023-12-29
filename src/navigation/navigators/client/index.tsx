@@ -1,4 +1,3 @@
-import { Routes } from '@/navigation/helpers';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StackScreenProps } from '@react-navigation/stack';
 import { TABS } from './constants';
@@ -16,6 +15,7 @@ import { useAppDispatch } from '@/hooks';
 
 import { BadgeButton } from './components';
 import { Loader } from '@/components';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: { screen?: Routes.HOME };
@@ -80,7 +80,7 @@ export const ClientNavigator = () => {
           />
         ))}
       </ClientTab.Navigator>
-      <ReminderScreen />
+      {/* <ReminderScreen /> */}
     </>
   );
 };

@@ -6,7 +6,7 @@ import {
   PhoneInput,
   PrimaryButton,
 } from '@/components';
-import { Routes } from '@/navigation';
+
 import { AuthScreenProps } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
 import {
@@ -23,6 +23,7 @@ import { isPhoneError } from '@/guards';
 import { styles } from './styles';
 import { BEHAVIOR } from '@/constants';
 import { useAnimation } from './useAnimation';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const SignInScreen = ({
   navigation,

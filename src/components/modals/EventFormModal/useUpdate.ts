@@ -40,6 +40,7 @@ export const useUpdate = ({ onClose, id }: Args) => {
 
   const bootstrap = useCallback(() => {
     if (id) {
+      dispatch(eventActions.clearDetail());
       dispatch(eventActions.fetchDetailAsync({ id }));
     }
   }, [id]);

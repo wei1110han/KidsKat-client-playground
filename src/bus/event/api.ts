@@ -1,3 +1,4 @@
+import { getDateRange } from '@/helpers';
 import axios, { AxiosPromise } from 'axios';
 import { Event } from './namespace';
 
@@ -56,9 +57,23 @@ export const apiEvent = {
     axios({ url: '/event/last', method: 'get', params }),
 
   fetchNewItems: (
-    params: Event.ReqFetchNewItems,
-  ): AxiosPromise<Event.ResFetchNewItems> =>
-    axios({ url: '/event', method: 'get', params }),
+    _params: Event.ReqFetchNewItems,
+  ): AxiosPromise<Event.ResFetchNewItems> => {
+    const { endDate } = getDateRange(new Date().toISOString());
+
+    const params = {
+      ..._params,
+      isNotReacted: true,
+      startDate: new Date().toISOString().split('T')[0],
+      endDate,
+    };
+
+    return axios({
+      url: '/event',
+      method: 'get',
+      params,
+    });
+  },
 
   fetchFriendsItems: (
     params: Event.ReqFetchFriendsItems,

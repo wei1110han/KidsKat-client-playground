@@ -2,11 +2,37 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Subscription } from '../namespace';
 import { getTypedError } from '@/helpers';
 import { uiActions } from '@/bus/ui';
-import { finishTransaction, requestSubscription } from 'react-native-iap';
+import {
+  deepLinkToSubscriptions,
+  finishTransaction,
+  requestSubscription,
+  getAvailablePurchases,
+  acknowledgePurchaseAndroid,
+  SubscriptionPurchase,
+} from 'react-native-iap';
 import { SUBSCRIPTIONS } from '../constants';
 import { isIAPError } from '@/guards';
 import { subscriptionApi } from '../api';
 import { Platform } from 'react-native';
+
+const confirmSubscription = async (
+  purchase: SubscriptionPurchase | SubscriptionPurchase[],
+) => {
+  if (Platform.OS === 'android') {
+    const purchases = purchase as SubscriptionPurchase[];
+
+    if (purchases[0].purchaseToken) {
+      acknowledgePurchaseAndroid({ token: purchases[0].purchaseToken });
+
+      return purchases[0];
+    }
+  }
+  await finishTransaction({
+    purchase: purchase as Subscription.CreateItemResult,
+  });
+
+  return purchase;
+};
 
 export const createItem = createAsyncThunk(
   'subscription/createItem',
@@ -20,7 +46,9 @@ export const createItem = createAsyncThunk(
         throw new Error('Payload is missing on android');
       }
 
-      const purchase = (await requestSubscription({
+      // await deepLinkToSubscriptions({ sku: SUBSCRIPTIONS.YEARLY });
+
+      const purchase = await requestSubscription({
         ...(Platform.OS === 'android' && {
           subscriptionOffers: [
             {
@@ -30,20 +58,18 @@ export const createItem = createAsyncThunk(
           ],
         }),
         sku: SUBSCRIPTIONS.YEARLY,
-      })) as Subscription.CreateItemResult;
+      });
 
       if (purchase) {
-        await finishTransaction({
-          purchase,
-          isConsumable: true,
-        });
+        const result = await confirmSubscription(purchase);
+        console.log(result);
 
-        await subscriptionApi.createItem({
-          info: purchase,
-          device: Platform.OS,
-        });
+        // await subscriptionApi.createItem({
+        //   info: purchase,
+        //   device: Platform.OS,
+        // });
 
-        return false;
+        return true;
       }
 
       return false;
@@ -51,6 +77,8 @@ export const createItem = createAsyncThunk(
       console.log('error create subscription item', e);
 
       if (isIAPError(e)) return e;
+
+      // deepLinkToSubscriptions({ sku: SUBSCRIPTIONS.YEARLY });
 
       return getTypedError(e);
     } finally {

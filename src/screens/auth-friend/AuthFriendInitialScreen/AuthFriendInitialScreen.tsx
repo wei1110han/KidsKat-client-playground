@@ -10,7 +10,8 @@ import {
   Typography,
 } from '@/components';
 import { styles } from './styles';
-import { AuthFriendScreenProps, Routes } from '@/navigation';
+import { AuthFriendScreenProps } from '@/navigation';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const AuthFriendInitialScreen = ({
   navigation,

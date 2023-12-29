@@ -2,7 +2,7 @@ import {
   StackScreenProps,
   createStackNavigator,
 } from '@react-navigation/stack';
-import { Routes, OPTIONS } from '../helpers';
+import { OPTIONS } from '../helpers';
 import {
   ConfirmPhoneScreen,
   FinishSignUpScreen,
@@ -12,6 +12,7 @@ import {
 } from '@/screens';
 import { ChildNavigator } from './ChildNavigator';
 import { AuthFriendNavigator } from './AuthFriendNavigator';
+import { Routes } from '../helpers/Routes';
 
 export type AuthStackParamList = {
   [Routes.WELCOME]: undefined;

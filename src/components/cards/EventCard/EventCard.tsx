@@ -17,7 +17,7 @@ import { useMemo } from 'react';
 
 import { format } from 'date-fns';
 
-import { getTimeRange } from '@/helpers';
+import { addTimezone, getTimeRange } from '@/helpers';
 
 interface Props {
   event: Event.Item;
@@ -42,7 +42,7 @@ export const EventCard = ({
   const title = EVENT_TITLES[event.type];
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate),
+    () => getTimeRange(event.startDate, event.endDate, true),
     [event],
   );
 
@@ -50,7 +50,7 @@ export const EventCard = ({
     () =>
       event.oldStartDate &&
       event.oldEndDate &&
-      getTimeRange(event.oldStartDate, event.oldEndDate),
+      getTimeRange(event.oldStartDate, event.oldEndDate, true),
     [event],
   );
 
@@ -60,10 +60,14 @@ export const EventCard = ({
     const getDate = (date: string) =>
       `${`${date.split('T')[0]}T00:00:00`.split('T')[0]}T00:00:00`;
 
-    const startDate = format(new Date(getDate(event.startDate)), 'EEE MM/dd');
-    const endDate = format(new Date(getDate(event.endDate)), 'EEE MM/dd');
+    const startDate = format(
+      addTimezone(new Date(event.startDate)),
+      'EEE MM/dd',
+    );
 
-    if (endDate === startDate) {
+    const endDate = format(addTimezone(new Date(event.endDate)), 'EEE MM/dd');
+
+    if (getDate(endDate) === getDate(startDate)) {
       return startDate;
     }
 
@@ -78,8 +82,6 @@ export const EventCard = ({
       </>
     );
   }, [event.hostKids]);
-
-  console.log(title);
 
   return (
     <TouchableOpacity
@@ -110,39 +112,41 @@ export const EventCard = ({
           </Typography>
         </View>
       </View>
-      <View style={styles.timeRange}>
-        <Typography color="secondary" type="subHeadlineSemiBold">
-          {timeRange}
-        </Typography>
-        {isNew ? (
-          <Typography type="footnoteMedium" color="tertiary">
-            {date}
-          </Typography>
-        ) : (
-          !!oldTimeRange && (
-            <View style={styles.reschedule}>
-              <Typography
-                style={styles.rescheduleTitle}
-                type="smallCaption"
-                color="tertiary">
-                {oldTimeRange}
-              </Typography>
-              <View style={styles.dot} />
-            </View>
-          )
-        )}
-      </View>
-
-      {!isNew && (
-        <View style={styles.footer}>
-          <Typography type="footnoteMedium" color="tertiary">
-            {event.location}
-          </Typography>
-
+      {isNew ? (
+        <View style={styles.footerForNew}>
           <Typography type="footnoteMedium" color="tertiary">
             {date}
           </Typography>
         </View>
+      ) : (
+        <>
+          <View style={styles.timeRange}>
+            <Typography color="secondary" type="subHeadlineSemiBold">
+              {timeRange}
+            </Typography>
+            {!!oldTimeRange && (
+              <View style={styles.reschedule}>
+                <Typography
+                  style={styles.rescheduleTitle}
+                  type="smallCaption"
+                  color="tertiary">
+                  {oldTimeRange}
+                </Typography>
+                <View style={styles.dot} />
+              </View>
+            )}
+          </View>
+
+          <View style={styles.footer}>
+            <Typography type="footnoteMedium" color="tertiary">
+              {event.location}
+            </Typography>
+
+            <Typography type="footnoteMedium" color="tertiary">
+              {date}
+            </Typography>
+          </View>
+        </>
       )}
     </TouchableOpacity>
   );

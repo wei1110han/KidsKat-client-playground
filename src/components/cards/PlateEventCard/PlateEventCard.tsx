@@ -34,7 +34,7 @@ export const PlateEventCard = ({
   const icon = (isNotReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[event.type];
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate),
+    () => getTimeRange(event.startDate, event.endDate, true),
     [event],
   );
 
@@ -42,7 +42,7 @@ export const PlateEventCard = ({
     () =>
       event.oldStartDate &&
       event.oldEndDate &&
-      getTimeRange(event.oldStartDate, event.oldEndDate),
+      getTimeRange(event.oldStartDate, event.oldEndDate, true),
     [event],
   );
 

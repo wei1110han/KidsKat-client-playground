@@ -24,6 +24,7 @@ export const useData = ({ id, onClose }: Props) => {
 
   const bootstrap = useCallback(() => {
     if (id) {
+      dispatch(eventActions.clearDetail());
       dispatch(eventActions.fetchDetailAsync({ id }));
     } else {
       setSelectedChildren([]);

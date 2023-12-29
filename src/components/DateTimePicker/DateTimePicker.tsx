@@ -6,6 +6,7 @@ import { TimePicker } from './TimePicker';
 import { styles } from './styles';
 import { DatePicker } from './DatePicker';
 import { addHours, compareAsc, format } from 'date-fns';
+import { removeTimezone } from '@/helpers';
 
 interface Props {
   value: {
@@ -18,8 +19,8 @@ interface Props {
 }
 
 const compare = (startTime: string, endTime: string) => {
-  const startDate = new Date(`2023-12-13T${startTime}`);
-  const endDate = new Date(`2023-12-13T${endTime}`);
+  const startDate = removeTimezone(new Date(`2023-12-13T${startTime}`));
+  const endDate = removeTimezone(new Date(`2023-12-13T${endTime}`));
 
   return compareAsc(startDate, endDate);
 };
@@ -55,7 +56,7 @@ export const DateTimePicker = ({ value, onChange, error }: Props) => {
             value={value.endTime}
             onChange={endTime => {
               const startTime =
-                compare(value.startTime, endTime) === -1
+                compare(value.startTime, endTime) === 1
                   ? addHourAmount(endTime, -2)
                   : value.startTime;
 

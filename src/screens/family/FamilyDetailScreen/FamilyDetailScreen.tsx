@@ -7,9 +7,9 @@ import {
   TertiaryButton,
   Typography,
 } from '@/components';
-import { Routes } from '@/navigation';
+
 import { FamilyScreenProps } from '@/navigation/navigators/client/navigators';
-import { SafeAreaView, SectionList, View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
@@ -21,6 +21,7 @@ import { styles } from './styles';
 import { NewMemberTypeModal, NicknameField } from './components';
 import { useState } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
+import { Routes } from '@/navigation/helpers/Routes';
 
 interface Props extends FamilyScreenProps<Routes.FAMILY_DETAIL> {
   id: number;

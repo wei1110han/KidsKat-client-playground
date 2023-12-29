@@ -2,8 +2,9 @@ import {
   StackScreenProps,
   createStackNavigator,
 } from '@react-navigation/stack';
-import { OPTIONS, Routes } from '../helpers';
+import { OPTIONS } from '../helpers';
 import { AuthFriendInitialScreen, AuthFriendListScreen } from '@/screens';
+import { Routes } from '../helpers/Routes';
 
 export type AuthFriendStackParamList = {
   [Routes.AUTH_FRIEND_LIST]: undefined;

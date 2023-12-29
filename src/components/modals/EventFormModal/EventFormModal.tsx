@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { useData } from './useData';
 import { TypePickerForm, BaseInfoForm } from './forms';
 import { Controller } from 'react-hook-form';

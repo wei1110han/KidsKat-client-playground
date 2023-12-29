@@ -10,13 +10,14 @@ import { FlatList, SafeAreaView, View } from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
-import { Routes } from '@/navigation';
+
 import palette from '@/themes/palettes/light.palette';
 import { useData } from './useData';
 import { useCallback } from 'react';
 import { Invite } from '@/bus/invite';
 import { Family } from '@/bus/family';
 import { styles } from './styles';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const FriendInviteListScreen = ({
   navigation,

@@ -11,10 +11,11 @@ import { SafeAreaView, ScrollView } from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import { AuthScreenProps } from '@/navigation';
-import { Routes } from '@/navigation';
+
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { useData } from './useData';
+import { Routes } from '@/navigation/helpers/Routes';
 
 interface Props extends AuthScreenProps<Routes.CONFIRM_PHONE> {
   isFromUser?: boolean;

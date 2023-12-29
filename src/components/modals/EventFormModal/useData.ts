@@ -6,11 +6,13 @@ import { useForm } from 'react-hook-form';
 import { schema } from './validate';
 import { useCreate } from './useCreate';
 import { useUpdate } from './useUpdate';
+
 import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
-
 import { dateSelectors } from '@/bus/date';
-import { Routes, getCurrentRoute } from '@/navigation';
+
+import { Routes } from '@/navigation/helpers/Routes';
+import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
 
 const getDate = (selectedDate: string) => {
   let dateObject = new Date(
@@ -26,7 +28,7 @@ const getDate = (selectedDate: string) => {
 
   const [_, endTime] = dateObject.toISOString().split('T');
 
-  return { date: selectedDate, startTime, endTime };
+  return { date: dateObject.toISOString().split('T')[0], startTime, endTime };
 };
 
 interface Args {

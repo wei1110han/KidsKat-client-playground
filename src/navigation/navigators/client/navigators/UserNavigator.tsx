@@ -1,10 +1,11 @@
-import { OPTIONS, Routes } from '@/navigation/helpers';
+import { OPTIONS } from '@/navigation/helpers';
 import { ConfirmPhoneScreen, UserFormScreen } from '@/screens';
 import {
   StackScreenProps,
   createStackNavigator,
 } from '@react-navigation/stack';
 import { FamilyScreenProps } from './FamilyNavigator';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export type UserStackParamList = {
   [Routes.USER_FORM]: undefined;

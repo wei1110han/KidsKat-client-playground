@@ -2,18 +2,7 @@ import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { Control, Controller } from 'react-hook-form';
 import { useData } from './useData';
-import {
-  ActionSheetLayout,
-  ConfirmModal,
-  Container,
-  DateTimePicker,
-  IconButton,
-  Input,
-  MultilineInput,
-  PrimaryButton,
-  ShortChildCard,
-  Typography,
-} from '@/components';
+import { Container, Typography } from '@/components/base';
 import { View } from 'react-native';
 import { styles } from './styles';
 import { getNewArr } from '@/helpers';
@@ -26,6 +15,12 @@ import CloseIcon from '@/assets/icons/close.svg';
 import InfoIcon from '@/assets/icons/info.svg';
 
 import palette from '@/themes/palettes/light.palette';
+import { ActionSheetLayout } from '@/components/layouts';
+import { DateTimePicker } from '@/components/DateTimePicker';
+import { Input, MultilineInput } from '@/components/inputs';
+import { IconButton, PrimaryButton } from '@/components/buttons';
+import { ShortChildCard } from '@/components/cards';
+import { ConfirmModal } from '@/components/modals/ConfirmModal';
 
 interface ConfirmModalState {
   visible: true;

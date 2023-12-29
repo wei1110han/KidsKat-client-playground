@@ -1,4 +1,5 @@
-import { OPTIONS, Routes } from '@/navigation/helpers';
+import { OPTIONS } from '@/navigation/helpers';
+import { Routes } from '@/navigation/helpers/Routes';
 import {
   NotificationSettingsScreen,
   PrivacyAndTermsScreen,

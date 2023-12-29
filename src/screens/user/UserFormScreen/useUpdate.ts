@@ -3,16 +3,11 @@ import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
-import {
-  parse,
-  isValidNumber,
-  isPossiblePhoneNumber,
-  isValidNumberForRegion,
-} from 'libphonenumber-js';
+import { parse } from 'libphonenumber-js';
 import { COUNTRY_CODES } from '@/constants';
 import { showToast } from '@/helpers';
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
-import { Routes } from '@/navigation';
+import { Routes } from '@/navigation/helpers/Routes';
 import { useNavigation } from '@react-navigation/native';
 
 export const useUpdate = (id: number) => {
@@ -25,6 +20,7 @@ export const useUpdate = (id: number) => {
 
   const bootstrap = useCallback(() => {
     if (id) {
+      dispatch(userActions.clearDetail());
       dispatch(userActions.fetchDetailAsync({ id }));
     }
   }, [id]);

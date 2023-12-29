@@ -5,8 +5,9 @@ import { useSelector } from 'react-redux';
 import { TYPES } from './constants';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { ChildScreenProps, Routes } from '@/navigation';
+import { ChildScreenProps } from '@/navigation';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { Routes } from '@/navigation/helpers/Routes';
 
 interface Args {
   id?: number;
@@ -30,6 +31,7 @@ export const useUpdate = ({ id, navigateTo }: Args) => {
 
   const bootstrap = useCallback(() => {
     if (id) {
+      dispatch(childActions.clearDetail());
       dispatch(childActions.fetchDetailAsync({ id }));
     }
   }, [id]);

@@ -11,12 +11,9 @@ export const useData = () => {
   const initialized = useSelector(appSelectors.getInitialized);
 
   useEffect(() => {
-    if (initialized) {
-      SplashScreen.hide();
-    } else {
-      dispatch(appActions.bootstrapAsync());
-    }
-  }, [initialized]);
+    dispatch(appActions.toggleInitialize(true));
+    dispatch(appActions.bootstrapAsync());
+  }, []);
 
   return {
     initialized,

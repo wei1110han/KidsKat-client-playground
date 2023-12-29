@@ -9,10 +9,11 @@ import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
 import { useAppDispatch } from '@/hooks';
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
-import { Routes } from '@/navigation';
+
 import { useNavigation } from '@react-navigation/native';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
+import { Routes } from '@/navigation/helpers/Routes';
 
 const DEFAULT_VALUES = {
   name: '',

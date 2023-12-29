@@ -1,10 +1,11 @@
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
-import { Container, IconButton, Typography } from '@/components';
+import { Container, Typography } from '@/components/base';
 
 import CloseIcon from '@/assets/icons/close.svg';
 import { ToastConfigParams } from 'react-native-toast-message';
 import palette from '@/themes/palettes/light.palette';
+import { IconButton } from '@/components';
 
 export const ErrorToast = ({ hide, text1 }: ToastConfigParams<{}>) => {
   return (

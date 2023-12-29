@@ -1,4 +1,4 @@
-import { OPTIONS, Routes } from '@/navigation/helpers';
+import { OPTIONS } from '@/navigation/helpers';
 import { HomeScreen } from '@/screens';
 import {
   StackScreenProps,
@@ -7,6 +7,7 @@ import {
 import { ProfileNavigator } from './ProfileNavigator';
 import { FriendNavigator } from './FriendNavigator';
 import { FamilyNavigator } from './FamilyNavigator';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export type HomeStackParamList = {
   [Routes.HOME]: undefined;

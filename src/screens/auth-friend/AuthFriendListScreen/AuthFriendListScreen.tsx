@@ -24,10 +24,11 @@ import SearchIcon from '@/assets/icons/search.svg';
 import EmptyIcon from './assets/empty-state.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 
-import { AuthFriendScreenProps, Routes } from '@/navigation';
+import { AuthFriendScreenProps } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
 import { getStyles } from './styles';
 import { useData } from './useData';
+import { Routes } from '@/navigation/helpers/Routes';
 
 interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {
   isClient?: boolean;
@@ -45,6 +46,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
     isLoading,
     wasSent,
     setWasSent,
+    myFamily,
   } = useData();
 
   const { height } = useWindowDimensions();
@@ -90,7 +92,11 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           data={value ? items : []}
           keyExtractor={({ id }) => `${id}`}
           renderItem={({ item }) => (
-            <FamilyCard family={item} onAdd={() => setFamily(item)} />
+            <FamilyCard
+              family={item}
+              isMine={item.id === myFamily?.id}
+              onAdd={() => setFamily(item)}
+            />
           )}
         />
       </View>
@@ -108,7 +114,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
             Done
           </PrimaryButton>
         )}
-        <SecondaryButton rightIcon={MessageIcon} onPress={onShare}>
+        <SecondaryButton disabled rightIcon={MessageIcon} onPress={onShare}>
           Invite friend to KidsKat
         </SecondaryButton>
 

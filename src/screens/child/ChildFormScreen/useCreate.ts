@@ -1,9 +1,10 @@
 import { Child, childActions } from '@/bus/child';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { ChildScreenProps, Routes } from '@/navigation';
+import { ChildScreenProps } from '@/navigation';
 import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
+import { Routes } from '@/navigation/helpers/Routes';
 
 export const useCreate = (navigateTo: keyof typeof Routes) => {
   const dispatch = useAppDispatch();
