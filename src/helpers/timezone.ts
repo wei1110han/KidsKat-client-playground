@@ -10,8 +10,6 @@ export const removeTimezone = (date: Date) => {
     format(date, 'yyyy-MM-dd HH:mm:ss').split(' ').join('T') + 'Z',
   );
 
-  console.log(format(date, 'yyyy-MM-dd HH:mm:ss').split(' ').join('T') + 'Z');
-
   const func = OPERATIONS['+'];
 
   newDate.setHours(func(newDate.getHours(), newDate.getTimezoneOffset() / 60));

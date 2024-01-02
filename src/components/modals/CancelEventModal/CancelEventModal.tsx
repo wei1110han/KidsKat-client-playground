@@ -48,7 +48,7 @@ export const CancelEventModal = ({
         <PrimaryButton
           onPress={onSubmit}
           rightIcon={props => <CheckMark {...props} width={15} height={15} />}>
-          Save
+          Cancel
         </PrimaryButton>
       </Container>
     </ActionSheetLayout>

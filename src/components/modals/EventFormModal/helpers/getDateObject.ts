@@ -1,5 +1,5 @@
 import { Event } from '@/bus/event';
-import { resetTimezone } from './resetTimezone';
+import { removeTimezone } from '@/helpers';
 
 export const getDateObject = (
   defaultDate: Event.Form['date'],
@@ -13,8 +13,12 @@ export const getDateObject = (
     return {
       isDifferent: isDifferentDate,
       date: {
-        startDate: resetTimezone(newDate.date, newDate.startTime),
-        endDate: resetTimezone(newDate.date, newDate.endTime),
+        startDate: removeTimezone(
+          new Date(`${newDate.date}T${newDate.startTime}Z`),
+        ).toISOString(),
+        endDate: removeTimezone(
+          new Date(`${newDate.date}T${newDate.endTime}`),
+        ).toISOString(),
       },
     };
   }
@@ -23,10 +27,13 @@ export const getDateObject = (
     return {
       isDifferent: false,
       date: {
-        [isDifferentEndTime ? 'endDate' : 'startDate']: resetTimezone(
-          newDate.date,
-          newDate[isDifferentEndTime ? 'endTime' : 'startTime'],
-        ),
+        [isDifferentEndTime ? 'endDate' : 'startDate']: removeTimezone(
+          new Date(
+            `${newDate.date}T${
+              newDate[isDifferentEndTime ? 'endTime' : 'startTime']
+            }`,
+          ),
+        ).toISOString(),
       },
     };
   }

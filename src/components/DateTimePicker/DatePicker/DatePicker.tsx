@@ -23,8 +23,6 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
   );
 
   const formatted = useMemo(() => {
-    console.log(value, date.toISOString());
-
     return format(date, 'MMM do');
   }, [date]);
 
