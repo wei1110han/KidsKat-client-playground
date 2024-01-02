@@ -21,9 +21,7 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
   const [selectedValue, setSelectedValue] = useState(value);
 
   useEffect(() => {
-    console.log(value, removeTimezone(new Date(value)));
-
-    setSelectedValue(removeTimezone(value));
+    setSelectedValue(value);
   }, [value]);
 
   return Platform.OS === 'ios' ? (
@@ -41,7 +39,7 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
           locale="en"
           accentColor={palette.colors.blue}
           textColor={palette.text.default}
-          minimumDate={new Date()}
+          minimumDate={removeTimezone(new Date())}
           themeVariant="light"
         />
 

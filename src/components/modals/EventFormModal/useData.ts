@@ -16,7 +16,7 @@ import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
 
 const getDate = (selectedDate: string) => {
   let dateObject = new Date(
-    `${selectedDate || new Date().toISOString().split('T')[0]}T15:00:00`,
+    `${selectedDate || new Date().toISOString().split('T')[0]}T15:00:00Z`,
   );
 
   if (isNaN(+dateObject)) {
@@ -28,7 +28,7 @@ const getDate = (selectedDate: string) => {
 
   const [_, endTime] = dateObject.toISOString().split('T');
 
-  return { date: dateObject.toISOString().split('T')[0], startTime, endTime };
+  return { date, startTime, endTime };
 };
 
 interface Args {

@@ -1,10 +1,14 @@
+import { format } from 'date-fns';
+
 const OPERATIONS = {
   '+': (a: number, b: number) => a + b,
   '-': (a: number, b: number) => a - b,
 };
 
 export const removeTimezone = (date: Date) => {
-  const newDate = new Date(date);
+  const newDate = new Date(
+    format(date, 'yyyy-MM-dd HH:mm:ss').split(' ').join('T') + 'Z',
+  );
 
   const func = OPERATIONS['+'];
 
@@ -15,7 +19,9 @@ export const removeTimezone = (date: Date) => {
 };
 
 export const addTimezone = (date: Date) => {
-  const newDate = new Date(date);
+  const newDate = new Date(
+    format(date, 'yyyy-MM-dd HH:mm:ss').split(' ').join('T') + 'Z',
+  );
 
   const func = OPERATIONS['-'];
 

@@ -1,6 +1,6 @@
 import { Event, eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
+import { removeTimezone, showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
 import { resetTimezone } from './helpers';
 
@@ -16,25 +16,31 @@ export const useCreate = (onClose: () => void) => {
     const newData = {
       ...data,
       guestKids: guestKids.map(({ id }) => id),
-      startDate: resetTimezone(date.date, date.startTime),
-      endDate: resetTimezone(date.date, date.endTime),
+      startDate: removeTimezone(new Date(`${date.date}T${date.startTime}Z`)),
+      endDate: removeTimezone(new Date(`${date.date}T${date.endTime}Z`)),
     };
 
-    const response = await dispatch(
-      eventActions.createItemAsync(
-        capacity ? { ...newData, capacity: +capacity } : newData,
-      ),
-    ).unwrap();
+    console.log(
+      newData.startDate,
+      `${date.date}T${date.startTime}Z`,
+      new Date().getTimezoneOffset() / 60,
+    );
 
-    if (isApiError(response)) {
-      return showToast({
-        title: response.error.message,
-        type: 'error',
-        position: 'top',
-      });
-    }
+    // const response = await dispatch(
+    //   eventActions.createItemAsync(
+    //     capacity ? { ...newData, capacity: +capacity } : newData,
+    //   ),
+    // ).unwrap();
 
-    onClose();
+    // if (isApiError(response)) {
+    //   return showToast({
+    //     title: response.error.message,
+    //     type: 'error',
+    //     position: 'top',
+    //   });
+    // }
+
+    // onClose();
   };
 
   return { onCreate };

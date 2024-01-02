@@ -12,7 +12,9 @@ import { App } from '@/App';
 import { notificationListenerService } from './src/services/notifications/listener';
 import messaging from '@react-native-firebase/messaging';
 
-messaging().onMessage(notificationListenerService.frontListener);
+messaging().setBackgroundMessageHandler(
+  notificationListenerService.backgroundListener,
+);
 
 LogBox.ignoreLogs(['Require cycle:']);
 
