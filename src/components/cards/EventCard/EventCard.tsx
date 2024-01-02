@@ -58,14 +58,10 @@ export const EventCard = ({
     if (!event.endDate || !event.startDate) return '';
 
     const getDate = (date: string) =>
-      `${`${date.split('T')[0]}T00:00:00`.split('T')[0]}T00:00:00`;
+      `${`${date.split('T')[0]}T00:00:00`.split('T')[0]}T00:00:00Z`;
 
-    const startDate = format(
-      addTimezone(new Date(event.startDate)),
-      'EEE MM/dd',
-    );
-
-    const endDate = format(addTimezone(new Date(event.endDate)), 'EEE MM/dd');
+    const startDate = format(new Date(event.startDate), 'EEE MM/dd');
+    const endDate = format(new Date(event.endDate), 'EEE MM/dd');
 
     if (getDate(endDate) === getDate(startDate)) {
       return startDate;

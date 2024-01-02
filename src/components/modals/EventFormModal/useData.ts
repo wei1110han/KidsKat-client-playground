@@ -23,12 +23,9 @@ const getDate = (selectedDate: string) => {
     dateObject = new Date();
   }
 
-  const [date, startTime] = dateObject.toISOString().split('T');
-  dateObject.setHours(dateObject.getHours() + 2);
+  const [date] = dateObject.toISOString().split('T');
 
-  const [_, endTime] = dateObject.toISOString().split('T');
-
-  return { date, startTime, endTime };
+  return { date, startTime: '13:00:00', endTime: '15:00:00' };
 };
 
 interface Args {

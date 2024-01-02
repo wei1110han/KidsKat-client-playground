@@ -16,31 +16,29 @@ export const useCreate = (onClose: () => void) => {
     const newData = {
       ...data,
       guestKids: guestKids.map(({ id }) => id),
-      startDate: removeTimezone(new Date(`${date.date}T${date.startTime}Z`)),
-      endDate: removeTimezone(new Date(`${date.date}T${date.endTime}Z`)),
+      startDate: removeTimezone(
+        new Date(`${date.date}T${date.startTime}Z`),
+      ).toISOString(),
+      endDate: removeTimezone(
+        new Date(`${date.date}T${date.endTime}Z`),
+      ).toISOString(),
     };
 
-    console.log(
-      newData.startDate,
-      `${date.date}T${date.startTime}Z`,
-      new Date().getTimezoneOffset() / 60,
-    );
+    const response = await dispatch(
+      eventActions.createItemAsync(
+        capacity ? { ...newData, capacity: +capacity } : newData,
+      ),
+    ).unwrap();
 
-    // const response = await dispatch(
-    //   eventActions.createItemAsync(
-    //     capacity ? { ...newData, capacity: +capacity } : newData,
-    //   ),
-    // ).unwrap();
+    if (isApiError(response)) {
+      return showToast({
+        title: response.error.message,
+        type: 'error',
+        position: 'top',
+      });
+    }
 
-    // if (isApiError(response)) {
-    //   return showToast({
-    //     title: response.error.message,
-    //     type: 'error',
-    //     position: 'top',
-    //   });
-    // }
-
-    // onClose();
+    onClose();
   };
 
   return { onCreate };
