@@ -74,7 +74,7 @@ export const BaseInfoForm = ({
             name="date"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <DateTimePicker
-                error={error?.message}
+                error={error?.message || (error as any)?.date?.message}
                 onChange={onChange}
                 value={value}
               />

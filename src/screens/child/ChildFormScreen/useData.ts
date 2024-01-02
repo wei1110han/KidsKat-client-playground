@@ -9,11 +9,12 @@ import { schema } from './validate';
 import { useUpdate } from './useUpdate';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
-import { ChildScreenProps, Routes } from '@/navigation';
+import { ChildScreenProps } from '@/navigation';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
 import { familySelectors } from '@/bus/family';
+import { Routes } from '@/navigation/helpers/Routes';
 
 interface Args {
   id?: number;
@@ -63,7 +64,9 @@ export const useData = ({ id, navigateTo }: Args) => {
 
   const onRemove = async () => {
     if (id) {
-      const response = await dispatch(childActions.removeItemAsync({ id }));
+      const response = await dispatch(
+        childActions.removeItemAsync({ id }),
+      ).unwrap();
 
       if (isApiError(response)) {
         return showToast({

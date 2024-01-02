@@ -26,7 +26,7 @@ const compare = (startTime: string, endTime: string) => {
 };
 
 const addHourAmount = (time: string, amount: number) => {
-  const date = new Date(`2023-12-13T${time}Z`);
+  const date = removeTimezone(new Date(`2023-12-13T${time}Z`));
 
   const newDate = addHours(date, amount);
 

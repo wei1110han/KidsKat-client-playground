@@ -46,6 +46,7 @@ export const Picker = ({
           maximumDate={maximumDate}
           minimumDate={minimumDate}
           themeVariant="light"
+          locale="en"
         />
 
         <PrimaryButton
@@ -75,6 +76,7 @@ export const Picker = ({
         display="spinner"
         maximumDate={maximumDate}
         minimumDate={minimumDate}
+        locale="en"
       />
     )
   );

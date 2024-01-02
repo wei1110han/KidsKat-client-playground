@@ -19,7 +19,7 @@ import { Routes } from '@/navigation/helpers/Routes';
 
 export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: { screen?: Routes.HOME };
-  [Routes.CALENDAR]: {};
+  [Routes.CALENDAR_NAVIGATOR]: {};
   [Routes.EVENT_CREATE_NAVIGATOR]: {};
   [Routes.NOTIFICATION_LIST]: {};
 };
@@ -50,7 +50,7 @@ export const ClientNavigator = () => {
       <Loader visible={isGlobalLoading} />
 
       <ClientTab.Navigator screenOptions={config}>
-        {TABS.map(({ component, icon, name, isAdd, hasBadge }) => (
+        {TABS.map(({ component, icon, name, isAdd, hasBadge, mainScreen }) => (
           <ClientTab.Screen
             options={{
               tabBarIcon: icon,
@@ -63,10 +63,10 @@ export const ClientNavigator = () => {
                   <TouchableOpacity
                     {...props}
                     onPress={
-                      name === Routes.HOME_NAVIGATOR
+                      mainScreen
                         ? () =>
-                            navigation.navigate(Routes.HOME_NAVIGATOR, {
-                              screen: Routes.HOME,
+                            navigation.navigate(name, {
+                              screen: mainScreen,
                             })
                         : props.onPress
                     }
