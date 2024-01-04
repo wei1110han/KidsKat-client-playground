@@ -1,9 +1,11 @@
-export const getFormDate = (
-  start: string = new Date().toISOString(),
-  end: string = new Date().toISOString(),
-) => {
-  const [date, startTime] = start.split('T');
-  const [_, endTime] = end.split('T');
+import { addTimezone } from '@/helpers';
+
+export const getFormDate = (start: string, end: string) => {
+  const startDate = addTimezone(new Date(start));
+  const endDate = addTimezone(new Date(end));
+
+  const [date, startTime] = startDate.toISOString().split('T');
+  const [_, endTime] = endDate.toISOString().split('T');
 
   return {
     date,

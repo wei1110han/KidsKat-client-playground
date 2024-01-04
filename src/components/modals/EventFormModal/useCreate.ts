@@ -1,8 +1,7 @@
 import { Event, eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
+import { removeTimezone, showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
-import { resetTimezone } from './helpers';
 
 export const useCreate = (onClose: () => void) => {
   const dispatch = useAppDispatch();
@@ -16,8 +15,12 @@ export const useCreate = (onClose: () => void) => {
     const newData = {
       ...data,
       guestKids: guestKids.map(({ id }) => id),
-      startDate: resetTimezone(date.date, date.startTime),
-      endDate: resetTimezone(date.date, date.endTime),
+      startDate: removeTimezone(
+        new Date(`${date.date}T${date.startTime}Z`),
+      ).toISOString(),
+      endDate: removeTimezone(
+        new Date(`${date.date}T${date.endTime}Z`),
+      ).toISOString(),
     };
 
     const response = await dispatch(

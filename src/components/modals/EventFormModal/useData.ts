@@ -16,19 +16,16 @@ import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
 
 const getDate = (selectedDate: string) => {
   let dateObject = new Date(
-    `${selectedDate || new Date().toISOString().split('T')[0]}T15:00:00`,
+    `${selectedDate || new Date().toISOString().split('T')[0]}T15:00:00Z`,
   );
 
   if (isNaN(+dateObject)) {
     dateObject = new Date();
   }
 
-  const [date, startTime] = dateObject.toISOString().split('T');
-  dateObject.setHours(dateObject.getHours() + 2);
+  const [date] = dateObject.toISOString().split('T');
 
-  const [_, endTime] = dateObject.toISOString().split('T');
-
-  return { date: dateObject.toISOString().split('T')[0], startTime, endTime };
+  return { date, startTime: '13:00:00', endTime: '15:00:00' };
 };
 
 interface Args {

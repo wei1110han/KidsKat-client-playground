@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { getStyles } from './styles';
 import { Picker } from './Picker';
-import { addTimezone } from '@/helpers';
+import { removeTimezone } from '@/helpers';
 
 interface Props {
   value: string;
@@ -12,23 +12,18 @@ interface Props {
   error?: string;
 }
 
-const makeDateObject = (value: string) => {
-  const date = new Date(value);
-
-  date.setHours(date.getHours() - date.getTimezoneOffset() / 60);
-
-  return date;
-};
-
 export const DatePicker = ({ onChange, value, error }: Props) => {
   const [isOpened, setIsOpened] = useState(false);
 
   const styles = getStyles(error);
 
-  const date = useMemo(() => makeDateObject(value), [value]);
+  const date = useMemo(
+    () => removeTimezone(new Date(`${value}T00:00:00Z`)),
+    [value],
+  );
 
   const formatted = useMemo(() => {
-    return format(addTimezone(date), 'MMM do');
+    return format(date, 'MMM do');
   }, [date]);
 
   return (
