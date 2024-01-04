@@ -119,6 +119,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
                   wrapperStyle={styles.eventByDate}
                   onPress={() => setDetailId(event.id)}
                   pressable
+                  isMine={myFamily?.id === event.hostFamily}
                 />
               ))
             ) : (

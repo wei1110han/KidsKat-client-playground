@@ -39,10 +39,6 @@ export const TimePicker = ({
     return format(date, 'hh:mm aaa');
   }, [date]);
 
-  // const maximumDate = useMemo(() => {
-  //   const [date] =
-  // }, [date])
-
   return (
     <View style={styles.wrapper}>
       <TouchableOpacity
@@ -63,7 +59,6 @@ export const TimePicker = ({
         }}
         onClose={() => setIsOpened(false)}
         value={date}
-        // maximumDate={maximumDate}
       />
     </View>
   );

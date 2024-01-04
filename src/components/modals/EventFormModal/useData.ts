@@ -84,8 +84,6 @@ export const useData = ({ onClose, visible, id }: Args) => {
     mode: 'onChange',
   });
 
-  console.log(errors);
-
   const setDefault = () => {
     reset(id ? defaultValues || DEFAULT_VALUES : DEFAULT_VALUES);
   };

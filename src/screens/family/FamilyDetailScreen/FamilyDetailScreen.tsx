@@ -18,7 +18,11 @@ import PlusIcon from '@/assets/icons/plus.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useData } from './useData';
 import { styles } from './styles';
-import { NewMemberTypeModal, NicknameField } from './components';
+import {
+  NewMemberTypeModal,
+  NicknameField,
+  PhoneActionsModal,
+} from './components';
 import { useState } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Routes } from '@/navigation/helpers/Routes';
@@ -32,7 +36,8 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
     '',
   );
 
-  const { family, isLoading, sections, onUnfriend } = useData(id);
+  const { family, isLoading, sections, onUnfriend, phone, setPhone } =
+    useData(id);
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -94,6 +99,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
           onSubmit={onUnfriend}
           title="Want to unfriend?"
         />
+        <PhoneActionsModal phone={phone} setPhone={setPhone} />
       </View>
     </SafeAreaView>
   );

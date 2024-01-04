@@ -1,20 +1,48 @@
 import { User } from '@/bus/user';
 import { Avatar, Typography } from '@/components/base';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 import { IconButton } from '@/components/buttons';
 import EditIcon from '@/assets/icons/edit.svg';
-
-//TODO: Merge with child card
+import { useMemo } from 'react';
+import { parse } from 'libphonenumber-js';
+import { COUNTRY_CODES } from '@/constants';
+import { formatWithMask } from 'react-native-mask-input';
 
 interface Props {
   onPressEdit: () => void;
+
+  onPhoneAction: (phone: string) => void;
+
   parent: User.Detail;
   isCanEdit: boolean;
 }
 
-export const ParentCard = ({ onPressEdit, parent, isCanEdit }: Props) => {
+export const ParentCard = ({
+  onPressEdit,
+  parent,
+  isCanEdit,
+  onPhoneAction,
+}: Props) => {
+  const phone = useMemo(() => {
+    const parsed = parse(parent.phoneNumber);
+
+    const code = COUNTRY_CODES.find(
+      ({ country }) => country === parsed.country,
+    );
+
+    if (!code) return parent.phoneNumber;
+    console.log(parsed);
+
+    return `${code.code} ${
+      formatWithMask({
+        text: parsed.phone,
+        mask: code.mask,
+      }).masked
+    }`;
+  }, [parent.phoneNumber]);
+
   return (
     <View style={styles.wrapper}>
       <Avatar variation={1} size={40} type={'PARENT'} />
@@ -22,6 +50,14 @@ export const ParentCard = ({ onPressEdit, parent, isCanEdit }: Props) => {
         <Typography type="subHeadline" numberOfLines={1}>
           {parent.name}
         </Typography>
+
+        <TouchableOpacity
+          onPress={() => onPhoneAction(phone)}
+          activeOpacity={0.6}>
+          <Typography color="tertiary" type="footnote">
+            {phone}
+          </Typography>
+        </TouchableOpacity>
       </View>
       {isCanEdit && (
         <IconButton onPress={onPressEdit} padding={4}>

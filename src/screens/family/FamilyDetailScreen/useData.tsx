@@ -10,12 +10,14 @@ import { showToast } from '@/helpers';
 import { FamilyScreenProps } from '@/navigation/navigators/client/navigators';
 import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Routes } from '@/navigation/helpers/Routes';
 
 export const useData = (id: number) => {
   const dispatch = useAppDispatch();
+
+  const [phone, setPhone] = useState('');
 
   const family = useSelector(familySelectors[id ? 'getDetail' : 'getMyDetail']);
   const isLoading = useSelector(
@@ -56,6 +58,7 @@ export const useData = (id: number) => {
               onPressEdit={() =>
                 navigation.navigate(Routes.USER_NAVIGATOR, { id: parent.id })
               }
+              onPhoneAction={setPhone}
             />
           );
         },
@@ -111,5 +114,5 @@ export const useData = (id: number) => {
     }
   };
 
-  return { onUnfriend, family, isLoading, sections };
+  return { onUnfriend, family, isLoading, sections, phone, setPhone };
 };

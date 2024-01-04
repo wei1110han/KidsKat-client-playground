@@ -41,6 +41,9 @@ interface Props {
 
 type ModalTypes = 'friend-picker' | 'hints';
 
+const getError = (error: any): any =>
+  ['date', 'startTime', 'endTime'].find(key => error?.[key]);
+
 export const BaseInfoForm = ({
   control,
   isValid,
@@ -74,7 +77,7 @@ export const BaseInfoForm = ({
             name="date"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
               <DateTimePicker
-                error={error?.message || (error as any)?.date?.message}
+                error={error?.message || getError(error)?.message}
                 onChange={onChange}
                 value={value}
               />
