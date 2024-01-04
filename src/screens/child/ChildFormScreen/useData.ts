@@ -76,7 +76,6 @@ export const useData = ({ id, navigateTo }: Args) => {
         });
       }
 
-      //TODO: Type It
       navigation.navigate(navigateTo as never);
     }
   };

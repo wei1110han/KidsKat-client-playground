@@ -8,7 +8,7 @@ import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
-import { addTimezone, removeTimezone } from '@/helpers';
+import { removeTimezone } from '@/helpers';
 
 interface Props {
   isOpened: boolean;

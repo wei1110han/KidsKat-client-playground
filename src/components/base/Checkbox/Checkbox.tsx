@@ -1,32 +1,39 @@
-import { TouchableOpacity, TouchableOpacityProps } from 'react-native';
+import { TouchableOpacity, TouchableOpacityProps, View } from 'react-native';
 import { getStyles } from './styles';
 
 import CheckMark from '@/assets/icons/check-mark.svg';
 import Close from '@/assets/icons/close.svg';
 
 import palette from '@/themes/palettes/light.palette';
+import { IconButton } from '@/components/buttons';
 
 export interface Props {
   checked: boolean;
   onChange: (value: boolean) => void;
   disabled?: boolean;
-  style?: TouchableOpacityProps['style'];
+  pressable?: boolean;
 }
 
-export const Checkbox = ({ checked, disabled, onChange, style }: Props) => {
+export const Checkbox = ({
+  checked,
+  disabled,
+  onChange,
+  pressable = true,
+}: Props) => {
   const styles = getStyles({ checked, disabled });
 
   return (
-    <TouchableOpacity
-      disabled={disabled}
-      style={[styles.wrapper, style]}
-      onPress={() => onChange(!checked)}
-      activeOpacity={0.6}>
-      {disabled ? (
-        <Close color={palette.text.disabled} />
-      ) : (
-        checked && <CheckMark color={palette.text.white} />
-      )}
-    </TouchableOpacity>
+    <IconButton
+      padding={8}
+      pressable={disabled || !pressable}
+      onPress={() => onChange(!checked)}>
+      <View style={styles.wrapper}>
+        {disabled ? (
+          <Close color={palette.text.disabled} />
+        ) : (
+          checked && <CheckMark color={palette.text.white} />
+        )}
+      </View>
+    </IconButton>
   );
 };
