@@ -1,5 +1,6 @@
 import { eventActions, eventSelectors } from '@/bus/event';
 import { familySelectors } from '@/bus/family';
+import { inviteSelectors } from '@/bus/invite';
 import { uiSelectors } from '@/bus/ui';
 
 import { generateCalendarDays, getDateRange } from '@/helpers';
@@ -17,6 +18,7 @@ export const useData = () => {
 
   const isLoading = useSelector(uiSelectors.getLoading('event'));
   const events = useSelector(eventSelectors.getMainItems);
+  const invites = useSelector(inviteSelectors.getItems);
 
   const [selectedChild, setSelectedChild] = useState(ALL);
   const family = useSelector(familySelectors.getMyDetail);
@@ -59,5 +61,6 @@ export const useData = () => {
     setCurrentDate,
 
     month,
+    invites,
   };
 };

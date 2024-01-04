@@ -64,12 +64,12 @@
          <EnvironmentVariable
             key = "TZ"
             value = "Etc/GMT-14"
-            isEnabled = "YES">
+            isEnabled = "NO">
          </EnvironmentVariable>
          <EnvironmentVariable
             key = "TZ"
             value = "Etc/GMT+12"
-            isEnabled = "NO">
+            isEnabled = "YES">
          </EnvironmentVariable>
       </EnvironmentVariables>
       <StoreKitConfigurationFileReference

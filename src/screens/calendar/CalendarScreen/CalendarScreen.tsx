@@ -1,27 +1,26 @@
 import {
   Container,
   Header,
-  IconButton,
-  Typography,
-  EventFormModal,
   TypeSelectors,
   Calendar,
-  Loader,
   EventDetailModal,
+  IconButton,
+  Typography,
 } from '@/components';
 import { SafeAreaView, View } from 'react-native';
 
-import PlusIcon from '@/assets/icons/plus.svg';
-import EditIcon from '@/assets/icons/edit.svg';
+import FriendsIcon from '@/assets/icons/friends.svg';
 
-import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 
 import { FriendsCalendarModal, FullDayScheduleModal } from './components';
 import { useData } from './useData';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { Event } from '@/bus/event';
+import { badgeStyles } from '@/themes/badgeStyles';
+import { Routes } from '@/navigation/helpers/Routes';
+import { CalendarScreenProps } from '@/navigation/navigators/client/navigators';
 
 type ModalTypes = 'friends-calendar';
 
@@ -30,7 +29,9 @@ interface FullSchedule {
   date: string;
 }
 
-export const CalendarScreen = () => {
+interface Props extends CalendarScreenProps<Routes.CALENDAR> {}
+
+export const CalendarScreen = ({ navigation }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
   const [fullSchedule, setFullSchedule] = useState<FullSchedule | null>(null);
   const [detailId, setDetailId] = useState(0);
@@ -42,12 +43,37 @@ export const CalendarScreen = () => {
     events,
     month,
     setCurrentDate,
+    invites,
   } = useData();
+
+  const count = useMemo(
+    () => (invites.incoming.length > 99 ? '99+' : invites.incoming.length),
+    [invites],
+  );
 
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
-        <Header>Calendar</Header>
+        <Header
+          rightIcon={
+            <IconButton
+              padding={4}
+              onPress={() => navigation.navigate(Routes.FRIEND_NAVIGATOR)}
+              style={badgeStyles.wrapper}>
+              <View style={badgeStyles.content}>
+                <FriendsIcon />
+                {!!count && (
+                  <View style={badgeStyles.badge}>
+                    <Typography type="badge" color="white">
+                      {count}
+                    </Typography>
+                  </View>
+                )}
+              </View>
+            </IconButton>
+          }>
+          Calendar
+        </Header>
       </Container>
       <Container gap="small">
         <TypeSelectors
