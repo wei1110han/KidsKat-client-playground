@@ -58,7 +58,7 @@ export const schema = object({
     },
   ),
 
-  note: string(),
+  note: string().max(500, 'Note is too long'),
   hostKids: array()
     .required('At least one host is required')
     .min(1, 'At least one host is required'),

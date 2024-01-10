@@ -59,7 +59,7 @@ export const useData = () => {
     isLoading,
     events,
     setCurrentDate,
-
+    currentDate,
     month,
     invites,
   };

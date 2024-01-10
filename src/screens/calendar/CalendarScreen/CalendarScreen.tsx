@@ -21,6 +21,7 @@ import { Event } from '@/bus/event';
 import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
 import { CalendarScreenProps } from '@/navigation/navigators/client/navigators';
+import { format } from 'date-fns';
 
 type ModalTypes = 'friends-calendar';
 
@@ -44,6 +45,7 @@ export const CalendarScreen = ({ navigation }: Props) => {
     month,
     setCurrentDate,
     invites,
+    currentDate,
   } = useData();
 
   const count = useMemo(
@@ -72,7 +74,7 @@ export const CalendarScreen = ({ navigation }: Props) => {
               </View>
             </IconButton>
           }>
-          Calendar
+          {format(new Date(currentDate), 'MMMM')}
         </Header>
       </Container>
       <Container gap="small">
@@ -93,11 +95,12 @@ export const CalendarScreen = ({ navigation }: Props) => {
       <View style={styles.content}>
         <Calendar
           onOpenFullSchedule={setFullSchedule}
-          subtrahend={242}
+          subtrahend={222}
           month={month}
           events={events}
           onPressOnEvent={setDetailId}
           setCurrentDate={setCurrentDate}
+          withoutTitle
         />
       </View>
 

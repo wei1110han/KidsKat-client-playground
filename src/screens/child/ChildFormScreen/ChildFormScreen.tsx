@@ -8,6 +8,7 @@ import { useData } from './useData';
 import { ChildScreenProps } from '@/navigation';
 import {
   AvatarPicker,
+  Checkbox,
   ConfirmModal,
   Container,
   Header,
@@ -27,7 +28,6 @@ import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import CloseIcon from '@/assets/icons/close.svg';
 
 import palette from '@/themes/palettes/light.palette';
-import { BEHAVIOR } from '@/constants';
 import { Controller } from 'react-hook-form';
 import { styles } from './styles';
 import { TYPES } from './constants';
@@ -98,20 +98,25 @@ export const ChildFormScreen = ({
                     />
                   </View>
 
-                  <PrimarySelect
-                    data={TYPES}
-                    idKey="id"
-                    onChange={item => {
-                      onChangeType(item);
-                      onChange(0);
-                    }}
-                    renderItem={({ value }) => (
-                      <Typography type="bodySmall">{value}</Typography>
-                    )}
-                    renderTitle={<Typography>{type?.value}</Typography>}
-                    selectedId={type?.id}
-                    setIsOpened={setIsOpened}
-                  />
+                  <View style={styles.checkboxes}>
+                    <View style={styles.checkbox}>
+                      <Checkbox
+                        checked={type.id === 'KID'}
+                        pressable={type.id === 'KID'}
+                        onChange={() => onChangeType(TYPES[0])}
+                      />
+                      <Typography>Kid</Typography>
+                    </View>
+
+                    <View style={styles.checkbox}>
+                      <Checkbox
+                        checked={type.id === 'PET'}
+                        pressable={type.id === 'PET'}
+                        onChange={() => onChangeType(TYPES[1])}
+                      />
+                      <Typography>Pet</Typography>
+                    </View>
+                  </View>
                 </Container>
               )}
             />

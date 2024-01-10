@@ -33,7 +33,6 @@ export const ParentCard = ({
     );
 
     if (!code) return parent.phoneNumber;
-    console.log(parsed);
 
     return `${code.code} ${
       formatWithMask({

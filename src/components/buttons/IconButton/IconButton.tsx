@@ -8,6 +8,7 @@ interface Props extends ViewProps {
   pressed: boolean;
   disabled?: boolean;
   padding?: number;
+  pressable?: boolean;
 }
 
 export const Component = ({
@@ -15,11 +16,11 @@ export const Component = ({
   pressed,
   disabled,
   padding,
-
+  pressable,
   ...rest
 }: Props) => {
   const styles = getStyles({ disabled, padding });
-  const { backgroundColor } = useAnimation(pressed);
+  const { backgroundColor } = useAnimation({ pressed, pressable });
 
   return (
     <Animated.View

@@ -9,20 +9,17 @@ import {
 } from '@/components';
 
 import { FamilyScreenProps } from '@/navigation/navigators/client/navigators';
-import { SafeAreaView, View } from 'react-native';
+import { SafeAreaView, TouchableOpacity, View } from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
+import EditIcon from '@/assets/icons/edit.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { useData } from './useData';
 import { styles } from './styles';
-import {
-  NewMemberTypeModal,
-  NicknameField,
-  PhoneActionsModal,
-} from './components';
+import { NewMemberTypeModal, PhoneActionsModal } from './components';
 import { useState } from 'react';
 import { ScrollView } from 'react-native-gesture-handler';
 import { Routes } from '@/navigation/helpers/Routes';
@@ -69,7 +66,23 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
           </Header>
         </Container>
 
-        {!id && <NicknameField family={family} />}
+        {!id && (
+          <Container gap="small">
+            <Typography type="subHeadlineSemiBold">
+              Family account name
+            </Typography>
+
+            <TouchableOpacity
+              style={styles.nickname}
+              activeOpacity={0.6}
+              onPress={() => navigation.navigate(Routes.FAMILY_NICKNAME_FORM)}>
+              <Typography type="subHeadlineSemiBold">
+                {family?.nickname}
+              </Typography>
+              <EditIcon color={palette.text.hints} />
+            </TouchableOpacity>
+          </Container>
+        )}
 
         <ScrollView style={styles.list}>
           {sections.map(({ data, title, renderComponent }) => (

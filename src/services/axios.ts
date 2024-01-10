@@ -15,7 +15,7 @@ const AUTH_ROUTES = [
 export const init = () => {
   console.log(API_BASE);
 
-  axios.defaults.baseURL = `${'http://192.168.1.5:9090'}/api`;
+  axios.defaults.baseURL = `${API_BASE}/api`;
   axios.defaults.timeout = 8000;
 
   axios.interceptors.request.use(

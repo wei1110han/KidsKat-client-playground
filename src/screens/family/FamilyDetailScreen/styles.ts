@@ -25,4 +25,18 @@ export const styles = StyleSheet.create({
   items: {
     gap: 8,
   },
+  nickname: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+
+    paddingHorizontal: 16,
+    marginTop: 16,
+
+    height: 56,
+
+    borderWidth: 1,
+    borderRadius: 30,
+    borderColor: palette.icon.stroke,
+  },
 });

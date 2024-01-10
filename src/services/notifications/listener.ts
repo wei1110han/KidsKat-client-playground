@@ -54,7 +54,7 @@ export const notificationListenerService = new (class Listener {
         );
 
         return {
-          title: `Remind for event with ${name}`,
+          title: `Reminder for event with ${name}`,
           body: `${notification.event?.note} `,
         };
       }

@@ -8,6 +8,7 @@ export const styles = StyleSheet.create({
     borderColor: palette.border.default,
 
     padding: 8,
+    paddingVertical: 6,
   },
   container: {
     flexDirection: 'row',

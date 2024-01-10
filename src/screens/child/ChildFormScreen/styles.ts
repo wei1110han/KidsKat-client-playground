@@ -5,7 +5,6 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   avoiding: {
-    // height: '100%',
     flex: 1,
   },
   scroll: {
@@ -15,6 +14,16 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
 
     marginVertical: 16,
+  },
+  checkboxes: {
+    flexDirection: 'row',
+    gap: 24,
+    marginBottom: 24,
+  },
+  checkbox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   footer: {
     marginVertical: 8,
