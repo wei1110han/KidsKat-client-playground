@@ -8,7 +8,7 @@ interface Args {
 }
 
 export const getStyles = ({ isNotReacted, type }: Args) => {
-  const color = isNotReacted ? palette.text.disabled : EVENT_COLORS[type];
+  const color = isNotReacted ? palette.text.tertiary : EVENT_COLORS[type];
 
   const styles = StyleSheet.create({
     wrapper: {

@@ -7,19 +7,22 @@ import { ScrollView } from 'react-native-gesture-handler';
 
 interface Props extends PropsWithChildren {
   date: string;
+  withoutTitle?: boolean;
 }
 
 const WEEK_DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 
-export const Layout = ({ date, children }: Props) => {
+export const Layout = ({ date, children, withoutTitle }: Props) => {
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
 
   return (
     <View style={styles.wrapper}>
-      <Typography type="headlineMedium" style={styles.header}>
-        {format(new Date(date), 'MMMM')}
-      </Typography>
+      {!withoutTitle && (
+        <Typography type="headlineMedium" style={styles.header}>
+          {format(new Date(date), 'MMMM')}
+        </Typography>
+      )}
 
       <View style={styles.week}>
         {WEEK_DAYS.map((day, index) => (

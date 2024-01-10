@@ -69,7 +69,7 @@ export const NotificationListScreen = () => {
             <View style={styles.empty}>
               <EmptyIcon />
               <Typography color="tertiary" type="footnote">
-                Waiting for new announces.
+                Waiting for new announces
               </Typography>
             </View>
           ) : null

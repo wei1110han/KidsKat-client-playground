@@ -30,6 +30,7 @@ interface Props {
   onPressOnEvent: (id: number) => void;
 
   wrapperStyles?: ViewStyle;
+  withoutTitle?: boolean;
 }
 
 const getDate = (date: Date) => format(date, 'yyyy-MM');
@@ -43,6 +44,7 @@ export const Calendar = ({
   month,
   setCurrentDate,
   wrapperStyles,
+  withoutTitle,
 }: Props) => {
   const styles = getStyles();
 
@@ -83,7 +85,7 @@ export const Calendar = ({
         }
       }}>
       <View style={wrapperStyles || styles.wrapper}>
-        <Layout date={month.date.toISOString()}>
+        <Layout date={month.date.toISOString()} withoutTitle={withoutTitle}>
           {month.weeks.map((days, index) => (
             <View key={index} style={styles.week}>
               {days.map(day => (

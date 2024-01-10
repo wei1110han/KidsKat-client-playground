@@ -6,7 +6,7 @@ import {
   PlateEventCard,
 } from '@/components';
 import { format } from 'date-fns';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useMemo, useState } from 'react';
 import { styles } from './styles';
 import { ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
@@ -30,8 +30,15 @@ export const FullDayScheduleModal = ({
   const myFamily = useSelector(familySelectors.getMyDetail);
   const isMyEvent = (event: Event.Item) => event.hostFamily === myFamily?.id;
 
-  const newEvents = [];
-  const restEvents = events;
+  const restEvents = useMemo(
+    () =>
+      [...events].sort(
+        (prev, current) =>
+          new Date(prev.startDate).getTime() -
+          new Date(current.startDate).getTime(),
+      ),
+    [events],
+  );
 
   return (
     <ActionSheetLayout

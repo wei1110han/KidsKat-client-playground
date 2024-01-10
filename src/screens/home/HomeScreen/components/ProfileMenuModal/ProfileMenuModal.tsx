@@ -5,7 +5,7 @@ import {
   PersonCard,
   Typography,
 } from '@/components';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { styles } from './styles';
 import { useData } from './useData';
 import { Dispatch, SetStateAction } from 'react';
@@ -41,37 +41,39 @@ export const ProfileMenuModal = ({
       onClose={onClose}
       visible={isOpened}
       title="Show events for">
-      <Container gap="small">
-        <View style={styles.section}>
-          <PersonCard
-            person={{ title: 'Family' }}
-            isActive={childId === null}
-            onPress={() => setChildId(null)}
-          />
-          {children.map(child => (
+      <ScrollView>
+        <Container gap="small">
+          <View style={styles.section}>
             <PersonCard
-              key={child.id}
-              person={{
-                title: child.name,
-                avatar: {
-                  type: child.type,
-                  variant: child.avatar,
-                },
-              }}
-              isActive={child.id === childId}
-              onPress={() => setChildId(child.id)}
+              person={{ title: 'Family' }}
+              isActive={childId === null}
+              onPress={() => setChildId(null)}
             />
-          ))}
-        </View>
+            {children.map(child => (
+              <PersonCard
+                key={child.id}
+                person={{
+                  title: child.name,
+                  avatar: {
+                    type: child.type,
+                    variant: child.avatar,
+                  },
+                }}
+                isActive={child.id === childId}
+                onPress={() => setChildId(child.id)}
+              />
+            ))}
+          </View>
 
-        <View style={styles.section}>
-          <Typography style={styles.title} type="subHeadlineSemiBold">
-            Account
-          </Typography>
-          <MenuCard title="Profile" onPress={onOpen(onOpenFamilyDetail)} />
-          <MenuCard title="Settings" onPress={onOpen(onOpenSettings)} />
-        </View>
-      </Container>
+          <View style={styles.section}>
+            <Typography style={styles.title} type="subHeadlineSemiBold">
+              Account
+            </Typography>
+            <MenuCard title="Profile" onPress={onOpen(onOpenFamilyDetail)} />
+            <MenuCard title="Settings" onPress={onOpen(onOpenSettings)} />
+          </View>
+        </Container>
+      </ScrollView>
     </ActionSheetLayout>
   );
 };

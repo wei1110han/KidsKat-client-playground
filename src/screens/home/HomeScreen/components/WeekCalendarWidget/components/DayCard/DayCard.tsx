@@ -38,7 +38,7 @@ export const DayCard = ({
       {hasEvents && !isActive ? (
         <View style={[styles.baseDot, styles.dot]} />
       ) : (
-        <View />
+        <View style={styles.baseDot} />
       )}
     </TouchableOpacity>
   );

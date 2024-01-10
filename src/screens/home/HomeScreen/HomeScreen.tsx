@@ -99,7 +99,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
           <Container gap="small" style={styles.emptyAnnouncement}>
             <EmptyAnnouncementIcon />
             <Typography type="footnote" color="tertiary">
-              Waiting for new announces.
+              Waiting for new announces
             </Typography>
           </Container>
         )}
@@ -127,7 +127,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
                 <EmptyScheduledIcon />
 
                 <Typography type="footnote" color="tertiary">
-                  Nothing planed yet
+                  Nothing planned yet
                 </Typography>
               </View>
             )}
