@@ -8,7 +8,7 @@ import { useSelector } from 'react-redux';
 import { styles } from './styles';
 import { CountCard } from './components';
 import palette from '@/themes/palettes/light.palette';
-import { isPast } from 'date-fns';
+import moment from 'moment-timezone';
 
 interface Props {
   detail: Event.Detail;
@@ -49,7 +49,10 @@ export const IncomingChildrenView = ({
     };
   }, [detail, family]);
 
-  const isInPast = useMemo(() => isPast(new Date(detail.startDate)), [detail]);
+  const isInPast = useMemo(
+    () => moment(new Date(detail.startDate)).isBefore(),
+    [detail],
+  );
 
   return (
     <ScrollView

@@ -2,6 +2,7 @@ import { Event, eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
 import { removeTimezone, showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
+import moment from 'moment-timezone';
 
 export const useCreate = (onClose: () => void) => {
   const dispatch = useAppDispatch();
@@ -22,6 +23,8 @@ export const useCreate = (onClose: () => void) => {
         new Date(`${date.date}T${date.endTime}Z`),
       ).toISOString(),
     };
+
+    console.log(newData, new Date().getTimezoneOffset() / 60);
 
     const response = await dispatch(
       eventActions.createItemAsync(

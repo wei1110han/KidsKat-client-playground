@@ -1,15 +1,14 @@
-import { addTimezone } from '@/helpers';
+import moment from 'moment-timezone';
 
 export const getFormDate = (start: string, end: string) => {
-  const startDate = addTimezone(new Date(start));
-  const endDate = addTimezone(new Date(end));
+  const startDate = moment(start).local();
+  const endDate = moment(end).local();
 
-  const [date, startTime] = startDate.toISOString().split('T');
-  const [_, endTime] = endDate.toISOString().split('T');
+  console.log(start);
 
   return {
-    date,
-    startTime: startTime.split('.')[0],
-    endTime: endTime.split('.')[0],
+    date: startDate.format('YYYY-MM-DD'),
+    startTime: startDate.format('HH:mm:ss'),
+    endTime: endDate.format('HH:mm:ss'),
   };
 };

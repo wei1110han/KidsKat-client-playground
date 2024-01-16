@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
-import { addTimezone, removeTimezone } from '@/helpers';
 
 interface Props {
   isOpened: boolean;
@@ -44,12 +43,10 @@ export const Picker = ({
           value={value}
           mode="time"
           display="spinner"
-          maximumDate={removeTimezone(
-            new Date(`${value.toISOString().split('T')[0]}T23:59:59Z`),
-          )}
           minimumDate={minimumDate}
           themeVariant="light"
           locale="en"
+          timeZoneName="Etc/GMT"
         />
 
         <PrimaryButton

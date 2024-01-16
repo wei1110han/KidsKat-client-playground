@@ -3,7 +3,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Event } from '../namespace';
 import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
-import { addMonths } from 'date-fns';
+import moment from 'moment-timezone';
 
 export const fetchDetail = createAsyncThunk(
   'event/fetchDetail',
@@ -41,7 +41,7 @@ export const fetchNewItems = createAsyncThunk(
       const date = new Date();
       const startDate = date.toISOString().split('T')[0];
 
-      const endDate = addMonths(date, 1).toISOString().split('T')[0];
+      const endDate = moment(date).add(1, 'months').format('YYYY-MM-DD');
 
       const response = await apiEvent.fetchNewItems({
         ...payload,

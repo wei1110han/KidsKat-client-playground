@@ -13,12 +13,12 @@ import { dateSelectors } from '@/bus/date';
 
 import { Routes } from '@/navigation/helpers/Routes';
 import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
+import { removeTimezone } from '@/helpers';
 
 const getDate = (selectedDate: string) => {
   let dateObject = new Date(
     `${selectedDate || new Date().toISOString().split('T')[0]}T15:00:00Z`,
   );
-
   if (isNaN(+dateObject)) {
     dateObject = new Date();
   }

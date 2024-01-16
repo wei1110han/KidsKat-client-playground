@@ -3,7 +3,8 @@ import { userActions, userSelectors } from '@/bus/user';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
-import { isPast } from 'date-fns';
+import moment from 'moment-timezone';
+
 import { useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 import { SubscriptionAndroid, SubscriptionIOS } from 'react-native-iap';
@@ -24,7 +25,9 @@ export const useData = () => {
     }
 
     if (
-      isPast(new Date(user.family.subscription?.nextTrialReminder)) &&
+      moment(
+        new Date(user.family.subscription?.nextTrialReminder),
+      ).isBefore() &&
       !isBought
     ) {
       dispatch(subscriptionActions.updateTrialAsync());

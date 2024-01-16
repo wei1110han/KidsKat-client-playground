@@ -1,10 +1,13 @@
 import { Typography } from '@/components/base';
-import { format } from 'date-fns';
+
 import { useMemo, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 
 import { getStyles } from './styles';
 import { Picker } from './Picker';
+
+import moment from 'moment';
+import { dateHandler } from '@/lib';
 import { removeTimezone } from '@/helpers';
 
 interface Props {
@@ -13,16 +16,6 @@ interface Props {
 
   error?: string;
 }
-
-const makeDateObject = (value: string) => {
-  const date = new Date();
-
-  const [hours, minutes, seconds] = value.split(':');
-
-  date.setHours(+hours - date.getTimezoneOffset() / 60, +minutes, +seconds);
-
-  return date;
-};
 
 export const TimePicker = ({
   value,
@@ -34,9 +27,9 @@ export const TimePicker = ({
 
   const styles = getStyles(error);
 
-  const date = useMemo(() => makeDateObject(value), [value]);
+  const date = useMemo(() => moment(`2000-12-12T${value}Z`), [value]);
   const formatted = useMemo(() => {
-    return format(date, 'hh:mm aaa');
+    return date.utc().format('hh:mm a');
   }, [date]);
 
   return (
@@ -50,15 +43,10 @@ export const TimePicker = ({
       <Picker
         isOpened={isOpened}
         onChange={date => {
-          const newDate = new Date(date);
-          newDate.setHours(
-            newDate.getHours() + newDate.getTimezoneOffset() / 60,
-          );
-
-          onChange(format(newDate, 'HH:mm:ss'));
+          onChange(moment(date).utc().format('HH:mm:ss'));
         }}
         onClose={() => setIsOpened(false)}
-        value={date}
+        value={date.utc().toDate()}
       />
     </View>
   );

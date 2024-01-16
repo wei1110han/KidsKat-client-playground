@@ -7,7 +7,7 @@ import { PanGestureHandler } from 'react-native-gesture-handler';
 import { getStyles } from './styles';
 import { Day, Layout } from './components';
 import { Day as DayInterface } from '@/helpers';
-import { format } from 'date-fns';
+import { dateHandler } from '@/lib';
 
 interface FullSchedule {
   events: Event.Item[];
@@ -33,7 +33,7 @@ interface Props {
   withoutTitle?: boolean;
 }
 
-const getDate = (date: Date) => format(date, 'yyyy-MM');
+const getDate = (date: Date) => dateHandler.format(date, 'YYYY-MM');
 
 export const Calendar = ({
   subtrahend,

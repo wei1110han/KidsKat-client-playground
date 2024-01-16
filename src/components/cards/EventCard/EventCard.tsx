@@ -15,9 +15,8 @@ import { getStyles } from './styles';
 import { Typography } from '@/components/base';
 import { useMemo } from 'react';
 
-import { format } from 'date-fns';
-
-import { addTimezone, getTimeRange } from '@/helpers';
+import { getTimeRange } from '@/helpers';
+import { dateHandler } from '@/lib';
 
 interface Props {
   event: Event.Item;
@@ -58,10 +57,13 @@ export const EventCard = ({
     if (!event.endDate || !event.startDate) return '';
 
     const getDate = (date: string) =>
-      `${`${date.split('T')[0]}T00:00:00`.split('T')[0]}T00:00:00Z`;
+      `${`${date.split('T')[0]}T00:00:00`.split('T')[0]}T00:00:00`;
 
-    const startDate = format(new Date(event.startDate), 'EEE MM/dd');
-    const endDate = format(new Date(event.endDate), 'EEE MM/dd');
+    const startDate = dateHandler.format(
+      new Date(event.startDate),
+      'ddd MM/DD',
+    );
+    const endDate = dateHandler.format(new Date(event.endDate), 'ddd MM/DD');
 
     if (getDate(endDate) === getDate(startDate)) {
       return startDate;

@@ -3,13 +3,9 @@ import { FirebaseMessagingTypes } from '@react-native-firebase/messaging';
 import { store } from '@/store';
 import { Notification, notificationActions } from '@/bus/notification';
 
-import { getEventDate, getTimeRange } from '@/helpers';
-import { format } from 'date-fns';
 import { inviteActions } from '@/bus/invite';
 import { friendActions } from '@/bus/friend';
 import { Event, eventActions } from '@/bus/event';
-
-import messaging from '@react-native-firebase/messaging';
 
 export const notificationListenerService = new (class Listener {
   private channel?: string;

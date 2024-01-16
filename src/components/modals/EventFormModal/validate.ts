@@ -1,15 +1,7 @@
 import { Event } from '@/bus/event';
-import { isPast, isToday } from 'date-fns';
+
+import moment from 'moment-timezone';
 import { ObjectSchema, array, mixed, number, object, ref, string } from 'yup';
-
-const removeTimezone = (date: Date) => {
-  // const newDate = new Date(date);
-  // newDate.setHours(newDate.getHours() - newDate.getTimezoneOffset() / 60);
-
-  // return newDate;
-
-  return date;
-};
 
 export const schema = object({
   type: string().oneOf(
@@ -23,7 +15,9 @@ export const schema = object({
       .test(
         'date-not-past',
         'Date should not be in the past',
-        value => !isPast(new Date(value)) || isToday(new Date(value)),
+        value =>
+          !moment(new Date(value)).isBefore() ||
+          moment(new Date(value)).isSame(new Date(), 'date'),
       ),
     startTime: string().required(),
     endTime: string()
@@ -35,8 +29,8 @@ export const schema = object({
           const startTime = this.resolve(ref('startTime'));
 
           return (
-            removeTimezone(new Date(`2000-01-01 ${endTime}`)) >
-            removeTimezone(new Date(`2000-01-01 ${startTime}`))
+            new Date(`2000-01-01 ${endTime}`) >=
+            new Date(`2000-01-01 ${startTime}`)
           );
         },
       ),

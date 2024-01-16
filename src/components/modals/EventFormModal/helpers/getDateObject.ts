@@ -1,5 +1,6 @@
 import { Event } from '@/bus/event';
 import { removeTimezone } from '@/helpers';
+import moment from 'moment-timezone';
 
 export const getDateObject = (
   defaultDate: Event.Form['date'],
@@ -17,7 +18,7 @@ export const getDateObject = (
           new Date(`${newDate.date}T${newDate.startTime}Z`),
         ).toISOString(),
         endDate: removeTimezone(
-          new Date(`${newDate.date}T${newDate.endTime}`),
+          new Date(`${newDate.date}T${newDate.endTime}Z`),
         ).toISOString(),
       },
     };
@@ -31,7 +32,7 @@ export const getDateObject = (
           new Date(
             `${newDate.date}T${
               newDate[isDifferentEndTime ? 'endTime' : 'startTime']
-            }`,
+            }Z`,
           ),
         ).toISOString(),
       },

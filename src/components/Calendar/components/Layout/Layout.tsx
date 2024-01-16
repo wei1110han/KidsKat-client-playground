@@ -2,8 +2,8 @@ import { PropsWithChildren } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Typography } from '@/components/base/Typography';
-import { format } from 'date-fns';
 import { ScrollView } from 'react-native-gesture-handler';
+import { dateHandler } from '@/lib';
 
 interface Props extends PropsWithChildren {
   date: string;
@@ -20,7 +20,7 @@ export const Layout = ({ date, children, withoutTitle }: Props) => {
     <View style={styles.wrapper}>
       {!withoutTitle && (
         <Typography type="headlineMedium" style={styles.header}>
-          {format(new Date(date), 'MMMM')}
+          {dateHandler.format(date, 'MMMM')}
         </Typography>
       )}
 

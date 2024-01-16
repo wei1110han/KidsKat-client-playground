@@ -15,9 +15,8 @@ import Icon from './assets/icon.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useData } from './useData';
 import { useMemo } from 'react';
-import { addMonths, format } from 'date-fns';
+import { format } from 'date-fns';
 import { ToastLayout } from '@/layouts';
-import { removeTimezone } from '@/helpers';
 
 export const ReminderScreen = () => {
   const { user, isOpened, subscription, onSubscribe, onClose } = useData();

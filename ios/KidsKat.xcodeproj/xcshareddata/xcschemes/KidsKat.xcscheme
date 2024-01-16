@@ -68,8 +68,38 @@
          </EnvironmentVariable>
          <EnvironmentVariable
             key = "TZ"
-            value = "Etc/GMT+12"
+            value = "Asia/Urumqi"
+            isEnabled = "NO">
+         </EnvironmentVariable>
+         <EnvironmentVariable
+            key = "TZ"
+            value = "Asia/Shanghai"
+            isEnabled = "NO">
+         </EnvironmentVariable>
+         <EnvironmentVariable
+            key = "TZ"
+            value = "America/New_York"
+            isEnabled = "NO">
+         </EnvironmentVariable>
+         <EnvironmentVariable
+            key = "TZ"
+            value = "GMT+8"
             isEnabled = "YES">
+         </EnvironmentVariable>
+         <EnvironmentVariable
+            key = "TZ"
+            value = "GMT-5"
+            isEnabled = "NO">
+         </EnvironmentVariable>
+         <EnvironmentVariable
+            key = "TZ"
+            value = "UTC+08:00 "
+            isEnabled = "NO">
+         </EnvironmentVariable>
+         <EnvironmentVariable
+            key = "TZ"
+            value = "Etc/GMT+12"
+            isEnabled = "NO">
          </EnvironmentVariable>
       </EnvironmentVariables>
       <StoreKitConfigurationFileReference
