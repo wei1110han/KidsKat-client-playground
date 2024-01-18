@@ -8,6 +8,8 @@ import { familySelectors } from '@/bus/family';
 import { inviteSelectors } from '@/bus/invite';
 import { dateActions } from '@/bus/date';
 import moment from 'moment-timezone';
+import { dateHandler } from '@/lib';
+import { refreshSelectors } from '@/bus/refresh';
 
 const LIMIT = 5;
 
@@ -20,21 +22,26 @@ export const useData = () => {
     uiSelectors.getLoadings(['event_by_day', 'new_event']),
   );
 
+  const today = useSelector(refreshSelectors.getDate);
+
   const eventsByDate = useSelector(eventSelectors.getSubItems);
   const newEvents = useSelector(eventSelectors.getNewItems);
   const myFamily = useSelector(familySelectors.getMyDetail);
 
-  const [active, setActive] = useState(new Date().toISOString().split('T')[0]);
+  const [active, setActive] = useState(today);
   const [isOpenedMenu, setIsOpenedMenu] = useState(false);
   const [childId, setChildId] = useState<number | null>(null);
 
   const invites = useSelector(inviteSelectors.getItems);
-
   const family = useSelector(familySelectors.getMyDetail);
 
   useEffect(() => {
     setPage(0);
   }, [childId]);
+
+  useEffect(() => {
+    setActive(today);
+  }, [today]);
 
   const bootstrapNewEvents = useCallback(() => {
     dispatch(
@@ -48,7 +55,7 @@ export const useData = () => {
 
   const bootstrapEventsByDate = useCallback(() => {
     if (active) {
-      const week = generateWeekDays(new Date().toISOString());
+      const week = generateWeekDays(today);
 
       const [first] = week;
       const last = week[week.length - 1];
@@ -61,7 +68,7 @@ export const useData = () => {
         }),
       );
     }
-  }, [childId]);
+  }, [childId, today]);
 
   useEffect(() => {
     bootstrapNewEvents();

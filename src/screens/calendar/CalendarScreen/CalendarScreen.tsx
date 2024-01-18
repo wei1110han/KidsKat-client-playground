@@ -74,7 +74,7 @@ export const CalendarScreen = ({ navigation }: Props) => {
               </View>
             </IconButton>
           }>
-          {dateHandler.format(new Date(currentDate), 'MMMM')}
+          {currentDate.format('MMMM')}
         </Header>
       </Container>
       <Container gap="small">

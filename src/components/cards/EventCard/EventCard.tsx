@@ -36,8 +36,13 @@ export const EventCard = ({
   onExpandHosts = () => {},
   isNotReacted = false,
 }: Props) => {
-  const { styles } = getStyles({ type: event.type, isNotReacted });
-  const Icon = (isNotReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[event.type];
+  const { styles } = getStyles({
+    type: event.type,
+    isNotReacted: isNotReacted || !!isNew,
+  });
+  const Icon = (isNotReacted || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
+    event.type
+  ];
   const title = EVENT_TITLES[event.type];
 
   const timeRange = useMemo(

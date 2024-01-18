@@ -1,7 +1,7 @@
 import { Event } from '@/bus/event';
 
 import moment from 'moment-timezone';
-import { ObjectSchema, array, mixed, number, object, ref, string } from 'yup';
+import { ObjectSchema, array, mixed, object, ref, string } from 'yup';
 
 export const schema = object({
   type: string().oneOf(
@@ -12,13 +12,11 @@ export const schema = object({
   date: object({
     date: string()
       .required('Date is required')
-      .test(
-        'date-not-past',
-        'Date should not be in the past',
-        value =>
-          !moment(new Date(value)).isBefore() ||
-          moment(new Date(value)).isSame(new Date(), 'date'),
-      ),
+      .test('date-not-past', 'Date should not be in the past', value => {
+        return (
+          !moment(value).isBefore() || moment(value).isSame(moment(), 'date')
+        );
+      }),
     startTime: string().required(),
     endTime: string()
       .required()

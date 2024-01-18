@@ -17,12 +17,7 @@ interface Props {
   error?: string;
 }
 
-export const TimePicker = ({
-  value,
-  onChange,
-
-  error,
-}: Props) => {
+export const TimePicker = ({ value, onChange, error }: Props) => {
   const [isOpened, setIsOpened] = useState(false);
 
   const styles = getStyles(error);
@@ -46,7 +41,7 @@ export const TimePicker = ({
           onChange(moment(date).utc().format('HH:mm:ss'));
         }}
         onClose={() => setIsOpened(false)}
-        value={date.utc().toDate()}
+        value={useMemo(() => date.utc().toDate(), [date])}
       />
     </View>
   );

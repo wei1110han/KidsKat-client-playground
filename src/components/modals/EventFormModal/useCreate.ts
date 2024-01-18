@@ -24,8 +24,6 @@ export const useCreate = (onClose: () => void) => {
       ).toISOString(),
     };
 
-    console.log(newData, new Date().getTimezoneOffset() / 60);
-
     const response = await dispatch(
       eventActions.createItemAsync(
         capacity ? { ...newData, capacity: +capacity } : newData,

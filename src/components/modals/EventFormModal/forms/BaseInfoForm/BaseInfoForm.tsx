@@ -41,8 +41,13 @@ interface Props {
 
 type ModalTypes = 'friend-picker' | 'hints';
 
-const getError = (error: any): any =>
-  ['date', 'startTime', 'endTime'].find(key => error?.[key]);
+const getError = (error: any): any => {
+  if (error?.date?.date) return error?.date?.date;
+
+  const key = ['date', 'startTime', 'endTime'].find(key => error?.[key]);
+  if (!key) return null;
+  return error[key as keyof typeof key];
+};
 
 export const BaseInfoForm = ({
   control,
@@ -235,6 +240,7 @@ export const BaseInfoForm = ({
                 error={error?.message}
                 placeholder="Short note: Bring your sticker book"
                 onChangeText={onChange}
+                maxChars={500}
               />
             )}
           />

@@ -16,6 +16,7 @@ import { familySelectors } from '@/bus/family';
 import { dateActions, dateSelectors } from '@/bus/date';
 import { useAppDispatch } from '@/hooks';
 import { dateHandler } from '@/lib';
+import { refreshSelectors } from '@/bus/refresh';
 
 interface Props {
   day: DayInterface;
@@ -37,6 +38,7 @@ export const Day = ({
   onPressOnEvent,
 }: Props) => {
   const dispatch = useAppDispatch();
+  const today = useSelector(refreshSelectors.getDate);
 
   const family = useSelector(familySelectors.getMyDetail);
   const selectedDate = useSelector(dateSelectors.getCalendar);
@@ -64,7 +66,10 @@ export const Day = ({
     <TouchableOpacity
       activeOpacity={0.6}
       onPress={() => dispatch(dateActions.saveCalendar(day.date))}
-      disabled={dateHandler.isPast(`${day.date}T23:59:59Z`)}
+      disabled={dateHandler.isPast(
+        `${day.date}T23:59:59Z`,
+        `${today}T00:00:00Z`,
+      )}
       style={styles.wrapper}>
       <View style={styles.content}>
         <Typography type="caption">

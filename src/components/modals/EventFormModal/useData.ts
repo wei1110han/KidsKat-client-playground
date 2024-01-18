@@ -88,6 +88,8 @@ export const useData = ({ onClose, visible, id }: Args) => {
     reset(id ? defaultValues || DEFAULT_VALUES : DEFAULT_VALUES);
   };
 
+  // console.log(errors);
+
   useEffect(() => {
     if (visible) {
       setDefault();

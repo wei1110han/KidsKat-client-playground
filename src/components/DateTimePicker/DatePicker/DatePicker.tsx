@@ -37,9 +37,9 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
 
       <Picker
         isOpened={isOpened}
-        onChange={date => onChange(moment(date).utc().format('YYYY-MM-DD'))}
+        onChange={date => onChange(moment(date).format('YYYY-MM-DD'))}
         onClose={() => setIsOpened(false)}
-        value={date.toDate()}
+        value={date}
       />
     </>
   );
