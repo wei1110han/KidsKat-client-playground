@@ -119,10 +119,7 @@ export const FriendListScreen = ({
         renderItem={({ item }) =>
           selectedTag ? (
             <Container gap="small">
-              <ChildCard
-                child={item as unknown as Child.Item}
-                onPressEdit={() => {}}
-              />
+              <ChildCard child={item as unknown as Child.Item} />
             </Container>
           ) : (
             <FamilyCard
