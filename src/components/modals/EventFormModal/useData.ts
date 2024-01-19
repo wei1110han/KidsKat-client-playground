@@ -13,19 +13,15 @@ import { dateSelectors } from '@/bus/date';
 
 import { Routes } from '@/navigation/helpers/Routes';
 import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
+import { removeTimezone } from '@/helpers';
+import moment from 'moment';
 
 const getDate = (selectedDate: string) => {
-  let dateObject = new Date(
-    `${selectedDate || new Date().toISOString().split('T')[0]}T15:00:00Z`,
-  );
-
-  if (isNaN(+dateObject)) {
-    dateObject = new Date();
-  }
-
-  const [date] = dateObject.toISOString().split('T');
-
-  return { date, startTime: '13:00:00', endTime: '15:00:00' };
+  return {
+    date: selectedDate || moment().local().format('YYYY-MM-DD'),
+    startTime: '13:00:00',
+    endTime: '15:00:00',
+  };
 };
 
 interface Args {
@@ -64,8 +60,8 @@ export const useData = ({ onClose, visible, id }: Args) => {
     location: '',
     date: {
       date,
-      startTime: startTime.split('.')[0],
-      endTime: endTime.split('.')[0],
+      startTime,
+      endTime,
     },
     capacity: 9,
     note: '',

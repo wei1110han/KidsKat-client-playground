@@ -4,6 +4,7 @@ import { uiActions } from '@/bus/ui';
 import { apiChild } from '../api';
 import { getTypedError } from '@/helpers';
 import { familyActions } from '@/bus/family';
+import { refreshActions } from '@/bus/refresh';
 
 export const updateItem = createAsyncThunk(
   'child/updateItem',
@@ -16,6 +17,8 @@ export const updateItem = createAsyncThunk(
       const response = await apiChild.updateItem(payload);
 
       await dispatch(familyActions.fetchDetailAsync({}));
+
+      dispatch(refreshActions.callActionsAsync({ type: 'kid' }));
 
       return response.data;
     } catch (e) {

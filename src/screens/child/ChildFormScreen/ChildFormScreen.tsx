@@ -16,7 +16,6 @@ import {
   Input,
   Loader,
   PrimaryButton,
-  PrimarySelect,
   SecondaryButton,
   TertiaryButton,
   Typography,
@@ -137,6 +136,7 @@ export const ChildFormScreen = ({
                 error={error?.message}
                 onBlur={onBlur}
                 placeholder="Name*"
+                maxChars={20}
               />
             )}
           />

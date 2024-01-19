@@ -18,9 +18,7 @@ export const EventHostsModal = ({ kids, ...rest }: Args) => {
         style={styles.container}
         contentContainerStyle={styles.content}
         data={kids}
-        renderItem={({ item }) => (
-          <ChildCard child={item} onPressEdit={() => {}} />
-        )}
+        renderItem={({ item }) => <ChildCard child={item} />}
         keyExtractor={({ id }) => `${id}`}
       />
     </ActionSheetLayout>

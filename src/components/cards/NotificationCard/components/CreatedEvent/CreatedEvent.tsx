@@ -9,9 +9,9 @@ import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { EVENT_COLORS, Event } from '@/bus/event';
 import { useMemo } from 'react';
-import { format } from 'date-fns';
 
 import { getTimeRange } from '@/helpers';
+import { dateHandler } from '@/lib';
 
 interface Props {
   notification: Notification.Item;
@@ -68,7 +68,7 @@ export const CreatedEvent = ({ notification, onPress, onRemove }: Props) => {
       <View style={styles.footer}>
         <Typography color="tertiary" type="footnote">
           {!!notification.event?.startDate &&
-            format(new Date(notification.event.startDate), 'MM/dd')}
+            dateHandler.format(notification.event.startDate, 'MM/DD')}
         </Typography>
         <Typography type="subHeadlineSemiBold">{range}</Typography>
       </View>

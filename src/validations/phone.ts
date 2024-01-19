@@ -1,7 +1,7 @@
 import { COUNTRY_CODES, CountryCode } from '@/constants';
 import { number, object, string } from 'yup';
 
-import { isValidNumberForRegion, parse } from 'libphonenumber-js';
+import { parse } from 'libphonenumber-js';
 
 export const phone = object().shape({
   id: number().required(),
@@ -15,6 +15,10 @@ export const phone = object().shape({
 
       if (!country) {
         return false;
+      }
+
+      if (country.country === 'CN') {
+        return value?.replace(/\D/g, '').length === 11;
       }
 
       return !!Object.keys(parse(`${country.code}${value}`)).length;

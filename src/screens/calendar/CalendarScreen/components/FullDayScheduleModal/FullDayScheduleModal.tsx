@@ -5,12 +5,12 @@ import {
   EventDetailModal,
   PlateEventCard,
 } from '@/components';
-import { format } from 'date-fns';
-import { Dispatch, SetStateAction, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { styles } from './styles';
 import { ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
+import { dateHandler } from '@/lib';
 
 interface Props {
   events: Event.Item[];
@@ -42,7 +42,7 @@ export const FullDayScheduleModal = ({
 
   return (
     <ActionSheetLayout
-      title={date && format(new Date(date), 'MMM, do')}
+      title={date && dateHandler.format(new Date(date), 'MMM, Do')}
       onClose={onClose}
       visible={visible}>
       <ScrollView showsVerticalScrollIndicator={false}>

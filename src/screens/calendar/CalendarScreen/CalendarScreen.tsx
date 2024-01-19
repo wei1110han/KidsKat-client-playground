@@ -21,7 +21,7 @@ import { Event } from '@/bus/event';
 import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
 import { CalendarScreenProps } from '@/navigation/navigators/client/navigators';
-import { format } from 'date-fns';
+import { dateHandler } from '@/lib';
 
 type ModalTypes = 'friends-calendar';
 
@@ -74,7 +74,7 @@ export const CalendarScreen = ({ navigation }: Props) => {
               </View>
             </IconButton>
           }>
-          {format(new Date(currentDate), 'MMMM')}
+          {currentDate.format('MMMM')}
         </Header>
       </Container>
       <Container gap="small">

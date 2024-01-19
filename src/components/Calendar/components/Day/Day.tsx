@@ -2,7 +2,6 @@ import { EVENT_COLORS, Event } from '@/bus/event';
 import { Typography } from '@/components/base';
 import { TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
-import { format, isPast } from 'date-fns';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EditIcon from '@/assets/icons/edit.svg';
 
@@ -10,12 +9,14 @@ import DotsIcon from '@/assets/icons/dots.svg';
 import { IconButton } from '@/components/buttons';
 import { useMemo } from 'react';
 import palette from '@/themes/palettes/light.palette';
-import { Day as DayInterface, addTimezone, removeTimezone } from '@/helpers';
+import { Day as DayInterface } from '@/helpers';
 
 import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
 import { dateActions, dateSelectors } from '@/bus/date';
 import { useAppDispatch } from '@/hooks';
+import { dateHandler } from '@/lib';
+import { refreshSelectors } from '@/bus/refresh';
 
 interface Props {
   day: DayInterface;
@@ -37,6 +38,7 @@ export const Day = ({
   onPressOnEvent,
 }: Props) => {
   const dispatch = useAppDispatch();
+  const today = useSelector(refreshSelectors.getDate);
 
   const family = useSelector(familySelectors.getMyDetail);
   const selectedDate = useSelector(dateSelectors.getCalendar);
@@ -64,18 +66,25 @@ export const Day = ({
     <TouchableOpacity
       activeOpacity={0.6}
       onPress={() => dispatch(dateActions.saveCalendar(day.date))}
-      disabled={isPast(new Date(`${day.date}T23:59:59`))}
+      disabled={dateHandler.isPast(
+        `${day.date}T23:59:59Z`,
+        `${today}T00:00:00Z`,
+      )}
       style={styles.wrapper}>
       <View style={styles.content}>
         <Typography type="caption">
-          {format(new Date(`${day.date}T00:00:00`), 'dd')}
+          {dateHandler.format(`${day.date}T00:00:00`, 'DD')}
         </Typography>
 
         <View style={styles.events}>
           {cutEvents.map(event => (
             <TouchableOpacity
               key={event.id}
-              onPress={() => onPressOnEvent(event.id)}
+              onPress={() =>
+                cutEvents.length > 1
+                  ? onOpenFullSchedule()
+                  : onPressOnEvent(event.id)
+              }
               activeOpacity={0.6}
               style={[
                 styles.event,

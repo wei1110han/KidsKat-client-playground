@@ -3,7 +3,8 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Event } from '../namespace';
 import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
-import { addMonths } from 'date-fns';
+import moment from 'moment-timezone';
+import { refreshActions } from '@/bus/refresh';
 
 export const fetchDetail = createAsyncThunk(
   'event/fetchDetail',
@@ -31,6 +32,15 @@ export const fetchNewItems = createAsyncThunk(
   async (payload: Event.ReqFetchNewItems, { dispatch }) => {
     try {
       dispatch(
+        refreshActions.saveAction({
+          action: fetchNewItems,
+          payload,
+          name: 'event/fetchNewItems',
+          type: 'kid',
+        }),
+      );
+
+      dispatch(
         uiActions.toggleLoader({
           name: 'new_event',
           loading: true,
@@ -41,7 +51,7 @@ export const fetchNewItems = createAsyncThunk(
       const date = new Date();
       const startDate = date.toISOString().split('T')[0];
 
-      const endDate = addMonths(date, 1).toISOString().split('T')[0];
+      const endDate = moment(date).add(1, 'months').format('YYYY-MM-DD');
 
       const response = await apiEvent.fetchNewItems({
         ...payload,
@@ -72,6 +82,15 @@ export const fetchMainItems = createAsyncThunk(
     try {
       dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
 
+      dispatch(
+        refreshActions.saveAction({
+          action: fetchMainItems,
+          payload,
+          name: 'event/fetchMainItems',
+          type: 'kid',
+        }),
+      );
+
       const response = await apiEvent.fetchMainItems(payload);
 
       return response.data;
@@ -94,6 +113,15 @@ export const fetchSubItems = createAsyncThunk(
           name: 'event_by_day',
           loading: true,
           global: true,
+        }),
+      );
+
+      dispatch(
+        refreshActions.saveAction({
+          action: fetchSubItems,
+          payload,
+          name: 'event/fetchSubItems',
+          type: 'kid',
         }),
       );
 
@@ -121,6 +149,15 @@ export const fetchLastItems = createAsyncThunk(
   async (payload: Event.ReqFetchLastItems, { dispatch }) => {
     try {
       dispatch(uiActions.toggleLoader({ name: 'last_event', loading: true }));
+
+      dispatch(
+        refreshActions.saveAction({
+          action: fetchNewItems,
+          payload,
+          name: 'event/fetchLastItems',
+          type: 'kid',
+        }),
+      );
 
       const response = await apiEvent.fetchLastItems(payload);
 

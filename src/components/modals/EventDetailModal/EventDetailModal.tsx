@@ -11,12 +11,11 @@ import { PrimaryButton, SecondaryButton } from '@/components/buttons';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import EditIcon from '@/assets/icons/edit.svg';
 import CloseIcon from '@/assets/icons/close.svg';
-import { ConfirmModal } from '../ConfirmModal';
 import { CancelEventModal } from '../CancelEventModal';
 import { EventFormModal } from '../EventFormModal';
 import { getEventDate, getNewArr } from '@/helpers';
 import { EventHostsModal } from '../EventHostsModal';
-import { isPast } from 'date-fns';
+import moment from 'moment-timezone';
 
 interface Props {
   visible: boolean;
@@ -54,7 +53,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   const isCanEdited = useMemo(() => {
     if (!detail) return null;
 
-    return !isPast(new Date(detail.startDate));
+    return !moment(new Date(detail.startDate)).isBefore();
   }, [detail]);
 
   return (

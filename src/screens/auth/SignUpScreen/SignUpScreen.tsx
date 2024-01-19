@@ -64,6 +64,7 @@ export const SignUpScreen = ({
                   value={value}
                   error={error?.message}
                   placeholder="Give your family an awesome nickname *"
+                  maxChars={20}
                 />
               )}
             />
@@ -81,6 +82,7 @@ export const SignUpScreen = ({
                   value={value}
                   error={error?.message}
                   placeholder="Your name*"
+                  maxChars={20}
                 />
               )}
             />

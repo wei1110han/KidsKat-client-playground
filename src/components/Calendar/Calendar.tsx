@@ -7,7 +7,8 @@ import { PanGestureHandler } from 'react-native-gesture-handler';
 import { getStyles } from './styles';
 import { Day, Layout } from './components';
 import { Day as DayInterface } from '@/helpers';
-import { format } from 'date-fns';
+import { dateHandler } from '@/lib';
+import moment, { Moment } from 'moment';
 
 interface FullSchedule {
   events: Event.Item[];
@@ -15,7 +16,7 @@ interface FullSchedule {
 }
 
 interface MonthObject {
-  date: Date;
+  date: Moment;
   weeks: DayInterface[][];
 }
 
@@ -24,7 +25,7 @@ interface Props {
   events: Event.ItemsObject;
 
   subtrahend: number;
-  setCurrentDate: Dispatch<SetStateAction<Date>>;
+  setCurrentDate: Dispatch<SetStateAction<Moment>>;
 
   onOpenFullSchedule: Dispatch<SetStateAction<FullSchedule | null>>;
   onPressOnEvent: (id: number) => void;
@@ -33,7 +34,7 @@ interface Props {
   withoutTitle?: boolean;
 }
 
-const getDate = (date: Date) => format(date, 'yyyy-MM');
+const getDate = (date: Moment) => date.format('YYYY-MM');
 
 export const Calendar = ({
   subtrahend,
@@ -56,31 +57,25 @@ export const Calendar = ({
 
         if (isSwipeToNext) {
           setCurrentDate(prev => {
-            const date = new Date(prev);
-            const currentDate = new Date();
+            const nextMonth = moment(prev).add(1, 'month');
+            const currentDate = moment().add(3, 'month');
 
-            date.setMonth(date.getMonth() + 1);
-            currentDate.setMonth(currentDate.getMonth() + 3);
-
-            if (getDate(currentDate) === getDate(date)) {
+            if (getDate(nextMonth) === getDate(currentDate)) {
               return prev;
             }
 
-            return date;
+            return nextMonth;
           });
         } else if (isSwipeToPrev) {
           setCurrentDate(prev => {
-            const date = new Date(prev);
-            const currentDate = new Date();
+            const prevMonth = moment(prev).add(-1, 'month');
+            const currentDate = moment().add(-2, 'month');
 
-            date.setMonth(date.getMonth() - 1);
-            currentDate.setMonth(currentDate.getMonth() - 2);
-
-            if (getDate(currentDate) === getDate(date)) {
+            if (getDate(prevMonth) === getDate(currentDate)) {
               return prev;
             }
 
-            return date;
+            return prevMonth;
           });
         }
       }}>

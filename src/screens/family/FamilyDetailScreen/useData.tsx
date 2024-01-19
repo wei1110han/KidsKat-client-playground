@@ -45,6 +45,8 @@ export const useData = (id: number) => {
       (item.type === 'KID' ? kids : pets).push(item);
     });
 
+    console.log(id);
+
     return [
       {
         title: 'Parents',
@@ -69,10 +71,11 @@ export const useData = (id: number) => {
         renderComponent: (child: Child.Item, id: number) => (
           <ChildCard
             key={child.id}
-            isCanEdit={!id}
             child={child}
-            onPressEdit={() =>
-              navigation.navigate(Routes.CHILD_FORM, { id: child.id })
+            onPressEdit={
+              id
+                ? undefined
+                : () => navigation.navigate(Routes.CHILD_FORM, { id: child.id })
             }
           />
         ),
@@ -84,10 +87,12 @@ export const useData = (id: number) => {
           return (
             <ChildCard
               key={child.id}
-              isCanEdit={!id}
               child={child}
-              onPressEdit={() =>
-                navigation.navigate(Routes.CHILD_FORM, { id: child.id })
+              onPressEdit={
+                id
+                  ? undefined
+                  : () =>
+                      navigation.navigate(Routes.CHILD_FORM, { id: child.id })
               }
             />
           );

@@ -5,8 +5,7 @@ import palette from '@/themes/palettes/light.palette';
 import { TimePicker } from './TimePicker';
 import { styles } from './styles';
 import { DatePicker } from './DatePicker';
-import { addHours, compareAsc, format } from 'date-fns';
-import { removeTimezone } from '@/helpers';
+import { dateHandler } from '@/lib';
 
 interface Props {
   value: {
@@ -18,50 +17,63 @@ interface Props {
   onChange: (value: Props['value']) => void;
 }
 
-const compare = (startTime: string, endTime: string) => {
-  const startDate = removeTimezone(new Date(`2023-12-13T${startTime}`));
-  const endDate = removeTimezone(new Date(`2023-12-13T${endTime}`));
+const makeDate = (time: string) => `2023-12-13T${time}`;
 
-  return compareAsc(startDate, endDate);
-};
+const getSeconds = (time: string) => {
+  const [hours, minutes] = time.split(':');
 
-const addHourAmount = (time: string, amount: number) => {
-  const date = removeTimezone(new Date(`2023-12-13T${time}Z`));
-
-  const newDate = addHours(date, amount);
-
-  return format(newDate, 'HH:mm:ss');
+  return +minutes * 60 + +hours * 360;
 };
 
 export const DateTimePicker = ({ value, onChange, error }: Props) => {
+  const onChangeEndTime = (endTime: string) => {
+    const { secondDateIsEarlier } = dateHandler.compare(
+      makeDate(endTime),
+      makeDate(value.startTime),
+    );
+
+    const startTime = secondDateIsEarlier
+      ? dateHandler.addHours(makeDate(endTime), -2).format('HH:mm:ss')
+      : value.startTime;
+
+    const newEndTime =
+      getSeconds(startTime) >= getSeconds(endTime) ? '23:59:59' : endTime;
+
+    onChange({ ...value, startTime, endTime: newEndTime });
+  };
+
+  const onChangeStartTime = (startTime: string) => {
+    const { secondDateIsPaster } = dateHandler.compare(
+      makeDate(startTime),
+      makeDate(value.endTime),
+    );
+
+    const endTime = secondDateIsPaster
+      ? dateHandler.addHours(makeDate(startTime), 2).format('HH:mm:ss')
+      : value.endTime;
+
+    const newStartTime =
+      getSeconds(startTime) >= getSeconds(endTime) ? '00:00:00' : startTime;
+
+    onChange({ ...value, endTime, startTime: newStartTime });
+  };
+
   return (
     <View>
       <View style={styles.wrapper}>
         <View style={styles.time}>
           <TimePicker
+            date={value.date}
             error={error}
             value={value.startTime}
-            onChange={startTime => {
-              const endTime =
-                compare(startTime, value.endTime) === 1
-                  ? addHourAmount(startTime, 2)
-                  : value.endTime;
-
-              onChange({ ...value, endTime, startTime });
-            }}
+            onChange={onChangeStartTime}
           />
           <MinusIcon color={palette.text.default} />
           <TimePicker
+            date={value.date}
             error={error}
             value={value.endTime}
-            onChange={endTime => {
-              const startTime =
-                compare(value.startTime, endTime) === 1
-                  ? addHourAmount(endTime, -2)
-                  : value.startTime;
-
-              onChange({ ...value, startTime, endTime });
-            }}
+            onChange={onChangeEndTime}
           />
         </View>
 

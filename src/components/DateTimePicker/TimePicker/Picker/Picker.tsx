@@ -2,41 +2,59 @@ import { Container } from '@/components/base';
 import { PrimaryButton } from '@/components/buttons';
 import { ActionSheetLayout } from '@/components/layouts';
 import NativePicker from '@react-native-community/datetimepicker';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Platform } from 'react-native';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
+import moment from 'moment';
 import { addTimezone, removeTimezone } from '@/helpers';
+import { useSelector } from 'react-redux';
+import { refreshSelectors } from '@/bus/refresh';
 
 interface Props {
   isOpened: boolean;
   onClose: () => void;
   value: Date;
   onChange: (value: Date) => void;
-
-  maximumDate?: Date;
-  minimumDate?: Date;
+  date: string;
 }
 
-export const Picker = ({
-  isOpened,
-  onClose,
-  value,
-  onChange,
-  maximumDate,
-  minimumDate,
-}: Props) => {
+const getMinTime = () => {
+  const time = moment().format('HH:mm:ss');
+
+  return new Date(`${moment().format('YYYY-MM-DD')}T${time}Z`);
+};
+
+export const Picker = ({ isOpened, onClose, value, onChange, date }: Props) => {
   const [selectedValue, setSelectedValue] = useState(value);
+  const [minimumDate, setMinimumDate] = useState(getMinTime());
+  const today = useSelector(refreshSelectors.getDate);
 
   useEffect(() => {
     setSelectedValue(new Date(value));
   }, [value]);
 
+  useEffect(() => {
+    let interval: ReturnType<typeof setInterval>;
+
+    if (isOpened) {
+      interval = setInterval(() => {
+        setMinimumDate(getMinTime());
+      }, 60000);
+    }
+
+    return () => {
+      if (interval && !isOpened) {
+        clearInterval(interval);
+      }
+    };
+  }, [isOpened]);
+
   return Platform.OS === 'ios' ? (
     <ActionSheetLayout visible={isOpened} title="" onClose={onClose}>
       <Container gap="small">
         <NativePicker
-          onChange={(e, date) => {
+          onChange={(_, date) => {
             if (date) {
               setSelectedValue(date);
             }
@@ -44,12 +62,10 @@ export const Picker = ({
           value={value}
           mode="time"
           display="spinner"
-          maximumDate={removeTimezone(
-            new Date(`${value.toISOString().split('T')[0]}T23:59:59Z`),
-          )}
-          minimumDate={minimumDate}
           themeVariant="light"
           locale="en"
+          timeZoneName="UTC"
+          minimumDate={today === date ? minimumDate : undefined}
         />
 
         <PrimaryButton
@@ -57,7 +73,11 @@ export const Picker = ({
             <CheckMarkIcon {...props} height={12} width={12} />
           )}
           onPress={() => {
-            onChange(selectedValue);
+            onChange(
+              moment(selectedValue).isBefore(minimumDate)
+                ? minimumDate
+                : selectedValue,
+            );
             onClose();
           }}>
           Save
@@ -69,7 +89,11 @@ export const Picker = ({
       <NativePicker
         onChange={(e, date) => {
           if (date) {
-            onChange(date);
+            onChange(
+              moment(selectedValue).isBefore(minimumDate)
+                ? minimumDate
+                : selectedValue,
+            );
           }
 
           onClose();
@@ -77,9 +101,10 @@ export const Picker = ({
         value={value}
         mode="time"
         display="spinner"
-        maximumDate={maximumDate}
-        minimumDate={minimumDate}
         locale="en"
+        timeZoneName="UTC"
+        themeVariant="light"
+        minimumDate={today === date ? minimumDate : undefined}
       />
     )
   );

@@ -9,6 +9,7 @@ export interface Props extends TextInputProps {
   shouldNotDisplayError?: boolean;
   wrapperStyle?: ViewStyle;
   rightIcon?: ReactNode;
+  maxChars?: number;
 }
 
 export const Input = ({
@@ -18,9 +19,15 @@ export const Input = ({
   shouldNotDisplayError,
   wrapperStyle,
   rightIcon,
+  maxChars,
   ...rest
 }: Props) => {
   const styles = getStyles({ error, editable, value: rest.value });
+
+  const onChangeText = (value: string) => {
+    const newValue = maxChars !== undefined ? value.slice(0, maxChars) : value;
+    rest.onChangeText?.(newValue);
+  };
 
   return (
     <View style={wrapperStyle}>
@@ -30,6 +37,7 @@ export const Input = ({
           style={[styles.input, style]}
           editable={editable}
           placeholderTextColor={palette.text.hints}
+          onChangeText={onChangeText}
         />
         {rightIcon}
       </View>

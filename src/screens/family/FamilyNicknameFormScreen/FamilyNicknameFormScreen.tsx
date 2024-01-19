@@ -59,6 +59,7 @@ export const FamilyNicknameFormScreen = ({
                   value={value}
                   onBlur={onBlur}
                   error={error?.message}
+                  maxChars={20}
                 />
               )}
             />

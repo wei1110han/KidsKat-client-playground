@@ -1,9 +1,12 @@
-import { Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react';
+import { Dispatch, SetStateAction, useMemo } from 'react';
 import { generateWeekDays } from './helpers';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import { DayCard } from './components';
 import { styles } from './styles';
 import { Event } from '@/bus/event';
+
+import { useSelector } from 'react-redux';
+import { refreshSelectors } from '@/bus/refresh';
 
 interface Props {
   setActive: Dispatch<SetStateAction<string>>;
@@ -12,23 +15,12 @@ interface Props {
 }
 
 export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
-  const [offsetIndex, setOffsetIndex] = useState(0);
+  const today = useSelector(refreshSelectors.getDate);
 
   const weekDays = useMemo(() => {
-    const date = new Date();
-
-    date.setDate(date.getDate() + offsetIndex * 7);
-
-    return generateWeekDays(date.toISOString());
-  }, [offsetIndex]);
-
-  const index = useMemo(
-    () =>
-      weekDays.findIndex(
-        date => date === new Date().toISOString().split('T')[0],
-      ),
-    [weekDays, active],
-  );
+    const dateObject = new Date(`${today}T00:00:00Z`);
+    return generateWeekDays(dateObject.toISOString());
+  }, [today]);
 
   return (
     <View style={styles.wrapper}>
@@ -40,7 +32,7 @@ export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
             timestamp={timestamp}
             isActive={timestamp === active}
             hasEvents={!!events?.[timestamp]?.length}
-            disabled={index === -1 || _index < index}
+            disabled={false}
           />
         ))}
       </View>

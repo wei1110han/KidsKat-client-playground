@@ -10,6 +10,7 @@ export interface Props extends TextInputProps {
   wrapperStyle?: ViewStyle;
   containerStyle?: ViewStyle;
   rightIcon?: ReactNode;
+  maxChars?: number;
 }
 
 export const MultilineInput = ({
@@ -20,9 +21,15 @@ export const MultilineInput = ({
   wrapperStyle,
   rightIcon,
   containerStyle,
+  maxChars,
   ...rest
 }: Props) => {
   const styles = getStyles({ error, editable, value: rest.value });
+
+  const onChangeText = (value: string) => {
+    const newValue = maxChars !== undefined ? value.slice(0, maxChars) : value;
+    rest.onChangeText?.(newValue);
+  };
 
   return (
     <View style={wrapperStyle}>
@@ -33,6 +40,7 @@ export const MultilineInput = ({
           multiline
           style={[styles.input, style]}
           editable={editable}
+          onChangeText={onChangeText}
         />
         {rightIcon}
       </View>

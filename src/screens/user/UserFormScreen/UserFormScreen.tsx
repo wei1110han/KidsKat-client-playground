@@ -72,6 +72,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
                 <Input
                   value={value}
                   onChangeText={onChange}
+                  maxChars={20}
                   placeholder="Name*"
                   error={
                     isPhoneError(error) ? error?.number?.message : undefined

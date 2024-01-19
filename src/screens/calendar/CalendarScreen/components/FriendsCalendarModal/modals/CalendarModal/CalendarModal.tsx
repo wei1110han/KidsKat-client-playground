@@ -1,15 +1,7 @@
 import { Child } from '@/bus/child';
-import {
-  ActionSheetLayout,
-  Calendar,
-  Container,
-  EventDetailModal,
-  Typography,
-} from '@/components';
+import { ActionSheetLayout, Calendar, EventDetailModal } from '@/components';
 
 import { getStyles } from './styles';
-import palette from '@/themes/palettes/light.palette';
-import EditIcon from '@/assets/icons/edit.svg';
 
 import { useData } from './useData';
 import { useState } from 'react';

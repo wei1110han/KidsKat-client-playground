@@ -1,10 +1,10 @@
 import { Typography } from '@/components/base';
-import { format } from 'date-fns';
 import { useMemo, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { getStyles } from './styles';
 import { Picker } from './Picker';
-import { removeTimezone } from '@/helpers';
+import { dateHandler } from '@/lib';
+import moment from 'moment';
 
 interface Props {
   value: string;
@@ -17,13 +17,12 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
 
   const styles = getStyles(error);
 
-  const date = useMemo(
-    () => removeTimezone(new Date(`${value}T00:00:00Z`)),
-    [value],
-  );
+  const date = useMemo(() => {
+    return dateHandler.createDate(`${value}T00:00:00Z`);
+  }, [value]);
 
   const formatted = useMemo(() => {
-    return format(date, 'MMM do');
+    return date.utc().format('MMM Do');
   }, [date]);
 
   return (
@@ -37,9 +36,11 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
 
       <Picker
         isOpened={isOpened}
-        onChange={date => onChange(format(date, 'yyyy-MM-dd'))}
+        onChange={date => {
+          onChange(moment(date).format('YYYY-MM-DD'));
+        }}
         onClose={() => setIsOpened(false)}
-        value={date}
+        value={date.add(new Date().getTimezoneOffset(), 'minutes').utc()}
       />
     </>
   );

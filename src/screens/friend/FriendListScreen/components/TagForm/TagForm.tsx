@@ -47,7 +47,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
       isLoading={isLoading}
       visible={visible}
       onClose={onClose}
-      title="Create tag">
+      title={id ? 'Edit tag' : 'Create tag'}>
       <ScrollView>
         <Container gap="small">
           <Controller
@@ -79,7 +79,9 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
                       <ChildCard
                         key={child.id}
                         child={child}
-                        onPressEdit={() => {}}
+                        onPressClose={() =>
+                          onChange(value.filter(({ id }) => id !== child.id))
+                        }
                       />
                     ))}
                   </View>

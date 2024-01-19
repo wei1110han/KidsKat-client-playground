@@ -1,5 +1,4 @@
 import { eachDayOfInterval, endOfMonth, format, startOfMonth } from 'date-fns';
-import { removeTimezone } from './timezone';
 
 export interface Day {
   date: string;

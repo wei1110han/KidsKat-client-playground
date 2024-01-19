@@ -43,7 +43,7 @@ export const getStyles = ({ type, isNotReacted }: Args) => {
     },
     time: {
       height: 20,
-      fontSize: 14,
+      fontSize: 13,
     },
     icon: {
       padding: 12,

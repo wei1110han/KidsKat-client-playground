@@ -15,10 +15,9 @@ export const removeItem = createAsyncThunk(
   async (payload: User.ReqRemoveItem, { dispatch, getState }) => {
     try {
       dispatch(uiActions.toggleLoader({ name: 'user_actions', loading: true }));
+      const user = getMe(getState() as RootState);
 
       await apiUser.removeItem(payload);
-
-      const user = getMe(getState() as RootState);
 
       if (user?.id === payload.id) {
         dispatch(authActions.signOutAsync());
