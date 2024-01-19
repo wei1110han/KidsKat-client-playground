@@ -21,6 +21,7 @@ import { Input, MultilineInput } from '@/components/inputs';
 import { IconButton, PrimaryButton } from '@/components/buttons';
 import { ShortChildCard } from '@/components/cards';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
+import { Child } from '@/bus/child';
 
 interface ConfirmModalState {
   visible: true;
@@ -47,6 +48,24 @@ const getError = (error: any): any => {
   const key = ['date', 'startTime', 'endTime'].find(key => error?.[key]);
   if (!key) return null;
   return error[key as keyof typeof key];
+};
+
+interface Families {
+  [key: number]: Child.Item[];
+}
+
+const sortGuests = (value: Child.Item[]): Child.Item[] => {
+  const families: Families = {};
+
+  value.forEach(item => {
+    if (families[item.familyId || 0]) {
+      return families[item.familyId || 0].push(item);
+    }
+
+    families[item.familyId || 0] = [item];
+  });
+
+  return Object.values(families).flatMap(item => item);
 };
 
 export const BaseInfoForm = ({
@@ -96,7 +115,7 @@ export const BaseInfoForm = ({
               <Input
                 value={value}
                 error={error?.message}
-                placeholder="My place: Current address"
+                placeholder={type === 'OPEN_HOUSE' ? 'My place' : 'Location'}
                 onChangeText={onChange}
               />
             )}
@@ -189,7 +208,7 @@ export const BaseInfoForm = ({
                     <PlusIcon color={palette.text.tertiary} />
                   </IconButton>
 
-                  {value.map(child => (
+                  {sortGuests(value).map(child => (
                     <View key={child.id} style={styles.receiver}>
                       <ShortChildCard
                         child={child}

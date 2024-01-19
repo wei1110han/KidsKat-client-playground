@@ -4,7 +4,7 @@ import { TouchableOpacity } from 'react-native';
 import { getStyles } from './styles';
 import { Picker } from './Picker';
 import { dateHandler } from '@/lib';
-import moment from 'moment-timezone';
+import moment from 'moment';
 
 interface Props {
   value: string;
@@ -17,10 +17,9 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
 
   const styles = getStyles(error);
 
-  const date = useMemo(
-    () => dateHandler.createDate(`${value}T00:00:00Z`),
-    [value],
-  );
+  const date = useMemo(() => {
+    return dateHandler.createDate(`${value}T00:00:00Z`);
+  }, [value]);
 
   const formatted = useMemo(() => {
     return date.utc().format('MMM Do');
@@ -37,9 +36,11 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
 
       <Picker
         isOpened={isOpened}
-        onChange={date => onChange(moment(date).format('YYYY-MM-DD'))}
+        onChange={date => {
+          onChange(moment(date).format('YYYY-MM-DD'));
+        }}
         onClose={() => setIsOpened(false)}
-        value={date}
+        value={date.add(new Date().getTimezoneOffset(), 'minutes').utc()}
       />
     </>
   );

@@ -64,10 +64,11 @@ export const COUNTRY_CODES: CountryCode[] = [
     name: 'China',
     code: '+86',
     id: 2,
-    placeholder: '99-9999-9999',
+    placeholder: '999-9999-9999',
     country: 'CN',
 
     mask: [
+      /\d/,
       /\d/,
       /\d/,
       '-',
@@ -86,7 +87,7 @@ export const COUNTRY_CODES: CountryCode[] = [
     name: 'France',
     code: '+33',
     id: 3,
-    placeholder: '99 99 99 99 99',
+    placeholder: '9 99 99 99 99',
     country: 'FR',
 
     mask: [

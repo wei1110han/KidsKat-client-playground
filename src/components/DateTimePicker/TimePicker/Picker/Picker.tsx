@@ -8,23 +8,27 @@ import { Platform } from 'react-native';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import moment from 'moment';
 import { addTimezone, removeTimezone } from '@/helpers';
+import { useSelector } from 'react-redux';
+import { refreshSelectors } from '@/bus/refresh';
 
 interface Props {
   isOpened: boolean;
   onClose: () => void;
   value: Date;
   onChange: (value: Date) => void;
+  date: string;
 }
 
 const getMinTime = () => {
   const time = moment().format('HH:mm:ss');
 
-  return new Date(`2000-12-12T${time}Z`);
+  return new Date(`${moment().format('YYYY-MM-DD')}T${time}Z`);
 };
 
-export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
+export const Picker = ({ isOpened, onClose, value, onChange, date }: Props) => {
   const [selectedValue, setSelectedValue] = useState(value);
   const [minimumDate, setMinimumDate] = useState(getMinTime());
+  const today = useSelector(refreshSelectors.getDate);
 
   useEffect(() => {
     setSelectedValue(new Date(value));
@@ -61,7 +65,7 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
           themeVariant="light"
           locale="en"
           timeZoneName="UTC"
-          minimumDate={minimumDate}
+          minimumDate={today === date ? minimumDate : undefined}
         />
 
         <PrimaryButton
@@ -85,7 +89,11 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
       <NativePicker
         onChange={(e, date) => {
           if (date) {
-            onChange(date);
+            onChange(
+              moment(selectedValue).isBefore(minimumDate)
+                ? minimumDate
+                : selectedValue,
+            );
           }
 
           onClose();
@@ -94,7 +102,9 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
         mode="time"
         display="spinner"
         locale="en"
-        minimumDate={minimumDate}
+        timeZoneName="UTC"
+        themeVariant="light"
+        minimumDate={today === date ? minimumDate : undefined}
       />
     )
   );

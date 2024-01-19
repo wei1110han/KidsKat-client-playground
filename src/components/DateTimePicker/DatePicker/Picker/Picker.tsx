@@ -9,7 +9,7 @@ import palette from '@/themes/palettes/light.palette';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 
-import { Moment } from 'moment';
+import moment, { Moment } from 'moment-timezone';
 import { addTimezone } from '@/helpers';
 
 interface Props {
@@ -20,16 +20,18 @@ interface Props {
 }
 
 export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
-  const [selectedValue, setSelectedValue] = useState(
-    new Date(addTimezone(value.toDate())),
-  );
+  const [selectedValue, setSelectedValue] = useState(moment().toDate());
 
   useEffect(() => {
-    setSelectedValue(addTimezone(value.toDate()));
+    console.log(value.toDate());
+
+    setSelectedValue(value.toDate());
   }, [value]);
 
   const minDate = useMemo(() => {
-    return new Date();
+    return moment(moment().format('YYYY-MM-DDTHH:mm:ss') + 'Z')
+      .local()
+      .toDate();
   }, []);
 
   return Platform.OS === 'ios' ? (
@@ -47,9 +49,10 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
           locale="en"
           accentColor={palette.colors.blue}
           textColor={palette.text.default}
-          minimumDate={minDate}
+          minimumDate={addTimezone(minDate)}
           themeVariant="light"
           timeZoneName={Intl.DateTimeFormat().resolvedOptions().timeZone}
+          // timeZoneOffsetInMinutes={-new Date().getTimezoneOffset()}
         />
 
         <PrimaryButton
@@ -75,7 +78,6 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
         }}
         locale="en"
         value={value.toDate()}
-        // value={value}
         mode="date"
         display="inline"
         minimumDate={new Date()}
