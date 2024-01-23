@@ -1,15 +1,15 @@
-import { addDays } from 'date-fns';
+import moment from 'moment';
 
 export const generateWeekDays = (date: string) => {
   const currentDate = new Date(date);
 
-  const arr = [currentDate.toISOString().split('T')[0]];
+  const week = [currentDate.toISOString().split('T')[0]];
 
   for (let i = 1; i < 7; i++) {
-    const date = new Date(arr[i - 1]);
+    const date = new Date(week[i - 1]);
 
-    arr.push(addDays(date, 1).toISOString().split('T')[0]);
+    week.push(moment(date).add(1, 'day').toISOString().split('T')[0]);
   }
 
-  return arr;
+  return { week: week };
 };

@@ -5,6 +5,7 @@ import { getStyles } from './styles';
 import { Picker } from './Picker';
 import { dateHandler } from '@/lib';
 import moment from 'moment';
+import { addTimezone, removeTimezone } from '@/helpers';
 
 interface Props {
   value: string;
@@ -37,10 +38,16 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
       <Picker
         isOpened={isOpened}
         onChange={date => {
-          onChange(moment(date).format('YYYY-MM-DD'));
+          console.log(date.toISOString(), -date.getTimezoneOffset());
+
+          onChange(
+            moment(date)
+              .utcOffset(date.getTimezoneOffset())
+              .format('YYYY-MM-DD'),
+          );
         }}
         onClose={() => setIsOpened(false)}
-        value={date.add(new Date().getTimezoneOffset(), 'minutes').utc()}
+        value={date.add(-new Date().getTimezoneOffset(), 'minutes').utc()}
       />
     </>
   );

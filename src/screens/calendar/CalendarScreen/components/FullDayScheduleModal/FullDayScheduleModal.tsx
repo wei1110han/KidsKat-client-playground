@@ -11,6 +11,7 @@ import { ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
 import { dateHandler } from '@/lib';
+import moment from 'moment';
 
 interface Props {
   events: Event.Item[];
@@ -42,7 +43,7 @@ export const FullDayScheduleModal = ({
 
   return (
     <ActionSheetLayout
-      title={date && dateHandler.format(new Date(date), 'MMM, Do')}
+      title={date && moment(`${date}T00:00:00`).local().format('MMM, Do')}
       onClose={onClose}
       visible={visible}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -54,6 +55,7 @@ export const FullDayScheduleModal = ({
               key={event.id}
               event={event}
               isNotReacted={!isMyEvent(event) && event.isNotReacted}
+              isMine={event.hostFamily === myFamily?.id}
             />
           ))}
         </Container>

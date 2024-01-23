@@ -138,7 +138,9 @@ export namespace Event {
 
   export type ReqAcceptItem = {
     id: number;
-    kidsIds: number[];
+    comingKids?: number[];
+    noReplyKids?: number[];
+    kidsIds?: number[];
 
     date: string;
     type: Types;

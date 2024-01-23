@@ -1,8 +1,5 @@
-import { RootState } from '@/store/rootReducer';
-import { AnyAction, ThunkAction } from '@reduxjs/toolkit';
-
 export namespace Refresh {
-  export type Type = 'kid';
+  export type Type = 'kid' | 'event';
   export type Action = {
     name: string;
     type: Type;

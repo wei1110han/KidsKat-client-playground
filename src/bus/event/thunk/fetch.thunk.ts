@@ -31,12 +31,22 @@ export const fetchNewItems = createAsyncThunk(
   'event/fetchNewItems',
   async (payload: Event.ReqFetchNewItems, { dispatch }) => {
     try {
+      const base = {
+        action: fetchNewItems,
+        payload,
+        name: 'event/fetchNewItems',
+      };
+
       dispatch(
         refreshActions.saveAction({
-          action: fetchNewItems,
-          payload,
-          name: 'event/fetchNewItems',
+          ...base,
           type: 'kid',
+        }),
+      );
+      dispatch(
+        refreshActions.saveAction({
+          ...base,
+          type: 'event',
         }),
       );
 
@@ -82,16 +92,30 @@ export const fetchMainItems = createAsyncThunk(
     try {
       dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
 
+      const base = {
+        action: fetchMainItems,
+        payload,
+        name: 'event/fetchMainItems',
+      };
+
       dispatch(
         refreshActions.saveAction({
-          action: fetchMainItems,
-          payload,
-          name: 'event/fetchMainItems',
+          ...base,
           type: 'kid',
+        }),
+      );
+      dispatch(
+        refreshActions.saveAction({
+          ...base,
+          type: 'event',
         }),
       );
 
       const response = await apiEvent.fetchMainItems(payload);
+
+      console.log(payload);
+      console.log(response.data);
+      console.log('---------------main----------------');
 
       return response.data;
     } catch (e) {
@@ -116,16 +140,30 @@ export const fetchSubItems = createAsyncThunk(
         }),
       );
 
+      const base = {
+        action: fetchSubItems,
+        payload,
+        name: 'event/fetchSubItems',
+      };
+
       dispatch(
         refreshActions.saveAction({
-          action: fetchSubItems,
-          payload,
-          name: 'event/fetchSubItems',
+          ...base,
           type: 'kid',
+        }),
+      );
+      dispatch(
+        refreshActions.saveAction({
+          ...base,
+          type: 'event',
         }),
       );
 
       const response = await apiEvent.fetchSubItems(payload);
+
+      console.log(payload);
+      console.log(response.data);
+      console.log('---------------sub----------------');
 
       return response.data;
     } catch (e) {
@@ -150,12 +188,22 @@ export const fetchLastItems = createAsyncThunk(
     try {
       dispatch(uiActions.toggleLoader({ name: 'last_event', loading: true }));
 
+      const base = {
+        action: fetchNewItems,
+        payload,
+        name: 'event/fetchLastItems',
+      };
+
       dispatch(
         refreshActions.saveAction({
-          action: fetchNewItems,
-          payload,
-          name: 'event/fetchLastItems',
+          ...base,
           type: 'kid',
+        }),
+      );
+      dispatch(
+        refreshActions.saveAction({
+          ...base,
+          type: 'event',
         }),
       );
 

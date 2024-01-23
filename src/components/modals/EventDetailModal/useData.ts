@@ -55,11 +55,19 @@ export const useData = ({ id, onClose }: Props) => {
 
   const onAccept = async () => {
     if (!detail) return;
-    const kidsIds = selectedChildren.map(({ id }) => id);
+    const comingKids = selectedChildren.map(({ id }) => id);
+    // const noReplyKids = (detail?.guestKids || [])
+    //   .filter(
+    //     ({ familyId, id }) =>
+    //       familyId === myFamily?.id && !comingKids.includes(id),
+    //   )
+    //   .map(({ id }) => id);
 
     const response = await dispatch(
       eventActions.acceptItemAsync({
-        kidsIds,
+        // comingKids,
+        // noReplyKids,
+        kidsIds: comingKids,
         id: detail.id,
         date: getEventDate(detail),
         type: detail.type,

@@ -41,12 +41,12 @@ export const useData = () => {
   const onBootstrap = useCallback(() => {
     if (!range) return;
 
-    dispatch(
-      eventActions.fetchMainItemsAsync({
-        ...range,
-        myKidId: selectedChild.id || undefined,
-      }),
-    );
+    // dispatch(
+    //   eventActions.fetchMainItemsAsync({
+    //     ...range,
+    //     myKidId: selectedChild.id || undefined,
+    //   }),
+    // );
   }, [range, selectedChild]);
 
   useEffect(() => {

@@ -3,7 +3,7 @@ import { Event } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
-import { eventActions } from '../slice';
+import { refreshActions } from '@/bus/refresh';
 
 export const createItem = createAsyncThunk(
   'event/createItem',
@@ -17,6 +17,8 @@ export const createItem = createAsyncThunk(
 
       dispatch(uiActions.toggleRefresh('new_events'));
       dispatch(uiActions.toggleRefresh('new_events'));
+
+      dispatch(refreshActions.callActionsAsync({ type: 'event' }));
 
       return response.data.event;
     } catch (e) {

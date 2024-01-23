@@ -18,7 +18,10 @@ const slice = createSlice({
     },
     saveAction: (state, action: PayloadAction<Refresh.Action>) => {
       state.actions = [
-        ...state.actions.filter(({ name }) => name !== action.payload.name),
+        ...state.actions.filter(
+          ({ name, type }) =>
+            name !== action.payload.name && type !== action.payload.name,
+        ),
         action.payload,
       ];
     },

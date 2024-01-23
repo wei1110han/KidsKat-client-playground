@@ -55,10 +55,8 @@ export const useData = () => {
 
   const bootstrapEventsByDate = useCallback(() => {
     if (active) {
-      const week = generateWeekDays(today);
-
-      const [first] = week;
-      const last = week[week.length - 1];
+      const first = moment().utc().format('YYYY-MM-DD');
+      const last = moment().utc().add(6, 'day').format('YYYY-MM-DD');
 
       dispatch(
         eventActions.fetchSubItemsAsync({

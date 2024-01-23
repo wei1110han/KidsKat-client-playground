@@ -7,7 +7,6 @@ import { PanGestureHandler } from 'react-native-gesture-handler';
 import { getStyles } from './styles';
 import { Day, Layout } from './components';
 import { Day as DayInterface } from '@/helpers';
-import { dateHandler } from '@/lib';
 import moment, { Moment } from 'moment';
 
 interface FullSchedule {

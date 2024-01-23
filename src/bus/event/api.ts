@@ -86,10 +86,14 @@ export const apiEvent = {
 
   acceptItem: ({
     id,
+    date,
+    type,
     ...data
   }: Event.ReqAcceptItem): AxiosPromise<Event.ResAcceptItem> =>
     axios({
+      // url: `/event/${id}/participants`,
       url: `/event/${id}/accept`,
+
       method: 'put',
       data,
     }),
