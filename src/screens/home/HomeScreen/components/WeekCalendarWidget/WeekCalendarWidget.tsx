@@ -17,7 +17,7 @@ interface Props {
 export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
   const today = useSelector(refreshSelectors.getDate);
 
-  const weekDays = useMemo(() => {
+  const { week } = useMemo(() => {
     const dateObject = new Date(`${today}T00:00:00Z`);
     return generateWeekDays(dateObject.toISOString());
   }, [today]);
@@ -25,7 +25,7 @@ export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
   return (
     <View style={styles.wrapper}>
       <View style={styles.container}>
-        {weekDays.map((timestamp, _index) => (
+        {week.map((timestamp, _index) => (
           <DayCard
             key={timestamp}
             onPress={() => setActive(timestamp)}

@@ -23,6 +23,7 @@ export namespace Event {
     status: Statuses;
 
     isNotReacted?: boolean;
+    viewed: boolean;
   };
 
   export type ItemsObject = {
@@ -138,7 +139,8 @@ export namespace Event {
 
   export type ReqAcceptItem = {
     id: number;
-    kidsIds: number[];
+    comingKids: number[];
+    noReplyKids: number[];
 
     date: string;
     type: Types;

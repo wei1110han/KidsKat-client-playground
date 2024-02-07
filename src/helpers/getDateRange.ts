@@ -1,28 +1,23 @@
-import { addDays, endOfMonth, startOfMonth } from 'date-fns';
-
-const getDateBasedOnPassedDates = (date: string) => {
-  const endDate = endOfMonth(new Date(date));
-  endDate.setDate(endDate.getDate() + 6 - endDate.getDay());
-
-  const firstDayOfMonth = startOfMonth(new Date(date));
-  const daysToAdd = (-firstDayOfMonth.getDay() % 7) + 1;
-
-  const startDate = addDays(firstDayOfMonth, daysToAdd);
-
-  return {
-    startDate: startDate.toISOString().split('T')[0],
-    endDate: endDate.toISOString().split('T')[0],
-  };
-};
+import moment from 'moment';
 
 export const getDateRange = (date: string) => {
-  const currentDate = new Date(date);
+  const currentMonth = moment(
+    `${moment(date).format('YYYY-MM')}-01T00:00:00Z`,
+  ).utc();
+  const startMonth = moment(currentMonth).add(-1, 'months');
 
-  currentDate.setMonth(currentDate.getMonth() - 1);
-  const { startDate } = getDateBasedOnPassedDates(currentDate.toISOString());
+  const startDate = startMonth
+    .add(-startMonth.day(), 'days')
+    .format('YYYY-MM-DD');
 
-  currentDate.setMonth(currentDate.getMonth() + 3);
-  const { endDate } = getDateBasedOnPassedDates(currentDate.toISOString());
+  const endMonth = currentMonth.add(2, 'months');
+  const endOfEndMonth = moment(
+    `${endMonth.format('YYYY-MM')}-${endMonth.daysInMonth()}T00:00:00Z`,
+  ).utc();
+
+  const endDate = endOfEndMonth
+    .add(6 - endOfEndMonth.day(), 'days')
+    .format('YYYY-MM-DD');
 
   return {
     startDate,

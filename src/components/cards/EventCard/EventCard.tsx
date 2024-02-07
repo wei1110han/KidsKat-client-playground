@@ -25,7 +25,7 @@ interface Props {
   isNew?: boolean;
 
   onExpandHosts?: () => void;
-  isNotReacted?: boolean;
+  viewed?: boolean;
 }
 
 export const EventCard = ({
@@ -34,13 +34,13 @@ export const EventCard = ({
   pressable,
   isNew,
   onExpandHosts = () => {},
-  isNotReacted = false,
+  viewed = true,
 }: Props) => {
   const { styles } = getStyles({
     type: event.type,
-    isNotReacted: isNotReacted || !!isNew,
+    isNotReacted: !viewed || !!isNew,
   });
-  const Icon = (isNotReacted || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
+  const Icon = (!viewed || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
     event.type
   ];
   const title = EVENT_TITLES[event.type];

@@ -63,7 +63,7 @@ export const apiEvent = {
 
     const params = {
       ..._params,
-      isNotReacted: true,
+      viewed: false,
       startDate: new Date().toISOString().split('T')[0],
       endDate,
     };
@@ -86,10 +86,13 @@ export const apiEvent = {
 
   acceptItem: ({
     id,
+    date,
+    type,
     ...data
   }: Event.ReqAcceptItem): AxiosPromise<Event.ResAcceptItem> =>
     axios({
-      url: `/event/${id}/accept`,
+      url: `/event/${id}/participants`,
+
       method: 'put',
       data,
     }),

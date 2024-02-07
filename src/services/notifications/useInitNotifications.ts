@@ -26,9 +26,10 @@ export const useInitNotifications = () => {
       if (permission !== 1) return;
 
       const token = await messaging().getToken();
+
       if (!token) return;
 
-      console.info(Platform.OS, token);
+      console.log(token);
 
       dispatch(userActions.updateDeviceTokenAsync({ token }));
 
@@ -55,21 +56,16 @@ export const useInitNotifications = () => {
   }, [eventListener]);
 
   useEffect(() => {
-    const unsubscribeOnMessage = messaging().onMessage(
-      notificationListenerService.frontListener,
-    );
+    messaging().onMessage(notificationListenerService.frontListener);
 
     setEvents();
 
-    const unsubscribeOnForeground = notifee.onForegroundEvent(event => {
+    notifee.onForegroundEvent(event => {
       if (event.type === EventType.PRESS) {
         eventListener();
       }
     });
 
-    return () => {
-      unsubscribeOnForeground();
-      unsubscribeOnMessage();
-    };
+    return () => {};
   }, [setEvents]);
 };

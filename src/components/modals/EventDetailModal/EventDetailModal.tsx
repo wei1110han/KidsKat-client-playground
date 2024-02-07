@@ -68,7 +68,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
             <EventCard
               event={detail}
               onExpandHosts={() => setModalType('hosts')}
-              isNotReacted={!isMine && detail?.isNotReacted}
+              viewed={isMine || detail?.viewed}
             />
 
             <View style={styles.children}>
@@ -88,7 +88,6 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 <IncomingChildrenView
                   detail={detail}
                   onSelectChild={child =>
-                    detail?.isNotReacted &&
                     setSelectedChildren(
                       getNewArr({
                         entities: selectedChildren,
@@ -125,7 +124,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 </View>
               ) : (
                 <PrimaryButton
-                  disabled={!isCanEdited || !detail?.isNotReacted}
+                  disabled={!isCanEdited}
                   rightIcon={props => (
                     <CheckMarkIcon {...props} height={15} width={15} />
                   )}

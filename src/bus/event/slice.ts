@@ -14,7 +14,6 @@ import {
 import { isApiError } from '@/guards';
 import { fetchFriendsItems } from './thunk/fetch.thunk';
 import { Event } from './namespace';
-import { getEventDate } from '@/helpers';
 
 const excludeEvent = (id: number) => (event: Event.Item) => event.id !== id;
 
@@ -25,10 +24,17 @@ const changeNotReactedEvent = (id: number, events: Event.Item[]) => {
 
   const event = {
     ...events[index],
-    isNotReacted: false,
+    viewed: true,
   };
 
   return [...events.slice(0, index), event, ...events.slice(index + 1)];
+};
+
+export const getEventDate = (event: Event.Item | null) => {
+  if (!event) return '';
+  const [date] = event.startDate.split('T');
+
+  return date;
 };
 
 const initialState: EventState = {
@@ -80,57 +86,8 @@ const slice = createSlice({
     },
   },
   extraReducers: builder => {
-    builder.addCase(createItem.fulfilled, (state, action) => {
-      const data = action.payload;
-
-      if (!isApiError(data)) {
-        const date = getEventDate(data);
-
-        state.mainItems[date] = [...(state.mainItems[date] || []), data];
-        state.subItems[date] = [...(state.subItems[date] || []), data];
-        state.lastItems[data.type] = [
-          ...(state.lastItems[data.type] || []),
-          data,
-        ].slice(0, 5);
-      }
-    });
-    builder.addCase(updateItem.fulfilled, (state, action) => {
-      const data = action.payload;
-
-      if (!isApiError(data)) {
-        const { event, id } = data;
-        const date = getEventDate(event);
-        const prevDate = getEventDate(state.detail);
-
-        state.mainItems[prevDate] = state.mainItems[prevDate]?.filter(
-          excludeEvent(id),
-        );
-        state.subItems[prevDate] = state.subItems[prevDate]?.filter(
-          excludeEvent(id),
-        );
-        state.friendsItems[prevDate] = state.friendsItems[prevDate]?.filter(
-          excludeEvent(id),
-        );
-
-        if (state.detail) {
-          state.lastItems[state.detail.type] = state.lastItems[
-            state.detail.type
-          ]?.filter(excludeEvent(id));
-        }
-
-        state.mainItems[date] = [...(state.mainItems[date] || []), event];
-        state.subItems[date] = [...(state.subItems[date] || []), event];
-        state.lastItems[event.type] = [
-          ...(state.lastItems[event.type] || []),
-          event,
-        ].slice(0, 5);
-        state.newItems = state.newItems.map(_event =>
-          event.id === id ? event : _event,
-        );
-
-        state.detail = data.event;
-      }
-    });
+    builder.addCase(createItem.fulfilled, (state, action) => {});
+    builder.addCase(updateItem.fulfilled, (state, action) => {});
     builder.addCase(cancelItem.fulfilled, (state, action) => {
       const data = action.payload;
 
@@ -175,7 +132,7 @@ const slice = createSlice({
         if (state.detail?.id === id) {
           state.detail = {
             ...state.detail,
-            isNotReacted: false,
+            viewed: true,
           };
         }
       }

@@ -117,5 +117,3 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
     </SafeAreaView>
   );
 };
-
-//TODO: Typing

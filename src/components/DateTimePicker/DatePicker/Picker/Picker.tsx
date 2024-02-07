@@ -23,15 +23,13 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
   const [selectedValue, setSelectedValue] = useState(moment().toDate());
 
   useEffect(() => {
-    console.log(value.toDate());
-
     setSelectedValue(value.toDate());
   }, [value]);
 
   const minDate = useMemo(() => {
-    return moment(moment().format('YYYY-MM-DDTHH:mm:ss') + 'Z')
-      .local()
-      .toDate();
+    return new Date(
+      moment().add(-new Date().getTimezoneOffset(), 'minutes').toISOString(),
+    );
   }, []);
 
   return Platform.OS === 'ios' ? (

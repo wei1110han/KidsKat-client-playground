@@ -16,8 +16,6 @@ export const callActions = createAsyncThunk(
       }),
     );
 
-    console.log(actions);
-
     return type;
   },
 );

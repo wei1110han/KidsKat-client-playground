@@ -4,7 +4,7 @@ import {
   Typography,
   SecondaryButton,
 } from '@/components';
-import { SafeAreaView } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 
 import LogoIcon from './assets/logo.svg';
 import ChevronIcon from '@/assets/icons/chevron.svg';
@@ -17,22 +17,26 @@ export const WelcomeScreen = ({
   navigation,
 }: AuthScreenProps<Routes.WELCOME>) => {
   return (
-    <SafeAreaView style={styles.wrapper}>
-      <Container style={styles.content} gap="small">
-        <Typography type="title">Let’s Playdate!</Typography>
+    <>
+      <View style={styles.logo}>
         <LogoIcon />
-      </Container>
+      </View>
+      <SafeAreaView style={styles.wrapper}>
+        <Container style={styles.content} gap="small">
+          <Typography type="title">Let’s Playdate!</Typography>
+        </Container>
 
-      <Container style={styles.footer}>
-        <PrimaryButton
-          rightIcon={ChevronIcon}
-          onPress={() => navigation.navigate(Routes.SIGN_UP)}>
-          Create account
-        </PrimaryButton>
-        <SecondaryButton onPress={() => navigation.navigate(Routes.SIGN_IN)}>
-          Sign in
-        </SecondaryButton>
-      </Container>
-    </SafeAreaView>
+        <Container style={styles.footer}>
+          <PrimaryButton
+            rightIcon={ChevronIcon}
+            onPress={() => navigation.navigate(Routes.SIGN_UP)}>
+            Create account
+          </PrimaryButton>
+          <SecondaryButton onPress={() => navigation.navigate(Routes.SIGN_IN)}>
+            Sign in
+          </SecondaryButton>
+        </Container>
+      </SafeAreaView>
+    </>
   );
 };

@@ -17,7 +17,7 @@ interface Props {
 
 export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
   const onCall = async () => {
-    const url = `tel:${phone.replace(/\D/g, '')}`;
+    const url = `tel:+${phone.replace(/\D/g, '')}`;
 
     if (await Linking.canOpenURL(url)) {
       await Linking.openURL(url);
@@ -25,9 +25,7 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
   };
 
   const onSms = async () => {
-    const url = `sms:${phone.replace(/\D/g, '')}`;
-
-    console.log(await Linking.canOpenURL(url));
+    const url = `sms:+${phone.replace(/\D/g, '')}`;
 
     if (await Linking.canOpenURL(url)) {
       await Linking.openURL(url);
@@ -35,7 +33,7 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
   };
 
   const onCopy = () => {
-    Clipboard.setString(phone.replace(/\D/g, ''));
+    Clipboard.setString(`+${phone.replace(/\D/g, '')}`);
 
     showToast({
       title: 'Copied!',

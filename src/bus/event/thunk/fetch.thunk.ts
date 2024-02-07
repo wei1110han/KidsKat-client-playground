@@ -10,6 +10,18 @@ export const fetchDetail = createAsyncThunk(
   'event/fetchDetail',
   async (payload: Event.ReqFetchDetail, { dispatch }) => {
     try {
+      const base = {
+        action: fetchDetail,
+        payload,
+        name: 'event/fetchDetail',
+      };
+
+      dispatch(
+        refreshActions.saveAction({
+          ...base,
+          type: 'event',
+        }),
+      );
       dispatch(uiActions.toggleLoader({ name: 'event_detail', loading: true }));
 
       const response = await apiEvent.fetchDetail(payload);
@@ -31,22 +43,34 @@ export const fetchNewItems = createAsyncThunk(
   'event/fetchNewItems',
   async (payload: Event.ReqFetchNewItems, { dispatch }) => {
     try {
+      const base = {
+        action: fetchNewItems,
+        payload,
+        name: 'event/fetchNewItems',
+      };
+
       dispatch(
         refreshActions.saveAction({
-          action: fetchNewItems,
-          payload,
-          name: 'event/fetchNewItems',
+          ...base,
           type: 'kid',
         }),
       );
-
       dispatch(
-        uiActions.toggleLoader({
-          name: 'new_event',
-          loading: true,
-          global: true,
+        refreshActions.saveAction({
+          ...base,
+          type: 'event',
         }),
       );
+
+      if (payload.offset === 0) {
+        dispatch(
+          uiActions.toggleLoader({
+            name: 'new_event',
+            loading: true,
+            global: true,
+          }),
+        );
+      }
 
       const date = new Date();
       const startDate = date.toISOString().split('T')[0];
@@ -65,13 +89,15 @@ export const fetchNewItems = createAsyncThunk(
 
       return getTypedError(e);
     } finally {
-      dispatch(
-        uiActions.toggleLoader({
-          name: 'new_event',
-          loading: false,
-          global: true,
-        }),
-      );
+      if (payload.offset === 0) {
+        dispatch(
+          uiActions.toggleLoader({
+            name: 'new_event',
+            loading: false,
+            global: true,
+          }),
+        );
+      }
     }
   },
 );
@@ -82,12 +108,22 @@ export const fetchMainItems = createAsyncThunk(
     try {
       dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
 
+      const base = {
+        action: fetchMainItems,
+        payload,
+        name: 'event/fetchMainItems',
+      };
+
       dispatch(
         refreshActions.saveAction({
-          action: fetchMainItems,
-          payload,
-          name: 'event/fetchMainItems',
+          ...base,
           type: 'kid',
+        }),
+      );
+      dispatch(
+        refreshActions.saveAction({
+          ...base,
+          type: 'event',
         }),
       );
 
@@ -116,12 +152,22 @@ export const fetchSubItems = createAsyncThunk(
         }),
       );
 
+      const base = {
+        action: fetchSubItems,
+        payload,
+        name: 'event/fetchSubItems',
+      };
+
       dispatch(
         refreshActions.saveAction({
-          action: fetchSubItems,
-          payload,
-          name: 'event/fetchSubItems',
+          ...base,
           type: 'kid',
+        }),
+      );
+      dispatch(
+        refreshActions.saveAction({
+          ...base,
+          type: 'event',
         }),
       );
 
@@ -150,12 +196,22 @@ export const fetchLastItems = createAsyncThunk(
     try {
       dispatch(uiActions.toggleLoader({ name: 'last_event', loading: true }));
 
+      const base = {
+        action: fetchNewItems,
+        payload,
+        name: 'event/fetchLastItems',
+      };
+
       dispatch(
         refreshActions.saveAction({
-          action: fetchNewItems,
-          payload,
-          name: 'event/fetchLastItems',
+          ...base,
           type: 'kid',
+        }),
+      );
+      dispatch(
+        refreshActions.saveAction({
+          ...base,
+          type: 'event',
         }),
       );
 
