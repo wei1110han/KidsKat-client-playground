@@ -27,8 +27,6 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
   const onSms = async () => {
     const url = `sms:+${phone.replace(/\D/g, '')}`;
 
-    console.log(await Linking.canOpenURL(url));
-
     if (await Linking.canOpenURL(url)) {
       await Linking.openURL(url);
     }

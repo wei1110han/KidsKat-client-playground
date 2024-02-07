@@ -159,7 +159,7 @@ export const notificationListenerService = new (class Listener {
           return this.dispatch(
             eventActions.createItem({
               ...notification.event,
-              isNotReacted: true,
+              viewed: false,
             }),
           );
         }
@@ -188,16 +188,15 @@ export const notificationListenerService = new (class Listener {
   backgroundListener = async (
     message: FirebaseMessagingTypes.RemoteMessage,
   ) => {
-    console.log(message);
-
     const data = message.data as Notification.Data;
 
-    // this.showNotification(data);
     this.handleReceiving(data);
   };
 
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
     const data = message.data as Notification.Data;
+
+    console.log('Front', data);
 
     this.showNotification(data);
     this.handleReceiving(data);

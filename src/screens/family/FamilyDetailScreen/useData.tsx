@@ -45,8 +45,6 @@ export const useData = (id: number) => {
       (item.type === 'KID' ? kids : pets).push(item);
     });
 
-    console.log(id);
-
     return [
       {
         title: 'Parents',

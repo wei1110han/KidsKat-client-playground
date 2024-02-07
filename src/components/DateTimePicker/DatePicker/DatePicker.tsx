@@ -38,8 +38,6 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
       <Picker
         isOpened={isOpened}
         onChange={date => {
-          console.log(date.toISOString(), -date.getTimezoneOffset());
-
           onChange(
             moment(date)
               .utcOffset(date.getTimezoneOffset())

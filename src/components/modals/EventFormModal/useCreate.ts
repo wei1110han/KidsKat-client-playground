@@ -24,8 +24,6 @@ export const useCreate = (onClose: () => void) => {
       ).toISOString(),
     };
 
-    console.log(newData, `${date.date}T${date.startTime}Z`);
-
     const response = await dispatch(
       eventActions.createItemAsync(
         capacity ? { ...newData, capacity: +capacity } : newData,

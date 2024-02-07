@@ -22,7 +22,7 @@ interface Props {
   pressable?: boolean;
   onPress?: TouchableOpacityProps['onPress'];
   wrapperStyle?: TouchableOpacityProps['style'];
-  isNotReacted?: boolean;
+  viewed?: boolean;
 
   isMine?: boolean;
 }
@@ -32,11 +32,11 @@ export const PlateEventCard = ({
   onPress = () => {},
   pressable,
   wrapperStyle,
-  isNotReacted = false,
+  viewed = true,
   isMine,
 }: Props) => {
-  const { styles } = getStyles({ type: event.type, isNotReacted });
-  const icon = (isNotReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[event.type];
+  const { styles } = getStyles({ isNotReacted: !viewed });
+  const icon = (!viewed ? DISABLED_EVENT_ICONS : EVENT_ICONS)[event.type];
 
   const timeRange = useMemo(
     () => getTimeRange(event.startDate, event.endDate, true),
@@ -107,7 +107,7 @@ export const PlateEventCard = ({
               type={event.hostKids?.[0].type}
               size={36}
               variation={event.hostKids?.[0].avatar}
-              disabled={isNotReacted}
+              disabled={!viewed}
             />
           )}
         </View>

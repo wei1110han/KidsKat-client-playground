@@ -58,6 +58,8 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
   const { width, height } = useWindowDimensions();
   const styles = getStyles({ width, height });
 
+  console.log(newEvents.map(({ id }) => id));
+
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
@@ -115,7 +117,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
                 <PlateEventCard
                   key={event.id}
                   event={event}
-                  isNotReacted={!isMyEvent(event) && event?.isNotReacted}
+                  viewed={isMyEvent(event) || event?.viewed}
                   wrapperStyle={styles.eventByDate}
                   onPress={() => setDetailId(event.id)}
                   pressable

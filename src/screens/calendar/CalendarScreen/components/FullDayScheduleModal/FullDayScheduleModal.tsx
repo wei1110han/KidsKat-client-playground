@@ -54,7 +54,7 @@ export const FullDayScheduleModal = ({
               onPress={() => setDetailId(event.id)}
               key={event.id}
               event={event}
-              isNotReacted={!isMyEvent(event) && event.isNotReacted}
+              viewed={isMyEvent(event) || event.viewed}
               isMine={event.hostFamily === myFamily?.id}
             />
           ))}

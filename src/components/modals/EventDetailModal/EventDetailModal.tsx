@@ -68,7 +68,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
             <EventCard
               event={detail}
               onExpandHosts={() => setModalType('hosts')}
-              isNotReacted={!isMine && detail?.isNotReacted}
+              viewed={isMine || detail?.viewed}
             />
 
             <View style={styles.children}>

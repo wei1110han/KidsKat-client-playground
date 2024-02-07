@@ -3,6 +3,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Event } from '../namespace';
 import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
+import { refreshActions } from '@/bus/refresh';
 
 export const updateItem = createAsyncThunk(
   'event/updateItem',
@@ -35,6 +36,8 @@ export const updateItem = createAsyncThunk(
           ...(newGuests.length ? { newGuests } : {}),
         },
       });
+
+      dispatch(refreshActions.callActionsAsync({ type: 'event' }));
 
       return { event: response.data.event, id: payload.id };
     } catch (e) {

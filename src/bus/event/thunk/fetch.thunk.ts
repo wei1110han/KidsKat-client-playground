@@ -10,6 +10,18 @@ export const fetchDetail = createAsyncThunk(
   'event/fetchDetail',
   async (payload: Event.ReqFetchDetail, { dispatch }) => {
     try {
+      const base = {
+        action: fetchDetail,
+        payload,
+        name: 'event/fetchDetail',
+      };
+
+      dispatch(
+        refreshActions.saveAction({
+          ...base,
+          type: 'event',
+        }),
+      );
       dispatch(uiActions.toggleLoader({ name: 'event_detail', loading: true }));
 
       const response = await apiEvent.fetchDetail(payload);
@@ -50,13 +62,15 @@ export const fetchNewItems = createAsyncThunk(
         }),
       );
 
-      dispatch(
-        uiActions.toggleLoader({
-          name: 'new_event',
-          loading: true,
-          global: true,
-        }),
-      );
+      if (payload.offset === 0) {
+        dispatch(
+          uiActions.toggleLoader({
+            name: 'new_event',
+            loading: true,
+            global: true,
+          }),
+        );
+      }
 
       const date = new Date();
       const startDate = date.toISOString().split('T')[0];
@@ -75,13 +89,15 @@ export const fetchNewItems = createAsyncThunk(
 
       return getTypedError(e);
     } finally {
-      dispatch(
-        uiActions.toggleLoader({
-          name: 'new_event',
-          loading: false,
-          global: true,
-        }),
-      );
+      if (payload.offset === 0) {
+        dispatch(
+          uiActions.toggleLoader({
+            name: 'new_event',
+            loading: false,
+            global: true,
+          }),
+        );
+      }
     }
   },
 );
@@ -112,10 +128,6 @@ export const fetchMainItems = createAsyncThunk(
       );
 
       const response = await apiEvent.fetchMainItems(payload);
-
-      console.log(payload);
-      console.log(response.data);
-      console.log('---------------main----------------');
 
       return response.data;
     } catch (e) {
@@ -160,10 +172,6 @@ export const fetchSubItems = createAsyncThunk(
       );
 
       const response = await apiEvent.fetchSubItems(payload);
-
-      console.log(payload);
-      console.log(response.data);
-      console.log('---------------sub----------------');
 
       return response.data;
     } catch (e) {

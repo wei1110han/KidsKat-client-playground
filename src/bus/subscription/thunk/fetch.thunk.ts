@@ -18,7 +18,7 @@ export const fetchItems = createAsyncThunk(
         skus: [SUBSCRIPTIONS.YEARLY],
       });
 
-      console.log(subscriptions);
+      // console.log(subscriptions);
 
       return {
         subscriptions,

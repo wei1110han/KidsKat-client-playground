@@ -2,9 +2,9 @@ import moment from 'moment';
 
 export const getDateRange = (date: string) => {
   const currentMonth = moment(
-    `${moment(date).utc().format('YYYY-MM')}-01T00:00:00Z`,
+    `${moment(date).format('YYYY-MM')}-01T00:00:00Z`,
   ).utc();
-  const startMonth = moment(currentMonth).utc().add(-1, 'months');
+  const startMonth = moment(currentMonth).add(-1, 'months');
 
   const startDate = startMonth
     .add(-startMonth.day(), 'days')
@@ -17,7 +17,6 @@ export const getDateRange = (date: string) => {
 
   const endDate = endOfEndMonth
     .add(6 - endOfEndMonth.day(), 'days')
-    .utc()
     .format('YYYY-MM-DD');
 
   return {

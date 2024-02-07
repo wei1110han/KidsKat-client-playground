@@ -58,9 +58,9 @@ const PlateEventCardMeta = {
         <PlateEventCard event={EVENT2} />
         <PlateEventCard event={EVENT3} />
 
-        <PlateEventCard event={EVENT1} isNotReacted />
-        <PlateEventCard event={EVENT2} isNotReacted />
-        <PlateEventCard event={EVENT3} isNotReacted />
+        <PlateEventCard event={EVENT1} viewed />
+        <PlateEventCard event={EVENT2} viewed />
+        <PlateEventCard event={EVENT3} viewed />
       </View>
     ),
   ],

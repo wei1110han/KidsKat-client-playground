@@ -3,13 +3,10 @@ import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
 interface Args {
-  type: Event.Types;
   isNotReacted: boolean;
 }
 
-export const getStyles = ({ type, isNotReacted }: Args) => {
-  const color = EVENT_COLORS[isNotReacted ? 'NOT_ACCEPTED' : type];
-
+export const getStyles = ({ isNotReacted }: Args) => {
   const styles = StyleSheet.create({
     wrapper: {
       borderWidth: 2,
