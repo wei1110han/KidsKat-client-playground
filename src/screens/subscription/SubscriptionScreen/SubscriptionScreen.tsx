@@ -8,7 +8,6 @@ import {
 import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import Icon from './assets/icon.svg';
-import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
@@ -51,13 +50,22 @@ export const SubscriptionScreen = ({
         <Icon style={styles.icon} />
 
         <View style={styles.subscription}>
+          <Typography type="caption" color="tertiary">
+            Free trial ends{' '}
+            <Typography type="caption" color="secondary">
+              {endDate}
+            </Typography>
+          </Typography>
           <Typography type="bodySemiBold">
             {subscription.price} / year
           </Typography>
           <Typography type="caption" color="tertiary">
-            You’re on a{' '}
-            <Typography type="caption">6-month free trial</Typography> until{' '}
-            {endDate}
+            Continue with Unlimited for{' '}
+            <Typography type="caption" color="secondary">
+              {subscription.price}/year
+            </Typography>
+            ,{'\n'}
+            or stay on Basic for free.
           </Typography>
         </View>
       </View>
@@ -67,9 +75,9 @@ export const SubscriptionScreen = ({
           activeOpacity={0.6}
           onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}
           style={styles.select}>
-          <Typography type="button">Subscription Policy</Typography>
-
-          <ArrowIcon color={palette.text.default} />
+          <Typography type="button" color="tertiary">
+            Subscription Policy
+          </Typography>
         </TouchableOpacity>
       </Container>
 

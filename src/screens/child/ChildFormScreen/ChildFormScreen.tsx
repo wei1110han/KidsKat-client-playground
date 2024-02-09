@@ -35,12 +35,14 @@ import { Routes } from '@/navigation/helpers/Routes';
 
 interface Props extends ChildScreenProps<Routes.CHILD_FORM> {
   navigateTo?: keyof typeof Routes;
+  isAuth?: boolean;
 }
 
 export const ChildFormScreen = ({
   route,
   navigation,
   navigateTo = 'CHILDREN_LIST',
+  isAuth,
 }: Props) => {
   const { opacity, setIsOpened } = useAnimation();
   const {
@@ -63,6 +65,7 @@ export const ChildFormScreen = ({
       <Container gap="small">
         <Header
           leftIcon={
+            !isAuth &&
             !!family?.kids.length && (
               <IconButton
                 onPress={() =>

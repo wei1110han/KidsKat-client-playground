@@ -19,6 +19,9 @@ const SKIP_TAB_BAR = [
   Routes.PRIVACY_AND_TERMS,
   Routes.SUBSCRIPTION,
   Routes.FAMILY_NICKNAME_FORM,
+  Routes.AUTH_FRIEND_LIST,
+  Routes.FRIEND_LIST,
+  Routes.FRIEND_NAVIGATOR,
 ];
 
 export const useConfig = (): BottomTabNavigationOptions => {
@@ -38,6 +41,12 @@ export const useConfig = (): BottomTabNavigationOptions => {
 
       paddingBottom: 0,
       marginBottom: bottom + 8,
+
+      shadowColor: palette.system.shadow,
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 1,
+      shadowRadius: 30,
+      elevation: 8,
 
       display: SKIP_TAB_BAR.includes(
         getCurrentRoute() as (typeof SKIP_TAB_BAR)[0],

@@ -5,6 +5,7 @@ import {
 import { OPTIONS } from '../helpers';
 import { ChildFormScreen, ChildrenListScreen } from '@/screens';
 import { Routes } from '../helpers/Routes';
+import { AuthScreenProps } from './AuthNavigator';
 
 export type ChildStackParamList = {
   [Routes.CHILDREN_LIST]: undefined;
@@ -16,10 +17,16 @@ export interface ChildScreenProps<Route extends keyof ChildStackParamList>
 
 const ChildStack = createStackNavigator<ChildStackParamList>();
 
-export const ChildNavigator = () => {
+interface Props extends AuthScreenProps<Routes.CHILD_NAVIGATOR> {
+  isAuth?: boolean;
+}
+
+export const ChildNavigator = ({ isAuth }: Props) => {
   return (
     <ChildStack.Navigator screenOptions={OPTIONS}>
-      <ChildStack.Screen name={Routes.CHILD_FORM} component={ChildFormScreen} />
+      <ChildStack.Screen name={Routes.CHILD_FORM}>
+        {props => <ChildFormScreen {...props} isAuth={isAuth} />}
+      </ChildStack.Screen>
 
       <ChildStack.Screen
         name={Routes.CHILDREN_LIST}

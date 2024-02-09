@@ -9,6 +9,7 @@ const palette = {
   },
   system: {
     error: '#FF003D',
+    shadow: 'rgba(0,0,0,0.25)',
   },
   background: {
     default: '#FAFAFA',

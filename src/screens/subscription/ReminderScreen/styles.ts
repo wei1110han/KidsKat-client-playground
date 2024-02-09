@@ -28,4 +28,7 @@ export const styles = StyleSheet.create({
     gap: 8,
     marginVertical: 16,
   },
+  textCenter: {
+    textAlign: 'center',
+  },
 });

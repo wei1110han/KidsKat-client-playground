@@ -32,5 +32,9 @@ export const getStyles = ({ height }: Args) =>
     emptyTitle: {
       textAlign: 'center',
       marginTop: 8,
+      marginBottom: 80,
+    },
+    inviteButton: {
+      width: '100%',
     },
   });

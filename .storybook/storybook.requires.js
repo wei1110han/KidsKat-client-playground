@@ -104,6 +104,7 @@ const getStories = () => {
     './.storybook/stories/components/Header/Header.stories.js': require('../src/components/Header/Header.stories.js'),
     './.storybook/stories/components/AvatarPicker/AvatarPicker.stories.js': require('../src/components/AvatarPicker/AvatarPicker.stories.js'),
     './.storybook/stories/components/DateTimePicker/DateTimePicker.stories.js': require('../src/components/DateTimePicker/DateTimePicker.stories.js'),
+    './.storybook/stories/components/Poll/Poll.stories.js': require('../src/components/Poll/Poll.stories.js'),
 
     //Calendar
     './.storybook/stories/screens/home/HomeScreen/components/WeekCalendarWidget/WeekCalendarWidget.stories.js': require('../src/screens/home/HomeScreen/components/WeekCalendarWidget/WeekCalendarWidget.stories.js'),

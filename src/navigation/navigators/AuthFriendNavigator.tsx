@@ -21,10 +21,10 @@ const AuthFriendStack = createStackNavigator<AuthFriendStackParamList>();
 export const AuthFriendNavigator = () => {
   return (
     <AuthFriendStack.Navigator screenOptions={OPTIONS}>
-      <AuthFriendStack.Screen
+      {/* <AuthFriendStack.Screen
         name={Routes.AUTH_FRIEND_INITIAL}
         component={AuthFriendInitialScreen}
-      />
+      /> */}
       <AuthFriendStack.Screen
         name={Routes.AUTH_FRIEND_LIST}
         component={AuthFriendListScreen}

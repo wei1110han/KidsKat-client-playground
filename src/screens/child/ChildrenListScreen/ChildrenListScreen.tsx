@@ -65,10 +65,6 @@ export const ChildrenListScreen = ({
             Next
           </PrimaryButton>
         </View>
-        <TertiaryButton
-          onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
-          I’ll do this later
-        </TertiaryButton>
       </Container>
 
       <Loader visible={isLoading} />
