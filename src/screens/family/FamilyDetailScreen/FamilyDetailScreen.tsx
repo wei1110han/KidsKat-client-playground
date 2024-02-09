@@ -68,10 +68,6 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
 
         {!id && (
           <Container gap="small">
-            <Typography type="subHeadlineSemiBold">
-              Family account name
-            </Typography>
-
             <TouchableOpacity
               style={styles.nickname}
               activeOpacity={0.6}

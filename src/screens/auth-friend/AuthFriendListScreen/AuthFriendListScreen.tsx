@@ -57,9 +57,11 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
       <Container gap="small">
         <Header
           leftIcon={
-            <IconButton onPress={navigation.goBack}>
-              <BackArrowIcon color={palette.text.default} />
-            </IconButton>
+            isClient && (
+              <IconButton onPress={navigation.goBack}>
+                <BackArrowIcon color={palette.text.default} />
+              </IconButton>
+            )
           }>
           Connect with families
         </Header>
@@ -77,12 +79,24 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
         <FlatList
           ListEmptyComponent={
             value ? (
-              <View style={styles.empty}>
-                <EmptyIcon />
-                <Typography style={styles.emptyTitle} type="footnote">
-                  It seems like this friend is not {'\n'} registered yet...
+              <Container gap="small" style={styles.empty}>
+                {/* <EmptyIcon /> */}
+                <Typography
+                  style={styles.emptyTitle}
+                  type="footnote"
+                  color="tertiary">
+                  No family found{'\n'}search with {value.replace(/\D/g, '')} or
+                  +{value.replace(/\D/g, '')}
                 </Typography>
-              </View>
+
+                <SecondaryButton
+                  wrapperStyle={styles.inviteButton}
+                  disabled
+                  rightIcon={MessageIcon}
+                  onPress={onShare}>
+                  Invite friend to KidsKat
+                </SecondaryButton>
+              </Container>
             ) : (
               <></>
             )
@@ -102,27 +116,17 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
       </View>
 
       <Container gap="small" style={styles.footer}>
-        {isClient && wasSent && (
-          <PrimaryButton
-            rightIcon={props => (
-              <CheckMarkIcon {...props} height={14} width={14} />
-            )}
-            onPress={() => {
-              setWasSent(false);
-              navigation.goBack();
-            }}>
-            Done
+        {isClient && (
+          <PrimaryButton disabled rightIcon={MessageIcon} onPress={onShare}>
+            Invite friend to KidsKat
           </PrimaryButton>
         )}
-        <SecondaryButton disabled rightIcon={MessageIcon} onPress={onShare}>
-          Invite friend to KidsKat
-        </SecondaryButton>
 
         {!isClient && (
-          <TertiaryButton
+          <PrimaryButton
             onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
-            I’ll do this later
-          </TertiaryButton>
+            Skip
+          </PrimaryButton>
         )}
       </Container>
 

@@ -47,7 +47,7 @@ export const SignUpScreen = ({
                 <BackArrowIcon color={palette.text.default} />
               </IconButton>
             }>
-            Create family’s account
+            Create family account
           </Header>
 
           <ScrollView style={styles.form} contentContainerStyle={styles.scroll}>
@@ -63,7 +63,7 @@ export const SignUpScreen = ({
                   onBlur={onBlur}
                   value={value}
                   error={error?.message}
-                  placeholder="Give your family an awesome nickname *"
+                  placeholder="Family account name*"
                   maxChars={20}
                 />
               )}
@@ -119,15 +119,15 @@ export const SignUpScreen = ({
                     color={!!error?.message ? 'error' : 'default'}>
                     I accept{' '}
                     <Text
-                      style={styles.highlight}
+                      // style={styles.highlight}
                       onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}>
                       Privacy Policy
                     </Text>{' '}
                     and{' '}
                     <Text
-                      style={styles.highlight}
+                      // style={styles.highlight}
                       onPress={() => Linking.openURL(TERMS_OF_USAGE_URL)}>
-                      Term & Conditions
+                      Terms
                     </Text>
                   </Typography>
                 </View>

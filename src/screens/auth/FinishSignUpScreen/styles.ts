@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
   },
   select: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     alignItems: 'center',
     gap: 8,
 
@@ -34,5 +34,8 @@ export const styles = StyleSheet.create({
   },
   footer: {
     paddingVertical: 16,
+  },
+  centerText: {
+    textAlign: 'center',
   },
 });

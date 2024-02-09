@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     backgroundColor: palette.background.default,
   },
   section: {
-    marginTop: 12,
+    marginTop: 32,
     gap: 8,
   },
   items: {

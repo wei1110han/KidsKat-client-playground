@@ -70,11 +70,11 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
               name="kids"
               render={({ field: { value, onChange } }) => (
                 <>
-                  {!!value.length && (
+                  {/* {!!value.length && (
                     <Typography type="subHeadline">
                       Friends with this tag
                     </Typography>
-                  )}
+                  )} */}
                   <View style={!!value.length && styles.childrenList}>
                     {value.map(child => (
                       <ChildCard

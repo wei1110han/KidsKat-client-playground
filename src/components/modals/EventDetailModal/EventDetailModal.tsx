@@ -72,7 +72,9 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
             />
 
             <View style={styles.children}>
-              <Typography type="subHeadlineSemiBold">Who’s coming?</Typography>
+              <Typography type="subHeadlineSemiBold">
+                {isMine ? 'Who’s coming?' : 'Select who’s coming:'}
+              </Typography>
               {isMine ? (
                 <FlatList
                   style={styles.list}
@@ -101,7 +103,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
               )}
             </View>
 
-            <NoteAccordion>{detail.note}</NoteAccordion>
+            {!!detail.note && <NoteAccordion>{detail.note}</NoteAccordion>}
             <View style={styles.footer}>
               {isMine ? (
                 <View style={styles.buttons}>

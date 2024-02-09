@@ -1,21 +1,16 @@
-import {
-  Container,
-  Dots,
-  EventCard,
-  PrimaryButton,
-  Typography,
-} from '@/components';
+import { Container, Dots, Poll, PrimaryButton, Typography } from '@/components';
 import {
   SafeAreaView,
   ScrollView,
   View,
   useWindowDimensions,
 } from 'react-native';
-import { SLIDES } from './constant';
+import { POLL_OPTIONS, SLIDES } from './constant';
 import { useData } from './useData';
 
 import ChevronIcon from '@/assets/icons/chevron.svg';
 import { getStyles } from './styles';
+import { OnboardingCard } from './components';
 
 export const OnboardingScreen = () => {
   const { active, ref, onNext, setActive } = useData();
@@ -54,8 +49,10 @@ export const OnboardingScreen = () => {
             </Container>
 
             <View style={styles.eventWrapper}>
-              <EventCard event={event} />
+              <OnboardingCard {...event} />
             </View>
+
+            {event.type === 'INVITE' && <Poll items={POLL_OPTIONS} />}
           </Container>
         ))}
       </ScrollView>

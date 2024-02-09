@@ -40,10 +40,9 @@ export const AuthNavigator = () => {
         name={Routes.CONFIRM_PHONE}
         component={ConfirmPhoneScreen}
       />
-      <AuthStack.Screen
-        name={Routes.CHILD_NAVIGATOR}
-        component={ChildNavigator}
-      />
+      <AuthStack.Screen name={Routes.CHILD_NAVIGATOR}>
+        {props => <ChildNavigator {...props} isAuth />}
+      </AuthStack.Screen>
       <AuthStack.Screen
         name={Routes.AUTH_FRIEND_NAVIGATOR}
         component={AuthFriendNavigator}

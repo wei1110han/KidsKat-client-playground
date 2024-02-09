@@ -18,16 +18,7 @@ import { Routes } from '@/navigation/helpers/Routes';
 export const FinishSignUpScreen = ({
   navigation,
 }: AuthScreenProps<Routes.FINISH_SIGN_UP>) => {
-  const { user, wasOnBoarded } = useData();
-
-  const endDate = useMemo(() => {
-    if (!user?.family.subscription?.endOfTrial) return 'Unknown';
-
-    return format(
-      new Date(user.family.subscription?.endOfTrial),
-      'LLLL do yyyy',
-    );
-  }, [user]);
+  const { wasOnBoarded, subscription } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -37,11 +28,16 @@ export const FinishSignUpScreen = ({
           <Icon style={styles.icon} />
 
           <View style={styles.subscription}>
-            <Typography type="bodySemiBold">$9.99 / year</Typography>
-            <Typography type="caption" color="tertiary">
-              You’re on a{' '}
-              <Typography type="caption">6-month free trial</Typography> until{' '}
-              {endDate}
+            <Typography type="body">6-month free trial</Typography>
+            <Typography
+              type="smallCaption"
+              color="tertiary"
+              style={styles.centerText}>
+              then continue with Unlimited for{' '}
+              <Typography type="smallCaption" color="default">
+                {subscription?.price}/year,
+              </Typography>{' '}
+              or stay on Basic for free
             </Typography>
           </View>
         </View>
@@ -50,8 +46,6 @@ export const FinishSignUpScreen = ({
           onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}
           style={styles.select}>
           <Typography type="button">Subscription Policy</Typography>
-
-          <ArrowIcon color={palette.text.default} />
         </TouchableOpacity>
         <View style={styles.footer}>
           <PrimaryButton

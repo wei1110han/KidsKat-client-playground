@@ -17,7 +17,7 @@ import {
 } from '@/components';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
-import NotificationIcon from '@/assets/icons/notification.svg';
+import ClockIcon from '@/assets/icons/clock.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 
 import Icon from './assets/icon.svg';
@@ -81,7 +81,7 @@ export const FriendListScreen = ({
                 onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}
                 style={badgeStyles.wrapper}>
                 <View style={badgeStyles.content}>
-                  <NotificationIcon color={palette.text.hints} />
+                  <ClockIcon color={palette.text.hints} />
                   {!!count && (
                     <View style={badgeStyles.badge}>
                       <Typography type="badge" color="white">
@@ -136,13 +136,6 @@ export const FriendListScreen = ({
             <View style={styles.empty}>
               <Icon />
               <Typography type="headline">No friends yet!</Typography>
-              <Typography
-                style={styles.emptySubTitle}
-                type="footnote"
-                color="tertiary">
-                Click “+” in the upper right corner to{'\n'}connect with other
-                families!
-              </Typography>
             </View>
           )
         }
