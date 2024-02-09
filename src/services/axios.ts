@@ -17,7 +17,7 @@ export const init = () => {
   console.log(API_BASE);
 
   // axios.defaults.baseURL = `${API_BASE}/api`;
-  axios.defaults.baseURL = `${'http://192.168.1.5:9090'}/api`;
+  axios.defaults.baseURL = `${'http://192.168.1.4:9090'}/api`;
   // axios.defaults.baseURL = `${'http://192.168.0.104:9090'}/api`;
 
   axios.defaults.timeout = 8000;
@@ -30,12 +30,6 @@ export const init = () => {
         if (token) {
           config.headers.Authorization = `${token}`;
         }
-
-        console.log(
-          Platform.OS,
-          config.url,
-          new Date().getTimezoneOffset() / 60,
-        );
 
         config.headers['timezoneOffset'] = new Date().getTimezoneOffset() / 60;
       }

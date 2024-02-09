@@ -37,13 +37,10 @@ export const ProfileMenuModal = ({
   };
 
   return (
-    <ActionSheetLayout
-      onClose={onClose}
-      visible={isOpened}
-      title="Show events for">
-      <ScrollView>
-        <Container gap="small">
-          <View style={styles.section}>
+    <ActionSheetLayout onClose={onClose} visible={isOpened} title="">
+      {/* <ScrollView> */}
+      <Container gap="small">
+        {/* <View style={styles.section}>
             <PersonCard
               person={{ title: 'Family' }}
               isActive={childId === null}
@@ -63,17 +60,17 @@ export const ProfileMenuModal = ({
                 onPress={() => setChildId(child.id)}
               />
             ))}
-          </View>
+          </View> */}
 
-          <View style={styles.section}>
-            <Typography style={styles.title} type="subHeadlineSemiBold">
+        <View style={styles.section}>
+          {/* <Typography style={styles.title} type="subHeadlineSemiBold">
               Account
-            </Typography>
-            <MenuCard title="Profile" onPress={onOpen(onOpenFamilyDetail)} />
-            <MenuCard title="Settings" onPress={onOpen(onOpenSettings)} />
-          </View>
-        </Container>
-      </ScrollView>
+            </Typography> */}
+          <MenuCard title="Profile" onPress={onOpen(onOpenFamilyDetail)} />
+          <MenuCard title="Settings" onPress={onOpen(onOpenSettings)} />
+        </View>
+      </Container>
+      {/* </ScrollView> */}
     </ActionSheetLayout>
   );
 };
