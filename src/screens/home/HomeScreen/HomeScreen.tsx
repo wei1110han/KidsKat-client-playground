@@ -23,7 +23,7 @@ import { getStyles } from './styles';
 import EmptyAnnouncementIcon from './assets/empty-announcement.svg';
 import EmptyScheduledIcon from './assets/empty-scheduled.svg';
 import FriendsIcon from '@/assets/icons/friends.svg';
-import DropdownIcon from '@/assets/icons/dropdown-arrow.svg';
+import BurgerIcon from '@/assets/icons/burger.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useMemo, useState } from 'react';
 import { Event } from '@/bus/event';
@@ -58,15 +58,23 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
   const { width, height } = useWindowDimensions();
   const styles = getStyles({ width, height });
 
-  console.log(newEvents.map(({ id }) => id));
+  const scheduledEvents = useMemo(
+    () =>
+      [...(eventsByDate[active] || [])].sort(
+        (prev, current) =>
+          new Date(prev.startDate).getTime() -
+          new Date(current.startDate).getTime(),
+      ),
+    [eventsByDate, active],
+  );
 
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
         <Header
-          nearTitleRightIcon={
+          leftIcon={
             <IconButton onPress={() => setIsOpenedMenu(true)}>
-              <DropdownIcon color={palette.text.default} />
+              <BurgerIcon color={palette.text.default} />
             </IconButton>
           }
           rightIcon={
@@ -86,7 +94,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
               </View>
             </IconButton>
           }>
-          {child ? child.name : 'Family'}
+          {/* {child ? child.name : 'Family'} */}
         </Header>
       </Container>
       <ScrollView>
@@ -112,8 +120,8 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             setActive={setActive}
           />
           <View style={styles.eventsByDate}>
-            {eventsByDate[active]?.length ? (
-              eventsByDate[active]?.map(event => (
+            {scheduledEvents.length ? (
+              scheduledEvents.map(event => (
                 <PlateEventCard
                   key={event.id}
                   event={event}

@@ -59,6 +59,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
                 value={value}
                 error={error?.message}
                 placeholder="Example: Playground"
+                maxChars={20}
               />
             )}
           />

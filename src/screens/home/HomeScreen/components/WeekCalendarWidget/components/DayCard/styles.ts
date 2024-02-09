@@ -16,11 +16,11 @@ export const getStyles = ({ isActive, disabled, width }: Args) =>
       alignItems: 'center',
       justifyContent: 'center',
 
-      backgroundColor: isActive ? palette.background.gray : undefined,
+      backgroundColor: isActive ? palette.icon.strokeLight : undefined,
 
       borderRadius: 64,
-      borderWidth: +isActive,
-      borderColor: palette.icon.stroke,
+      // borderWidth: +isActive,
+      // borderColor: palette.icon.stroke,
 
       opacity: disabled ? 0.5 : 1,
     },

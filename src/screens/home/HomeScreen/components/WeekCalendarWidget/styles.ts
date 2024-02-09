@@ -4,8 +4,8 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   wrapper: {
     borderRadius: 50,
-    borderWidth: 1,
-    borderColor: palette.border.default,
+    borderWidth: 2,
+    borderColor: palette.icon.strokeLight,
 
     padding: 8,
     paddingVertical: 6,
