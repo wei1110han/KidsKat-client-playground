@@ -10,8 +10,8 @@ interface Args {
 export const getStyles = ({ isActive, disabled, width }: Args) =>
   StyleSheet.create({
     wrapper: {
-      minHeight: (width - 52) / 7,
-      width: (width - 52) / 7,
+      height: 40,
+      width: 40,
 
       alignItems: 'center',
       justifyContent: 'center',
@@ -24,12 +24,17 @@ export const getStyles = ({ isActive, disabled, width }: Args) =>
 
       opacity: disabled ? 0.5 : 1,
     },
-    baseDot: {
-      height: 8,
-      width: 8,
-      borderRadius: 8,
-    },
+    baseDot: {},
+
     dot: {
       backgroundColor: palette.text.hints,
+
+      height: 6,
+      width: 6,
+      borderRadius: 8,
+
+      position: 'absolute',
+
+      bottom: 2,
     },
   });

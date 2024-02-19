@@ -8,27 +8,44 @@ import { styles } from './styles';
 
 interface Props {
   option: Poll.Option;
-  onPress?: () => void;
+  onPress?: (option: Poll.Option) => void;
   isLast: boolean;
+  isFirst: boolean;
+  selected: boolean;
 }
 
-export const Option = ({ option, onPress, isLast }: Props) => {
+export const Option = ({
+  option,
+  onPress,
+  isLast,
+  selected,
+  isFirst,
+}: Props) => {
   return (
     <TouchableOpacity
-      style={[styles.wrapper, isLast && styles.last]}
-      activeOpacity={0.6}
-      onPress={onPress}
+      style={[
+        styles.wrapper,
+        isLast && styles.last,
+        isFirst && styles.first,
+        selected && styles.active,
+      ]}
+      activeOpacity={1}
+      onPress={() => onPress?.(option)}
       disabled={!onPress}>
       <Text>
-        <Typography type="bodySemiBold">{option.staticTimeRange} </Typography>
-        <Typography type="bodySmall" color="tertiary">
+        <Typography type="bodySemiBold" color={selected ? 'white' : 'default'}>
+          {option.staticTimeRange}{' '}
+        </Typography>
+        <Typography type="bodySmall" color={selected ? 'white' : 'tertiary'}>
           {option.staticDate}
         </Typography>
       </Text>
 
       <View style={styles.counter}>
-        <PersonIcon color={palette.text.default} />
-        <Typography type="bodySemiBold">{option.voted}</Typography>
+        <PersonIcon color={palette.text[selected ? 'white' : 'default']} />
+        <Typography type="bodySemiBold" color={selected ? 'white' : 'default'}>
+          {option.voted + +selected}
+        </Typography>
       </View>
     </TouchableOpacity>
   );

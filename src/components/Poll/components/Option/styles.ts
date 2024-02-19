@@ -17,7 +17,19 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
+  active: {
+    backgroundColor: palette.colors.black,
+    borderColor: palette.colors.black,
+  },
+
   last: {
     borderBottomWidth: 0,
+
+    borderBottomRightRadius: 30,
+    borderBottomLeftRadius: 30,
+  },
+  first: {
+    borderTopRightRadius: 30,
+    borderTopLeftRadius: 30,
   },
 });

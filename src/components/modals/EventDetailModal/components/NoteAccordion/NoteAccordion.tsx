@@ -1,33 +1,43 @@
 import { Typography } from '@/components/base';
-import { PropsWithChildren, useEffect } from 'react';
-import { Animated, TouchableOpacity, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, TouchableOpacity, View } from 'react-native';
 import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
-import { useAnimation } from './useAnimation';
 
-interface Props extends PropsWithChildren {}
+interface Props {
+  children: string;
+}
 
 export const NoteAccordion = ({ children }: Props) => {
-  const { onToggle, rotate, isOpened, height, setHeight } = useAnimation();
+  const [isOpened, setIsOpened] = useState(false);
 
   useEffect(() => {
-    setHeight(undefined);
+    setIsOpened(false);
   }, [children]);
 
   return (
     <View style={styles.wrapper}>
-      <TouchableOpacity
-        onPress={onToggle}
-        activeOpacity={0.6}
-        style={styles.header}>
-        <Typography type="subHeadlineSemiBold">Note from host</Typography>
-        <Animated.View style={{ transform: [{ rotate }] }}>
-          <ArrowIcon color={palette.text.default} />
-        </Animated.View>
-      </TouchableOpacity>
+      {isOpened && (
+        <TouchableOpacity
+          onPress={() => setIsOpened(false)}
+          activeOpacity={0.6}
+          style={styles.header}>
+          <Typography type="subHeadlineSemiBold">Note from host</Typography>
 
-      <Animated.View
+          <View style={{ transform: [{ rotate: '180deg' }] }}>
+            <ArrowIcon color={palette.text.default} />
+          </View>
+        </TouchableOpacity>
+      )}
+
+      <Pressable onPress={() => setIsOpened(true)}>
+        <Typography type="bodyLight" numberOfLines={isOpened ? undefined : 1}>
+          {children}
+        </Typography>
+      </Pressable>
+
+      {/* <Animated.View
         style={{
           height: isOpened ? 'auto' : 0,
           overflow: 'hidden',
@@ -41,7 +51,7 @@ export const NoteAccordion = ({ children }: Props) => {
           type="bodyLight">
           {children}
         </Typography>
-      </Animated.View>
+      </Animated.View> */}
     </View>
   );
 };

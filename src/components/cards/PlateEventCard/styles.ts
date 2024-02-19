@@ -15,7 +15,10 @@ export const getStyles = ({ isNotReacted }: Args) => {
       borderBottomRightRadius: 0,
 
       height: 152,
-      width: '48.5%',
+      width: '48.8%',
+
+      padding: 12,
+      paddingHorizontal: 6,
     },
     reschedule: {
       marginVertical: 5,
@@ -40,11 +43,7 @@ export const getStyles = ({ isNotReacted }: Args) => {
     },
     time: {
       height: 20,
-      fontSize: 13,
-    },
-    icon: {
-      padding: 12,
-      flex: 1,
+      // fontSize: 13,
     },
 
     avatar: {

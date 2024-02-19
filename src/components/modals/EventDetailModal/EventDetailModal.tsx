@@ -35,6 +35,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     selectedChildren,
     onAccept,
     setSelectedChildren,
+    accepted,
   } = useData({ id, onClose });
 
   const kids = useMemo(() => {

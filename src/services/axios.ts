@@ -45,19 +45,25 @@ export const init = () => {
       return response;
     },
     function (error: AxiosError) {
-      console.log(error.response);
-
       if (
         error.response?.status === 401 &&
         !AUTH_ROUTES.includes(error.config?.url as string)
       ) {
         store.dispatch(authActions.signOutAsync());
       }
+
       if (error.response?.status === 400 && isApiError(error.response.data)) {
-        console.info(error.response.data.error);
-        console.info(error.request);
-        console.info(error.response);
       }
+
+      if (error.response?.status !== 401) {
+        console.info('\n');
+        console.log('server data response:\n', error.response?.data, '\n');
+        console.log('request body:\n', error.config?.data, '\n');
+        console.log('params:\n', error.config?.params, '\n');
+        console.log('url:\n', error.config?.url, '\n');
+        console.info('\n');
+      }
+
       return Promise.reject(error);
     },
   );
