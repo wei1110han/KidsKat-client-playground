@@ -36,9 +36,6 @@ export const Slider = ({ events, setDetailId, setPage, myFamily }: Props) => {
               onExpandHosts={() => setChildren(item.hostKids)}
               isNew
               event={item}
-              isNotReacted={
-                events[0].hostFamily !== myFamily?.id || item.isNotReacted
-              }
               pressable
               onPress={() => setDetailId(item.id)}
             />

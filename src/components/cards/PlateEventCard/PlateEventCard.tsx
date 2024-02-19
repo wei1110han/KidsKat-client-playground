@@ -66,52 +66,47 @@ export const PlateEventCard = ({
       disabled={!pressable}
       activeOpacity={0.6}
       onPress={onPress}>
-      <ImageBackground
-        style={styles.icon}
-        source={Background}
-        resizeMode="cover">
-        <View style={styles.header}>{icon}</View>
-        <View style={styles.reschedule}>
-          {!!oldTimeRange && (
-            <>
-              <View style={styles.dot} />
-              <Typography
-                style={styles.rescheduleTitle}
-                type="smallCaption"
-                color="tertiary">
-                {oldTimeRange}
-              </Typography>
-            </>
-          )}
-        </View>
-        <Typography
-          style={styles.time}
-          color="secondary"
-          type="subHeadlineSemiBold">
-          {timeRange}
-        </Typography>
+      <View style={styles.header}>{icon}</View>
+      <View style={styles.reschedule}>
+        {!!oldTimeRange && (
+          <>
+            <View style={styles.dot} />
+            <Typography
+              style={styles.rescheduleTitle}
+              type="smallCaption"
+              color="tertiary">
+              {oldTimeRange}
+            </Typography>
+          </>
+        )}
+      </View>
+      <Typography
+        style={styles.time}
+        color="secondary"
+        type="subHeadlineSemiBold">
+        {timeRange}
+      </Typography>
 
-        <View style={styles.footer}>
-          <Typography
-            style={styles.childName}
-            numberOfLines={1}
-            type="headlineMedium"
-            color="secondary">
-            {name}
-          </Typography>
-          {isMine ? (
-            <EditIcon color={palette.text.hints} style={styles.avatar} />
-          ) : (
-            <Avatar
-              style={styles.avatar}
-              type={event.hostKids?.[0].type}
-              size={36}
-              variation={event.hostKids?.[0].avatar}
-              disabled={!viewed}
-            />
-          )}
-        </View>
-      </ImageBackground>
+      <View style={styles.footer}>
+        <Typography
+          style={styles.childName}
+          numberOfLines={1}
+          type="headlineMedium"
+          color="secondary">
+          {name}
+        </Typography>
+        {isMine ? (
+          <EditIcon color={palette.text.hints} style={styles.avatar} />
+        ) : (
+          <Avatar
+            style={styles.avatar}
+            type={event.hostKids?.[0].type}
+            size={36}
+            variation={event.hostKids?.[0].avatar}
+            disabled={!viewed}
+          />
+        )}
+      </View>
     </TouchableOpacity>
   );
 };

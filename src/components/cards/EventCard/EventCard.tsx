@@ -50,14 +50,6 @@ export const EventCard = ({
     [event],
   );
 
-  const oldTimeRange = useMemo(
-    () =>
-      event.oldStartDate &&
-      event.oldEndDate &&
-      getTimeRange(event.oldStartDate, event.oldEndDate, true),
-    [event],
-  );
-
   const date = useMemo(() => {
     if (!event.endDate || !event.startDate) return '';
 
@@ -91,66 +83,28 @@ export const EventCard = ({
       style={styles.wrapper}
       disabled={!pressable}
       onPress={onPress}>
-      {isNew && (
-        <View style={styles.tag}>
-          <Typography type="smallerCaption" color="white">
-            New
-          </Typography>
-        </View>
-      )}
-      <View style={styles.header}>
-        {Icon}
-        <View style={styles.titles}>
-          <Typography style={styles.title} type="smallTitle">
+      <View style={styles.section}>
+        <View style={styles.eventType}>
+          {Icon}
+          <Typography style={[styles.title, styles.eventTypeTitle]}>
             {title}
           </Typography>
-          <Typography color="hints" type="caption">
-            from
-          </Typography>
-          <Typography
-            style={[styles.title, styles.childName]}
-            numberOfLines={1}
-            type="headlineMedium">
-            {name}
-          </Typography>
         </View>
+        <Typography style={styles.title} numberOfLines={1} type="smallTitle">
+          {name}
+        </Typography>
       </View>
-      {isNew ? (
-        <View style={styles.footerForNew}>
-          <Typography type="footnoteMedium" color="tertiary">
-            {date}
-          </Typography>
-        </View>
-      ) : (
-        <>
-          <View style={styles.timeRange}>
-            <Typography color="secondary" type="subHeadlineSemiBold">
-              {timeRange}
-            </Typography>
-            {!!oldTimeRange && (
-              <View style={styles.reschedule}>
-                <Typography
-                  style={styles.rescheduleTitle}
-                  type="smallCaption"
-                  color="tertiary">
-                  {oldTimeRange}
-                </Typography>
-                <View style={styles.dot} />
-              </View>
-            )}
-          </View>
-
-          <View style={styles.footer}>
-            <Typography type="footnoteMedium" color="tertiary">
-              {event.location}
-            </Typography>
-
-            <Typography type="footnoteMedium" color="tertiary">
-              {date}
-            </Typography>
-          </View>
-        </>
-      )}
+      <View style={styles.section}>
+        <Typography color="secondary" type="footnoteMedium">
+          {timeRange}
+        </Typography>
+        <Typography type="footnoteMedium" color="tertiary">
+          {date}
+        </Typography>
+        <Typography type="footnoteMedium" color="tertiary">
+          {event.location}
+        </Typography>
+      </View>
     </TouchableOpacity>
   );
 };

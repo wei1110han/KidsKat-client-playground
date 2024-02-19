@@ -28,18 +28,18 @@ export const DayCard = ({
       style={styles.wrapper}
       disabled={disabled}
       activeOpacity={0.6}>
-      <Typography type={isActive ? 'smallerMediumCaption' : 'smallerCaption'}>
+      <Typography
+        style={{ lineHeight: 12 }}
+        type={isActive ? 'smallerMediumCaption' : 'smallerCaption'}>
         {format(new Date(`${timestamp}T00:00:00`), 'iiiii')}
       </Typography>
-      <Typography type={isActive ? 'footnoteMedium' : 'smallCaption'}>
+      <Typography
+        style={{ lineHeight: 15, marginBottom: 4 }}
+        type={isActive ? 'footnoteMedium' : 'smallCaption'}>
         {format(new Date(`${timestamp}T00:00:00`), 'dd')}
       </Typography>
 
-      {hasEvents && !isActive ? (
-        <View style={[styles.baseDot, styles.dot]} />
-      ) : (
-        <View style={styles.baseDot} />
-      )}
+      {hasEvents && !isActive && <View style={[styles.dot]} />}
     </TouchableOpacity>
   );
 };

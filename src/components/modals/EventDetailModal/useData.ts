@@ -92,5 +92,6 @@ export const useData = ({ id, onClose }: Props) => {
     isMine,
     selectedChildren,
     setSelectedChildren,
+    accepted,
   };
 };
