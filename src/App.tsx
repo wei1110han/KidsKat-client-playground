@@ -12,14 +12,9 @@ import { Initializer } from './initializer';
 
 import { init } from '@/services/axios';
 
-import messaging from '@react-native-firebase/messaging';
-
 import { withIAPContext } from 'react-native-iap';
-import { notificationListenerService } from './services/notifications/listener';
 
 init();
-
-messaging().onMessage(notificationListenerService.frontListener);
 
 export const App = withIAPContext(() => {
   return (

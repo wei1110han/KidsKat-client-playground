@@ -4,6 +4,7 @@ import {
   Header,
   IconButton,
   Input,
+  Loader,
   PhoneInput,
   PrimaryButton,
   SecondaryButton,
@@ -45,11 +46,13 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
     onSubmit,
     isLastParent,
     onRemove,
+    isLoading,
   } = useData({
     id,
   });
   return (
     <SafeAreaView style={styles.wrapper}>
+      <Loader visible={isLoading} />
       <KeyboardAvoidingView style={styles.avoiding} behavior={BEHAVIOR}>
         <Container gap="small" style={styles.container}>
           <Header

@@ -14,6 +14,7 @@ import { useNavigation } from '@react-navigation/native';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 import { Routes } from '@/navigation/helpers/Routes';
+import { uiSelectors } from '@/bus/ui';
 
 const DEFAULT_VALUES = {
   name: '',
@@ -29,6 +30,8 @@ interface Args {
 
 export const useData = ({ id }: Args) => {
   const dispatch = useAppDispatch();
+
+  const isLoading = useSelector(uiSelectors.getLoading('user_actions'));
 
   const { defaultValues, onUpdate } = useUpdate(id);
   const { onCreate } = useCreate();
@@ -88,5 +91,6 @@ export const useData = ({ id }: Args) => {
     isValid,
     isLastParent,
     onRemove,
+    isLoading,
   };
 };
