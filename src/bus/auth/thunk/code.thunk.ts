@@ -35,19 +35,19 @@ export const validateCode = createAsyncThunk(
 
       const response = await apiAuth.validateCode(payload);
 
-      console.log(response.data.user);
+      console.log(response.data.user, payload.isFromUser);
 
       if (!payload.isFromUser) {
         dispatch(authActions.saveToken(response.data.token));
-      }
+        dispatch(userActions.saveMe(response.data.user));
 
-      dispatch(userActions.saveMe(response.data.user));
-      await Promise.all([
-        dispatch(familyActions.fetchDetailAsync({})),
-        dispatch(notificationActions.fetchItemsAsync({})),
-        dispatch(tagActions.fetchItemsAsync({})),
-        dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' })),
-      ]);
+        await Promise.all([
+          dispatch(familyActions.fetchDetailAsync({})),
+          dispatch(notificationActions.fetchItemsAsync({})),
+          dispatch(tagActions.fetchItemsAsync({})),
+          dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' })),
+        ]);
+      }
 
       return { ...response.data, isFromUser: payload.isFromUser };
     } catch (e) {

@@ -7,7 +7,6 @@ import { useAppDispatch } from '@/hooks';
 import { userActions } from '@/bus/user';
 import { Routes } from '@/navigation/helpers/Routes';
 import { uiActions } from '@/bus/ui';
-import { Platform } from 'react-native';
 
 import { APNS } from '@env';
 import { getToken } from '@/bus/auth/selectors';
@@ -25,11 +24,15 @@ export const useInitNotifications = () => {
 
       if (permission !== 1) return;
 
+      await messaging().setAPNSToken(APNS);
+
       const token = await messaging().getToken();
+
+      await messaging().registerDeviceForRemoteMessages();
 
       if (!token) return;
 
-      console.log(token);
+      console.info(token);
 
       dispatch(userActions.updateDeviceTokenAsync({ token }));
 
@@ -56,8 +59,6 @@ export const useInitNotifications = () => {
   }, [eventListener]);
 
   useEffect(() => {
-    messaging().onMessage(notificationListenerService.frontListener);
-
     setEvents();
 
     notifee.onForegroundEvent(event => {
@@ -65,7 +66,9 @@ export const useInitNotifications = () => {
         eventListener();
       }
     });
-
-    return () => {};
   }, [setEvents]);
+
+  useEffect(() => {
+    messaging().onMessage(notificationListenerService.frontListener);
+  }, []);
 };

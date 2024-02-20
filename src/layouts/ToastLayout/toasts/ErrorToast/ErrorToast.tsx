@@ -15,7 +15,7 @@ export const ErrorToast = ({ hide, text1 }: ToastConfigParams<{}>) => {
           style={styles.text}
           type="bodySmall"
           color="error"
-          numberOfLines={2}>
+          numberOfLines={3}>
           {text1}
         </Typography>
 
