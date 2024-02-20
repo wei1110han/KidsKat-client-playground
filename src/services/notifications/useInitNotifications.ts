@@ -56,8 +56,6 @@ export const useInitNotifications = () => {
   }, [eventListener]);
 
   useEffect(() => {
-    messaging().onMessage(notificationListenerService.frontListener);
-
     setEvents();
 
     notifee.onForegroundEvent(event => {
