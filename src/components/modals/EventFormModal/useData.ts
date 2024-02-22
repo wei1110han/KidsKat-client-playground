@@ -13,7 +13,6 @@ import { dateSelectors } from '@/bus/date';
 
 import { Routes } from '@/navigation/helpers/Routes';
 import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
-import { removeTimezone } from '@/helpers';
 import moment from 'moment';
 
 const getDate = (selectedDate: string) => {
@@ -46,10 +45,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     return '';
   }, [visible, dateFromCalendar, dateFromHome]);
 
-  const { date, endTime, startTime } = useMemo(
-    () => getDate(selectedDate),
-    [selectedDate],
-  );
+  const date = useMemo(() => getDate(selectedDate), [selectedDate]);
 
   const { onCreate } = useCreate(onClose);
   const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =
@@ -58,12 +54,8 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const DEFAULT_VALUES: Event.Form = {
     type: '',
     location: '',
-    date: {
-      date,
-      startTime,
-      endTime,
-    },
-    capacity: 9,
+    date,
+    capacity: 100,
     note: '',
     hostKids: [],
     guestKids: [],
@@ -106,5 +98,6 @@ export const useData = ({ onClose, visible, id }: Args) => {
     setStep,
     setDefault,
     handleSubmit,
+    date,
   };
 };

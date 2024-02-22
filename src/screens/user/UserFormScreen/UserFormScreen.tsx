@@ -51,105 +51,110 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
     id,
   });
   return (
-    <SafeAreaView style={styles.wrapper}>
+    <>
       <Loader visible={isLoading} />
-      <KeyboardAvoidingView style={styles.avoiding} behavior={BEHAVIOR}>
-        <Container gap="small" style={styles.container}>
-          <Header
-            leftIcon={
-              <IconButton onPress={navigation.goBack}>
-                <BackArrowIcon color={palette.text.default} />
-              </IconButton>
-            }>
-            {id ? 'Parent profile' : 'Add parent'}
-          </Header>
 
-          <ScrollView style={styles.content} scrollEnabled>
-            <Controller
-              control={control}
-              name="name"
-              render={({
-                field: { onChange, value },
-                fieldState: { error },
-              }) => (
-                <Input
-                  value={value}
-                  onChangeText={onChange}
-                  maxChars={20}
-                  placeholder="Name*"
-                  error={
-                    isPhoneError(error) ? error?.number?.message : undefined
-                  }
-                />
-              )}
-            />
-            <Controller
-              control={control}
-              name="phone"
-              render={({
-                field: { onChange, value },
-                fieldState: { error },
-              }) => (
-                <PhoneInput
-                  value={value}
-                  onChange={onChange}
-                  error={
-                    isPhoneError(error) ? error?.number?.message : undefined
-                  }
-                />
-              )}
-            />
-            {!id && (
-              <Typography type="footnote" color="secondary">
-                *This will create an account for this parent to join you in
-                managing activities together.
-              </Typography>
-            )}
-          </ScrollView>
-          <View style={styles.footer}>
-            <View style={styles.buttons}>
-              <PrimaryButton
-                disabled={!isDirty || !isValid}
-                wrapperStyle={[styles.button, !id && styles.full]}
-                rightIcon={props => (
-                  <CheckMarkIcon {...props} height={16} width={16} />
+      <SafeAreaView style={styles.wrapper}>
+        <KeyboardAvoidingView style={styles.avoiding} behavior={BEHAVIOR}>
+          <Container gap="small" style={styles.container}>
+            <Header
+              leftIcon={
+                <IconButton onPress={navigation.goBack}>
+                  <BackArrowIcon color={palette.text.default} />
+                </IconButton>
+              }>
+              {id ? 'Parent profile' : 'Add parent'}
+            </Header>
+
+            <ScrollView style={styles.content} scrollEnabled>
+              <Controller
+                control={control}
+                name="name"
+                render={({
+                  field: { onChange, value },
+                  fieldState: { error },
+                }) => (
+                  <Input
+                    value={value}
+                    onChangeText={onChange}
+                    maxChars={20}
+                    placeholder="Name*"
+                    error={
+                      isPhoneError(error) ? error?.number?.message : undefined
+                    }
+                  />
                 )}
-                onPress={onSubmit}>
-                Save
-              </PrimaryButton>
+              />
+              <Controller
+                control={control}
+                name="phone"
+                render={({
+                  field: { onChange, value },
+                  fieldState: { error },
+                }) => (
+                  <PhoneInput
+                    value={value}
+                    onChange={onChange}
+                    error={
+                      isPhoneError(error) ? error?.number?.message : undefined
+                    }
+                  />
+                )}
+              />
+              {!id && (
+                <Typography type="footnote" color="secondary">
+                  *This will create an account for this parent to join you in
+                  managing activities together.
+                </Typography>
+              )}
+            </ScrollView>
+            <View style={styles.footer}>
+              <View style={styles.buttons}>
+                <PrimaryButton
+                  disabled={!isDirty || !isValid}
+                  wrapperStyle={[styles.button, !id && styles.full]}
+                  rightIcon={props => (
+                    <CheckMarkIcon {...props} height={16} width={16} />
+                  )}
+                  onPress={onSubmit}>
+                  Save
+                </PrimaryButton>
+                {!!id && (
+                  <SecondaryButton
+                    wrapperStyle={styles.button}
+                    rightIcon={props => (
+                      <CloseIcon {...props} height={12} width={12} />
+                    )}
+                    onPress={navigation.goBack}>
+                    Cancel
+                  </SecondaryButton>
+                )}
+              </View>
               {!!id && (
                 <SecondaryButton
-                  wrapperStyle={styles.button}
-                  rightIcon={props => (
-                    <CloseIcon {...props} height={12} width={12} />
-                  )}
-                  onPress={navigation.goBack}>
-                  Cancel
+                  rightIcon={TrashIcon}
+                  onPress={() => setIsOpenedConfirmModal(true)}>
+                  Remove user
                 </SecondaryButton>
               )}
             </View>
-            {!!id && (
-              <SecondaryButton
-                rightIcon={TrashIcon}
-                onPress={() => setIsOpenedConfirmModal(true)}>
-                Remove user
-              </SecondaryButton>
-            )}
-          </View>
-        </Container>
-      </KeyboardAvoidingView>
+          </Container>
+        </KeyboardAvoidingView>
 
-      <ConfirmModal
-        visible={isOpenedConfirmModal}
-        onClose={() => setIsOpenedConfirmModal(false)}
-        onSubmit={onRemove}
-        subTitle={
-          isLastParent
-            ? 'This will delete the family account since there must be at least one parent. Do you want to proceed? (or you can add another parent before removing this one)'
-            : undefined
-        }
-        title={'Wants to delete?'}
-      />
-    </SafeAreaView>
+        <ConfirmModal
+          visible={isOpenedConfirmModal}
+          onClose={() => setIsOpenedConfirmModal(false)}
+          onSubmit={() => {}}
+          buttonTitle="Ok"
+          subTitle={
+            isLastParent
+              ? // ? 'This will delete the family account since there must be at least one parent. Do you want to proceed? (or you can add another parent before removing this one)'
+                'Your family must have at least one parent'
+              : undefined
+          }
+          title={"You can't delete this parent"}
+        />
+      </SafeAreaView>
+    </>
   );
 };

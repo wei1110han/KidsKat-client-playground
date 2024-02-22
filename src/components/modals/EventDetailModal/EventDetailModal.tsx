@@ -35,7 +35,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     selectedChildren,
     onAccept,
     setSelectedChildren,
-    accepted,
+    isUpdated,
   } = useData({ id, onClose });
 
   const kids = useMemo(() => {
@@ -74,7 +74,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
             <View style={styles.children}>
               <Typography type="subHeadlineSemiBold">
-                {isMine ? 'Who’s coming?' : 'Select who’s coming:'}
+                {isMine ? 'Who’s coming:' : 'Select who’s coming:'}
               </Typography>
               {isMine ? (
                 <FlatList
@@ -127,7 +127,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 </View>
               ) : (
                 <PrimaryButton
-                  disabled={!isCanEdited}
+                  disabled={!isCanEdited || !isUpdated}
                   rightIcon={props => (
                     <CheckMarkIcon {...props} height={15} width={15} />
                   )}

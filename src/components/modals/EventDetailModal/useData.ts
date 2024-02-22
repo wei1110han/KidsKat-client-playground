@@ -85,6 +85,15 @@ export const useData = ({ id, onClose }: Props) => {
     onClose();
   };
 
+  const isUpdated = useMemo(() => {
+    return !![...accepted, ...selectedChildren].find((item, index, arr) => {
+      const result = arr.findIndex(
+        ({ id }, _index) => _index !== index && id == item.id,
+      );
+      return result === -1;
+    });
+  }, [selectedChildren, accepted]);
+
   return {
     onAccept,
     isLoading,
@@ -92,6 +101,6 @@ export const useData = ({ id, onClose }: Props) => {
     isMine,
     selectedChildren,
     setSelectedChildren,
-    accepted,
+    isUpdated,
   };
 };

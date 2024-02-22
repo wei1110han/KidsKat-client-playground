@@ -24,11 +24,9 @@ export const useInitNotifications = () => {
 
       if (permission !== 1) return;
 
-      await messaging().setAPNSToken(APNS);
+      // await messaging().setAPNSToken(APNS);
 
       const token = await messaging().getToken();
-
-      await messaging().registerDeviceForRemoteMessages();
 
       if (!token) return;
 

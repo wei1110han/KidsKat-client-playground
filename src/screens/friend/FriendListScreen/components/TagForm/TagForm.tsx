@@ -19,6 +19,7 @@ import PlusIcon from '@/assets/icons/small-plus.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 
 import { useState } from 'react';
+import { groupKidsByFamily } from '@/helpers';
 
 interface Props {
   id: number | null;
@@ -76,7 +77,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
                     </Typography>
                   )} */}
                   <View style={!!value.length && styles.childrenList}>
-                    {value.map(child => (
+                    {groupKidsByFamily(value).map(child => (
                       <ChildCard
                         key={child.id}
                         child={child}

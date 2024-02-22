@@ -9,6 +9,7 @@ import { Typography } from '@/components/base';
 
 import { Child } from '@/bus/child';
 import { ChildOptionCard } from '@/components/cards';
+import { sortChildren } from '@/helpers';
 
 interface Props {
   family: Family.Detail;
@@ -47,7 +48,7 @@ export const FamilySelect = ({
       <Animated.View style={[styles.dropdown, { height }]}>
         <ScrollView nestedScrollEnabled>
           <View style={styles.options}>
-            {family.kids.map(child => (
+            {sortChildren(family.kids).map(child => (
               <ChildOptionCard
                 onPress={() => onPress(child)}
                 isSelected={selected.some(({ id }) => id === child.id)}

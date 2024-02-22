@@ -18,7 +18,7 @@ export const createItem = createAsyncThunk(
       dispatch(
         familyActions.updateItemStatus({
           familyId: payload.friendFamilyId,
-          status: response.data.friendship.status,
+          status: response.data.status,
         }),
       );
 
