@@ -30,8 +30,6 @@ export const FriendPickerModal = ({
   const { tags, selectedTag, setSelectedTag, families, family, setFamily } =
     useData();
 
-  console.log(families);
-
   const transformFamily = useCallback(
     (family: Friend.Item): Family.Item => ({
       ...family,

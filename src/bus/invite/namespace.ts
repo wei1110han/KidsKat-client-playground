@@ -15,9 +15,9 @@ export namespace Invite {
     friendFamilyId: number;
   };
   export type ResCreateItem = {
-    friendship: {
-      status: Statuses;
-    };
+    // friendship: {
+    status: Statuses;
+    // };
   };
 
   export type ReqFetchItems = {

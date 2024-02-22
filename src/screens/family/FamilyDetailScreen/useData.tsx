@@ -5,7 +5,7 @@ import { uiSelectors } from '@/bus/ui';
 import { User } from '@/bus/user';
 import { ChildCard, ParentCard } from '@/components';
 import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
+import { showToast, sortChildren } from '@/helpers';
 
 import { FamilyScreenProps } from '@/navigation/navigators/client/navigators';
 import { useAppDispatch } from '@/hooks';
@@ -65,7 +65,7 @@ export const useData = (id: number) => {
       },
       {
         title: 'Kids',
-        data: kids,
+        data: sortChildren(kids),
         renderComponent: (child: Child.Item, id: number) => (
           <ChildCard
             key={child.id}
@@ -80,7 +80,7 @@ export const useData = (id: number) => {
       },
       {
         title: 'Pets',
-        data: pets,
+        data: sortChildren(pets),
         renderComponent: (child: Child.Item, id: number) => {
           return (
             <ChildCard

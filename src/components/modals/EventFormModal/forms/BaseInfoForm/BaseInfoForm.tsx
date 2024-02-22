@@ -5,7 +5,7 @@ import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { View } from 'react-native';
 import { styles } from './styles';
-import { getNewArr } from '@/helpers';
+import { getNewArr, groupKidsByFamily } from '@/helpers';
 import { ScrollView } from 'react-native-gesture-handler';
 import { FriendPickerModal } from './component';
 
@@ -21,7 +21,6 @@ import { Input, MultilineInput } from '@/components/inputs';
 import { IconButton, PrimaryButton } from '@/components/buttons';
 import { ShortChildCard } from '@/components/cards';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
-import { Child } from '@/bus/child';
 
 interface ConfirmModalState {
   visible: true;
@@ -48,24 +47,6 @@ const getError = (error: any): any => {
   const key = ['date', 'startTime', 'endTime'].find(key => error?.[key]);
   if (!key) return null;
   return error[key as keyof typeof key];
-};
-
-interface Families {
-  [key: number]: Child.Item[];
-}
-
-const sortGuests = (value: Child.Item[]): Child.Item[] => {
-  const families: Families = {};
-
-  value.forEach(item => {
-    if (families[item.familyId || 0]) {
-      return families[item.familyId || 0].push(item);
-    }
-
-    families[item.familyId || 0] = [item];
-  });
-
-  return Object.values(families).flatMap(item => item);
 };
 
 export const BaseInfoForm = ({
@@ -115,12 +96,14 @@ export const BaseInfoForm = ({
               <Input
                 value={value}
                 error={error?.message}
-                placeholder={type === 'OPEN_HOUSE' ? 'My place' : 'Location'}
+                placeholder={
+                  type === 'OPEN_HOUSE' ? 'My place or Location' : 'Location'
+                }
                 onChangeText={onChange}
               />
             )}
           />
-          {type === 'OPEN_HOUSE' && (
+          {/* {type === 'OPEN_HOUSE' && (
             <View style={styles.capacityWrapper}>
               <View style={styles.capacityTitle}>
                 <Typography color="tertiary" type="footnote">
@@ -149,7 +132,7 @@ export const BaseInfoForm = ({
                 )}
               />
             </View>
-          )}
+          )} */}
 
           <Controller
             control={control}
@@ -208,7 +191,7 @@ export const BaseInfoForm = ({
                     <PlusIcon color={palette.text.tertiary} />
                   </IconButton>
 
-                  {sortGuests(value).map(child => (
+                  {groupKidsByFamily(value).map(child => (
                     <View key={child.id} style={styles.receiver}>
                       <ShortChildCard
                         child={child}
@@ -257,7 +240,7 @@ export const BaseInfoForm = ({
               <MultilineInput
                 value={`${value}`}
                 error={error?.message}
-                placeholder="Short note: Bring your sticker book"
+                placeholder="Note from host"
                 onChangeText={onChange}
                 maxChars={500}
               />

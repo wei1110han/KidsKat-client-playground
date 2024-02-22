@@ -32,6 +32,11 @@ export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
         <PlusIcon color={palette.text.default} />
       </IconButton>
     ),
+    DECLINED: (
+      <IconButton disabled={isMine} onPress={onAdd} padding={1}>
+        <PlusIcon color={palette.text.default} />
+      </IconButton>
+    ),
     ACCEPTED: onPress ? (
       <ChevronIcon color={palette.text.default} />
     ) : (
