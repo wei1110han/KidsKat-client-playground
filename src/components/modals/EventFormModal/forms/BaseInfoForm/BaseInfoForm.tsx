@@ -12,7 +12,6 @@ import { FriendPickerModal } from './component';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 import CloseIcon from '@/assets/icons/close.svg';
-import InfoIcon from '@/assets/icons/info.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { ActionSheetLayout } from '@/components/layouts';
@@ -96,9 +95,7 @@ export const BaseInfoForm = ({
               <Input
                 value={value}
                 error={error?.message}
-                placeholder={
-                  type === 'OPEN_HOUSE' ? 'My place or Location' : 'Location'
-                }
+                placeholder={type === 'OPEN_HOUSE' ? 'My place' : 'Location'}
                 onChangeText={onChange}
               />
             )}
