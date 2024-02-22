@@ -13,7 +13,7 @@ import EditIcon from '@/assets/icons/edit.svg';
 import CloseIcon from '@/assets/icons/close.svg';
 import { CancelEventModal } from '../CancelEventModal';
 import { EventFormModal } from '../EventFormModal';
-import { getEventDate, getNewArr } from '@/helpers';
+import { getEventDate, getNewArr, groupKidsByFamily } from '@/helpers';
 import { EventHostsModal } from '../EventHostsModal';
 import moment from 'moment-timezone';
 
@@ -42,7 +42,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     if (!detail || !detail?.hostKids) return [];
 
     return [
-      ...(detail.guestKids?.map(child => ({
+      ...(groupKidsByFamily(detail.guestKids || []).map(child => ({
         ...child,
         isAccepted: child.status === 'COMING',
       })) || []),
