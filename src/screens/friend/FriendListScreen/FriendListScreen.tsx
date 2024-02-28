@@ -12,6 +12,7 @@ import {
   FamilyCard,
   Header,
   IconButton,
+  Loader,
   Tags,
   Typography,
 } from '@/components';
@@ -66,85 +67,88 @@ export const FriendListScreen = ({
   );
 
   return (
-    <SafeAreaView style={styles.wrapper}>
-      <Container gap="small">
-        <Header
-          leftIcon={
-            <IconButton onPress={navigation.goBack}>
-              <BackArrowIcon color={palette.text.default} />
-            </IconButton>
+    <>
+      <Loader visible={isLoading} />
+      <SafeAreaView style={styles.wrapper}>
+        <Container gap="small">
+          <Header
+            leftIcon={
+              <IconButton onPress={navigation.goBack}>
+                <BackArrowIcon color={palette.text.default} />
+              </IconButton>
+            }
+            rightIcon={
+              <View style={styles.icons}>
+                <IconButton
+                  padding={4}
+                  onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}
+                  style={badgeStyles.wrapper}>
+                  <View style={badgeStyles.content}>
+                    <ClockIcon color={palette.text.hints} />
+                    {!!count && (
+                      <View style={badgeStyles.badge}>
+                        <Typography type="badge" color="white">
+                          {count}
+                        </Typography>
+                      </View>
+                    )}
+                  </View>
+                </IconButton>
+
+                <IconButton
+                  padding={0}
+                  onPress={() => navigation.navigate(Routes.AUTH_FRIEND_LIST)}>
+                  <PlusIcon color={palette.text.hints} />
+                </IconButton>
+              </View>
+            }>
+            Friends
+          </Header>
+        </Container>
+        <Tags
+          isEditable
+          selected={selectedTag}
+          tags={tags}
+          onPressEditTag={tag => setModalState({ visible: true, id: tag.id })}
+          onPressAddTag={() => setModalState({ visible: true, id: null })}
+          onSelectTag={setSelectedTag}
+        />
+
+        <FlatList
+          contentContainerStyle={styles.listContainer}
+          style={styles.list}
+          data={items}
+          keyExtractor={({ id }) => `${id}`}
+          renderItem={({ item }) =>
+            selectedTag ? (
+              <Container gap="small">
+                <ChildCard child={item as unknown as Child.Item} />
+              </Container>
+            ) : (
+              <FamilyCard
+                onPress={() =>
+                  navigation.navigate(Routes.FAMILY_NAVIGATOR, { id: item.id })
+                }
+                onAdd={() => {}}
+                family={transformFamily(item)}
+              />
+            )
           }
-          rightIcon={
-            <View style={styles.icons}>
-              <IconButton
-                padding={4}
-                onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}
-                style={badgeStyles.wrapper}>
-                <View style={badgeStyles.content}>
-                  <ClockIcon color={palette.text.hints} />
-                  {!!count && (
-                    <View style={badgeStyles.badge}>
-                      <Typography type="badge" color="white">
-                        {count}
-                      </Typography>
-                    </View>
-                  )}
-                </View>
-              </IconButton>
+          ListEmptyComponent={
+            isLoading ? null : (
+              <View style={styles.empty}>
+                <Icon />
+                <Typography type="headline">No friends yet!</Typography>
+              </View>
+            )
+          }
+        />
 
-              <IconButton
-                padding={0}
-                onPress={() => navigation.navigate(Routes.AUTH_FRIEND_LIST)}>
-                <PlusIcon color={palette.text.hints} />
-              </IconButton>
-            </View>
-          }>
-          Friends
-        </Header>
-      </Container>
-      <Tags
-        isEditable
-        selected={selectedTag}
-        tags={tags}
-        onPressEditTag={tag => setModalState({ visible: true, id: tag.id })}
-        onPressAddTag={() => setModalState({ visible: true, id: null })}
-        onSelectTag={setSelectedTag}
-      />
-
-      <FlatList
-        contentContainerStyle={styles.listContainer}
-        style={styles.list}
-        data={items}
-        keyExtractor={({ id }) => `${id}`}
-        renderItem={({ item }) =>
-          selectedTag ? (
-            <Container gap="small">
-              <ChildCard child={item as unknown as Child.Item} />
-            </Container>
-          ) : (
-            <FamilyCard
-              onPress={() =>
-                navigation.navigate(Routes.FAMILY_NAVIGATOR, { id: item.id })
-              }
-              onAdd={() => {}}
-              family={transformFamily(item)}
-            />
-          )
-        }
-        ListEmptyComponent={
-          isLoading ? null : (
-            <View style={styles.empty}>
-              <Icon />
-              <Typography type="headline">No friends yet!</Typography>
-            </View>
-          )
-        }
-      />
-
-      <TagForm
-        {...modalState}
-        onClose={() => setModalState({ visible: false, id: null })}
-      />
-    </SafeAreaView>
+        <TagForm
+          {...modalState}
+          onClose={() => setModalState({ visible: false, id: null })}
+        />
+      </SafeAreaView>
+    </>
   );
 };

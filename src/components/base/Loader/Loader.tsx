@@ -4,15 +4,20 @@ import { styles } from './styles';
 import { useAnimation } from './useAnimation';
 import { BlurView } from '@react-native-community/blur';
 import palette from '@/themes/palettes/light.palette';
+import { useDebounce } from '@/hooks';
+import { memo } from 'react';
 
 interface Props {
   visible?: boolean;
 }
 
-export const Loader = ({ visible = false }: Props) => {
-  const { rotate } = useAnimation();
+export const Loader = memo(({ visible = false }: Props) => {
+  const { rotate } = useAnimation(visible);
+  const _visible = useDebounce(visible);
 
-  if (!visible) return;
+  if (!_visible && !visible) {
+    return;
+  }
 
   return (
     <BlurView
@@ -24,4 +29,4 @@ export const Loader = ({ visible = false }: Props) => {
       </Animated.View>
     </BlurView>
   );
-};
+});

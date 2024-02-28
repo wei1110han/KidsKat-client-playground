@@ -23,7 +23,7 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
   }, [value]);
 
   const formatted = useMemo(() => {
-    return date.utc().format('MMM Do');
+    return date.format('MMM Do');
   }, [date]);
 
   return (
@@ -38,14 +38,10 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
       <Picker
         isOpened={isOpened}
         onChange={date => {
-          onChange(
-            moment(date)
-              .utcOffset(date.getTimezoneOffset())
-              .format('YYYY-MM-DD'),
-          );
+          onChange(moment(date).utc().format('YYYY-MM-DD'));
         }}
         onClose={() => setIsOpened(false)}
-        value={date.add(-new Date().getTimezoneOffset(), 'minutes').utc()}
+        value={moment(date)}
       />
     </>
   );

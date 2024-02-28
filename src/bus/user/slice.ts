@@ -30,6 +30,13 @@ const slice = createSlice({
     reset: () => initialState,
   },
   extraReducers: builder => {
+    builder.addCase(updateSettings.fulfilled, (state, action) => {
+      const payload = action.payload;
+
+      if (!isApiError(payload) && state.me) {
+        state.me.notificationSettings = payload;
+      }
+    });
     builder.addCase(fetchMe.fulfilled, (state, action) => {
       const payload = action.payload;
 

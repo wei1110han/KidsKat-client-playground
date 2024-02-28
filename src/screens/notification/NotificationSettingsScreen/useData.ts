@@ -52,7 +52,7 @@ export const useData = () => {
     return false;
   }, [user, form]);
 
-  const debouncedForm = useDebounce(form, 1000);
+  const debouncedForm = useDebounce(form, 500);
 
   useEffect(() => {
     if (!wasUpdated) return;
@@ -67,7 +67,7 @@ export const useData = () => {
 
     const reminderTypes = Object.entries(remindersOptions)
       .filter(([_, value]) => value)
-      .map(([key]) => KEYS[key as keyof typeof KEYS]);
+      .map(([key]) => KEYS[key as keyof typeof KEYS]) as User.ReminderTypes[];
 
     const data: User.ReqUpdateSettings = {
       ...rest,

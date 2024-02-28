@@ -37,79 +37,84 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
     useData(id);
 
   return (
-    <SafeAreaView style={styles.wrapper}>
-      <View style={styles.container}>
-        <Container gap="small">
-          <Header
-            leftIcon={
-              <IconButton onPress={navigation.goBack}>
-                <BackArrowIcon color={palette.text.default} />
-              </IconButton>
-            }
-            rightIcon={
-              !id ? (
-                <IconButton
-                  padding={0}
-                  onPress={() => setModalType('new_member')}>
-                  <PlusIcon color={palette.text.default} />
-                </IconButton>
-              ) : (
-                <TertiaryButton
-                  rightIcon={TrashIcon}
-                  size="small"
-                  onPress={() => setModalType('unfriend')}>
-                  Unfriend
-                </TertiaryButton>
-              )
-            }>
-            {id ? family?.nickname : 'Profile'}
-          </Header>
-        </Container>
+    <>
+      <Loader visible={isLoading} />
 
-        {!id && (
+      <SafeAreaView style={styles.wrapper}>
+        <View style={styles.container}>
           <Container gap="small">
-            <TouchableOpacity
-              style={styles.nickname}
-              activeOpacity={0.6}
-              onPress={() => navigation.navigate(Routes.FAMILY_NICKNAME_FORM)}>
-              <Typography type="subHeadlineSemiBold">
-                {family?.nickname}
-              </Typography>
-              <EditIcon color={palette.text.hints} />
-            </TouchableOpacity>
+            <Header
+              leftIcon={
+                <IconButton onPress={navigation.goBack}>
+                  <BackArrowIcon color={palette.text.default} />
+                </IconButton>
+              }
+              rightIcon={
+                !id ? (
+                  <IconButton
+                    padding={0}
+                    onPress={() => setModalType('new_member')}>
+                    <PlusIcon color={palette.text.default} />
+                  </IconButton>
+                ) : (
+                  <TertiaryButton
+                    rightIcon={TrashIcon}
+                    size="small"
+                    onPress={() => setModalType('unfriend')}>
+                    Unfriend
+                  </TertiaryButton>
+                )
+              }>
+              {id ? family?.nickname : 'Profile'}
+            </Header>
           </Container>
-        )}
 
-        <ScrollView style={styles.list}>
-          {sections.map(({ data, title, renderComponent }) => (
-            <View key={title} style={styles.section}>
-              <Typography type="subHeadlineSemiBold">{title}</Typography>
+          {!id && (
+            <Container gap="small">
+              <TouchableOpacity
+                style={styles.nickname}
+                activeOpacity={0.6}
+                onPress={() =>
+                  navigation.navigate(Routes.FAMILY_NICKNAME_FORM)
+                }>
+                <Typography type="subHeadlineSemiBold">
+                  {family?.nickname}
+                </Typography>
+                <EditIcon color={palette.text.hints} />
+              </TouchableOpacity>
+            </Container>
+          )}
 
-              <View style={styles.items}>
-                {data.map(child => renderComponent(child as any, id))}
+          <ScrollView style={styles.list}>
+            {sections.map(({ data, title, renderComponent }) => (
+              <View key={title} style={styles.section}>
+                <Typography type="subHeadlineSemiBold">{title}</Typography>
+
+                <View style={styles.items}>
+                  {data.map(child => renderComponent(child as any, id))}
+                </View>
               </View>
-            </View>
-          ))}
-        </ScrollView>
-        <Loader visible={isLoading} />
+            ))}
+          </ScrollView>
 
-        <NewMemberTypeModal
-          onAddKid={() => navigation.navigate(Routes.CHILD_FORM, { id: 0 })}
-          onAddParent={() =>
-            navigation.navigate(Routes.USER_NAVIGATOR, { id: 0 })
-          }
-          onClose={() => setModalType('')}
-          visible={modalType === 'new_member'}
-        />
+          <NewMemberTypeModal
+            onAddKid={() => navigation.navigate(Routes.CHILD_FORM, { id: 0 })}
+            onAddParent={() =>
+              navigation.navigate(Routes.USER_NAVIGATOR, { id: 0 })
+            }
+            onClose={() => setModalType('')}
+            visible={modalType === 'new_member'}
+          />
 
-        <ConfirmModal
-          onClose={() => setModalType('')}
-          visible={modalType === 'unfriend'}
-          onSubmit={onUnfriend}
-          title="Want to unfriend?"
-        />
-        <PhoneActionsModal phone={phone} setPhone={setPhone} />
-      </View>
-    </SafeAreaView>
+          <ConfirmModal
+            onClose={() => setModalType('')}
+            visible={modalType === 'unfriend'}
+            onSubmit={onUnfriend}
+            title="Want to unfriend?"
+          />
+          <PhoneActionsModal phone={phone} setPhone={setPhone} />
+        </View>
+      </SafeAreaView>
+    </>
   );
 };

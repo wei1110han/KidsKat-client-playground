@@ -20,8 +20,9 @@ const slice = createSlice({
       const index = state.loaders.findIndex(
         l => l.name === action.payload.name,
       );
+
       if (index !== -1) {
-        state.loaders[index].loading = action.payload.loading;
+        state.loaders[index] = action.payload;
       } else {
         state.loaders = [...state.loaders, action.payload];
       }

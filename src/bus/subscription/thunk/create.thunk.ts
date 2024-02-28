@@ -62,7 +62,6 @@ export const createItem = createAsyncThunk(
 
       if (purchase) {
         const result = await confirmSubscription(purchase);
-        console.log(result);
 
         // await subscriptionApi.createItem({
         //   info: purchase,

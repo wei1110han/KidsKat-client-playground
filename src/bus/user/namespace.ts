@@ -1,7 +1,7 @@
 import { Subscription } from '../subscription';
 
 export namespace User {
-  type ReminderTypes = 'day' | 'hour' | 'week';
+  export type ReminderTypes = 'day' | 'hour' | 'week';
 
   export type Detail = {
     phoneNumber: string;
@@ -78,6 +78,6 @@ export namespace User {
     UpdateSettingsForm,
     'remindersOptions'
   > & {
-    reminderTypes: string[];
+    reminderTypes: ReminderTypes[];
   };
 }

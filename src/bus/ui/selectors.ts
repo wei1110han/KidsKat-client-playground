@@ -14,7 +14,9 @@ export const getLoadings = (names: Ui.FormName[]) =>
   createSelector(
     [getLoaders],
     loaders =>
-      loaders.find(loader => names.includes(loader.name))?.loading || false,
+      loaders.find(loader => {
+        return names.some(name => name === loader.name && loader.loading);
+      })?.loading || false,
   );
 
 export const getForms = (state: RootState) => state.ui.forms;
