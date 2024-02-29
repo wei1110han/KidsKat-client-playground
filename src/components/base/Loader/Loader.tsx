@@ -1,4 +1,10 @@
-import { Animated, Modal, StyleSheet, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Animated,
+  Modal,
+  StyleSheet,
+  View,
+} from 'react-native';
 import SpinnerIcon from './assets/spinner.svg';
 import { styles } from './styles';
 import { useAnimation } from './useAnimation';
@@ -24,9 +30,10 @@ export const Loader = memo(({ visible = false }: Props) => {
       overlayColor={palette.background.overlay}
       blurAmount={2}
       style={[styles.content, StyleSheet.absoluteFillObject]}>
-      <Animated.View style={[styles.loader, { transform: [{ rotate }] }]}>
+      <ActivityIndicator color={palette.text.tertiary} size="large" />
+      {/* <Animated.View style={[styles.loader, { transform: [{ rotate }] }]}>
         <SpinnerIcon />
-      </Animated.View>
+      </Animated.View> */}
     </BlurView>
   );
 });

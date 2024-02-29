@@ -27,8 +27,6 @@ export const Poll = ({ items, onChange, selected = [] }: Props) => {
           onChange([...selected.slice(0, index), ...selected.slice(index + 1)]);
         };
 
-  console.log(selected);
-
   return (
     <View style={styles.wrapper}>
       {items.map((option, i) => (

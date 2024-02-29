@@ -98,7 +98,7 @@ export namespace Event {
     friendKidId?: number;
   };
   export type ResFetchFriendsItems = {
-    events: ItemsObject;
+    events: Item[];
   };
 
   export type ReqFetchMainItems = {
@@ -107,7 +107,7 @@ export namespace Event {
     myKidId?: number;
   };
   export type ResFetchMainItems = {
-    events: ItemsObject;
+    events: Item[];
   };
 
   export type ReqFetchSubItems = {
@@ -116,7 +116,7 @@ export namespace Event {
     myKidId?: number;
   };
   export type ResFetchSubItems = {
-    events: ItemsObject;
+    events: Item[];
   };
 
   export type ReqFetchNewItems = {

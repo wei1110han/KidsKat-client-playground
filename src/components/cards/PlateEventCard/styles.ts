@@ -17,8 +17,7 @@ export const getStyles = ({ isNotReacted }: Args) => {
       height: 152,
       width: '48.8%',
 
-      padding: 12,
-      paddingHorizontal: 6,
+      justifyContent: 'space-between',
     },
     reschedule: {
       marginVertical: 5,
@@ -40,8 +39,17 @@ export const getStyles = ({ isNotReacted }: Args) => {
     header: {
       flexDirection: 'row',
       gap: 12,
+
+      padding: 12,
+      paddingBottom: 0,
     },
     time: {
+      marginTop: 5,
+      marginBottom: 5,
+
+      paddingLeft: 12,
+      paddingRight: 0,
+
       height: 20,
       // fontSize: 13,
     },
@@ -53,6 +61,9 @@ export const getStyles = ({ isNotReacted }: Args) => {
     footer: {
       justifyContent: 'space-between',
       flex: 1,
+
+      padding: 12,
+      paddingTop: 0,
     },
     childName: {
       paddingRight: 48,

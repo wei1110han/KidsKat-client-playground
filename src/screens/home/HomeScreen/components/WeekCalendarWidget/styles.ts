@@ -9,8 +9,9 @@ export const styles = StyleSheet.create({
 
     height: 52,
 
-    paddingHorizontal: 8,
-    paddingVertical: 6,
+    paddingHorizontal: 6,
+
+    justifyContent: 'center',
   },
   container: {
     flexDirection: 'row',

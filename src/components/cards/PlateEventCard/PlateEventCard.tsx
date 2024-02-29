@@ -35,8 +35,10 @@ export const PlateEventCard = ({
   viewed = true,
   isMine,
 }: Props) => {
-  const { styles } = getStyles({ isNotReacted: !viewed });
-  const icon = (!viewed ? DISABLED_EVENT_ICONS : EVENT_ICONS)[event.type];
+  const { styles } = getStyles({ isNotReacted: !!event.isNotReacted });
+  const icon = (event.isNotReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
+    event.type
+  ];
 
   const timeRange = useMemo(
     () => getTimeRange(event.startDate, event.endDate, true),
@@ -67,7 +69,7 @@ export const PlateEventCard = ({
       activeOpacity={0.6}
       onPress={onPress}>
       <View style={styles.header}>{icon}</View>
-      <View style={styles.reschedule}>
+      {/* <View style={styles.reschedule}>
         {!!oldTimeRange && (
           <>
             <View style={styles.dot} />
@@ -79,7 +81,7 @@ export const PlateEventCard = ({
             </Typography>
           </>
         )}
-      </View>
+      </View> */}
       <Typography
         style={styles.time}
         color="secondary"
@@ -103,7 +105,7 @@ export const PlateEventCard = ({
             type={event.hostKids?.[0].type}
             size={36}
             variation={event.hostKids?.[0].avatar}
-            disabled={!viewed}
+            disabled={!!event.isNotReacted}
           />
         )}
       </View>

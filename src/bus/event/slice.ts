@@ -17,14 +17,18 @@ import { Event } from './namespace';
 
 const excludeEvent = (id: number) => (event: Event.Item) => event.id !== id;
 
-const changeNotReactedEvent = (id: number, events: Event.Item[]) => {
+const changeNotReactedEvent = (
+  id: number,
+  events: Event.Item[],
+  hasChildren: boolean,
+) => {
   const index = events.findIndex(event => event.id === id);
 
   if (index === -1) return events;
 
   const event = {
     ...events[index],
-    viewed: true,
+    isNotReacted: !hasChildren,
   };
 
   return [...events.slice(0, index), event, ...events.slice(index + 1)];
@@ -113,18 +117,22 @@ const slice = createSlice({
         state.mainItems[date] = changeNotReactedEvent(
           id,
           state.mainItems[date] || [],
+          data.hasChildren,
         );
         state.subItems[date] = changeNotReactedEvent(
           id,
           state.subItems[date] || [],
+          data.hasChildren,
         );
         state.friendsItems[date] = changeNotReactedEvent(
           id,
           state.friendsItems[date] || [],
+          data.hasChildren,
         );
         state.lastItems[type] = changeNotReactedEvent(
           id,
           state.lastItems[type] || [],
+          data.hasChildren,
         );
 
         state.newItems = state.newItems.filter(event => id !== event.id);

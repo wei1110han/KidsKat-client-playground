@@ -13,7 +13,6 @@ import { Initializer } from './initializer';
 import { init } from '@/services/axios';
 
 import { withIAPContext } from 'react-native-iap';
-import moment from 'moment-timezone';
 
 init();
 

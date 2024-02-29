@@ -8,9 +8,11 @@ import { userActions } from '@/bus/user';
 import { Routes } from '@/navigation/helpers/Routes';
 import { uiActions } from '@/bus/ui';
 
-import { APNS } from '@env';
+import analytics from '@react-native-firebase/analytics';
+
 import { getToken } from '@/bus/auth/selectors';
 import { notificationListenerService } from './listener';
+import { APNS } from '@env';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
@@ -24,11 +26,11 @@ export const useInitNotifications = () => {
 
       if (permission !== 1) return;
 
-      // await messaging().setAPNSToken(APNS);
-
       const token = await messaging().getToken();
 
       if (!token) return;
+
+      await analytics().logEvent('apns_token_generated');
 
       console.info(token);
 
@@ -46,11 +48,16 @@ export const useInitNotifications = () => {
     bootstrapToken();
   }, [bootstrapToken]);
 
-  const eventListener = useCallback(() => {
-    if (logged) {
-      dispatch(uiActions.updateRoute(Routes.NOTIFICATION_LIST));
-    }
-  }, [logged]);
+  const eventListener = useCallback(
+    (e: any) => {
+      console.log(e);
+
+      if (logged) {
+        dispatch(uiActions.updateRoute(Routes.NOTIFICATION_LIST));
+      }
+    },
+    [logged],
+  );
 
   const setEvents = useCallback(() => {
     messaging().onNotificationOpenedApp(eventListener);
@@ -61,12 +68,8 @@ export const useInitNotifications = () => {
 
     notifee.onForegroundEvent(event => {
       if (event.type === EventType.PRESS) {
-        eventListener();
+        eventListener(event);
       }
     });
   }, [setEvents]);
-
-  useEffect(() => {
-    messaging().onMessage(notificationListenerService.frontListener);
-  }, []);
 };

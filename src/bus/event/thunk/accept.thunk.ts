@@ -14,7 +14,12 @@ export const acceptItem = createAsyncThunk(
 
       await apiEvent.acceptItem(payload);
 
-      return { date: payload.date, id: payload.id, type: payload.type };
+      return {
+        date: payload.date,
+        id: payload.id,
+        type: payload.type,
+        hasChildren: !!payload.comingKids.length,
+      };
     } catch (e) {
       console.log('error accept event item', e);
 

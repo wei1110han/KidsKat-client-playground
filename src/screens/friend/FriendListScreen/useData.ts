@@ -22,8 +22,6 @@ export const useData = () => {
 
   const isLoading = useSelector(uiSelectors.getLoadings(['friend', 'tag']));
 
-  console.log(isLoading);
-
   const _items = useSelector(friendSelectors.getItems);
   const fullItems = useSelector(friendSelectors.getFullItems);
   const invites = useSelector(inviteSelectors.getItems);

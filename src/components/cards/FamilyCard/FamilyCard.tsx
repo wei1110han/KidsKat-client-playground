@@ -19,7 +19,7 @@ interface Props {
   isMine?: boolean;
 }
 type Icon = {
-  [key in Family.Statuses | 'NEW']: ReactNode;
+  [key in Family.Statuses]: ReactNode;
 };
 
 const getCount = (count: number, word: string) =>
@@ -27,11 +27,6 @@ const getCount = (count: number, word: string) =>
 
 export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
   const Icons: Icon = {
-    NEW: (
-      <IconButton disabled={isMine} onPress={onAdd} padding={1}>
-        <PlusIcon color={palette.text.default} />
-      </IconButton>
-    ),
     DECLINED: (
       <IconButton disabled={isMine} onPress={onAdd} padding={1}>
         <PlusIcon color={palette.text.default} />
@@ -45,6 +40,7 @@ export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
       </View>
     ),
     PENDING: <TimerIcon color={palette.text.default} />,
+    null: <></>,
   };
 
   const children = useMemo(() => {
@@ -62,7 +58,7 @@ export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
     );
   }, [family]);
 
-  const icon = Icons[family.friendshipStatus || 'NEW'];
+  const icon = Icons[`${family.friendshipStatus}` as keyof Icon];
 
   return (
     <TouchableOpacity activeOpacity={0.6} disabled={!onPress} onPress={onPress}>

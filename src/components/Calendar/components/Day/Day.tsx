@@ -91,7 +91,7 @@ export const Day = ({
                 {
                   backgroundColor:
                     EVENT_COLORS[
-                      !isMyEvent(event) && !event.viewed
+                      !isMyEvent(event) && event.isNotReacted
                         ? 'NOT_ACCEPTED'
                         : event.type
                     ],

@@ -118,7 +118,7 @@ export const FriendListScreen = ({
           contentContainerStyle={styles.listContainer}
           style={styles.list}
           data={items}
-          keyExtractor={({ id }) => `${id}`}
+          keyExtractor={({ id }, i) => `${id}-${i}`}
           renderItem={({ item }) =>
             selectedTag ? (
               <Container gap="small">

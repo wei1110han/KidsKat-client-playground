@@ -3,7 +3,7 @@ import { Invite } from '../invite';
 import { User } from '../user';
 
 export namespace Family {
-  export type Statuses = 'ACCEPTED' | 'PENDING' | 'DECLINED';
+  export type Statuses = 'ACCEPTED' | 'PENDING' | 'DECLINED' | 'null';
   export type Item = {
     id: number;
     nickname: string;

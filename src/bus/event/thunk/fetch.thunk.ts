@@ -6,6 +6,18 @@ import { getTypedError } from '@/helpers';
 import moment from 'moment-timezone';
 import { refreshActions } from '@/bus/refresh';
 
+const groupEventByStartDate = (events: Event.Item[]) => {
+  const _events: Record<string, Event.Item[]> = {};
+
+  events.forEach(event => {
+    const key = moment(event.startDate).format('YYYY-MM-DD');
+
+    _events[key] = [...(_events[key] ?? []), event];
+  });
+
+  return _events;
+};
+
 export const fetchDetail = createAsyncThunk(
   'event/fetchDetail',
   async (payload: Event.ReqFetchDetail, { dispatch }) => {
@@ -129,7 +141,10 @@ export const fetchMainItems = createAsyncThunk(
 
       const response = await apiEvent.fetchMainItems(payload);
 
-      return response.data;
+      return {
+        ...response.data,
+        events: groupEventByStartDate(response.data.events),
+      };
     } catch (e) {
       console.log('error fetch event main items', e);
 
@@ -172,8 +187,10 @@ export const fetchSubItems = createAsyncThunk(
       );
 
       const response = await apiEvent.fetchSubItems(payload);
-
-      return response.data;
+      return {
+        ...response.data,
+        events: groupEventByStartDate(response.data.events),
+      };
     } catch (e) {
       console.log('error fetch event sub items', e);
 
@@ -239,7 +256,10 @@ export const fetchFriendsItems = createAsyncThunk(
 
       const response = await apiEvent.fetchFriendsItems(payload);
 
-      return response.data;
+      return {
+        ...response.data,
+        events: groupEventByStartDate(response.data.events),
+      };
     } catch (e) {
       console.log('error fetch event friends items', e);
 

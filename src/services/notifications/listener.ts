@@ -103,7 +103,8 @@ export const notificationListenerService = new (class Listener {
   };
 
   showNotification = async (data: Notification.Data) => {
-    const notification = JSON.parse(data.notification);
+    console.log(data);
+    const notification = JSON.parse(data.notification || '{}');
 
     await notifee.requestPermission();
 
@@ -190,13 +191,15 @@ export const notificationListenerService = new (class Listener {
   ) => {
     const data = message.data as Notification.Data;
 
+    console.log('background', data);
+
     this.handleReceiving(data);
   };
 
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
     const data = message.data as Notification.Data;
 
-    console.log('Front', data);
+    console.log('front', data);
 
     this.showNotification(data);
     this.handleReceiving(data);

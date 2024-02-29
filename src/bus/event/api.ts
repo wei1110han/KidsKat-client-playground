@@ -39,7 +39,7 @@ export const apiEvent = {
     axios({
       url: '/event',
       method: 'get',
-      params: { ...RESPONSE_SHAPE, ...params },
+      params,
     }),
 
   fetchSubItems: (
@@ -48,7 +48,7 @@ export const apiEvent = {
     axios({
       url: '/event',
       method: 'get',
-      params: { ...RESPONSE_SHAPE, ...params },
+      params,
     }),
 
   fetchLastItems: (
@@ -81,7 +81,7 @@ export const apiEvent = {
     axios({
       url: '/event',
       method: 'get',
-      params: { ...RESPONSE_SHAPE, ...params },
+      params,
     }),
 
   acceptItem: ({
