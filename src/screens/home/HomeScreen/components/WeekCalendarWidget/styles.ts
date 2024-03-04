@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: palette.icon.strokeLight,
 
-    height: 52,
+    height: 54,
 
     paddingHorizontal: 6,
 

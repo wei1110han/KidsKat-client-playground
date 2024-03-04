@@ -30,7 +30,8 @@ export const getStyles = ({ width, height }: Args) =>
       alignItems: 'center',
       justifyContent: 'center',
       gap: 8,
-      height: 360,
+
+      marginTop: 103,
 
       width: '100%',
     },
