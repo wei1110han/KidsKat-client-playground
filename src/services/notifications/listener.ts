@@ -7,11 +7,23 @@ import { friendActions } from '@/bus/friend';
 import { EVENT_TITLES, Event, eventActions } from '@/bus/event';
 import moment from 'moment-timezone';
 export const notificationListenerService = new (class Listener {
-  private channel?: string;
   private dispatch = store.dispatch;
   constructor() {
     notifee.onBackgroundEvent(async () => {});
   }
+
+  private getReminderTitle = (event: Event.Item) => {
+    if (moment(event.startDate).add(1, 'week').isSame(new Date(), 'day')) {
+      return '1 week Reminder';
+    }
+
+    if (moment(event.startDate).add(1, 'day').isSame(new Date(), 'day')) {
+      return '1 day Reminder';
+    }
+
+    return '1 hour Reminder';
+  };
+
   private getTimeRange = (event: Event.Item) => {
     if (!moment(event.startDate).isSame(moment(event.endDate), 'day')) {
       return `${moment(event.startDate).format('ddd D/MM')} - ${moment(
@@ -44,6 +56,7 @@ export const notificationListenerService = new (class Listener {
 
     return { name, type, timeRange };
   };
+
   private generateTitle = (notification: Notification.Item) => {
     switch (notification.type) {
       case 'FRIENDSHIP_CONNECTION': {
@@ -65,12 +78,14 @@ export const notificationListenerService = new (class Listener {
         };
       }
       case 'EVENT_REMINDER': {
-        const { name } = this.getEventProperties(
+        const { name, type, timeRange } = this.getEventProperties(
           notification.event as Event.Item,
         );
+        const title = this.getReminderTitle(notification.event as Event.Item);
+
         return {
-          title: `Reminder for event with ${name}`,
-          body: `${notification.event?.note} `,
+          title: title,
+          body: `${type} from ${name}\n${timeRange}`,
         };
       }
       case 'CREATED_EVENT': {

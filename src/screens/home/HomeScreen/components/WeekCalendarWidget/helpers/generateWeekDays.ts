@@ -8,7 +8,7 @@ export const generateWeekDays = (date: string) => {
   for (let i = 1; i < 7; i++) {
     const date = new Date(week[i - 1]);
 
-    week.push(moment(date).add(1, 'day').toISOString().split('T')[0]);
+    week.push(moment(date).utc().add(1, 'day').toISOString().split('T')[0]);
   }
 
   return { week: week };
