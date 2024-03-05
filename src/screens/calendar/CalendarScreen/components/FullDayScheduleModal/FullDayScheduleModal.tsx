@@ -42,30 +42,34 @@ export const FullDayScheduleModal = ({
   );
 
   return (
-    <ActionSheetLayout
-      title={date && moment(`${date}T00:00:00`).local().format('MMM, Do')}
-      onClose={onClose}
-      visible={visible}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <Container gap="small" style={styles.restEvents}>
-          {restEvents.map(event => (
-            <PlateEventCard
-              pressable
-              onPress={() => setDetailId(event.id)}
-              key={event.id}
-              event={event}
-              viewed={isMyEvent(event) || event.viewed}
-              isMine={event.hostFamily === myFamily?.id}
-            />
-          ))}
-        </Container>
-      </ScrollView>
-
+    <>
+      <ActionSheetLayout
+        title={date && moment(`${date}T00:00:00`).local().format('MMM, Do')}
+        onClose={onClose}
+        visible={!detailId && visible}>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <Container gap="small" style={styles.restEvents}>
+            {restEvents.map(event => (
+              <PlateEventCard
+                pressable
+                onPress={() => setDetailId(event.id)}
+                key={event.id}
+                event={event}
+                viewed={isMyEvent(event) || event.viewed}
+                isMine={event.hostFamily === myFamily?.id}
+              />
+            ))}
+          </Container>
+        </ScrollView>
+      </ActionSheetLayout>
       <EventDetailModal
-        onClose={() => setDetailId(0)}
+        onClose={() => {
+          onClose();
+          setDetailId(0);
+        }}
         id={detailId}
-        visible={!!detailId}
+        visible={!!detailId && visible}
       />
-    </ActionSheetLayout>
+    </>
   );
 };

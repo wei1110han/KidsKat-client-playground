@@ -16,6 +16,5 @@ LogBox.ignoreLogs(['Require cycle:']);
 messaging().setBackgroundMessageHandler(
   notificationListenerService.backgroundListener,
 );
-messaging().onMessage(notificationListenerService.frontListener);
 
 AppRegistry.registerComponent(appName, () => App);

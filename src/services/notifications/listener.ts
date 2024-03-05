@@ -25,7 +25,7 @@ export const notificationListenerService = new (class Listener {
       ).format('hh:mm a')}`;
     }
 
-    if (moment(event.startDate).add(1, 'day').isSame(new Date(), 'day')) {
+    if (moment(event.startDate).add(-1, 'day').isSame(new Date(), 'day')) {
       return `Tomorrow ${moment(event.startDate).format('hh:mm a')} - ${moment(
         event.endDate,
       ).format('hh:mm a')}`;
@@ -83,17 +83,18 @@ export const notificationListenerService = new (class Listener {
         };
       }
       case 'UPDATED_EVENT': {
-        const { name } = this.getEventProperties(
+        const { name, type, timeRange } = this.getEventProperties(
           notification.event as Event.Item,
         );
         return {
-          title: `Updated event from ${name}`,
-          body: `${notification.event?.note} `,
+          title: `${name} changed events`,
+          body: `${type} from ${name}\n${timeRange}`,
         };
       }
       case 'REPLIED_EVENT': {
         const guestKids = notification.event?.guestKids?.filter(
-          ({ familyId }) => familyId === notification.family.id,
+          ({ familyId, status }) =>
+            familyId === notification.family.id && status === 'COMING',
         );
         const name = `${guestKids?.[0].name || ''}${
           (guestKids?.length || 0) > 1 ? ' and other' : ''
@@ -120,8 +121,8 @@ export const notificationListenerService = new (class Listener {
     }
   };
   showNotification = async (data: Notification.Data) => {
-    console.log(data);
     const notification = JSON.parse(data.notification || '{}');
+
     await notifee.requestPermission();
     const channelId = await notifee.createChannel({
       id: 'kidskat',

@@ -72,4 +72,8 @@ export const useInitNotifications = () => {
       }
     });
   }, [setEvents]);
+
+  useEffect(() => {
+    return messaging().onMessage(notificationListenerService.frontListener);
+  }, []);
 };
