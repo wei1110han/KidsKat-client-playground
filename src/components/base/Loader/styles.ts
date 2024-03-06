@@ -9,6 +9,8 @@ export const styles = StyleSheet.create({
     zIndex: 3,
 
     flex: 1,
+
+    backgroundColor: '#00000020',
   },
   loader: {
     alignItems: 'center',

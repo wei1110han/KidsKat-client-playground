@@ -16,7 +16,10 @@ export namespace Invite {
   };
   export type ResCreateItem = {
     // friendship: {
-    status: Statuses;
+    status?: Invite.Statuses;
+    friendship: {
+      status: Invite.Statuses;
+    };
     // };
   };
 

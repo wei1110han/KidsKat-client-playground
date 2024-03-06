@@ -58,7 +58,9 @@ export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
     );
   }, [family]);
 
-  const icon = Icons[`${family.friendshipStatus}` as keyof Icon];
+  console.log(family);
+
+  const icon = Icons[`${family.friendshipStatus || 'DECLINED'}` as keyof Icon];
 
   return (
     <TouchableOpacity activeOpacity={0.6} disabled={!onPress} onPress={onPress}>
