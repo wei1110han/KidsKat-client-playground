@@ -58,7 +58,17 @@ export const Day = ({
     subtrahend,
   });
 
-  const cutEvents = useMemo(() => events.slice(0, 3), [events]);
+  const cutEvents = useMemo(
+    () =>
+      [...events]
+        .sort(
+          (prev, current) =>
+            new Date(prev.startDate).getTime() -
+            new Date(current.startDate).getTime(),
+        )
+        .slice(0, 3),
+    [events],
+  );
 
   const isMyEvent = (event: Event.Item) => event.hostFamily === family?.id;
 

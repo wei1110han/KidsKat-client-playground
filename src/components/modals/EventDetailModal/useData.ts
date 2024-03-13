@@ -22,10 +22,16 @@ export const useData = ({ id, onClose }: Props) => {
   const detail = useSelector(eventSelectors.getDetail);
   const myFamily = useSelector(familySelectors.getMyDetail);
 
-  const bootstrap = useCallback(() => {
+  const bootstrap = useCallback(async () => {
     if (id) {
       dispatch(eventActions.clearDetail());
-      dispatch(eventActions.fetchDetailAsync({ id }));
+      const response = await dispatch(
+        eventActions.fetchDetailAsync({ id }),
+      ).unwrap();
+
+      if (isApiError(response) || !response) {
+        onClose();
+      }
     } else {
       setSelectedChildren([]);
     }

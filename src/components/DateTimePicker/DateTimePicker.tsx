@@ -9,7 +9,7 @@ import { dateHandler } from '@/lib';
 
 interface Props {
   value: {
-    date: string;
+    date: Date;
     endTime: string;
     startTime: string;
   };

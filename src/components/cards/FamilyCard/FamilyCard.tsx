@@ -58,8 +58,6 @@ export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
     );
   }, [family]);
 
-  console.log(family);
-
   const icon = Icons[`${family.friendshipStatus || 'DECLINED'}` as keyof Icon];
 
   return (

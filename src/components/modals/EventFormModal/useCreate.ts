@@ -17,12 +17,16 @@ export const useCreate = (onClose: () => void) => {
       ...data,
       guestKids: guestKids.map(({ id }) => id),
       startDate: removeTimezone(
-        new Date(`${date.date}T${date.startTime}Z`),
+        new Date(
+          `${moment(date.date).format('YYYY-MM-DD')}T${date.startTime}Z`,
+        ),
       ).toISOString(),
       endDate: removeTimezone(
-        new Date(`${date.date}T${date.endTime}Z`),
+        new Date(`${moment(date.date).format('YYYY-MM-DD')}T${date.endTime}Z`),
       ).toISOString(),
     };
+
+    console.log(newData);
 
     const response = await dispatch(
       eventActions.createItemAsync(

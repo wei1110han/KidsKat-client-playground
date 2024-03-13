@@ -15,21 +15,18 @@ import { addTimezone } from '@/helpers';
 interface Props {
   isOpened: boolean;
   onClose: () => void;
-  value: Moment;
+  value: Date;
   onChange: (value: Date) => void;
 }
 
 export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
-  const [selectedValue, setSelectedValue] = useState(moment().toDate());
-
-  useEffect(() => {
-    setSelectedValue(value.toDate());
-  }, [value]);
+  const [selectedValue, setSelectedValue] = useState(value);
 
   const minDate = useMemo(() => {
-    return new Date(
-      moment().add(-new Date().getTimezoneOffset(), 'minutes').toISOString(),
-    );
+    return moment()
+      .utc()
+      .add(-new Date().getTimezoneOffset(), 'minutes')
+      .toDate();
   }, []);
 
   return Platform.OS === 'ios' ? (
@@ -49,8 +46,6 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
           textColor={palette.text.default}
           minimumDate={addTimezone(minDate)}
           themeVariant="light"
-          timeZoneName={Intl.DateTimeFormat().resolvedOptions().timeZone}
-          // timeZoneOffsetInMinutes={-new Date().getTimezoneOffset()}
         />
 
         <PrimaryButton
@@ -75,7 +70,7 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
           onClose();
         }}
         locale="en"
-        value={value.toDate()}
+        value={value}
         mode="date"
         display="inline"
         minimumDate={new Date()}

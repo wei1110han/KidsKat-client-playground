@@ -17,7 +17,7 @@ import moment from 'moment';
 
 const getDate = (selectedDate: string) => {
   return {
-    date: selectedDate || moment().local().format('YYYY-MM-DD'),
+    date: new Date(`${selectedDate}`),
     startTime: '13:00:00',
     endTime: '15:00:00',
   };
@@ -66,6 +66,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     reset,
     formState: { errors },
     handleSubmit,
+    watch,
   } = useForm<Event.Form>({
     defaultValues: DEFAULT_VALUES,
     resolver: yupResolver(schema),
@@ -80,7 +81,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     if (visible) {
       setDefault();
     }
-  }, [visible, defaultValues, id]);
+  }, [visible, defaultValues, id, date]);
 
   useEffect(() => {
     setStep(visible ? (id ? 2 : 1) : 0);

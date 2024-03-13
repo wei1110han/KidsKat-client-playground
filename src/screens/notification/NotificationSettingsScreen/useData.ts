@@ -52,7 +52,7 @@ export const useData = () => {
     return false;
   }, [user, form]);
 
-  const debouncedForm = useDebounce(form, 500);
+  const debouncedForm = useDebounce(form, 1);
 
   useEffect(() => {
     if (!wasUpdated) return;

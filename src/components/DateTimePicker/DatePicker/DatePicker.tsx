@@ -5,11 +5,10 @@ import { getStyles } from './styles';
 import { Picker } from './Picker';
 import { dateHandler } from '@/lib';
 import moment from 'moment';
-import { addTimezone, removeTimezone } from '@/helpers';
 
 interface Props {
-  value: string;
-  onChange: (value: string) => void;
+  value: Date;
+  onChange: (value: Date) => void;
   error?: string;
 }
 
@@ -18,13 +17,9 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
 
   const styles = getStyles(error);
 
-  const date = useMemo(() => {
-    return dateHandler.createDate(`${value}T00:00:00Z`);
-  }, [value]);
-
   const formatted = useMemo(() => {
-    return date.format('MMM Do');
-  }, [date]);
+    return moment(value).utc().format('MMM Do');
+  }, [value]);
 
   return (
     <>
@@ -37,11 +32,9 @@ export const DatePicker = ({ onChange, value, error }: Props) => {
 
       <Picker
         isOpened={isOpened}
-        onChange={date => {
-          onChange(moment(date).utc().format('YYYY-MM-DD'));
-        }}
+        onChange={onChange}
         onClose={() => setIsOpened(false)}
-        value={moment(date)}
+        value={value}
       />
     </>
   );

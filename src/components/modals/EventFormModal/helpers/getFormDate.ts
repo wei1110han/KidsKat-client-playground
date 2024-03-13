@@ -5,7 +5,7 @@ export const getFormDate = (start: string, end: string) => {
   const endDate = moment(end).local();
 
   return {
-    date: startDate.format('YYYY-MM-DD'),
+    date: startDate.toDate(),
     startTime: startDate.format('HH:mm:ss'),
     endTime: endDate.format('HH:mm:ss'),
   };

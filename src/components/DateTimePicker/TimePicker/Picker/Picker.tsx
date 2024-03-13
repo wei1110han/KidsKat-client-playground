@@ -16,7 +16,7 @@ interface Props {
   onClose: () => void;
   value: Date;
   onChange: (value: Date) => void;
-  date: string;
+  date: Date;
 }
 
 const getMinTime = () => {
@@ -65,7 +65,9 @@ export const Picker = ({ isOpened, onClose, value, onChange, date }: Props) => {
           themeVariant="light"
           locale="en"
           timeZoneName="UTC"
-          minimumDate={today === date ? minimumDate : undefined}
+          minimumDate={
+            today === date.toISOString().split('T')[0] ? minimumDate : undefined
+          }
         />
 
         <PrimaryButton
@@ -104,7 +106,9 @@ export const Picker = ({ isOpened, onClose, value, onChange, date }: Props) => {
         locale="en"
         timeZoneName="UTC"
         themeVariant="light"
-        minimumDate={today === date ? minimumDate : undefined}
+        minimumDate={
+          today === date.toISOString().split('T')[0] ? minimumDate : undefined
+        }
       />
     )
   );

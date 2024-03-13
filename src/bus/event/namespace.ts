@@ -40,7 +40,7 @@ export namespace Event {
     date: {
       endTime: string;
       startTime: string;
-      date: string;
+      date: Date;
     };
     capacity?: number;
     note: string;

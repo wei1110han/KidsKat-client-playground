@@ -14,7 +14,7 @@ interface Props {
 
   error?: string;
 
-  date: string;
+  date: Date;
 }
 
 export const TimePicker = ({ value, onChange, error, date: _date }: Props) => {
@@ -22,7 +22,10 @@ export const TimePicker = ({ value, onChange, error, date: _date }: Props) => {
 
   const styles = getStyles(error);
 
-  const date = useMemo(() => moment(`${_date}T${value}Z`), [value]);
+  const date = useMemo(
+    () => moment(`${_date.toISOString().split('T')[0]}T${value}Z`),
+    [value],
+  );
   const formatted = useMemo(() => {
     return date.utc().format('hh:mm a');
   }, [date]);
