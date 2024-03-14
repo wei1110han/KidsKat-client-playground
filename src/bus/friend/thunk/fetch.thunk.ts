@@ -6,24 +6,29 @@ import { apiFriend } from '../api';
 export const fetchItems = createAsyncThunk(
   'friend/fetchItems',
   async (payload: Friend.ReqFetchItems, { dispatch }) => {
+    const { withoutLoader, ...rest } = payload;
     try {
-      dispatch(uiActions.toggleLoader({ name: 'friend', loading: true }));
+      if (!withoutLoader) {
+        dispatch(uiActions.toggleLoader({ name: 'friend', loading: true }));
+      }
 
-      const response = await apiFriend.fetchItems(payload);
+      const response = await apiFriend.fetchItems(rest);
 
       return {
-        withFiltering: !!Object.keys(payload).length,
+        withFiltering: !!Object.keys(rest).length,
         data: response.data,
       };
     } catch (e) {
       console.log('error fetch friend items thunk', e);
     } finally {
-      dispatch(
-        uiActions.toggleLoader({
-          name: 'friend',
-          loading: false,
-        }),
-      );
+      if (!withoutLoader) {
+        dispatch(
+          uiActions.toggleLoader({
+            name: 'friend',
+            loading: false,
+          }),
+        );
+      }
     }
   },
 );

@@ -9,6 +9,7 @@ export namespace Friend {
 
   export type ReqFetchItems = {
     tagId?: number;
+    withoutLoader?: boolean;
   };
   export type ResFetchItems = {
     friends: Item[];

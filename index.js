@@ -11,7 +11,7 @@ import { App } from '@/App';
 import { notificationListenerService } from '@/services/notifications/listener';
 import messaging from '@react-native-firebase/messaging';
 
-LogBox.ignoreLogs(['Require cycle:']);
+LogBox.ignoreLogs(['Require cycle:', 'Deprecation warning: value provided']);
 
 messaging().setBackgroundMessageHandler(
   notificationListenerService.backgroundListener,

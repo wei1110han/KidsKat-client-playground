@@ -11,7 +11,7 @@ import { useSelector } from 'react-redux';
 import { uiActions, uiSelectors } from '@/bus/ui';
 import { useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { useAppDispatch } from '@/hooks';
+import { useAppDispatch, useRefresh } from '@/hooks';
 
 import { BadgeButton } from './components';
 import { Loader } from '@/components';
@@ -37,6 +37,8 @@ export const ClientNavigator = () => {
 
   const dispatch = useAppDispatch();
   const route = useSelector(uiSelectors.getRoute);
+
+  useRefresh();
 
   useEffect(() => {
     if (route) {

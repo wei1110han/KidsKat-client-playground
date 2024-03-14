@@ -6,7 +6,9 @@ export namespace Tag {
     kids: Child.Item[];
   };
 
-  export type ReqFetchItems = {};
+  export type ReqFetchItems = {
+    withoutLoader?: boolean;
+  };
   export type ResFetchItems = {
     tags: Item[];
   };
