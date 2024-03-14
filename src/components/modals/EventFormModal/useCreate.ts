@@ -4,6 +4,12 @@ import { removeTimezone, showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
 import moment from 'moment-timezone';
 
+const getDate = (date: Date, time: string) => {
+  return moment(`${moment(date).utc().format('YYYY-MM-DD')}T${time}Z`)
+    .add(new Date().getTimezoneOffset(), 'minutes')
+    .toISOString();
+};
+
 export const useCreate = (onClose: () => void) => {
   const dispatch = useAppDispatch();
 
@@ -16,14 +22,8 @@ export const useCreate = (onClose: () => void) => {
     const newData = {
       ...data,
       guestKids: guestKids.map(({ id }) => id),
-      startDate: removeTimezone(
-        new Date(
-          `${moment(date.date).format('YYYY-MM-DD')}T${date.startTime}Z`,
-        ),
-      ).toISOString(),
-      endDate: removeTimezone(
-        new Date(`${moment(date.date).format('YYYY-MM-DD')}T${date.endTime}Z`),
-      ).toISOString(),
+      startDate: getDate(date.date, date.startTime),
+      endDate: getDate(date.date, date.endTime),
     };
 
     const response = await dispatch(

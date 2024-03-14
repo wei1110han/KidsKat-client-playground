@@ -17,7 +17,7 @@ import moment from 'moment';
 
 const getDate = (selectedDate: string) => {
   return {
-    date: new Date(`${selectedDate}`),
+    date: moment(`${selectedDate}T00:00:00Z`).toDate(),
     startTime: '13:00:00',
     endTime: '15:00:00',
   };
@@ -46,6 +46,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
   }, [visible, dateFromCalendar, dateFromHome]);
 
   const date = useMemo(() => getDate(selectedDate), [selectedDate]);
+  console.log(date);
 
   const { onCreate } = useCreate(onClose);
   const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =

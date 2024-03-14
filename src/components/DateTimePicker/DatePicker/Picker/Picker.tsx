@@ -46,6 +46,7 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
           textColor={palette.text.default}
           minimumDate={addTimezone(minDate)}
           themeVariant="light"
+          timeZoneName="UTC"
         />
 
         <PrimaryButton

@@ -133,7 +133,9 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
               {!!id && (
                 <SecondaryButton
                   rightIcon={TrashIcon}
-                  onPress={() => setIsOpenedConfirmModal(true)}>
+                  onPress={() =>
+                    isLastParent ? setIsOpenedConfirmModal(true) : onRemove()
+                  }>
                   Remove user
                 </SecondaryButton>
               )}

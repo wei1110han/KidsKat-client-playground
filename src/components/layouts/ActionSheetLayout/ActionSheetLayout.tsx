@@ -16,6 +16,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 import { BEHAVIOR } from '@/constants';
 import { ReactNode } from 'react';
 import { ToastLayout } from '@/layouts';
+import { SafeAreaView } from 'react-native';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
@@ -40,10 +41,10 @@ export const ActionSheetLayout = ({
   rightIcon,
   ...rest
 }: Props) => {
-  const { bottom } = useSafeAreaInsets();
+  const { bottom, top } = useSafeAreaInsets();
   const { height } = useWindowDimensions();
 
-  const styles = getStyles({ bottom, height });
+  const styles = getStyles({ bottom, height, top });
 
   return (
     <Modal {...rest} onRequestClose={onClose} animationType="slide" transparent>

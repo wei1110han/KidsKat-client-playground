@@ -3,10 +3,11 @@ import { Platform, StyleSheet } from 'react-native';
 
 interface Props {
   bottom: number;
+  top: number;
   height: number;
 }
 
-export const getStyles = ({ bottom, height }: Props) =>
+export const getStyles = ({ bottom, height, top }: Props) =>
   StyleSheet.create({
     blur: {
       ...StyleSheet.absoluteFillObject,
@@ -39,6 +40,8 @@ export const getStyles = ({ bottom, height }: Props) =>
 
       // height: 100,
       maxHeight: height - 64,
+
+      marginTop: top,
     },
     header: {
       flexDirection: 'row',
