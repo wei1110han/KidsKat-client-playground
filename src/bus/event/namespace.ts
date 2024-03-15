@@ -87,6 +87,7 @@ export namespace Event {
 
   export type ReqFetchDetail = {
     id: number;
+    withoutLoading?: boolean;
   };
   export type ResFetchDetail = {
     event: Detail;

@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios';
-import { API_BASE } from '@env';
+import { API_BASE, API_BASE_DEV } from '@env';
 import { store } from '@/store';
 import { authActions, authSelectors } from '@/bus/auth';
 import { isApiError } from '@/guards';

@@ -2,6 +2,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Friend } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiFriend } from '../api';
+import { getTypedError } from '@/helpers';
 
 export const fetchItems = createAsyncThunk(
   'friend/fetchItems',
@@ -21,6 +22,8 @@ export const fetchItems = createAsyncThunk(
       };
     } catch (e) {
       console.log('error fetch friend items thunk', e);
+
+      return getTypedError(e);
     } finally {
       if (!withoutLoading) {
         dispatch(

@@ -16,9 +16,10 @@ const slice = createSlice({
   },
   extraReducers: builder => {
     builder.addCase(fetchItems.fulfilled, (state, action) => {
-      if (action.payload) {
-        state[action.payload.withFiltering ? 'items' : 'fullItems'] =
-          action.payload.data.friends;
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state[data.withFiltering ? 'items' : 'fullItems'] = data.data.friends;
       }
     });
 

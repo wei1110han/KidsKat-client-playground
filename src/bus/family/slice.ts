@@ -34,14 +34,18 @@ const slice = createSlice({
   },
   extraReducers: builder => {
     builder.addCase(fetchItems.fulfilled, (state, action) => {
-      if (action.payload) {
-        state.items = action.payload.families;
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.items = data.families;
       }
     });
 
     builder.addCase(fetchDetail.fulfilled, (state, action) => {
-      if (action.payload) {
-        const { data, id } = action.payload;
+      const payload = action.payload;
+
+      if (!isApiError(payload)) {
+        const { data, id } = payload;
 
         state[id ? 'detail' : 'myDetail'] = data.family;
       }

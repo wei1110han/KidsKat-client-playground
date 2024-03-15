@@ -19,4 +19,5 @@ declare module '@env' {
   export const TERMS_OF_USAGE_URL: string;
   export const SUBSCRIPTION_POLICY_URL: string;
   export const APNS: string;
+  export const API_BASE_DEV: string;
 }

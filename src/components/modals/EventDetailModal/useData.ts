@@ -5,7 +5,7 @@ import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { getEventDate, showToast } from '@/helpers';
 import { useAppDispatch, useQueryRefresh } from '@/hooks';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 interface Props {
@@ -32,26 +32,8 @@ export const useData = ({ id, onClose }: Props) => {
         setSelectedChildren([]);
       }
     },
+    isSkipQueryChecker: () => !id,
   });
-
-  const bootstrap = useCallback(async () => {
-    if (id) {
-      dispatch(eventActions.clearDetail());
-      const response = await dispatch(
-        eventActions.fetchDetailAsync({ id }),
-      ).unwrap();
-
-      if (isApiError(response) || !response) {
-        onClose();
-      }
-    } else {
-      setSelectedChildren([]);
-    }
-  }, [id]);
-
-  useEffect(() => {
-    bootstrap();
-  }, [bootstrap]);
 
   const accepted = useMemo(
     () =>

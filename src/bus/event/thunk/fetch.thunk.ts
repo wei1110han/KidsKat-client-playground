@@ -5,6 +5,7 @@ import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
 import moment from 'moment-timezone';
 import { refreshActions } from '@/bus/refresh';
+import { eventActions } from '../slice';
 
 const groupEventByStartDate = (events: Event.Item[]) => {
   const _events: Record<string, Event.Item[]> = {};
@@ -21,6 +22,8 @@ const groupEventByStartDate = (events: Event.Item[]) => {
 export const fetchDetail = createAsyncThunk(
   'event/fetchDetail',
   async (payload: Event.ReqFetchDetail, { dispatch }) => {
+    const { withoutLoading, ...rest } = payload;
+
     try {
       const base = {
         action: fetchDetail,
@@ -34,9 +37,15 @@ export const fetchDetail = createAsyncThunk(
           type: 'event',
         }),
       );
-      dispatch(uiActions.toggleLoader({ name: 'event_detail', loading: true }));
 
-      const response = await apiEvent.fetchDetail(payload);
+      if (!withoutLoading) {
+        dispatch(eventActions.clearDetail());
+        dispatch(
+          uiActions.toggleLoader({ name: 'event_detail', loading: true }),
+        );
+      }
+
+      const response = await apiEvent.fetchDetail(rest);
 
       return response.data.event;
     } catch (e) {
@@ -44,9 +53,11 @@ export const fetchDetail = createAsyncThunk(
 
       return getTypedError(e);
     } finally {
-      dispatch(
-        uiActions.toggleLoader({ name: 'event_detail', loading: false }),
-      );
+      if (!withoutLoading) {
+        dispatch(
+          uiActions.toggleLoader({ name: 'event_detail', loading: false }),
+        );
+      }
     }
   },
 );

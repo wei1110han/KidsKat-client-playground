@@ -10,12 +10,14 @@ interface Args<Params> {
   fetcher: (payload: ParamsWithLoadingController<Params>) => any;
   params: Params;
   prefetch?: () => void;
+  isSkipQueryChecker?: () => boolean;
 }
 
 export const useQueryRefresh = <Params>({
   fetcher,
   params,
   prefetch,
+  isSkipQueryChecker = () => false,
 }: Args<Params>) => {
   const dispatch = useAppDispatch();
 
@@ -23,6 +25,7 @@ export const useQueryRefresh = <Params>({
   const isFocused = useIsFocused();
 
   const bootstrap = useCallback(() => {
+    if (isSkipQueryChecker()) return;
     prefetch?.();
     dispatch(fetcher({ ...params, withoutLoading: false }));
   }, [params]);
@@ -34,6 +37,8 @@ export const useQueryRefresh = <Params>({
   useEffect(() => {
     const query = () =>
       setTimeout(async () => {
+        if (isSkipQueryChecker()) return;
+
         const response = await dispatch(
           fetcher({ ...params, withoutLoading: true }),
         ).unwrap();

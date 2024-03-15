@@ -19,6 +19,8 @@ export const fetchItems = createAsyncThunk(
       return response.data;
     } catch (e) {
       console.log('error fetch family items thunk', e);
+
+      return getTypedError(e);
     } finally {
       dispatch(
         uiActions.toggleLoader({
@@ -51,6 +53,8 @@ export const fetchDetail = createAsyncThunk(
       return { id: rest?.id, data: response.data };
     } catch (e) {
       console.log('error fetch family detail thunk', e);
+
+      return getTypedError(e);
     } finally {
       if (!withoutLoading) {
         dispatch(uiActions.toggleLoader({ name: 'family', loading: false }));
