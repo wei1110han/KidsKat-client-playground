@@ -4,7 +4,7 @@ import { familySelectors } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { getEventDate, showToast } from '@/helpers';
-import { useAppDispatch } from '@/hooks';
+import { useAppDispatch, useQueryRefresh } from '@/hooks';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
@@ -21,6 +21,18 @@ export const useData = ({ id, onClose }: Props) => {
   const isLoading = useSelector(uiSelectors.getLoading('event_detail'));
   const detail = useSelector(eventSelectors.getDetail);
   const myFamily = useSelector(familySelectors.getMyDetail);
+
+  useQueryRefresh({
+    fetcher: eventActions.fetchDetailAsync,
+    params: useMemo(() => ({ id }), []),
+    prefetch: () => {
+      dispatch(eventActions.clearDetail());
+
+      if (!id) {
+        setSelectedChildren([]);
+      }
+    },
+  });
 
   const bootstrap = useCallback(async () => {
     if (id) {

@@ -7,13 +7,17 @@ import { getTypedError } from '@/helpers';
 export const fetchItems = createAsyncThunk(
   'invite/fetchItems',
   async (payload: Invite.ReqFetchItems, { dispatch }) => {
-    try {
-      dispatch(uiActions.toggleLoader({ name: 'invite', loading: true }));
+    const { withoutLoading, ...rest } = payload;
 
-      const response = await apiInvite.fetchItems(payload);
+    try {
+      if (!withoutLoading) {
+        dispatch(uiActions.toggleLoader({ name: 'invite', loading: true }));
+      }
+
+      const response = await apiInvite.fetchItems(rest);
 
       return {
-        type: payload.type,
+        type: rest.type,
         requests: response.data.requests,
       };
     } catch (e) {
@@ -21,7 +25,9 @@ export const fetchItems = createAsyncThunk(
 
       return getTypedError(e);
     } finally {
-      dispatch(uiActions.toggleLoader({ name: 'invite', loading: false }));
+      if (!withoutLoading) {
+        dispatch(uiActions.toggleLoader({ name: 'invite', loading: false }));
+      }
     }
   },
 );

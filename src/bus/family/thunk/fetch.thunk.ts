@@ -34,21 +34,27 @@ export const fetchItems = createAsyncThunk(
 export const fetchDetail = createAsyncThunk(
   'family/fetchDetail',
   async (payload: Family.ReqFetchDetail, { dispatch }) => {
-    try {
-      dispatch(uiActions.toggleLoader({ name: 'family', loading: true }));
-      dispatch(familyActions[payload.id ? 'clearDetail' : 'clearMyDetail']());
+    const { withoutLoading, ...rest } = payload;
 
-      const response = await apiFamily.fetchDetail(payload);
+    try {
+      if (!withoutLoading) {
+        dispatch(uiActions.toggleLoader({ name: 'family', loading: true }));
+        dispatch(familyActions[payload.id ? 'clearDetail' : 'clearMyDetail']());
+      }
+
+      const response = await apiFamily.fetchDetail(rest);
 
       if (!payload.id) {
         await dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' }));
       }
 
-      return { id: payload?.id, data: response.data };
+      return { id: rest?.id, data: response.data };
     } catch (e) {
       console.log('error fetch family detail thunk', e);
     } finally {
-      dispatch(uiActions.toggleLoader({ name: 'family', loading: false }));
+      if (!withoutLoading) {
+        dispatch(uiActions.toggleLoader({ name: 'family', loading: false }));
+      }
     }
   },
 );

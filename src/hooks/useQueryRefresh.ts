@@ -1,0 +1,57 @@
+import { useCallback, useEffect, useRef } from 'react';
+import { useAppDispatch } from './useAppDispatch';
+import { isApiError } from '@/guards';
+import { useIsFocused } from '@react-navigation/native';
+
+type ParamsWithLoadingController<Params> = Params & {
+  withoutLoading?: boolean;
+};
+interface Args<Params> {
+  fetcher: (payload: ParamsWithLoadingController<Params>) => any;
+  params: Params;
+  prefetch?: () => void;
+}
+
+export const useQueryRefresh = <Params>({
+  fetcher,
+  params,
+  prefetch,
+}: Args<Params>) => {
+  const dispatch = useAppDispatch();
+
+  const timerRef = useRef<NodeJS.Timeout>();
+  const isFocused = useIsFocused();
+
+  const bootstrap = useCallback(() => {
+    prefetch?.();
+    dispatch(fetcher({ ...params, withoutLoading: false }));
+  }, [params]);
+
+  useEffect(() => {
+    bootstrap();
+  }, [bootstrap]);
+
+  useEffect(() => {
+    const query = () =>
+      setTimeout(async () => {
+        const response = await dispatch(
+          fetcher({ ...params, withoutLoading: true }),
+        ).unwrap();
+
+        if (!isApiError(response)) {
+          timerRef.current = query();
+        }
+      }, 5000);
+
+    if (isFocused) {
+      timerRef.current = query();
+    }
+
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = undefined;
+      }
+    };
+  }, [params, isFocused]);
+};

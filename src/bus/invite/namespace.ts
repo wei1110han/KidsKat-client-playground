@@ -25,6 +25,7 @@ export namespace Invite {
 
   export type ReqFetchItems = {
     type: Types;
+    withoutLoading?: boolean;
   };
   export type ResFetchItems = {
     requests: Item[];

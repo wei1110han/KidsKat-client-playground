@@ -8,9 +8,9 @@ import { isApiError } from '@/guards';
 import { showToast, sortChildren } from '@/helpers';
 
 import { FamilyScreenProps } from '@/navigation/navigators/client/navigators';
-import { useAppDispatch } from '@/hooks';
+import { useAppDispatch, useQueryRefresh } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Routes } from '@/navigation/helpers/Routes';
 
@@ -27,13 +27,10 @@ export const useData = (id: number) => {
   const navigation =
     useNavigation<FamilyScreenProps<Routes.FAMILY_DETAIL>['navigation']>();
 
-  const bootstrap = useCallback(() => {
-    dispatch(familyActions.fetchDetailAsync(id ? { id } : {}));
-  }, [id]);
-
-  useEffect(() => {
-    bootstrap();
-  }, [bootstrap]);
+  useQueryRefresh({
+    fetcher: familyActions.fetchDetailAsync,
+    params: useMemo(() => (id ? { id } : {}), []),
+  });
 
   const sections = useMemo(() => {
     if (!family) return [];

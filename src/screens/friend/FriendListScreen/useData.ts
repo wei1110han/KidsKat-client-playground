@@ -1,9 +1,9 @@
 import { friendActions, friendSelectors } from '@/bus/friend';
-import { inviteSelectors } from '@/bus/invite';
-import { Tag, tagSelectors } from '@/bus/tag';
+import { Invite, inviteActions, inviteSelectors } from '@/bus/invite';
+import { Tag, tagActions, tagSelectors } from '@/bus/tag';
 import { uiSelectors } from '@/bus/ui';
-import { useAppDispatch } from '@/hooks';
-import { useCallback, useEffect, useState } from 'react';
+import { useAppDispatch, useQueryRefresh } from '@/hooks';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 interface ModalState {
@@ -18,8 +18,6 @@ export const useData = () => {
   });
   const [selectedTag, setSelectedTag] = useState<Tag.Item | null>(null);
 
-  const dispatch = useAppDispatch();
-
   const isLoading = useSelector(uiSelectors.getLoadings(['friend', 'tag']));
 
   const _items = useSelector(friendSelectors.getItems);
@@ -27,17 +25,28 @@ export const useData = () => {
   const invites = useSelector(inviteSelectors.getItems);
   const tags = useSelector(tagSelectors.getItems);
 
-  const bootstrap = useCallback(() => {
-    dispatch(
-      friendActions.fetchItemsAsync(
-        selectedTag ? { tagId: selectedTag.id } : {},
-      ),
-    );
-  }, [selectedTag]);
+  useQueryRefresh({
+    fetcher: friendActions.fetchItemsAsync,
+    params: useMemo(
+      () => (selectedTag ? { tagId: selectedTag.id } : {}),
+      [selectedTag],
+    ),
+  });
 
-  useEffect(() => {
-    bootstrap();
-  }, [bootstrap]);
+  useQueryRefresh({
+    fetcher: tagActions.fetchItemsAsync,
+    params: useMemo(() => ({}), []),
+  });
+
+  useQueryRefresh({
+    fetcher: inviteActions.fetchItemsAsync,
+    params: useMemo(
+      () => ({
+        type: 'incoming' as Invite.Types,
+      }),
+      [],
+    ),
+  });
 
   return {
     items: !selectedTag ? fullItems : _items,

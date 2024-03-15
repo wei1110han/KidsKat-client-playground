@@ -7,7 +7,7 @@ export namespace Tag {
   };
 
   export type ReqFetchItems = {
-    withoutLoader?: boolean;
+    withoutLoading?: boolean;
   };
   export type ResFetchItems = {
     tags: Item[];

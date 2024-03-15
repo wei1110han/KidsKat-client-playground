@@ -32,7 +32,9 @@ export namespace Notification {
     title?: string;
   };
 
-  export type ReqFetchItems = {};
+  export type ReqFetchItems = {
+    withoutLoading?: boolean;
+  };
   export type ResFetchItems = {
     notifications: Item[];
   };

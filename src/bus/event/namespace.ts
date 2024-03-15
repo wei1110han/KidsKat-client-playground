@@ -105,15 +105,18 @@ export namespace Event {
     endDate: string;
     startDate: string;
     myKidId?: number;
+    withoutLoading?: boolean;
   };
   export type ResFetchMainItems = {
     events: Item[];
+    withoutLoading?: boolean;
   };
 
   export type ReqFetchSubItems = {
     endDate: string;
     startDate: string;
     myKidId?: number;
+    withoutLoading?: boolean;
   };
   export type ResFetchSubItems = {
     events: Item[];
@@ -125,6 +128,7 @@ export namespace Event {
     startDate?: string;
     endDate?: string;
     myKidId?: number;
+    withoutLoading?: boolean;
   };
   export type ResFetchNewItems = {
     events: Item[];

@@ -54,6 +54,8 @@ export const fetchDetail = createAsyncThunk(
 export const fetchNewItems = createAsyncThunk(
   'event/fetchNewItems',
   async (payload: Event.ReqFetchNewItems, { dispatch }) => {
+    const { withoutLoading, ...rest } = payload;
+
     try {
       const base = {
         action: fetchNewItems,
@@ -74,7 +76,7 @@ export const fetchNewItems = createAsyncThunk(
         }),
       );
 
-      if (payload.offset === 0) {
+      if (payload.offset === 0 && !withoutLoading) {
         dispatch(
           uiActions.toggleLoader({
             name: 'new_event',
@@ -90,7 +92,7 @@ export const fetchNewItems = createAsyncThunk(
       const endDate = moment(date).add(1, 'months').format('YYYY-MM-DD');
 
       const response = await apiEvent.fetchNewItems({
-        ...payload,
+        ...rest,
         startDate,
         endDate,
       });
@@ -101,7 +103,7 @@ export const fetchNewItems = createAsyncThunk(
 
       return getTypedError(e);
     } finally {
-      if (payload.offset === 0) {
+      if (payload.offset === 0 && !withoutLoading) {
         dispatch(
           uiActions.toggleLoader({
             name: 'new_event',
@@ -117,8 +119,12 @@ export const fetchNewItems = createAsyncThunk(
 export const fetchMainItems = createAsyncThunk(
   'event/fetchMainItems',
   async (payload: Event.ReqFetchMainItems, { dispatch }) => {
+    const { withoutLoading, ...rest } = payload;
+
     try {
-      dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
+      if (!withoutLoading) {
+        dispatch(uiActions.toggleLoader({ name: 'event', loading: true }));
+      }
 
       const base = {
         action: fetchMainItems,
@@ -139,7 +145,7 @@ export const fetchMainItems = createAsyncThunk(
         }),
       );
 
-      const response = await apiEvent.fetchMainItems(payload);
+      const response = await apiEvent.fetchMainItems(rest);
 
       return {
         ...response.data,
@@ -150,7 +156,9 @@ export const fetchMainItems = createAsyncThunk(
 
       return getTypedError(e);
     } finally {
-      dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
+      if (!withoutLoading) {
+        dispatch(uiActions.toggleLoader({ name: 'event', loading: false }));
+      }
     }
   },
 );
@@ -158,14 +166,17 @@ export const fetchMainItems = createAsyncThunk(
 export const fetchSubItems = createAsyncThunk(
   'event/fetchSubItems',
   async (payload: Event.ReqFetchSubItems, { dispatch }) => {
+    const { withoutLoading, ...rest } = payload;
     try {
-      dispatch(
-        uiActions.toggleLoader({
-          name: 'event_by_day',
-          loading: true,
-          global: true,
-        }),
-      );
+      if (!withoutLoading) {
+        dispatch(
+          uiActions.toggleLoader({
+            name: 'event_by_day',
+            loading: true,
+            global: true,
+          }),
+        );
+      }
 
       const base = {
         action: fetchSubItems,
@@ -186,7 +197,7 @@ export const fetchSubItems = createAsyncThunk(
         }),
       );
 
-      const response = await apiEvent.fetchSubItems(payload);
+      const response = await apiEvent.fetchSubItems(rest);
       return {
         ...response.data,
         events: groupEventByStartDate(response.data.events),
@@ -196,13 +207,15 @@ export const fetchSubItems = createAsyncThunk(
 
       return getTypedError(e);
     } finally {
-      dispatch(
-        uiActions.toggleLoader({
-          name: 'event_by_day',
-          loading: false,
-          global: true,
-        }),
-      );
+      if (!withoutLoading) {
+        dispatch(
+          uiActions.toggleLoader({
+            name: 'event_by_day',
+            loading: false,
+            global: true,
+          }),
+        );
+      }
     }
   },
 );

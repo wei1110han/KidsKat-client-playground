@@ -7,10 +7,10 @@ import { getTypedError } from '@/helpers';
 export const fetchItems = createAsyncThunk(
   'tag/fetchItems',
   async (payload: Tag.ReqFetchItems, { dispatch }) => {
-    const { withoutLoader = false, ...rest } = payload;
+    const { withoutLoading, ...rest } = payload;
 
     try {
-      if (!withoutLoader) {
+      if (!withoutLoading) {
         dispatch(uiActions.toggleLoader({ name: 'tag', loading: true }));
       }
 
@@ -22,7 +22,7 @@ export const fetchItems = createAsyncThunk(
 
       return getTypedError(e);
     } finally {
-      if (!withoutLoader) {
+      if (!withoutLoading) {
         dispatch(uiActions.toggleLoader({ name: 'tag', loading: false }));
       }
     }

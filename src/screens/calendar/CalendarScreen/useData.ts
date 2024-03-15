@@ -6,7 +6,7 @@ import { refreshSelectors } from '@/bus/refresh';
 import { uiSelectors } from '@/bus/ui';
 
 import { generateCalendarDays, getDateRange } from '@/helpers';
-import { useAppDispatch } from '@/hooks';
+import { useAppDispatch, useQueryRefresh } from '@/hooks';
 import moment from 'moment';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -38,20 +38,16 @@ export const useData = () => {
     dispatch(dateActions.saveCalendar(today));
   }, [today]);
 
-  const onBootstrap = useCallback(() => {
-    if (!range) return;
-
-    dispatch(
-      eventActions.fetchMainItemsAsync({
+  useQueryRefresh({
+    fetcher: eventActions.fetchMainItemsAsync,
+    params: useMemo(
+      () => ({
         ...range,
         myKidId: selectedChild.id || undefined,
       }),
-    );
-  }, [range, selectedChild]);
-
-  useEffect(() => {
-    onBootstrap();
-  }, [onBootstrap]);
+      [range, selectedChild],
+    ),
+  });
 
   const month = useMemo(() => {
     return {

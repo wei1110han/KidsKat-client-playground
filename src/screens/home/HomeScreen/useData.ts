@@ -1,11 +1,11 @@
 import { eventActions, eventSelectors } from '@/bus/event';
 import { uiSelectors } from '@/bus/ui';
-import { useAppDispatch } from '@/hooks';
+import { useAppDispatch, useQueryRefresh } from '@/hooks';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { generateWeekDays } from './components/WeekCalendarWidget/helpers';
 import { familySelectors } from '@/bus/family';
-import { inviteSelectors } from '@/bus/invite';
+import { Invite, inviteActions, inviteSelectors } from '@/bus/invite';
 import { dateActions } from '@/bus/date';
 import moment from 'moment-timezone';
 import { dateHandler } from '@/lib';
@@ -43,38 +43,39 @@ export const useData = () => {
     setActive(today);
   }, [today]);
 
-  const bootstrapNewEvents = useCallback(() => {
-    dispatch(
-      eventActions.fetchNewItemsAsync({
-        offset: page * LIMIT,
-        limit: LIMIT,
+  useQueryRefresh({
+    fetcher: eventActions.fetchNewItemsAsync,
+    params: useMemo(
+      () => ({
+        offset: 0,
+        limit: 1000000,
         myKidId: childId || undefined,
       }),
-    );
-  }, [childId, page]);
+      [childId],
+    ),
+  });
 
-  const bootstrapEventsByDate = useCallback(() => {
-    if (active) {
-      const first = moment().utc().format('YYYY-MM-DD');
-      const last = moment().utc().add(6, 'day').format('YYYY-MM-DD');
+  useQueryRefresh({
+    fetcher: eventActions.fetchSubItemsAsync,
+    params: useMemo(
+      () => ({
+        startDate: moment().utc().format('YYYY-MM-DD'),
+        endDate: moment().utc().add(6, 'day').format('YYYY-MM-DD'),
+        myKidId: childId || undefined,
+      }),
+      [childId, today],
+    ),
+  });
 
-      dispatch(
-        eventActions.fetchSubItemsAsync({
-          startDate: first,
-          endDate: last,
-          myKidId: childId || undefined,
-        }),
-      );
-    }
-  }, [childId, today]);
-
-  useEffect(() => {
-    bootstrapNewEvents();
-  }, [bootstrapNewEvents]);
-
-  useEffect(() => {
-    bootstrapEventsByDate();
-  }, [bootstrapEventsByDate]);
+  useQueryRefresh({
+    fetcher: inviteActions.fetchItemsAsync,
+    params: useMemo(
+      () => ({
+        type: 'incoming' as Invite.Types,
+      }),
+      [],
+    ),
+  });
 
   const child = useMemo(
     () => family?.kids.find(({ id }) => id === childId),

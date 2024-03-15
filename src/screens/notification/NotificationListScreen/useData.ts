@@ -6,8 +6,8 @@ import {
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { useAppDispatch } from '@/hooks';
-import { useCallback, useEffect } from 'react';
+import { useAppDispatch, useQueryRefresh } from '@/hooks';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
 export const useData = () => {
@@ -18,13 +18,10 @@ export const useData = () => {
     uiSelectors.getLoadings(['notification', 'invite_actions']),
   );
 
-  const bootstrap = useCallback(() => {
-    dispatch(notificationActions.fetchItemsAsync({}));
-  }, []);
-
-  useEffect(() => {
-    bootstrap();
-  }, [bootstrap]);
+  useQueryRefresh({
+    fetcher: notificationActions.fetchItemsAsync,
+    params: useMemo(() => ({}), []),
+  });
 
   const onClearAll = async () => {
     const response = await dispatch(
