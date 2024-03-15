@@ -69,7 +69,10 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
             <Controller
               control={control}
               name="kids"
-              render={({ field: { value, onChange } }) => (
+              render={({
+                field: { value, onChange },
+                fieldState: { error },
+              }) => (
                 <>
                   {/* {!!value.length && (
                     <Typography type="subHeadline">
@@ -95,12 +98,21 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
                     onClose={() => setModalType('')}
                     visible={modalType === 'friends'}
                   />
+
                   {!value.length && (
                     <SecondaryButton
                       rightIcon={PlusIcon}
                       onPress={() => setModalType('friends')}>
                       Tag friend
                     </SecondaryButton>
+                  )}
+                  {!!error?.message && (
+                    <Typography
+                      style={styles.error}
+                      type="footnote"
+                      color="error">
+                      {error.message}
+                    </Typography>
                   )}
                 </>
               )}

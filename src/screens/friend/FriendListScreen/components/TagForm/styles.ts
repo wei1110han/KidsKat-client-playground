@@ -21,4 +21,8 @@ export const styles = StyleSheet.create({
     marginBottom: 16,
     gap: 8,
   },
+  error: {
+    textAlign: 'center',
+    marginTop: 8,
+  },
 });

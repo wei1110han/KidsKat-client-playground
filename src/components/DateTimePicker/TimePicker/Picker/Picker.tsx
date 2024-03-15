@@ -91,11 +91,7 @@ export const Picker = ({ isOpened, onClose, value, onChange, date }: Props) => {
       <NativePicker
         onChange={(e, date) => {
           if (date) {
-            onChange(
-              moment(selectedValue).isBefore(minimumDate)
-                ? minimumDate
-                : selectedValue,
-            );
+            onChange(moment(date).isBefore(minimumDate) ? minimumDate : date);
           }
 
           onClose();

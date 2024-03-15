@@ -74,7 +74,8 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
         value={value}
         mode="date"
         display="inline"
-        minimumDate={new Date()}
+        minimumDate={addTimezone(minDate)}
+        timeZoneName="UTC"
       />
     )
   );

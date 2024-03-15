@@ -46,7 +46,6 @@ export const useData = ({ onClose, visible, id }: Args) => {
   }, [visible, dateFromCalendar, dateFromHome]);
 
   const date = useMemo(() => getDate(selectedDate), [selectedDate]);
-  console.log(date);
 
   const { onCreate } = useCreate(onClose);
   const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =
