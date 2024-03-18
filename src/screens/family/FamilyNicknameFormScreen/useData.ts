@@ -3,10 +3,12 @@ import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
+import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigation } from '@react-navigation/native';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSelector } from 'react-redux';
+import { schema } from './validate';
 
 const DEFAULT_VALUES = {
   nickname: '',
@@ -27,6 +29,7 @@ export const useData = () => {
     reset,
   } = useForm<Family.ReqUpdateMyDetail>({
     defaultValues: DEFAULT_VALUES,
+    resolver: yupResolver(schema),
   });
 
   useEffect(() => {

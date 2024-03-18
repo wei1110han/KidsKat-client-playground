@@ -110,6 +110,12 @@ export const useData = (id: number) => {
         });
       }
 
+      showToast({
+        title: 'Family removed',
+        type: 'info',
+        position: 'bottom',
+      });
+
       navigation.goBack();
     }
   };

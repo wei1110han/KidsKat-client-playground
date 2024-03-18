@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useAppDispatch } from './useAppDispatch';
 import { isApiError } from '@/guards';
 import { useIsFocused } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
+import { authActions, authSelectors } from '@/bus/auth';
 
 type ParamsWithLoadingController<Params> = Params & {
   withoutLoading?: boolean;
@@ -20,6 +22,11 @@ export const useQueryRefresh = <Params>({
   isSkipQueryChecker = () => false,
 }: Args<Params>) => {
   const dispatch = useAppDispatch();
+
+  const logged = useSelector(authSelectors.getToken);
+
+  const loggedRef = useRef(logged);
+  loggedRef.current = logged;
 
   const timerRef = useRef<NodeJS.Timeout>();
   const isFocused = useIsFocused();
@@ -43,12 +50,12 @@ export const useQueryRefresh = <Params>({
           fetcher({ ...params, withoutLoading: true }),
         ).unwrap();
 
-        if (!isApiError(response)) {
+        if (!isApiError(response) && loggedRef.current) {
           timerRef.current = query();
         }
       }, 5000);
 
-    if (isFocused) {
+    if (isFocused && loggedRef.current) {
       timerRef.current = query();
     }
 
@@ -59,4 +66,11 @@ export const useQueryRefresh = <Params>({
       }
     };
   }, [params, isFocused]);
+
+  useEffect(() => {
+    if (!logged && timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = undefined;
+    }
+  }, [logged]);
 };

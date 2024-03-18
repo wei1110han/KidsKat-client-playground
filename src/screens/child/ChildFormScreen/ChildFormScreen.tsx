@@ -180,7 +180,7 @@ export const ChildFormScreen = ({
                 <CloseIcon {...props} height={12} width={12} />
               )}
               wrapperStyle={styles.button}
-              onPress={navigation.goBack}>
+              onPress={() => navigation.navigate(navigateTo as any)}>
               Cancel
             </SecondaryButton>
           )}
@@ -192,7 +192,7 @@ export const ChildFormScreen = ({
             Remove
           </SecondaryButton>
         )}
-        {!family?.kids.length && (
+        {navigateTo === 'CHILDREN_LIST' && !family?.kids?.length && (
           <TertiaryButton
             onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
             I’ll do this later

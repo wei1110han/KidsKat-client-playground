@@ -69,7 +69,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
             </Header>
           </Container>
 
-          {!id && (
+          {!id && family?.nickname !== undefined && (
             <Container gap="small">
               <TouchableOpacity
                 style={styles.nickname}

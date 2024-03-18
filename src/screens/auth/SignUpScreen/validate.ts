@@ -1,11 +1,9 @@
-import { phone } from '@/validations';
+import { name, phone } from '@/validations';
 import { boolean, object, string } from 'yup';
 
 export const schema = object({
-  name: string().required('Name is required').max(20, 'Nickname is too long'),
-  nickname: string()
-    .required('Nickname is required')
-    .max(20, 'Nickname is too long'),
+  name: name('Name'),
+  nickname: name('Nickname'),
   accepted: boolean().oneOf(
     [true],
     'You should agree with terms and Conditions and Privacy Policy',

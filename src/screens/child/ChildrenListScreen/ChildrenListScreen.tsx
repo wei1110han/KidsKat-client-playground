@@ -44,7 +44,7 @@ export const ChildrenListScreen = ({
           <ChildCard
             child={item}
             onPressEdit={() =>
-              navigation.navigate(Routes.CHILD_FORM, { id: item.id })
+              navigation.push(Routes.CHILD_FORM, { id: item.id })
             }
           />
         )}
