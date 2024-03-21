@@ -57,5 +57,6 @@ export const useData = () => {
     selectedTag,
     setSelectedTag,
     invites,
+    fullItems,
   };
 };

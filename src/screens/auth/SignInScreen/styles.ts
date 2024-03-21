@@ -11,7 +11,6 @@ export const styles = StyleSheet.create({
     height: '100%',
   },
   scroll: {
-    flex: 0.8,
-    justifyContent: 'center',
+    marginTop: 101,
   },
 });

@@ -13,6 +13,8 @@ import {
   Header,
   IconButton,
   Loader,
+  PrimaryButton,
+  SecondaryButton,
   Tags,
   Typography,
 } from '@/components';
@@ -47,6 +49,7 @@ export const FriendListScreen = ({
     selectedTag,
     setSelectedTag,
     invites,
+    fullItems,
   } = useData();
 
   const { height } = useWindowDimensions();
@@ -80,6 +83,11 @@ export const FriendListScreen = ({
             rightIcon={
               <View style={styles.icons}>
                 <IconButton
+                  padding={0}
+                  onPress={() => navigation.navigate(Routes.AUTH_FRIEND_LIST)}>
+                  <PlusIcon color={palette.text.hints} />
+                </IconButton>
+                <IconButton
                   padding={4}
                   onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}
                   style={badgeStyles.wrapper}>
@@ -94,18 +102,13 @@ export const FriendListScreen = ({
                     )}
                   </View>
                 </IconButton>
-
-                <IconButton
-                  padding={0}
-                  onPress={() => navigation.navigate(Routes.AUTH_FRIEND_LIST)}>
-                  <PlusIcon color={palette.text.hints} />
-                </IconButton>
               </View>
             }>
             Friends
           </Header>
         </Container>
         <Tags
+          hasFriends={!!fullItems.length}
           isEditable
           selected={selectedTag}
           tags={tags}
@@ -137,8 +140,21 @@ export const FriendListScreen = ({
           ListEmptyComponent={
             isLoading ? null : (
               <View style={styles.empty}>
-                <Icon />
-                <Typography type="headline">No friends yet!</Typography>
+                {/* <Icon /> */}
+                <Typography type="bodySmall">No friends yet!</Typography>
+
+                <View style={styles.emptyButtons}>
+                  <PrimaryButton
+                    onPress={() =>
+                      navigation.navigate(Routes.AUTH_FRIEND_LIST)
+                    }>
+                    Search friend
+                  </PrimaryButton>
+
+                  <SecondaryButton disabled onPress={() => {}}>
+                    Invite friend to KidsKat
+                  </SecondaryButton>
+                </View>
               </View>
             )
           }

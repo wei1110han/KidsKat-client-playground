@@ -9,7 +9,6 @@ import {
   RequestNotAccepted,
   UpdatedEvent,
 } from './components';
-import { Child } from '@/bus/child';
 
 interface Props {
   notification: Notification.Item;

@@ -79,9 +79,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
                     onChangeText={onChange}
                     maxChars={20}
                     placeholder="Name*"
-                    error={
-                      isPhoneError(error) ? error?.number?.message : undefined
-                    }
+                    error={error?.message}
                   />
                 )}
               />

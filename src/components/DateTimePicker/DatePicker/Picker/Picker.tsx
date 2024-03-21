@@ -11,6 +11,8 @@ import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 
 import moment, { Moment } from 'moment-timezone';
 import { addTimezone } from '@/helpers';
+import { useSelector } from 'react-redux';
+import { refreshSelectors } from '@/bus/refresh';
 
 interface Props {
   isOpened: boolean;
@@ -22,12 +24,13 @@ interface Props {
 export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
   const [selectedValue, setSelectedValue] = useState(value);
 
+  const today = useSelector(refreshSelectors.getDate);
+
   const minDate = useMemo(() => {
-    return moment()
-      .utc()
+    return moment(`${today}T00:00:00Z`)
       .add(-new Date().getTimezoneOffset(), 'minutes')
       .toDate();
-  }, []);
+  }, [today]);
 
   return Platform.OS === 'ios' ? (
     <ActionSheetLayout visible={isOpened} title="" onClose={onClose}>

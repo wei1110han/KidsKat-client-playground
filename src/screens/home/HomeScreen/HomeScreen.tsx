@@ -62,8 +62,8 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     () =>
       [...(eventsByDate[active] || [])].sort(
         (prev, current) =>
-          new Date(current.startDate).getTime() -
-          new Date(prev.startDate).getTime(),
+          new Date(prev.startDate).getTime() -
+          new Date(current.startDate).getTime(),
       ),
     [eventsByDate, active],
   );

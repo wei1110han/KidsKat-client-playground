@@ -16,6 +16,8 @@ interface Props {
   onSelectTag: (tag: Tag.Item | null) => void;
   tags: Tag.Item[];
   selected: Tag.Item | null;
+
+  hasFriends?: boolean;
 }
 
 export const Tags = ({
@@ -25,6 +27,7 @@ export const Tags = ({
   tags,
   selected,
   isEditable,
+  hasFriends,
 }: Props) => {
   useEffect(() => {
     if (selected && !tags.some(({ id }) => id === selected?.id)) {
@@ -53,7 +56,7 @@ export const Tags = ({
             {tag.title}
           </TagCard>
         ))}
-        {isEditable && (
+        {hasFriends && isEditable && (
           <SecondaryButton size="small" onPress={onPressAddTag}>
             + Tag
           </SecondaryButton>

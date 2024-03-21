@@ -26,4 +26,12 @@ export const getStyles = (height: number) =>
     emptySubTitle: {
       textAlign: 'center',
     },
+    emptyButtons: {
+      width: '100%',
+
+      paddingHorizontal: 68,
+      marginTop: 90,
+
+      gap: 16,
+    },
   });

@@ -5,7 +5,7 @@ import { ObjectSchema, number, object } from 'yup';
 export const schema = object({
   name: name('Name'),
   age: number()
-    .typeError('Age is invalid')
+    .typeError('Age is required')
     .max(99, 'Age is too much')
-    .min(1, 'Age is invalid'),
+    .min(1, 'Age is required'),
 }) as ObjectSchema<Child.Form>;
