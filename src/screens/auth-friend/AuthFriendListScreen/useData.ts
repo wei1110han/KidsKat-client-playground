@@ -21,8 +21,6 @@ export const useData = () => {
 
   const myFamily = useSelector(familySelectors.getMyDetail);
 
-  const phoneNumber = useDebounce(value);
-
   const onShare = () => {
     Share.share({
       message: 'Join to KidsKat',
@@ -31,14 +29,14 @@ export const useData = () => {
   };
 
   const bootstrap = useCallback(async () => {
-    if (phoneNumber) {
+    if (value) {
       dispatch(
         familyActions.fetchItemsAsync({
-          phoneNumber: phoneNumber.replace(/\D/g, ''),
+          phoneNumber: value.replace(/\D/g, ''),
         }),
       );
     }
-  }, [phoneNumber]);
+  }, [value]);
 
   useEffect(() => {
     bootstrap();

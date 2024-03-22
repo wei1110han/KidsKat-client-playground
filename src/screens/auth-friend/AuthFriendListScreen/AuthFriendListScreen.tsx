@@ -29,12 +29,15 @@ import palette from '@/themes/palettes/light.palette';
 import { getStyles } from './styles';
 import { useData } from './useData';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useState } from 'react';
 
 interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {
   isClient?: boolean;
 }
 
 export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
+  const [_value, set_value] = useState('');
+
   const {
     onCreate,
     value,
@@ -71,8 +74,14 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           <Input
             returnKeyType="search"
             placeholder="Phone number"
-            rightIcon={<SearchIcon color={palette.text.hints} />}
-            onSubmitEditing={({ nativeEvent: { text } }) => setValue(text)}
+            value={_value}
+            onChangeText={set_value}
+            rightIcon={
+              <IconButton padding={4} onPress={() => setValue(_value)}>
+                <SearchIcon color={palette.text.hints} />
+              </IconButton>
+            }
+            keyboardType="phone-pad"
           />
         </Container>
 
@@ -103,7 +112,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           }
           style={styles.list}
           contentContainerStyle={styles.listContainer}
-          data={value ? items : []}
+          data={_value === value && value.replace(/\D/g, '') ? [items[0]] : []}
           keyExtractor={({ id }) => `${id}`}
           renderItem={({ item }) => (
             <FamilyCard

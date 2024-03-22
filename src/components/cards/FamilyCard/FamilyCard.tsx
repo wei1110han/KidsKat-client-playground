@@ -52,7 +52,7 @@ export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
     return (
       <Typography type="footnote" color="tertiary">
         {children}
-        {parents && ', '}
+        {parents && children && ', '}
         {parents}
       </Typography>
     );

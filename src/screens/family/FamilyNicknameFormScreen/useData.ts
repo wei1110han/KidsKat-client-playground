@@ -4,8 +4,8 @@ import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useNavigation } from '@react-navigation/native';
-import { useEffect } from 'react';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { useSelector } from 'react-redux';
 import { schema } from './validate';
@@ -22,6 +22,8 @@ export const useData = () => {
 
   const navigation = useNavigation();
 
+  const setRef = useRef(false);
+
   const {
     handleSubmit,
     control,
@@ -33,8 +35,19 @@ export const useData = () => {
   });
 
   useEffect(() => {
-    reset(family ? { nickname: family.nickname } : DEFAULT_VALUES);
+    if (!setRef.current) {
+      reset(family ? { nickname: family.nickname } : DEFAULT_VALUES);
+      setRef.current = true;
+    }
   }, [family]);
+
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    if (isFocused) {
+      setRef.current = false;
+    }
+  }, [isFocused]);
 
   const onSubmit = async (data: Family.ReqUpdateMyDetail) => {
     const response = await dispatch(
