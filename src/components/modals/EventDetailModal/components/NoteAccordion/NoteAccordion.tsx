@@ -11,9 +11,11 @@ interface Props {
 
 export const NoteAccordion = ({ children }: Props) => {
   const [isOpened, setIsOpened] = useState(false);
+  const [lines, setLines] = useState(0);
 
   useEffect(() => {
     setIsOpened(false);
+    setLines(0);
   }, [children]);
 
   return (
@@ -31,27 +33,18 @@ export const NoteAccordion = ({ children }: Props) => {
         </TouchableOpacity>
       )}
 
-      <Pressable onPress={() => setIsOpened(true)}>
-        <Typography type="bodyLight" numberOfLines={isOpened ? undefined : 1}>
+      <Pressable onPress={() => lines > 1 && setIsOpened(true)}>
+        <Typography
+          type="bodyLight"
+          numberOfLines={isOpened || !lines ? undefined : 1}
+          onTextLayout={({ nativeEvent: { lines: _lines } }) => {
+            if (!lines) {
+              setLines(_lines.length);
+            }
+          }}>
           {children}
         </Typography>
       </Pressable>
-
-      {/* <Animated.View
-        style={{
-          height: isOpened ? 'auto' : 0,
-          overflow: 'hidden',
-        }}>
-        <Typography
-          onLayout={({ nativeEvent }) => {
-            if (height === undefined) {
-              setHeight(nativeEvent.layout.height);
-            }
-          }}
-          type="bodyLight">
-          {children}
-        </Typography>
-      </Animated.View> */}
     </View>
   );
 };

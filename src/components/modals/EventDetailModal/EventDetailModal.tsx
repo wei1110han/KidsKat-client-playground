@@ -2,7 +2,7 @@ import { ActionSheetLayout } from '@/components/layouts';
 import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { EventCard, ShortChildCard } from '@/components/cards';
-import { FlatList, View } from 'react-native';
+import { FlatList, ScrollView, View } from 'react-native';
 import { useMemo, useState } from 'react';
 import { styles } from './styles';
 import { IncomingChildrenView, NoteAccordion } from './components';
@@ -28,6 +28,7 @@ type ModalTypes = 'cancel' | 'form' | 'hosts';
 
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
+
   const {
     isLoading,
     detail,
@@ -65,7 +66,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       visible={visible}>
       <Container gap="small" style={styles.wrapper}>
         {detail && (
-          <>
+          <ScrollView showsVerticalScrollIndicator={false}>
             <EventCard
               event={detail}
               onExpandHosts={() => setModalType('hosts')}
@@ -136,7 +137,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 </PrimaryButton>
               )}
             </View>
-          </>
+          </ScrollView>
         )}
       </Container>
 

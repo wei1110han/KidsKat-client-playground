@@ -8,7 +8,6 @@ import {
   Loader,
   PrimaryButton,
   SecondaryButton,
-  TertiaryButton,
   Typography,
 } from '@/components';
 import {
@@ -21,8 +20,6 @@ import {
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import MessageIcon from '@/assets/icons/message.svg';
 import SearchIcon from '@/assets/icons/search.svg';
-import EmptyIcon from './assets/empty-state.svg';
-import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 
 import { AuthFriendScreenProps } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
@@ -47,7 +44,6 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
     onShare,
     items,
     isLoading,
-    wasSent,
     setWasSent,
     myFamily,
   } = useData();

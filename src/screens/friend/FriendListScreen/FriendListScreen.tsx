@@ -22,8 +22,8 @@ import {
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import ClockIcon from '@/assets/icons/clock.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
-
-import Icon from './assets/icon.svg';
+import SearchIcon from '@/assets/icons/search.svg';
+import MessageIcon from '@/assets/icons/message.svg';
 
 import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
 
@@ -140,18 +140,21 @@ export const FriendListScreen = ({
           ListEmptyComponent={
             isLoading ? null : (
               <View style={styles.empty}>
-                {/* <Icon /> */}
                 <Typography type="bodySmall">No friends yet!</Typography>
 
                 <View style={styles.emptyButtons}>
                   <PrimaryButton
+                    rightIcon={SearchIcon}
                     onPress={() =>
                       navigation.navigate(Routes.AUTH_FRIEND_LIST)
                     }>
                     Search friend
                   </PrimaryButton>
 
-                  <SecondaryButton disabled onPress={() => {}}>
+                  <SecondaryButton
+                    disabled
+                    onPress={() => {}}
+                    rightIcon={MessageIcon}>
                     Invite friend to KidsKat
                   </SecondaryButton>
                 </View>

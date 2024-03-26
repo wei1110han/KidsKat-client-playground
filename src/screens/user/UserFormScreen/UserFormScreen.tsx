@@ -47,6 +47,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
     isLastParent,
     onRemove,
     isLoading,
+    resetField,
   } = useData({
     id,
   });
@@ -92,7 +93,19 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
                 }) => (
                   <PhoneInput
                     value={value}
-                    onChange={onChange}
+                    onChange={isFromInput => {
+                      if (!isFromInput) {
+                        return value => {
+                          resetField('phone', {
+                            defaultValue: value,
+                            keepDirty: true,
+                            keepTouched: true,
+                          });
+                        };
+                      }
+
+                      return onChange;
+                    }}
                     error={
                       isPhoneError(error) ? error?.number?.message : undefined
                     }

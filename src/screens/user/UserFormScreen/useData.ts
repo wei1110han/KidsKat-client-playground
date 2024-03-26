@@ -46,8 +46,9 @@ export const useData = ({ id }: Args) => {
   const {
     control,
     handleSubmit,
-    formState: { isDirty, isValid },
     reset,
+    resetField,
+    formState: { isDirty, isValid },
   } = useForm<User.Form>({
     defaultValues: DEFAULT_VALUES,
     resolver: yupResolver(schema),
@@ -92,5 +93,6 @@ export const useData = ({ id }: Args) => {
     isLastParent,
     onRemove,
     isLoading,
+    resetField,
   };
 };

@@ -17,7 +17,9 @@ import moment from 'moment';
 
 const getDate = (selectedDate: string) => {
   return {
-    date: moment(`${selectedDate}T00:00:00Z`).toDate(),
+    date: moment(
+      `${selectedDate || moment().format('YYYY-MM-DD')}T00:00:00Z`,
+    ).toDate(),
     startTime: '13:00:00',
     endTime: '15:00:00',
   };

@@ -28,7 +28,8 @@ import { Routes } from '@/navigation/helpers/Routes';
 export const SignInScreen = ({
   navigation,
 }: AuthScreenProps<Routes.SIGN_IN>) => {
-  const { control, onSubmit, isDirty, isValid, isLoading } = useData();
+  const { control, onSubmit, isDirty, isValid, isLoading, resetField } =
+    useData();
   const { opacity, setIsOpened } = useAnimation();
 
   return (
@@ -55,7 +56,19 @@ export const SignInScreen = ({
               }) => (
                 <PhoneInput
                   value={value}
-                  onChange={onChange}
+                  onChange={isFromInput => {
+                    if (!isFromInput) {
+                      return value => {
+                        resetField('phone', {
+                          defaultValue: value,
+                          keepDirty: true,
+                          keepTouched: true,
+                        });
+                      };
+                    }
+
+                    return onChange;
+                  }}
                   setIsOpened={setIsOpened}
                   error={
                     isPhoneError(error) ? error?.number?.message : undefined

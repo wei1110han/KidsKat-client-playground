@@ -35,7 +35,8 @@ import { Routes } from '@/navigation/helpers/Routes';
 export const SignUpScreen = ({
   navigation,
 }: AuthScreenProps<Routes.SIGN_UP>) => {
-  const { control, isDirty, isValid, onSubmit, isLoading } = useData();
+  const { control, isDirty, isValid, onSubmit, isLoading, resetField } =
+    useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -96,7 +97,19 @@ export const SignUpScreen = ({
               }) => (
                 <PhoneInput
                   value={value}
-                  onChange={onChange}
+                  onChange={isFromInput => {
+                    if (!isFromInput) {
+                      return value => {
+                        resetField('phone', {
+                          defaultValue: value,
+                          keepDirty: true,
+                          keepTouched: true,
+                        });
+                      };
+                    }
+
+                    return onChange;
+                  }}
                   error={
                     isPhoneError(error) ? error?.number?.message : undefined
                   }

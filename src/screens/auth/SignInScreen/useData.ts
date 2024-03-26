@@ -21,6 +21,7 @@ export const useData = () => {
   const {
     control,
     handleSubmit,
+    resetField,
     formState: { isDirty, isValid },
   } = useForm<Auth.SignInForm>({
     defaultValues: {
@@ -61,5 +62,6 @@ export const useData = () => {
     isDirty,
     isValid,
     isLoading,
+    resetField,
   };
 };

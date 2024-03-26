@@ -25,6 +25,7 @@ export const useData = () => {
   const {
     control,
     handleSubmit,
+    resetField,
     formState: { isDirty, isValid, errors },
   } = useForm({
     defaultValues: {
@@ -76,5 +77,6 @@ export const useData = () => {
     control,
     onSubmit: handleSubmit(onSubmit),
     isLoading,
+    resetField,
   };
 };

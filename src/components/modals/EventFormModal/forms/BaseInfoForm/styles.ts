@@ -28,7 +28,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   children: {
-    flexDirection: 'row',
     gap: 16,
 
     marginVertical: 8,

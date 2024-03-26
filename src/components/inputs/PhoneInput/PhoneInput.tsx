@@ -25,7 +25,7 @@ type Value = {
 
 export interface Props extends Omit<TextInputProps, 'onChange' | 'value'> {
   error?: string;
-  onChange: (value: Value) => void;
+  onChange: (isFromInput: boolean) => (value: Value) => void;
   value: Value;
   setIsOpened?: Dispatch<SetStateAction<boolean>>;
 }
@@ -46,12 +46,12 @@ export const PhoneInput = ({
   );
 
   const onChangeCountryCode = (id: number) => () => {
-    onChange({ id, number: '' });
+    onChange(false)({ id, number: '' });
     setIsOpened(false);
   };
 
   const onChangeCountryNumber: MaskInputProps['onChangeText'] = formatted => {
-    onChange({ ...value, number: formatted });
+    onChange(true)({ ...value, number: formatted });
   };
 
   useEffect(() => {

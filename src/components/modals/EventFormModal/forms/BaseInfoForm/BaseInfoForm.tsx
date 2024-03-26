@@ -147,7 +147,10 @@ export const BaseInfoForm = ({
                   )}
                 </View>
 
-                <View style={styles.children}>
+                <ScrollView
+                  contentContainerStyle={styles.children}
+                  horizontal
+                  showsHorizontalScrollIndicator={false}>
                   {children.map(child => (
                     <ShortChildCard
                       key={child.id}
@@ -160,7 +163,7 @@ export const BaseInfoForm = ({
                       }
                     />
                   ))}
-                </View>
+                </ScrollView>
               </View>
             )}
           />
