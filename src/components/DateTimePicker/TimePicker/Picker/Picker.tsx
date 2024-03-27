@@ -50,62 +50,74 @@ export const Picker = ({ isOpened, onClose, value, onChange, date }: Props) => {
     };
   }, [isOpened]);
 
-  return Platform.OS === 'ios' ? (
-    <ActionSheetLayout visible={isOpened} title="" onClose={onClose}>
-      <Container gap="small">
-        <NativePicker
-          onChange={(_, date) => {
-            if (date) {
-              setSelectedValue(date);
-            }
-          }}
-          value={value}
-          mode="time"
-          display="spinner"
-          themeVariant="light"
-          locale="en"
-          timeZoneName="UTC"
-          minimumDate={
-            today === date.toISOString().split('T')[0] ? minimumDate : undefined
-          }
-        />
+  const render = useMemo(
+    () =>
+      Platform.OS === 'ios' ? (
+        <ActionSheetLayout visible={isOpened} title="" onClose={onClose}>
+          <Container gap="small">
+            <NativePicker
+              onChange={(_, date) => {
+                if (date) {
+                  setSelectedValue(date);
+                }
+              }}
+              value={value}
+              mode="time"
+              display="spinner"
+              themeVariant="light"
+              locale="en"
+              timeZoneName="UTC"
+              minimumDate={
+                today === date.toISOString().split('T')[0]
+                  ? minimumDate
+                  : undefined
+              }
+            />
 
-        <PrimaryButton
-          rightIcon={props => (
-            <CheckMarkIcon {...props} height={12} width={12} />
-          )}
-          onPress={() => {
-            onChange(
-              moment(selectedValue).isBefore(minimumDate)
+            <PrimaryButton
+              rightIcon={props => (
+                <CheckMarkIcon {...props} height={12} width={12} />
+              )}
+              onPress={() => {
+                onChange(
+                  moment(selectedValue).isBefore(minimumDate)
+                    ? minimumDate
+                    : selectedValue,
+                );
+                onClose();
+              }}>
+              Save
+            </PrimaryButton>
+          </Container>
+        </ActionSheetLayout>
+      ) : (
+        isOpened && (
+          <NativePicker
+            onChange={(e, date) => {
+              if (date) {
+                onChange(
+                  moment(date).isBefore(minimumDate) ? minimumDate : date,
+                );
+              }
+
+              onClose();
+            }}
+            value={value}
+            mode="time"
+            display="spinner"
+            locale="en"
+            timeZoneName="UTC"
+            themeVariant="light"
+            minimumDate={
+              today === date.toISOString().split('T')[0]
                 ? minimumDate
-                : selectedValue,
-            );
-            onClose();
-          }}>
-          Save
-        </PrimaryButton>
-      </Container>
-    </ActionSheetLayout>
-  ) : (
-    isOpened && (
-      <NativePicker
-        onChange={(e, date) => {
-          if (date) {
-            onChange(moment(date).isBefore(minimumDate) ? minimumDate : date);
-          }
-
-          onClose();
-        }}
-        value={value}
-        mode="time"
-        display="spinner"
-        locale="en"
-        timeZoneName="UTC"
-        themeVariant="light"
-        minimumDate={
-          today === date.toISOString().split('T')[0] ? minimumDate : undefined
-        }
-      />
-    )
+                : undefined
+            }
+          />
+        )
+      ),
+    [date, selectedValue, minimumDate, today, isOpened],
   );
+
+  return render;
 };

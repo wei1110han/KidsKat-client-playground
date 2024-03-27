@@ -6,8 +6,6 @@ export const getDateObject = (
   defaultDate: Event.Form['date'],
   newDate: Event.Form['date'],
 ) => {
-  console.info(newDate.date);
-
   const newDateObject = new Date(newDate.date);
   const isDifferentDate =
     new Date(defaultDate.date).toISOString().split('T')[0] !==
@@ -41,7 +39,7 @@ export const getDateObject = (
       date: {
         [isDifferentEndTime ? 'endDate' : 'startDate']: removeTimezone(
           new Date(
-            `${newDateObject.toISOString().split('T')}T${
+            `${newDateObject.toISOString().split('T')[0]}T${
               newDate[isDifferentEndTime ? 'endTime' : 'startTime']
             }Z`,
           ),

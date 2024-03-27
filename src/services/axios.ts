@@ -58,7 +58,11 @@ export const init = () => {
 
       if (error.response?.status !== 401) {
         console.info('\n');
-        console.log('server data response:\n', error.response?.data, '\n');
+        console.log(
+          'server data response:\n',
+          JSON.stringify(error.response?.data),
+          '\n',
+        );
         console.log('request body:\n', error.config?.data, '\n');
         console.log('params:\n', error.config?.params, '\n');
         console.log('url:\n', error.config?.url, '\n');

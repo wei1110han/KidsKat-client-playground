@@ -51,6 +51,7 @@ export const useUpdate = ({ onClose, id }: Args) => {
 
   const update = async (data: Event.ReqUpdateItem['data']) => {
     if (!id) return;
+
     const response = await dispatch(
       eventActions.updateItemAsync({
         id,
