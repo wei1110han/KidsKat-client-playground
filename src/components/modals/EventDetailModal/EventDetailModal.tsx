@@ -37,6 +37,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     onAccept,
     setSelectedChildren,
     isUpdated,
+    setId,
   } = useData({ id, onClose });
 
   const kids = useMemo(() => {
@@ -83,6 +84,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                   contentContainerStyle={styles.listContainer}
                   data={kids}
                   horizontal
+                  showsHorizontalScrollIndicator={false}
                   keyExtractor={({ id }) => `${id}`}
                   renderItem={({ item }) => (
                     <ShortChildCard isActive={item.isAccepted} child={item} />
@@ -152,7 +154,10 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
       <EventFormModal
         visible={modalType === 'form'}
-        onClose={() => setModalType('')}
+        onClose={id => {
+          setId(id);
+          setModalType('');
+        }}
         id={id}
       />
 

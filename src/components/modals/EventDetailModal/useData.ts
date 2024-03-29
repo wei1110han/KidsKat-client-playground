@@ -17,6 +17,8 @@ export const useData = ({ id, onClose }: Props) => {
   const dispatch = useAppDispatch();
 
   const [selectedChildren, setSelectedChildren] = useState<Child.Item[]>([]);
+  const [_id, _setId] = useState<number>(id);
+  const [isChildrenSet, setIsChildrenSet] = useState(false);
 
   const isLoading = useSelector(uiSelectors.getLoading('event_detail'));
   const detail = useSelector(eventSelectors.getDetail);
@@ -24,10 +26,8 @@ export const useData = ({ id, onClose }: Props) => {
 
   useQueryRefresh({
     fetcher: eventActions.fetchDetailAsync,
-    params: useMemo(() => ({ id }), []),
+    params: useMemo(() => ({ id: _id }), [_id]),
     prefetch: () => {
-      dispatch(eventActions.clearDetail());
-
       if (!id) {
         setSelectedChildren([]);
       }
@@ -35,18 +35,34 @@ export const useData = ({ id, onClose }: Props) => {
     isSkipQueryChecker: () => !id,
   });
 
+  useEffect(() => {
+    _setId(id);
+  }, [id]);
+
   const accepted = useMemo(
     () =>
       detail?.guestKids?.filter(
         ({ familyId, status }) =>
           familyId === myFamily?.id && status === 'COMING',
       ) || [],
-    [detail],
+    [detail, myFamily],
   );
 
   useEffect(() => {
-    setSelectedChildren(accepted);
-  }, [detail, myFamily]);
+    if (!id) {
+      dispatch(eventActions.clearDetail());
+      setIsChildrenSet(false);
+    }
+  }, [id]);
+
+  useEffect(() => {
+    if (!detail) return;
+
+    if (!isChildrenSet) {
+      setSelectedChildren(accepted);
+      setIsChildrenSet(true);
+    }
+  }, [isChildrenSet, accepted, detail]);
 
   const isMine = useMemo(
     () => detail?.hostFamily === myFamily?.id,
@@ -102,5 +118,6 @@ export const useData = ({ id, onClose }: Props) => {
     selectedChildren,
     setSelectedChildren,
     isUpdated,
+    setId: _setId,
   };
 };

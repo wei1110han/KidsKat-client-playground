@@ -8,7 +8,7 @@ import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 
 interface Args {
-  onClose: () => void;
+  onClose: (id: number) => void;
   id?: number;
 }
 
@@ -67,7 +67,7 @@ export const useUpdate = ({ onClose, id }: Args) => {
       });
     }
 
-    onClose();
+    onClose(response.event.id);
   };
 
   const onUpdate = async ({

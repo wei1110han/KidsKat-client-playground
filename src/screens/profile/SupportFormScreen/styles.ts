@@ -16,6 +16,10 @@ export const styles = StyleSheet.create({
   },
 
   input: {
+    height: 116,
+    maxHeight: 116,
+  },
+  inputContainer: {
     height: 132,
     maxHeight: 132,
   },

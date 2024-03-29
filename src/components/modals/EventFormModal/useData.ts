@@ -15,19 +15,32 @@ import { Routes } from '@/navigation/helpers/Routes';
 import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
 import moment from 'moment';
 
+const START_TIME = '13:00:00';
+const END_TIME = '15:00:00';
+
 const getDate = (selectedDate: string) => {
+  const currentDate = moment(selectedDate) || moment();
+  const startTime = moment(
+    `${currentDate.format('YYYY-MM-DD')}T${START_TIME}Z`,
+  ).isBefore(moment())
+    ? moment().add(10, 'minute').format('HH:mm:ss')
+    : START_TIME;
+  const endTime = moment(
+    `${currentDate.format('YYYY-MM-DD')}T${END_TIME}Z`,
+  ).isBefore(moment())
+    ? moment().add(10, 'minute').format('HH:mm:ss')
+    : END_TIME;
+
   return {
-    date: moment(
-      `${selectedDate || moment().format('YYYY-MM-DD')}T00:00:00Z`,
-    ).toDate(),
-    startTime: '13:00:00',
-    endTime: '15:00:00',
+    date: moment(`${currentDate.format('YYYY-MM-DD')}T00:00:00Z`).toDate(),
+    startTime,
+    endTime,
   };
 };
 
 interface Args {
   visible: boolean;
-  onClose: () => void;
+  onClose: (id: number) => void;
   id?: number;
 }
 

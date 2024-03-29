@@ -18,6 +18,8 @@ export const NoteAccordion = ({ children }: Props) => {
     setLines(0);
   }, [children]);
 
+  console.log(isOpened, lines);
+
   return (
     <View style={styles.wrapper}>
       {isOpened && (

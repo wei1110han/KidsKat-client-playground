@@ -10,7 +10,7 @@ const getDate = (date: Date, time: string) => {
     .toISOString();
 };
 
-export const useCreate = (onClose: () => void) => {
+export const useCreate = (onClose: (id: number) => void) => {
   const dispatch = useAppDispatch();
 
   const onCreate = async ({
@@ -40,7 +40,7 @@ export const useCreate = (onClose: () => void) => {
       });
     }
 
-    onClose();
+    onClose(0);
   };
 
   return { onCreate };

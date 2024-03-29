@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -16,6 +17,7 @@ export const styles = StyleSheet.create({
   },
   footer: {
     marginVertical: 16,
+    marginBottom: Platform.OS === 'ios' ? 16 : 32,
   },
   buttons: {
     flexDirection: 'row',

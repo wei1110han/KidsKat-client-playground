@@ -5,7 +5,7 @@ import { CopyFromModal } from './components';
 
 interface Props {
   visible: boolean;
-  onClose: () => void;
+  onClose: (id: number) => void;
   id?: number;
 }
 
@@ -44,11 +44,11 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
                 setStep(2);
               }}
               visible={isStep(1)}
-              onClose={onClose}
+              onClose={() => onClose(0)}
               onOpenCopy={() => setStep(3)}
             />
             <CopyFromModal
-              onClose={onClose}
+              onClose={() => onClose(0)}
               onNext={form => {
                 setStep(2);
 
@@ -62,7 +62,7 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
               control={control}
               visible={isStep(2)}
               onClose={() => {
-                onClose();
+                onClose(0);
                 setDefault();
               }}
               isValid={isValid}
