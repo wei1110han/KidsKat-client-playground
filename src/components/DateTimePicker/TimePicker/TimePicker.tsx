@@ -24,7 +24,7 @@ export const TimePicker = ({ value, onChange, error, date: _date }: Props) => {
 
   const date = useMemo(
     () => moment(`${_date.toISOString().split('T')[0]}T${value}Z`),
-    [value],
+    [value, _date],
   );
   const formatted = useMemo(() => {
     return date.utc().format('hh:mm a');

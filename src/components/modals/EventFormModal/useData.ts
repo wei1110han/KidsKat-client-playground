@@ -20,21 +20,11 @@ const END_TIME = '15:00:00';
 
 const getDate = (selectedDate: string) => {
   const currentDate = moment(selectedDate) || moment();
-  const startTime = moment(
-    `${currentDate.format('YYYY-MM-DD')}T${START_TIME}Z`,
-  ).isBefore(moment())
-    ? moment().add(10, 'minute').format('HH:mm:ss')
-    : START_TIME;
-  const endTime = moment(
-    `${currentDate.format('YYYY-MM-DD')}T${END_TIME}Z`,
-  ).isBefore(moment())
-    ? moment().add(10, 'minute').format('HH:mm:ss')
-    : END_TIME;
 
   return {
     date: moment(`${currentDate.format('YYYY-MM-DD')}T00:00:00Z`).toDate(),
-    startTime,
-    endTime,
+    startTime: START_TIME,
+    endTime: END_TIME,
   };
 };
 

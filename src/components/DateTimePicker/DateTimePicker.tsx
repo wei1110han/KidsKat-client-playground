@@ -5,7 +5,7 @@ import palette from '@/themes/palettes/light.palette';
 import { TimePicker } from './TimePicker';
 import { styles } from './styles';
 import { DatePicker } from './DatePicker';
-import { dateHandler } from '@/lib';
+import moment from 'moment';
 
 interface Props {
   value: {
@@ -19,43 +19,61 @@ interface Props {
 
 const makeDate = (time: string) => `2023-12-13T${time}`;
 
-const getSeconds = (time: string) => {
-  const [hours, minutes] = time.split(':');
-
-  return +minutes * 60 + +hours * 360;
-};
-
 export const DateTimePicker = ({ value, onChange, error }: Props) => {
   const onChangeEndTime = (endTime: string) => {
-    const { secondDateIsEarlier } = dateHandler.compare(
-      makeDate(endTime),
-      makeDate(value.startTime),
-    );
+    const getStartTime = () => {
+      if (moment(makeDate(value.startTime)).diff(makeDate(endTime)) > 0) {
+        const startTime = moment(makeDate(endTime))
+          .add(-2, 'hour')
+          .format('HH:mm:ss');
 
-    const startTime = secondDateIsEarlier
-      ? dateHandler.addHours(makeDate(endTime), -2).format('HH:mm:ss')
-      : value.startTime;
+        const startHrs = startTime.split(':')[0];
+        const endHrs = endTime.split(':')[0];
 
-    const newEndTime =
-      getSeconds(startTime) >= getSeconds(endTime) ? '23:59:59' : endTime;
+        if (endHrs === '00' && endHrs !== startHrs) {
+          return '00:00:00';
+        }
 
-    onChange({ ...value, startTime, endTime: newEndTime });
+        console.log(endHrs, startHrs);
+
+        if (+endHrs - +startHrs < 0) {
+          return '00:00:0';
+        }
+
+        return startTime;
+      }
+
+      return value.startTime;
+    };
+
+    onChange({ ...value, startTime: getStartTime(), endTime });
   };
 
   const onChangeStartTime = (startTime: string) => {
-    const { secondDateIsPaster } = dateHandler.compare(
-      makeDate(startTime),
-      makeDate(value.endTime),
-    );
+    const getEndTime = () => {
+      if (moment(makeDate(startTime)).diff(makeDate(value.endTime)) > 0) {
+        const endTime = moment(makeDate(startTime))
+          .add(2, 'hour')
+          .format('HH:mm:ss');
 
-    const endTime = secondDateIsPaster
-      ? dateHandler.addHours(makeDate(startTime), 2).format('HH:mm:ss')
-      : value.endTime;
+        const startHrs = startTime.split(':')[0];
+        const endHrs = endTime.split(':')[0];
 
-    const newStartTime =
-      getSeconds(startTime) >= getSeconds(endTime) ? '00:00:00' : startTime;
+        if (endHrs === '00' && endHrs !== startHrs) {
+          return '23:59:59';
+        }
 
-    onChange({ ...value, endTime, startTime: newStartTime });
+        if (+endHrs - +startHrs < 0) {
+          return '23:59:59';
+        }
+
+        return endTime;
+      }
+
+      return value.endTime;
+    };
+
+    onChange({ ...value, endTime: getEndTime(), startTime });
   };
 
   return (
