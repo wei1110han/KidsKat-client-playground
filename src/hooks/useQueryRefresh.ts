@@ -13,7 +13,10 @@ interface Args<Params> {
   params: Params;
   prefetch?: () => void;
   isSkipQueryChecker?: () => boolean;
+  isStopFetch?: () => boolean;
 }
+
+const MOCK_CALLBACK = () => false;
 
 export const useQueryRefresh = <Params>({
   fetcher,
@@ -31,8 +34,11 @@ export const useQueryRefresh = <Params>({
   const timerRef = useRef<NodeJS.Timeout>();
   const isFocused = useIsFocused();
 
+  const isSkipQueryCheckerRef = useRef(isSkipQueryChecker);
+  isSkipQueryCheckerRef.current = isSkipQueryChecker;
+
   const bootstrap = useCallback(() => {
-    if (isSkipQueryChecker()) return;
+    if (isSkipQueryCheckerRef.current()) return;
     prefetch?.();
     dispatch(fetcher({ ...params, withoutLoading: false }));
   }, [params]);
@@ -44,7 +50,10 @@ export const useQueryRefresh = <Params>({
   useEffect(() => {
     const query = () =>
       setTimeout(async () => {
-        if (isSkipQueryChecker()) return;
+        if (isSkipQueryCheckerRef.current()) {
+          timerRef.current = query();
+          return;
+        }
 
         const response = await dispatch(
           fetcher({ ...params, withoutLoading: true }),

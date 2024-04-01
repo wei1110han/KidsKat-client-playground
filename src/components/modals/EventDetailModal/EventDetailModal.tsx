@@ -24,11 +24,7 @@ interface Props {
   id: number;
 }
 
-type ModalTypes = 'cancel' | 'form' | 'hosts';
-
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
-  const [modalType, setModalType] = useState<ModalTypes | ''>('');
-
   const {
     isLoading,
     detail,
@@ -38,6 +34,8 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     setSelectedChildren,
     isUpdated,
     setId,
+    modalType,
+    setModalType,
   } = useData({ id, onClose });
 
   const kids = useMemo(() => {
@@ -155,7 +153,9 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       <EventFormModal
         visible={modalType === 'form'}
         onClose={id => {
-          setId(id);
+          if (id) {
+            setId(id);
+          }
           setModalType('');
         }}
         id={id}

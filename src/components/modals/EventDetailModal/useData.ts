@@ -13,9 +13,12 @@ interface Props {
   onClose: () => void;
 }
 
+type ModalTypes = 'cancel' | 'form' | 'hosts';
+
 export const useData = ({ id, onClose }: Props) => {
   const dispatch = useAppDispatch();
 
+  const [modalType, setModalType] = useState<ModalTypes | ''>('');
   const [selectedChildren, setSelectedChildren] = useState<Child.Item[]>([]);
   const [_id, _setId] = useState<number>(id);
   const [isChildrenSet, setIsChildrenSet] = useState(false);
@@ -32,7 +35,7 @@ export const useData = ({ id, onClose }: Props) => {
         setSelectedChildren([]);
       }
     },
-    isSkipQueryChecker: () => !id,
+    isSkipQueryChecker: () => !id || !!modalType,
   });
 
   useEffect(() => {
@@ -119,5 +122,7 @@ export const useData = ({ id, onClose }: Props) => {
     setSelectedChildren,
     isUpdated,
     setId: _setId,
+    modalType,
+    setModalType,
   };
 };

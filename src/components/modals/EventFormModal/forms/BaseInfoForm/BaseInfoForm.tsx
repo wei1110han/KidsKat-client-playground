@@ -20,6 +20,7 @@ import { Input, MultilineInput } from '@/components/inputs';
 import { IconButton, PrimaryButton } from '@/components/buttons';
 import { ShortChildCard } from '@/components/cards';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
+import moment from 'moment-timezone';
 
 interface ConfirmModalState {
   visible: true;
@@ -38,7 +39,7 @@ interface Props {
   confirmModalState: ConfirmModalState | undefined;
 }
 
-type ModalTypes = 'friend-picker' | 'hints';
+type ModalTypes = 'friend-picker' | 'hints' | 'date-warning';
 
 const getError = (error: any): any => {
   if (error?.date?.date) return error?.date?.date;
@@ -65,6 +66,21 @@ export const BaseInfoForm = ({
 
   const typedType = type as Event.Types;
   const Icon = EVENT_ICONS[typedType];
+
+  const _onSubmit =
+    ({ date, endTime, startTime }: Event.Form['date']) =>
+    () => {
+      const isInThePast = (time: string) =>
+        moment(`${moment(date).utc().format('YYYY-MM-DD')}T${startTime}Z`).diff(
+          moment(),
+        ) < 0;
+
+      if (isInThePast(startTime) || isInThePast(endTime)) {
+        return setModalType('date-warning');
+      }
+
+      onSubmit();
+    };
 
   return (
     <ActionSheetLayout
@@ -247,14 +263,20 @@ export const BaseInfoForm = ({
             )}
           />
 
-          <PrimaryButton
-            rightIcon={props => (
-              <CheckMarkIcon {...props} height={15} width={15} />
+          <Controller
+            name="date"
+            control={control}
+            render={({ field: { value } }) => (
+              <PrimaryButton
+                rightIcon={props => (
+                  <CheckMarkIcon {...props} height={15} width={15} />
+                )}
+                disabled={!isValid}
+                onPress={_onSubmit(value)}>
+                Save
+              </PrimaryButton>
             )}
-            disabled={!isValid}
-            onPress={onSubmit}>
-            Save
-          </PrimaryButton>
+          />
         </Container>
       </ScrollView>
 
@@ -264,6 +286,15 @@ export const BaseInfoForm = ({
         onSubmit={confirmModalState?.onSubmit}
         title="Want to update the event?"
         subTitle="Rescheduling to a different date will cancel this event and create a new one."
+      />
+
+      <ConfirmModal
+        visible={modalType === 'date-warning'}
+        onClose={() => setModalType('')}
+        onSubmit={() => {}}
+        buttonTitle="Ok"
+        title="Date is in the past"
+        subTitle="Please pick a future date to schedule your event."
       />
 
       <ConfirmModal
