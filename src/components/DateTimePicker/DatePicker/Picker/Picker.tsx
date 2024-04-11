@@ -13,6 +13,8 @@ import moment, { Moment } from 'moment-timezone';
 import { addTimezone } from '@/helpers';
 import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
+import { isIosStorekit2 } from 'react-native-iap';
+import { useDebounce } from '@/hooks';
 
 interface Props {
   isOpened: boolean;
@@ -20,6 +22,8 @@ interface Props {
   value: Date;
   onChange: (value: Date) => void;
 }
+
+const isIOS = Platform.OS === 'ios';
 
 export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
   const [selectedValue, setSelectedValue] = useState(value);
@@ -32,54 +36,68 @@ export const Picker = ({ isOpened, onClose, value, onChange }: Props) => {
       .toDate();
   }, [today]);
 
-  return Platform.OS === 'ios' ? (
-    <ActionSheetLayout visible={isOpened} title="" onClose={onClose}>
-      <Container gap="small" style={styles.content}>
-        <NativePicker
-          onChange={(e, date) => {
-            if (date) {
-              setSelectedValue(date);
-            }
-          }}
-          value={selectedValue}
-          mode="date"
-          display="inline"
-          locale="en"
-          accentColor={palette.colors.blue}
-          textColor={palette.text.default}
-          minimumDate={addTimezone(minDate)}
-          themeVariant="light"
-          timeZoneName="UTC"
-        />
+  const args = useMemo(
+    () => ({ minDate, value, selectedValue, today }),
+    [minDate, value, selectedValue, today],
+  );
 
-        <PrimaryButton
-          rightIcon={props => (
-            <CheckMarkIcon {...props} height={12} width={12} />
-          )}
-          onPress={() => {
-            onChange(selectedValue);
-            onClose();
-          }}>
-          Save
-        </PrimaryButton>
-      </Container>
-    </ActionSheetLayout>
-  ) : (
-    isOpened && (
-      <NativePicker
-        onChange={(e, date) => {
-          if (date) {
-            onChange(date);
-          }
-          onClose();
-        }}
-        locale="en"
-        value={value}
-        mode="date"
-        display="inline"
-        minimumDate={addTimezone(minDate)}
-        timeZoneName="UTC"
-      />
-    )
+  const debounced = useDebounce(args);
+
+  return useMemo(
+    () => {
+      const { minDate, value, selectedValue } = isIOS ? args : debounced;
+
+      return isIOS ? (
+        <ActionSheetLayout visible={isOpened} title="" onClose={onClose}>
+          <Container gap="small" style={styles.content}>
+            <NativePicker
+              onChange={(e, date) => {
+                if (date) {
+                  setSelectedValue(date);
+                }
+              }}
+              value={selectedValue}
+              mode="date"
+              display="inline"
+              locale="en"
+              accentColor={palette.colors.blue}
+              textColor={palette.text.default}
+              minimumDate={addTimezone(minDate)}
+              themeVariant="light"
+              timeZoneName="UTC"
+            />
+
+            <PrimaryButton
+              rightIcon={props => (
+                <CheckMarkIcon {...props} height={12} width={12} />
+              )}
+              onPress={() => {
+                onChange(selectedValue);
+                onClose();
+              }}>
+              Save
+            </PrimaryButton>
+          </Container>
+        </ActionSheetLayout>
+      ) : (
+        isOpened && (
+          <NativePicker
+            onChange={(e, date) => {
+              if (date) {
+                onChange(date);
+              }
+              onClose();
+            }}
+            locale="en"
+            value={value}
+            mode="date"
+            display="inline"
+            minimumDate={addTimezone(minDate)}
+            timeZoneName="UTC"
+          />
+        )
+      );
+    },
+    isIOS ? [args, isOpened] : [debounced, isOpened],
   );
 };

@@ -72,12 +72,12 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
             placeholder="Phone number"
             value={_value}
             onChangeText={set_value}
+            onSubmitEditing={() => setValue(_value)}
             rightIcon={
-              <IconButton padding={4} onPress={() => setValue(_value)}>
-                <SearchIcon color={palette.text.hints} />
-              </IconButton>
+              // <IconButton padding={4} onPress={() => setValue(_value)}>
+              <SearchIcon color={palette.text.hints} />
+              // </IconButton>
             }
-            keyboardType="phone-pad"
           />
         </Container>
 
@@ -85,7 +85,6 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           ListEmptyComponent={
             value ? (
               <Container gap="small" style={styles.empty}>
-                {/* <EmptyIcon /> */}
                 <Typography
                   style={styles.emptyTitle}
                   type="footnote"

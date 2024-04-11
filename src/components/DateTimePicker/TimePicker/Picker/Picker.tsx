@@ -10,6 +10,7 @@ import moment from 'moment';
 import { addTimezone, removeTimezone } from '@/helpers';
 import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
+import { useDebounce } from '@/hooks';
 
 interface Props {
   isOpened: boolean;
@@ -25,10 +26,19 @@ const getMinTime = () => {
   return new Date(`${moment().format('YYYY-MM-DD')}T${time}Z`);
 };
 
+const isIOS = Platform.OS === 'ios';
+
 export const Picker = ({ isOpened, onClose, value, onChange, date }: Props) => {
   const [selectedValue, setSelectedValue] = useState(value);
   const [minimumDate, setMinimumDate] = useState(getMinTime());
   const today = useSelector(refreshSelectors.getDate);
+
+  const args = useMemo(
+    () => ({ date, selectedValue, minimumDate, today }),
+    [date, selectedValue, minimumDate, today],
+  );
+
+  const debounced = useDebounce(args);
 
   useEffect(() => {
     setSelectedValue(new Date(value));
@@ -51,8 +61,12 @@ export const Picker = ({ isOpened, onClose, value, onChange, date }: Props) => {
   }, [isOpened]);
 
   const render = useMemo(
-    () =>
-      Platform.OS === 'ios' ? (
+    () => {
+      const { date, selectedValue, minimumDate, today } = isIOS
+        ? args
+        : debounced;
+
+      return isIOS ? (
         <ActionSheetLayout visible={isOpened} title="" onClose={onClose}>
           <Container gap="small">
             <NativePicker
@@ -115,8 +129,9 @@ export const Picker = ({ isOpened, onClose, value, onChange, date }: Props) => {
             }
           />
         )
-      ),
-    [date, selectedValue, minimumDate, today, isOpened],
+      );
+    },
+    isIOS ? [args, isOpened] : [debounced, isOpened],
   );
 
   return render;

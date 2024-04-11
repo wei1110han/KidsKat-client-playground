@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    minHeight: 56,
+    minHeight: 58,
   },
 
   content: {

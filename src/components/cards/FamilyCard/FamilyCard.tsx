@@ -70,7 +70,7 @@ export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
           {children}
         </View>
 
-        {icon}
+        {!isMine && icon}
       </Container>
     </TouchableOpacity>
   );

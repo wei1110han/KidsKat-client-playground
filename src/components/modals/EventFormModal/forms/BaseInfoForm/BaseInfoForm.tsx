@@ -71,7 +71,7 @@ export const BaseInfoForm = ({
     ({ date, endTime, startTime }: Event.Form['date']) =>
     () => {
       const isInThePast = (time: string) =>
-        moment(`${moment(date).utc().format('YYYY-MM-DD')}T${startTime}Z`).diff(
+        moment(`${moment(date).utc().format('YYYY-MM-DD')}T${time}`).diff(
           moment(),
         ) < 0;
 
@@ -209,19 +209,7 @@ export const BaseInfoForm = ({
 
                   {groupKidsByFamily(value).map(child => (
                     <View key={child.id} style={styles.receiver}>
-                      <ShortChildCard
-                        child={child}
-                        isActive
-                        onPress={() =>
-                          onChange(
-                            getNewArr({
-                              entities: value,
-                              entity: child,
-                              key: 'id',
-                            }),
-                          )
-                        }
-                      />
+                      <ShortChildCard child={child} isActive />
                       <IconButton
                         style={styles.receiverClose}
                         padding={4}

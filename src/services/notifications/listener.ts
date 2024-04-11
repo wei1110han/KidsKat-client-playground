@@ -57,94 +57,94 @@ export const notificationListenerService = new (class Listener {
     return { name, type, timeRange };
   };
 
-  private generateTitle = (notification: Notification.Item) => {
-    switch (notification.type) {
-      case 'FRIENDSHIP_CONNECTION': {
-        return {
-          title: 'Friend request',
-          body: `from ${notification.family.nickname || ''}'s family`,
-        };
-      }
-      case 'REQUEST_ACCEPTED': {
-        return {
-          title: 'You got a new friend!',
-          body: `${notification.family.nickname || ''}'s accepted your request`,
-        };
-      }
-      case 'REQUEST_NOT_ACCEPTED': {
-        return {
-          title: 'Request not accepted',
-          body: `${notification.family.nickname || ''}'s family`,
-        };
-      }
-      case 'EVENT_REMINDER': {
-        const { name, type, timeRange } = this.getEventProperties(
-          notification.event as Event.Item,
-        );
-        const title = this.getReminderTitle(notification.event as Event.Item);
+  // private generateTitle = (notification: Notification.Item) => {
+  //   switch (notification.type) {
+  //     case 'FRIENDSHIP_CONNECTION': {
+  //       return {
+  //         title: 'Friend request',
+  //         body: `from ${notification.family.nickname || ''}'s family`,
+  //       };
+  //     }
+  //     case 'REQUEST_ACCEPTED': {
+  //       return {
+  //         title: 'You got a new friend!',
+  //         body: `${notification.family.nickname || ''}'s accepted your request`,
+  //       };
+  //     }
+  //     case 'REQUEST_NOT_ACCEPTED': {
+  //       return {
+  //         title: 'Request not accepted',
+  //         body: `${notification.family.nickname || ''}'s family`,
+  //       };
+  //     }
+  //     case 'EVENT_REMINDER': {
+  //       const { name, type, timeRange } = this.getEventProperties(
+  //         notification.event as Event.Item,
+  //       );
+  //       const title = this.getReminderTitle(notification.event as Event.Item);
 
-        return {
-          title: title,
-          body: `${type} from ${name}\n${timeRange}`,
-        };
-      }
-      case 'CREATED_EVENT': {
-        const { name, type, timeRange } = this.getEventProperties(
-          notification.event as Event.Item,
-        );
-        return {
-          title: `New event`,
-          body: `${type} from ${name}\n${timeRange}`,
-        };
-      }
-      case 'UPDATED_EVENT': {
-        const { name, type, timeRange } = this.getEventProperties(
-          notification.event as Event.Item,
-        );
-        return {
-          title: `${name} changed events`,
-          body: `${type} from ${name}\n${timeRange}`,
-        };
-      }
-      case 'REPLIED_EVENT': {
-        const guestKids = notification.event?.guestKids?.filter(
-          ({ familyId, status }) =>
-            familyId === notification.family.id && status === 'COMING',
-        );
-        const name = `${guestKids?.[0].name || ''}${
-          (guestKids?.length || 0) > 1 ? ' and other' : ''
-        }`;
+  //       return {
+  //         title: title,
+  //         body: `${type} from ${name}\n${timeRange}`,
+  //       };
+  //     }
+  //     case 'CREATED_EVENT': {
+  //       const { name, type, timeRange } = this.getEventProperties(
+  //         notification.event as Event.Item,
+  //       );
+  //       return {
+  //         title: `New event`,
+  //         body: `${type} from ${name}\n${timeRange}`,
+  //       };
+  //     }
+  //     case 'UPDATED_EVENT': {
+  //       const { name, type, timeRange } = this.getEventProperties(
+  //         notification.event as Event.Item,
+  //       );
+  //       return {
+  //         title: `${name} changed events`,
+  //         body: `${type} from ${name}\n${timeRange}`,
+  //       };
+  //     }
+  //     case 'REPLIED_EVENT': {
+  //       const guestKids = notification.event?.guestKids?.filter(
+  //         ({ familyId, status }) =>
+  //           familyId === notification.family.id && status === 'COMING',
+  //       );
+  //       const name = `${guestKids?.[0].name || ''}${
+  //         (guestKids?.length || 0) > 1 ? ' and other' : ''
+  //       }`;
 
-        const { timeRange, type } = this.getEventProperties(
-          notification.event as Event.Item,
-        );
+  //       const { timeRange, type } = this.getEventProperties(
+  //         notification.event as Event.Item,
+  //       );
 
-        return {
-          title: `${name} replied to`,
-          body: `${type} from you\n${timeRange} `,
-        };
-      }
-      case 'CANCELED_EVENT': {
-        const { name, timeRange, type } = this.getEventProperties(
-          notification.event as Event.Item,
-        );
-        return {
-          title: `Event canceled`,
-          body: `${type} from ${name}\n${timeRange}`,
-        };
-      }
-    }
-  };
+  //       return {
+  //         title: `${name} replied to`,
+  //         body: `${type} from you\n${timeRange} `,
+  //       };
+  //     }
+  //     case 'CANCELED_EVENT': {
+  //       const { name, timeRange, type } = this.getEventProperties(
+  //         notification.event as Event.Item,
+  //       );
+  //       return {
+  //         title: `Event canceled`,
+  //         body: `${type} from ${name}\n${timeRange}`,
+  //       };
+  //     }
+  //   }
+  // };
+
   showNotification = async (data: Notification.Data) => {
-    const notification = JSON.parse(data.notification || '{}');
-
     await notifee.requestPermission();
     const channelId = await notifee.createChannel({
       id: 'kidskat',
       name: 'KidsKat',
     });
     await notifee.displayNotification({
-      ...this.generateTitle(notification),
+      title: data.title,
+      body: data.body,
       android: {
         channelId,
         pressAction: {
