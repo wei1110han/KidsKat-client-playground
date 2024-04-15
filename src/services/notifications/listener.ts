@@ -136,15 +136,15 @@ export const notificationListenerService = new (class Listener {
   //   }
   // };
 
-  showNotification = async (data: Notification.Data) => {
+  showNotification = async (data: FirebaseMessagingTypes.RemoteMessage) => {
     await notifee.requestPermission();
     const channelId = await notifee.createChannel({
       id: 'kidskat',
       name: 'KidsKat',
     });
     await notifee.displayNotification({
-      title: data.title,
-      body: data.body,
+      title: data.notification?.title,
+      body: data.notification?.body,
       android: {
         channelId,
         pressAction: {
@@ -161,7 +161,7 @@ export const notificationListenerService = new (class Listener {
     try {
       const notification = JSON.parse(notificationJSON) as Notification.Item;
       if (notification.type === 'EVENT_REMINDER') return;
-      this.dispatch(notificationActions.addNotification(notification));
+      // this.dispatch(notificationActions.addNotification(notification));
       switch (notification.type) {
         case 'FRIENDSHIP_CONNECTION': {
           return this.dispatch(
@@ -177,15 +177,15 @@ export const notificationListenerService = new (class Listener {
             inviteActions.fetchItemsAsync({ type: 'outgoing' }),
           );
         }
-        case 'CREATED_EVENT': {
-          if (!notification.event) return;
-          return this.dispatch(
-            eventActions.createItem({
-              ...notification.event,
-              viewed: false,
-            }),
-          );
-        }
+        // case 'CREATED_EVENT': {
+        //   if (!notification.event) return;
+        //   return this.dispatch(
+        //     eventActions.createItem({
+        //       ...notification.event,
+        //       viewed: false,
+        //     }),
+        //   );
+        // }
         case 'UPDATED_EVENT': {
           if (!notification.event) return;
           // return this.dispatch(
@@ -209,12 +209,10 @@ export const notificationListenerService = new (class Listener {
   ) => {
     const data = message.data as Notification.Data;
     console.log('background', data);
-    this.handleReceiving(data);
+    // this.handleReceiving(data);
   };
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
-    const data = message.data as Notification.Data;
-    console.log('front', data);
-    this.showNotification(data);
-    this.handleReceiving(data);
+    this.showNotification(message);
+    // this.handleReceiving(data);
   };
 })();

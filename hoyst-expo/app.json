@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Hoyst",
+    "scheme": "hoyst",
+    "description": "Manage your construction site hoist.",
+    "slug": "hoist",
+    "privacy": "public",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "version": "0.2.0",
+    "orientation": "portrait",
+    "primaryColor": "#cccccc",
+    "icon": "./assets/icons/app-icon.png",
+    "packagerOpts": {
+      "assetExts": [
+        "ttf",
+        "mp4"
+      ]
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.voyagerscientific.hoist",
+      "buildNumber": "2",
+      "userInterfaceStyle": "automatic"
+    },
+    "android": {
+      "package": "com.voyagerscientific.hoist",
+      "versionCode": 8,
+      "permissions": [
+        "com.anddoes.launcher.permission.UPDATE_COUNT",
+        "com.android.launcher.permission.INSTALL_SHORTCUT",
+        "com.google.android.c2dm.permission.RECEIVE",
+        "com.htc.launcher.permission.UPDATE_SHORTCUT",
+        "com.majeur.launcher.permission.UPDATE_BADGE",
+        "com.sec.android.provider.badge.permission.READ",
+        "com.sec.android.provider.badge.permission.WRITE",
+        "com.sonyericsson.home.permission.BROADCAST_BADGE"
+      ]
+    },
+    "hooks": {
+      "postPublish": [
+        {
+          "file": "sentry-expo/upload-sourcemaps",
+          "config": {
+            "organization": "voyager-scientific",
+            "project": "hoist",
+            "authToken": "a12aed410a634195a0883544ef2924d794887ebaea3645dc9ba4fdc2143de02d"
+          }
+        }
+      ]
+    }
+  }
+}
