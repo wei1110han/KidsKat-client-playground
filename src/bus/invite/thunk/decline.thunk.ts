@@ -3,6 +3,7 @@ import { Invite } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiInvite } from '../api';
 import { getTypedError } from '@/helpers';
+import { notificationActions } from '@/bus/notification';
 
 export const declineItem = createAsyncThunk(
   'invite/declineItem',
@@ -13,6 +14,7 @@ export const declineItem = createAsyncThunk(
       );
 
       await apiInvite.declineItem(payload);
+      dispatch(notificationActions.fetchItemsAsync({}));
 
       return payload.id;
     } catch (e) {

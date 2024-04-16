@@ -6,6 +6,7 @@ import { inviteActions } from '@/bus/invite';
 import { friendActions } from '@/bus/friend';
 import { EVENT_TITLES, Event, eventActions } from '@/bus/event';
 import moment from 'moment-timezone';
+import { refreshActions } from '@/bus/refresh';
 export const notificationListenerService = new (class Listener {
   private dispatch = store.dispatch;
   constructor() {
@@ -161,7 +162,7 @@ export const notificationListenerService = new (class Listener {
     try {
       const notification = JSON.parse(notificationJSON) as Notification.Item;
       if (notification.type === 'EVENT_REMINDER') return;
-      // this.dispatch(notificationActions.addNotification(notification));
+      this.dispatch(notificationActions.fetchItemsAsync({}));
       switch (notification.type) {
         case 'FRIENDSHIP_CONNECTION': {
           return this.dispatch(
@@ -177,27 +178,23 @@ export const notificationListenerService = new (class Listener {
             inviteActions.fetchItemsAsync({ type: 'outgoing' }),
           );
         }
-        // case 'CREATED_EVENT': {
-        //   if (!notification.event) return;
-        //   return this.dispatch(
-        //     eventActions.createItem({
-        //       ...notification.event,
-        //       viewed: false,
-        //     }),
-        //   );
-        // }
+        case 'CREATED_EVENT': {
+          if (!notification.event) return;
+          return this.dispatch(
+            refreshActions.callActionsAsync({ type: 'event' }),
+          );
+        }
         case 'UPDATED_EVENT': {
           if (!notification.event) return;
-          // return this.dispatch(
-          //   eventActions.updateItem({
-          //     ...notification.event,
-          //     isNotReacted: true,
-          //   }),
-          // );
+          return this.dispatch(
+            refreshActions.callActionsAsync({ type: 'event' }),
+          );
         }
         case 'CANCELED_EVENT': {
           if (!notification.event) return;
-          return this.dispatch(eventActions.removeItem(notification.event));
+          return this.dispatch(
+            refreshActions.callActionsAsync({ type: 'event' }),
+          );
         }
       }
     } catch (e) {
@@ -213,6 +210,6 @@ export const notificationListenerService = new (class Listener {
   };
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
     this.showNotification(message);
-    // this.handleReceiving(data);
+    this.handleReceiving(message.data as Notification.Data);
   };
 })();

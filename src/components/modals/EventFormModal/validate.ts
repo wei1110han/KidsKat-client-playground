@@ -8,7 +8,9 @@ export const schema = object({
     ['OPEN_HOUSE', 'HEADING_TO', 'INVITE'],
     'Invalid event type',
   ),
-  location: string().required('Location is required'),
+  location: string()
+    .max(70, 'Location is too long')
+    .required('Location is required'),
   date: object({
     date: date().required('Date is required'),
     startTime: string().required(),

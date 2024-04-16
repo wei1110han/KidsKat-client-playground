@@ -113,6 +113,7 @@ export const BaseInfoForm = ({
                 error={error?.message}
                 placeholder={type === 'OPEN_HOUSE' ? 'My place' : 'Location'}
                 onChangeText={onChange}
+                maxChars={70}
               />
             )}
           />

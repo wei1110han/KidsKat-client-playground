@@ -4,6 +4,7 @@ import { uiActions } from '@/bus/ui';
 import { apiInvite } from '../api';
 import { getTypedError } from '@/helpers';
 import { friendActions } from '@/bus/friend';
+import { notificationActions } from '@/bus/notification';
 
 export const acceptItem = createAsyncThunk(
   'invite/acceptItem',
@@ -16,6 +17,7 @@ export const acceptItem = createAsyncThunk(
       await apiInvite.acceptItem(payload);
 
       dispatch(friendActions.fetchItemsAsync({}));
+      dispatch(notificationActions.fetchItemsAsync({}));
 
       return payload.id;
     } catch (e) {
