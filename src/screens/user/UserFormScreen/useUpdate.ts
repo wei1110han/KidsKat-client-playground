@@ -35,6 +35,7 @@ export const useUpdate = (id: number) => {
     }
 
     const parsed = parse(detail.phoneNumber);
+    const phone = detail.phoneNumber.split(' ')[1];
 
     const country =
       COUNTRY_CODES.find(({ country }) => country === parsed?.country) ||
@@ -44,7 +45,7 @@ export const useUpdate = (id: number) => {
       name: detail.name,
       phone: {
         id: country.id,
-        number: parsed?.phone || '',
+        number: (phone !== parsed.phone ? phone : parsed.phone) || '',
       },
     };
   }, [detail]);

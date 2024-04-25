@@ -101,7 +101,7 @@ export const EventCard = ({
         <Typography type="footnoteMedium" color="tertiary">
           {date}
         </Typography>
-        <Typography type="footnoteMedium" color="tertiary">
+        <Typography type="footnoteMedium" color="tertiary" numberOfLines={2}>
           {event.location}
         </Typography>
       </View>

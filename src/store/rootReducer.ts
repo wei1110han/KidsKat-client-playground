@@ -1,4 +1,4 @@
-import { combineReducers, createSlice } from '@reduxjs/toolkit';
+import { combineReducers } from '@reduxjs/toolkit';
 import { createPersistReducer } from './middleware/persist';
 import { AppState } from '@/bus/app/types';
 import { UiState } from '@/bus/ui/types';

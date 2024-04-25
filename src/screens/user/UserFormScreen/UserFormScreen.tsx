@@ -144,9 +144,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
               {!!id && (
                 <SecondaryButton
                   rightIcon={TrashIcon}
-                  onPress={() =>
-                    isLastParent ? setIsOpenedConfirmModal(true) : onRemove()
-                  }>
+                  onPress={() => setIsOpenedConfirmModal(true)}>
                   Remove user
                 </SecondaryButton>
               )}
@@ -157,15 +155,16 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
         <ConfirmModal
           visible={isOpenedConfirmModal}
           onClose={() => setIsOpenedConfirmModal(false)}
-          onSubmit={() => {}}
+          onSubmit={onRemove}
           buttonTitle="Ok"
           subTitle={
             isLastParent
-              ? // ? 'This will delete the family account since there must be at least one parent. Do you want to proceed? (or you can add another parent before removing this one)'
-                'Your family must have at least one parent'
+              ? 'Your family must have at least one parent'
               : undefined
           }
-          title={"You can't delete this parent"}
+          title={
+            isLastParent ? "You can't delete this parent" : 'Want to delete?'
+          }
         />
       </SafeAreaView>
     </>

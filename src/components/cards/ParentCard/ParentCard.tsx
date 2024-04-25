@@ -27,6 +27,7 @@ export const ParentCard = ({
 }: Props) => {
   const phone = useMemo(() => {
     const parsed = parse(parent.phoneNumber);
+    const phone = parent.phoneNumber.split(' ')[1];
 
     const code = COUNTRY_CODES.find(
       ({ country }) => country === parsed.country,
@@ -36,7 +37,7 @@ export const ParentCard = ({
 
     return `${code.code} ${
       formatWithMask({
-        text: parsed.phone,
+        text: phone !== parsed.phone ? phone : parsed.phone,
         mask: code.mask,
       }).masked
     }`;

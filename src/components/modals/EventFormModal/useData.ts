@@ -19,7 +19,7 @@ const START_TIME = '13:00:00';
 const END_TIME = '15:00:00';
 
 const getDate = (selectedDate: string) => {
-  const currentDate = moment(selectedDate) || moment();
+  const currentDate = selectedDate ? moment(selectedDate) : moment();
 
   return {
     date: moment(`${currentDate.format('YYYY-MM-DD')}T00:00:00Z`).toDate(),
