@@ -2,12 +2,34 @@ import { Family, familyActions, familySelectors } from '@/bus/family';
 import { inviteActions } from '@/bus/invite';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
-import { useDebounce } from '@/hooks';
 import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Share } from 'react-native';
 import { useSelector } from 'react-redux';
+import { parse } from 'libphonenumber-js';
+import { COUNTRY_CODES } from '@/constants';
+
+const getPhone = (value: string) => {
+  const phone = value.replace(/\D/g, '');
+
+  const parsed = parse('+' + phone);
+
+  if (!parsed.country) return { phone };
+
+  const code = COUNTRY_CODES.find(({ country }) => country === parsed.country);
+
+  if (!code) return { phone };
+
+  const startIndex =
+    phone.indexOf(code.code.replace(/\D/g, '')) +
+    code.code.replace(/\D/g, '').length;
+
+  return {
+    code: code.code,
+    phone: phone.slice(startIndex),
+  };
+};
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -30,9 +52,15 @@ export const useData = () => {
 
   const bootstrap = useCallback(async () => {
     if (value) {
+      const data = getPhone(value);
+
+      if (!data) return;
+
+      const { phone, code } = data;
+
       dispatch(
         familyActions.fetchItemsAsync({
-          phoneNumber: value.replace(/\D/g, ''),
+          phoneNumber: `${code}${phone}`,
         }),
       );
     }
