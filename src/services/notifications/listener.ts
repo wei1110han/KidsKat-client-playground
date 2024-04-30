@@ -148,6 +148,8 @@ export const notificationListenerService = new (class Listener {
       body: data.notification?.body,
       android: {
         channelId,
+        smallIcon: 'notification_icon',
+        color: '#2C2C2C',
         pressAction: {
           id: 'default',
           launchActivity: 'default',
@@ -203,11 +205,7 @@ export const notificationListenerService = new (class Listener {
   };
   backgroundListener = async (
     message: FirebaseMessagingTypes.RemoteMessage,
-  ) => {
-    const data = message.data as Notification.Data;
-    console.log('background', data);
-    // this.handleReceiving(data);
-  };
+  ) => {};
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
     this.showNotification(message);
     this.handleReceiving(message.data as Notification.Data);
