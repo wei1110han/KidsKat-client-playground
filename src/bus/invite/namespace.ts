@@ -28,7 +28,7 @@ export namespace Invite {
     withoutLoading?: boolean;
   };
   export type ResFetchItems = {
-    requests: Item[];
+    data: Item[];
   };
 
   export type ReqAcceptItem = {

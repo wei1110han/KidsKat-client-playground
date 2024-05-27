@@ -20,7 +20,7 @@ export const createItem = createAsyncThunk(
 
       dispatch(refreshActions.callActionsAsync({ type: 'event' }));
 
-      return response.data.event;
+      return response.data;
     } catch (e) {
       console.log('error create event item', e);
 

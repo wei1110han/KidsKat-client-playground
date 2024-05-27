@@ -19,6 +19,8 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
   const dispatch = useAppDispatch();
   const [error, setError] = useState('');
 
+  const [counter, setCounter] = useState(0);
+
   const navigation =
     useNavigation<AuthScreenProps<Routes.CONFIRM_PHONE>['navigation']>();
 
@@ -41,8 +43,11 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
   }, [canResend]);
 
   const onResend = async () => {
+    if (counter > 1) return;
+
     setCanResend(false);
     dispatch(authActions.resendCodeAsync({ phoneNumber: phone }));
+    setCounter(prev => prev + 1);
   };
   const onConfirm = async (verificationCode: string) => {
     const [code, ...phoneNumberArr] = phone.split(' ');
@@ -82,5 +87,13 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     });
   };
 
-  return { canResend, onResend, onConfirm, isLoading, error, setError };
+  return {
+    canResend,
+    onResend,
+    onConfirm,
+    isLoading,
+    error,
+    setError,
+    counter,
+  };
 };

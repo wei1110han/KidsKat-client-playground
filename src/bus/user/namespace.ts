@@ -19,10 +19,7 @@ export namespace User {
     };
   };
 
-  export type ResFetchMe = {
-    user: Detail;
-  };
-
+  export type ResFetchMe = Detail;
   export type Form = {
     name: string;
     phone: {
@@ -44,9 +41,7 @@ export namespace User {
     id: number;
   };
 
-  export type ResFetchDetail = {
-    parent: Detail;
-  };
+  export type ResFetchDetail = Detail;
   export type ReqFetchDetail = { id: number };
 
   export type ReqRemoveItem = {

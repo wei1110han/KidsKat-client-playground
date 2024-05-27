@@ -6,13 +6,13 @@ export const apiFriend = {
     tagId,
   }: Friend.ReqFetchItems): AxiosPromise<Friend.ResFetchItems> =>
     axios({
-      url: tagId ? `/tag/kids/${tagId}` : '/family/myFriends',
+      url: tagId ? `/tags/kids/${tagId}` : '/families/myFriends',
       method: 'get',
     }),
 
   removeItem: ({ id }: Friend.ReqRemoveItem) =>
     axios({
-      url: `/friend/${id}`,
+      url: `/friends/${id}`,
       method: 'delete',
     }),
 };

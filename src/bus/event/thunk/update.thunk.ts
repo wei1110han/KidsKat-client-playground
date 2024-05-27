@@ -39,7 +39,7 @@ export const updateItem = createAsyncThunk(
 
       dispatch(refreshActions.callActionsAsync({ type: 'event' }));
 
-      return { event: response.data.event, id: payload.id };
+      return { event: response.data, id: payload.id };
     } catch (e) {
       console.log('error update event item', e);
 

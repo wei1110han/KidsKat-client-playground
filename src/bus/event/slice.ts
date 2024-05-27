@@ -174,8 +174,8 @@ const slice = createSlice({
       const data = action.payload;
       if (!isApiError(data)) {
         state.newItems = data.offset
-          ? [...state.newItems, ...data.events]
-          : data.events;
+          ? [...state.newItems, ...data.data]
+          : data.data;
       }
     });
     builder.addCase(fetchFriendsItems.fulfilled, (state, action) => {

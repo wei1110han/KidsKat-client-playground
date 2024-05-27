@@ -36,7 +36,7 @@ export namespace Notification {
     withoutLoading?: boolean;
   };
   export type ResFetchItems = {
-    notifications: Item[];
+    data: Item[];
   };
 
   export type ReqRemoveItems = {};

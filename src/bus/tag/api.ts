@@ -4,19 +4,19 @@ import axios, { AxiosPromise } from 'axios';
 export const apiTag = {
   fetchItems: (params: Tag.ReqFetchItems): AxiosPromise<Tag.ResFetchItems> =>
     axios({
-      url: '/tag',
+      url: '/tags',
       method: 'get',
       params,
     }),
   fetchDetail: ({ id }: Tag.ReqFetchDetail): AxiosPromise<Tag.ResFetchDetail> =>
     axios({
-      url: `/tag/${id}`,
+      url: `/tags/${id}`,
       method: 'get',
     }),
 
   createItem: (data: Tag.ReqCreateItem): AxiosPromise<Tag.ResCreateItem> =>
     axios({
-      url: '/tag',
+      url: '/tags',
       method: 'post',
       data,
     }),
@@ -26,14 +26,14 @@ export const apiTag = {
     data,
   }: Tag.ReqUpdateItem): AxiosPromise<Tag.ResUpdateItem> =>
     axios({
-      url: `/tag/${id}`,
+      url: `/tags/${id}`,
       method: 'put',
       data,
     }),
 
   removeItem: ({ id }: Tag.ReqRemoveItem): AxiosPromise<Tag.ResRemoveItem> =>
     axios({
-      url: `/tag/${id}`,
+      url: `/tags/${id}`,
       method: 'delete',
     }),
 };

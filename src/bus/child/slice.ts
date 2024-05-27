@@ -28,21 +28,21 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.items = data.kids;
+        state.items = data.data;
       }
     });
     builder.addCase(fetchDetail.fulfilled, (state, action) => {
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.detail = data.kid;
+        state.detail = data;
       }
     });
     builder.addCase(createItem.fulfilled, (state, action) => {
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.items.push(data.kid);
+        state.items.push(data);
       }
     });
 
@@ -51,7 +51,7 @@ const slice = createSlice({
 
       if (!isApiError(data)) {
         state.items = state.items.map(item =>
-          item.id === data.kid.id ? data.kid : item,
+          item.id === data.id ? data : item,
         );
       }
     });

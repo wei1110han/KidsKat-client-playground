@@ -24,7 +24,7 @@ export namespace Family {
     phoneNumber: string;
   };
   export type ResFetchItems = {
-    families: Item[];
+    data: Item[];
   };
 
   export type UpdateItemStatusPayload = {
@@ -37,13 +37,9 @@ export namespace Family {
     withoutLoading?: boolean;
   };
 
-  export type ResFetchDetail = {
-    family: Detail;
-  };
+  export type ResFetchDetail = Detail;
   export type ReqUpdateMyDetail = {
     nickname: string;
   };
-  export type ResUpdateMyDetail = {
-    family: Detail;
-  };
+  export type ResUpdateMyDetail = Detail;
 }

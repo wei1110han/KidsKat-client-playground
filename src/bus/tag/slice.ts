@@ -25,7 +25,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.items = [...state.items, data.tag];
+        state.items = [...state.items, data];
       }
     });
     builder.addCase(updateItem.fulfilled, (state, action) => {
@@ -55,14 +55,14 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.items = data?.tags;
+        state.items = data?.data;
       }
     });
     builder.addCase(fetchDetail.fulfilled, (state, action) => {
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.detail = data.tag;
+        state.detail = data;
       }
     });
   },

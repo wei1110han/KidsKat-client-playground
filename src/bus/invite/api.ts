@@ -6,7 +6,7 @@ export const apiInvite = {
     data: Invite.ReqCreateItem,
   ): AxiosPromise<Invite.ResCreateItem> =>
     axios({
-      url: '/friend',
+      url: '/friends',
       method: 'post',
       data,
     }),
@@ -16,7 +16,7 @@ export const apiInvite = {
     ...data
   }: Invite.ReqAcceptItem): AxiosPromise<Invite.ResAcceptItem> =>
     axios({
-      url: '/friend/accept',
+      url: '/friends/accept',
       method: 'put',
       data,
     }),
@@ -26,7 +26,7 @@ export const apiInvite = {
     ...data
   }: Invite.ReqDeclineItem): AxiosPromise<Invite.ReqDeclineItem> =>
     axios({
-      url: '/friend/decline',
+      url: '/friends/decline',
       method: 'delete',
       data,
     }),
@@ -35,7 +35,7 @@ export const apiInvite = {
     type,
   }: Invite.ReqFetchItems): AxiosPromise<Invite.ResFetchItems> =>
     axios({
-      url: `/friend/invite/${type}`,
+      url: `/friends/invites/${type}`,
       method: 'get',
     }),
 };

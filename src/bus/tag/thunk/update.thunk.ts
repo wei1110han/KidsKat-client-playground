@@ -16,7 +16,7 @@ export const updateItem = createAsyncThunk(
       dispatch(friendActions.fetchItemsAsync({ tagId: payload.id }));
 
       return {
-        tag: response.data.tag,
+        tag: response.data,
         id: payload.id,
       };
     } catch (e) {

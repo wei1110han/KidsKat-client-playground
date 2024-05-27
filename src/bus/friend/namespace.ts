@@ -12,7 +12,7 @@ export namespace Friend {
     withoutLoading?: boolean;
   };
   export type ResFetchItems = {
-    friends: Item[];
+    data: Item[];
   };
 
   export type ReqRemoveItem = {
