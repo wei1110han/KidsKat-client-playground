@@ -50,7 +50,7 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
 
     const response = await dispatch(
       authActions.validateCodeAsync({
-        verificationCode: +verificationCode,
+        code: verificationCode,
         phoneNumber: `${code} ${phoneNumber.replace(/\D/g, '')}`,
         parentId,
         isFromUser,

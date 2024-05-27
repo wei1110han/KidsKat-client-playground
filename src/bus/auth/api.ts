@@ -19,7 +19,7 @@ export const apiAuth = {
   resendCode: (data: Auth.ReqResendCode): AxiosPromise =>
     axios({
       method: 'post',
-      url: '/auth/resend-code',
+      url: '/auth/send-code',
       data,
     }),
 
@@ -30,7 +30,7 @@ export const apiAuth = {
 
     return axios({
       method: 'post',
-      url: `/auth/verify${parentId ? '-new-phone' : ''}`,
+      url: `/auth/verify${parentId ? '-new-phone' : '-code'}`,
       data: parentId
         ? {
             ...data,

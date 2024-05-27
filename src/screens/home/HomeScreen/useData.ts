@@ -86,17 +86,19 @@ export const useData = () => {
     dispatch(dateActions.saveHome(active));
   }, [active]);
 
-  const _newEvents = useMemo(
-    () =>
-      newEvents
-        .filter(event => !moment(new Date(event.startDate)).isBefore())
-        .sort(
-          (prev, curr) =>
-            new Date(prev.startDate).getTime() -
-            new Date(curr.startDate).getTime(),
-        ),
-    [newEvents],
-  );
+  const _newEvents = useMemo(() => [], []);
+
+  // const _newEvents = useMemo(
+  //   () =>
+  //     newEvents
+  //       ?.filter(event => !moment(new Date(event.startDate)).isBefore())
+  //       .sort(
+  //         (prev, curr) =>
+  //           new Date(prev.startDate).getTime() -
+  //           new Date(curr.startDate).getTime(),
+  //       ) ,
+  //   [newEvents],
+  // );
 
   return {
     active,

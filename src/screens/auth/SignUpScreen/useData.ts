@@ -49,17 +49,14 @@ export const useData = () => {
 
     const data = {
       ...rest,
-      phone: {
-        number: phone.number?.replace(/\D/g, '') || '',
-        code: country.code,
-      },
+      phoneNumber: `${country.code} ${phone.number?.replace(/\D/g, '') || ''}`,
     };
 
     const response = await dispatch(authActions.signUpAsync(data)).unwrap();
 
     if (!response) {
       return navigation.navigate(Routes.CONFIRM_PHONE, {
-        phone: `${data.phone.code} ${phone.number}`,
+        phone: data.phoneNumber,
         isSignUp: true,
       });
     }

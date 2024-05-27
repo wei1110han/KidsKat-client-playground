@@ -32,19 +32,13 @@ export namespace User {
   };
 
   export type ReqCreateItem = Omit<Form, 'phone'> & {
-    phone: {
-      number: string;
-      code: string;
-    };
+    phone: string;
   };
 
   export type ReqUpdateItem = {
     data: Partial<
       Omit<Form, 'phone'> & {
-        phone: {
-          number: string;
-          code: string;
-        };
+        phone: string;
       }
     >;
     id: number;

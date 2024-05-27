@@ -44,7 +44,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     newEvents,
     myFamily,
     setPage,
-    child,
     invites,
   } = useData();
 
