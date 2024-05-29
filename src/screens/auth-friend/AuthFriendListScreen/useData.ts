@@ -60,7 +60,7 @@ export const useData = () => {
 
       dispatch(
         familyActions.fetchItemsAsync({
-          phoneNumber: `${code}${phone}`,
+          phoneNumber: `${code} ${phone}`,
         }),
       );
     }

@@ -4,7 +4,7 @@ import { User } from './namespace';
 export const apiUser = {
   fetchMe: (): AxiosPromise<User.ResFetchMe> =>
     axios({
-      url: '/auth/current-user',
+      url: '/parents/me',
       method: 'get',
     }),
 
