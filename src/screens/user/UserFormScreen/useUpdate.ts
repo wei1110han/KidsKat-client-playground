@@ -66,7 +66,9 @@ export const useUpdate = (id: number) => {
     const data: User.ReqUpdateItem['data'] = phoneWasChanged
       ? {
           ...rest,
-          phone: `${country?.code} ${phone.number?.replace(/\D/g, '') || ''}`,
+          phoneNumber: `${country?.code} ${
+            phone.number?.replace(/\D/g, '') || ''
+          }`,
         }
       : rest;
 

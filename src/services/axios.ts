@@ -14,9 +14,9 @@ const AUTH_ROUTES = [
 
 export const init = () => {
   // axios.defaults.baseURL = `${API_BASE}/api`;
-  // axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
+  axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
 
-  axios.defaults.baseURL = `${'http://localhost:9000'}/api/v1`;
+  // axios.defaults.baseURL = `${'http://localhost:9000'}/api/v1`;
   // axios.defaults.baseURL = `${'http://192.168.0.104:9090'}/api`;
 
   axios.defaults.timeout = 8000;

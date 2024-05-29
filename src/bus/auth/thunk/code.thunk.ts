@@ -35,8 +35,6 @@ export const validateCode = createAsyncThunk(
 
       const response = await apiAuth.validateCode(payload);
 
-      console.log(response.data);
-
       if (!payload.isFromUser) {
         dispatch(authActions.saveToken(response.data.token));
         dispatch(userActions.saveMe(response.data.user));
