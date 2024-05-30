@@ -5,13 +5,13 @@ import { User } from '../user';
 
 export namespace Notification {
   export type Types =
-    | 'CREATED_EVENT'
-    | 'UPDATED_EVENT'
-    | 'REQUEST_ACCEPTED'
-    | 'CANCELED_EVENT'
-    | 'FRIENDSHIP_CONNECTION'
-    | 'REQUEST_NOT_ACCEPTED'
-    | 'REPLIED_EVENT'
+    | 'NEW_EVENT_CREATED'
+    | 'EVENT_UPDATED'
+    | 'FRIENDSHIP_REQUEST_ACCEPTED'
+    | 'EVENT_CANCELED'
+    | 'FRIENDSHIP_REQUEST_RECEIVED'
+    | 'FRIENDSHIP_REQUEST_REJECTED'
+    | 'INVITATION_REPLIED'
 
     //Internal
     | 'EVENT_REMINDER';

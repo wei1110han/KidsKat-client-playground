@@ -58,11 +58,25 @@ export const useData = () => {
 
       const { phone, code } = data;
 
-      dispatch(
-        familyActions.fetchItemsAsync({
-          phoneNumber: `${code} ${phone}`,
-        }),
-      );
+      let _code = code;
+
+      if (!_code) {
+        const data = COUNTRY_CODES.find(
+          ({ code }) => getPhone(`${code} ${value}`).code,
+        );
+
+        if (data?.code) {
+          _code = data.code;
+        }
+      }
+
+      if (_code) {
+        dispatch(
+          familyActions.fetchItemsAsync({
+            phoneNumber: `${_code} ${phone}`,
+          }),
+        );
+      }
     }
   }, [value]);
 

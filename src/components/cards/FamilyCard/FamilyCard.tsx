@@ -27,7 +27,7 @@ const getCount = (count: number, word: string) =>
 
 export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
   const Icons: Icon = {
-    DECLINED: (
+    REJECTED: (
       <IconButton disabled={isMine} onPress={onAdd} padding={1}>
         <PlusIcon color={palette.text.default} />
       </IconButton>
@@ -44,10 +44,10 @@ export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
   };
 
   const children = useMemo(() => {
-    if (!family.kidsCount && !family.parentsCount) return;
+    if (!family?.kids.length && !family?.parents.length) return;
 
-    const children = getCount(family?.kidsCount || 0, 'kids');
-    const parents = getCount(family?.parentsCount || 0, 'adults');
+    const children = getCount(family?.kids.length || 0, 'kids');
+    const parents = getCount(family?.parents.length || 0, 'adults');
 
     return (
       <Typography type="footnote" color="tertiary">
@@ -58,7 +58,7 @@ export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
     );
   }, [family]);
 
-  const icon = Icons[`${family.friendshipStatus || 'DECLINED'}` as keyof Icon];
+  const icon = Icons[`${family.friendshipStatus || 'REJECTED'}` as keyof Icon];
 
   return (
     <TouchableOpacity activeOpacity={0.6} disabled={!onPress} onPress={onPress}>

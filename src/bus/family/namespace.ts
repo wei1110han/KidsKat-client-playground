@@ -3,12 +3,12 @@ import { Invite } from '../invite';
 import { User } from '../user';
 
 export namespace Family {
-  export type Statuses = 'ACCEPTED' | 'PENDING' | 'DECLINED' | 'null';
+  export type Statuses = 'ACCEPTED' | 'PENDING' | 'REJECTED' | 'null';
   export type Item = {
     id: number;
     nickname: string;
-    kidsCount?: number;
-    parentsCount?: number;
+    kids: Child.Item[];
+    parents: User.Detail[];
     friendshipStatus: Statuses | null;
   };
   export type Detail = {
