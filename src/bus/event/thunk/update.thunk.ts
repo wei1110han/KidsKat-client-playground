@@ -13,29 +13,7 @@ export const updateItem = createAsyncThunk(
         uiActions.toggleLoader({ name: 'event_actions', loading: true }),
       );
 
-      const { guestKids, ...data } = payload.data;
-
-      const newGuests: number[] = [];
-      const guestForRemoving: number[] = [];
-
-      if (guestKids) {
-        guestKids.forEach(item => {
-          if (item.forRemoving) {
-            return guestForRemoving.push(item.id);
-          }
-
-          newGuests.push(item.id);
-        });
-      }
-
-      const response = await apiEvent.updateItem({
-        ...payload,
-        data: {
-          ...data,
-          ...(guestForRemoving.length ? { guestForRemoving } : {}),
-          ...(newGuests.length ? { newGuests } : {}),
-        },
-      });
+      const response = await apiEvent.updateItem(payload);
 
       dispatch(refreshActions.callActionsAsync({ type: 'event' }));
 

@@ -54,16 +54,12 @@ export namespace Event {
     endDate: string;
   };
   export type ResCreateItem = Item;
-  export type GuestKid = {
-    id: number;
-    forRemoving?: boolean;
-  };
 
   export type ReqUpdateItem = {
     id: number;
     data: Partial<
       Omit<Form, 'guestKids' | 'date'> & {
-        guestKids: GuestKid[];
+        guestKids: number[];
         startDate: string;
         endDate: string;
       }

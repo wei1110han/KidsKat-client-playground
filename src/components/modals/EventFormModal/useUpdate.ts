@@ -77,17 +77,6 @@ export const useUpdate = ({ onClose, id }: Args) => {
     ...data
   }: Event.Form) => {
     if (!id || !defaultValues) return;
-    const oldKids = [...defaultValues?.guestKids];
-    const transformedGuestKids: Event.GuestKid[] = [];
-
-    guestKids.forEach(({ id }) => {
-      const index = oldKids.findIndex(child => child.id === id);
-      if (index === -1) {
-        return transformedGuestKids.push({ id });
-      }
-
-      oldKids.splice(index, 1);
-    });
 
     const { date: _date, isDifferent } = getDateObject(
       defaultValues.date,
@@ -97,10 +86,7 @@ export const useUpdate = ({ onClose, id }: Args) => {
     const newData: Event.ReqUpdateItem['data'] = {
       ...data,
       ..._date,
-      guestKids: [
-        ...transformedGuestKids,
-        ...oldKids.map(({ id }) => ({ id, forRemoving: true })),
-      ],
+      guestKids: guestKids.map(({ id }) => id),
     };
 
     const _data = capacity ? { ...newData, capacity: +capacity } : newData;
