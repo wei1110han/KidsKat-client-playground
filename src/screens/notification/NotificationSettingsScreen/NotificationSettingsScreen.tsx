@@ -68,7 +68,18 @@ export const NotificationSettingsScreen = ({
 
           <View style={styles.field}>
             <Typography type="subHeadlineSemiBold">Event reminders</Typography>
-            <Switch onChange={() => setIsOpened(!isOpened)} value={isOpened} />
+            <Switch
+              onChange={() => {
+                setIsOpened(!isOpened);
+
+                if (isOpened) {
+                  onChange('eventReminderOneWeekBefore')(false);
+                  onChange('eventReminderOneDayBefore')(false);
+                  onChange('eventReminderOneHourBefore')(false);
+                }
+              }}
+              value={isOpened}
+            />
           </View>
         </View>
 
