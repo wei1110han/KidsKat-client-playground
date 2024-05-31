@@ -15,5 +15,5 @@ export const apiFamily = {
   updateMyDetail: (
     data: Family.ReqUpdateMyDetail,
   ): AxiosPromise<Family.ResUpdateMyDetail> =>
-    axios({ data, url: '/families', method: 'put' }),
+    axios({ data, url: '/families', method: 'patch' }),
 };

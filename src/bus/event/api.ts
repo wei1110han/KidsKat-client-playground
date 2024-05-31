@@ -14,7 +14,7 @@ export const apiEvent = {
   createItem: (data: Event.ReqCreateItem): AxiosPromise<Event.ResCreateItem> =>
     axios({ url: '/events', method: 'post', data }),
   updateItem: ({ id, data }: UpdateParams): AxiosPromise<Event.ResUpdateItem> =>
-    axios({ url: `/events/${id}`, method: 'put', data }),
+    axios({ url: `/events/${id}`, method: 'patch', data }),
 
   cancelItem: ({
     id,
@@ -22,7 +22,7 @@ export const apiEvent = {
     type,
     ...data
   }: Event.ReqCancelItem): AxiosPromise<Event.ResCancelItem> =>
-    axios({ url: `/events/${id}/cancel`, method: 'put', data }),
+    axios({ url: `/events/${id}/cancel`, method: 'patch', data }),
 
   fetchDetail: ({
     id,
@@ -89,7 +89,7 @@ export const apiEvent = {
     axios({
       url: `/events/${id}/participants`,
 
-      method: 'put',
+      method: 'patch',
       data,
     }),
 };

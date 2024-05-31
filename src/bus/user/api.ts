@@ -25,7 +25,7 @@ export const apiUser = {
   updateItem: ({ data, id }: User.ReqUpdateItem): AxiosPromise =>
     axios({
       url: `/parents/${id}`,
-      method: 'put',
+      method: 'patch',
       data,
     }),
 
@@ -44,7 +44,7 @@ export const apiUser = {
   updateSettings: (data: User.ReqUpdateSettings) =>
     axios({
       url: '/parents/settings',
-      method: 'put',
+      method: 'patch',
       data,
     }),
 };

@@ -31,7 +31,7 @@ export const apiChild = {
   }: Child.ReqUpdateItem): AxiosPromise<Child.ResUpdateItem> =>
     axios({
       url: `/kids/${id}`,
-      method: 'put',
+      method: 'patch',
       data,
     }),
 

@@ -27,7 +27,7 @@ export const apiTag = {
   }: Tag.ReqUpdateItem): AxiosPromise<Tag.ResUpdateItem> =>
     axios({
       url: `/tags/${id}`,
-      method: 'put',
+      method: 'patch',
       data,
     }),
 

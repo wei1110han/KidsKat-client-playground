@@ -17,7 +17,7 @@ export const apiInvite = {
   }: Invite.ReqAcceptItem): AxiosPromise<Invite.ResAcceptItem> =>
     axios({
       url: '/friends/accept',
-      method: 'put',
+      method: 'patch',
       data,
     }),
 
