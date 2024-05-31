@@ -35,6 +35,8 @@ export const useData = () => {
 
   const user = useSelector(userSelectors.getMe);
 
+  console.log(user?.notificationSettings)
+
   const [form, setForm] = useState<User.UpdateSettingsForm>({
     ...DEFAULT_VALUES,
     ...getForm(user),

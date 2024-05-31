@@ -8,7 +8,6 @@ import { userActions } from '@/bus/user';
 import { Routes } from '@/navigation/helpers/Routes';
 import { uiActions } from '@/bus/ui';
 
-import analytics from '@react-native-firebase/analytics';
 
 import { getToken } from '@/bus/auth/selectors';
 import { notificationListenerService } from './listener';
@@ -29,8 +28,6 @@ export const useInitNotifications = () => {
       const token = await messaging().getToken();
 
       if (!token) return;
-
-      await analytics().logEvent('apns_token_generated');
 
       console.info(token);
 
