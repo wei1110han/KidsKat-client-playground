@@ -1,6 +1,6 @@
 import { uiActions } from '@/bus/ui';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { Event } from '../namespace';
+import { Event } from '@/bus/event';
 import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
 import moment from 'moment-timezone';
@@ -9,8 +9,6 @@ import { eventActions } from '../slice';
 
 const groupEventByStartDate = (events: Event.Item[]) => {
   const _events: Record<string, Event.Item[]> = {};
-
-  console.log(events);
 
   events.forEach(event => {
     const key = moment(event.startDate).format('YYYY-MM-DD');

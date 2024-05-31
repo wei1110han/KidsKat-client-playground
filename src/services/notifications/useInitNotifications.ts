@@ -8,7 +8,6 @@ import { userActions } from '@/bus/user';
 import { Routes } from '@/navigation/helpers/Routes';
 import { uiActions } from '@/bus/ui';
 
-
 import { getToken } from '@/bus/auth/selectors';
 import { notificationListenerService } from './listener';
 import { APNS } from '@env';
@@ -25,6 +24,7 @@ export const useInitNotifications = () => {
 
       if (permission !== 1) return;
 
+      await messaging().setAPNSToken(APNS);
       const token = await messaging().getToken();
 
       if (!token) return;

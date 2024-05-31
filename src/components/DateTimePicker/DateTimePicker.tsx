@@ -34,8 +34,6 @@ export const DateTimePicker = ({ value, onChange, error }: Props) => {
           return '00:00:00';
         }
 
-        console.log(endHrs, startHrs);
-
         if (+endHrs - +startHrs < 0) {
           return '00:00:0';
         }

@@ -16,8 +16,6 @@ export const fetchItems = createAsyncThunk(
 
       const response = await apiFamily.fetchItems(payload);
 
-      console.log(payload, response.data);
-
       return response.data;
     } catch (e) {
       console.log('error fetch family items thunk', e);

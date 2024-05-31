@@ -11,8 +11,6 @@ export const updateItem = createAsyncThunk(
     try {
       dispatch(uiActions.toggleLoader({ name: 'user_actions', loading: true }));
 
-      console.log(payload);
-
       await apiUser.updateItem(payload);
       await dispatch(familyActions.fetchDetailAsync({}));
     } catch (e) {

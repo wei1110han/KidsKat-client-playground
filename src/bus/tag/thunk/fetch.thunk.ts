@@ -16,8 +16,6 @@ export const fetchItems = createAsyncThunk(
 
       const response = await apiTag.fetchItems(rest);
 
-      console.log(response.data);
-
       return response.data;
     } catch (e) {
       console.log('error fetch tag items', e);

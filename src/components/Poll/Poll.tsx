@@ -18,8 +18,6 @@ export const Poll = ({ items, onChange, selected = [] }: Props) => {
       : (option: PollNamespace.Option) => {
           const index = selected.findIndex(({ id }) => id === option.id);
 
-          console.log(index);
-
           if (index === -1) {
             return onChange([...selected, option]);
           }
