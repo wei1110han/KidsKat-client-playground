@@ -21,7 +21,8 @@ export namespace Notification {
     type: Types;
     event: Event.Item | null;
     friendship: Friend.Item;
-    family: Family.Item;
+    receiverFamily: Family.Item;
+    senderFamily: Family.Item;
   };
 
   export type Data = {

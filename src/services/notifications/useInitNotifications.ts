@@ -47,8 +47,6 @@ export const useInitNotifications = () => {
 
   const eventListener = useCallback(
     (e: any) => {
-      console.log(e);
-
       if (logged) {
         dispatch(uiActions.updateRoute(Routes.NOTIFICATION_LIST));
       }

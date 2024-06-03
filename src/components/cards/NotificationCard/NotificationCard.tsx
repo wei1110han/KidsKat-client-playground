@@ -24,7 +24,7 @@ export const NotificationCard = ({
 }: Props) => {
   const props = useMemo(() => ({ notification, onRemove }), [notification]);
 
-  const renderCard = useMemo(() => {
+  return useMemo(() => {
     switch (notification.type) {
       case 'FRIENDSHIP_REQUEST_ACCEPTED':
         return <RequestAccepted {...props} />;
@@ -44,6 +44,4 @@ export const NotificationCard = ({
         return <></>;
     }
   }, [props]);
-
-  return renderCard;
 };

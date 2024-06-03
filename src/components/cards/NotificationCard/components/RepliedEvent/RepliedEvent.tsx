@@ -32,12 +32,12 @@ export const RepliedEvent = ({ notification, onRemove, onPress }: Props) => {
     if (!notification.event) return;
 
     const guestKids = notification.event.guestKids?.filter(
-      ({ familyId }) => familyId === notification.family.id,
+      ({ familyId }) => familyId === notification.senderFamily.id,
     );
 
     return (
       <>
-        {guestKids?.[0].name}
+        {guestKids?.[0]?.name}
         {(guestKids?.length || 0) > 1 ? <Text>...</Text> : ''}
       </>
     );

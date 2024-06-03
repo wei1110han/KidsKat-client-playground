@@ -18,13 +18,13 @@ interface Props {
 }
 
 export const NewIncomingRequest = ({ notification, onRemove }: Props) => {
-  const { onAccept, onDecline } = useData({ notification, onRemove });
+  const { onAccept, onDecline } = useData({ notification });
 
   return (
     <Layout>
       <View style={styles.wrapper}>
         <Typography numberOfLines={1} style={styles.title} type="headline">
-          {notification.family?.nickname}
+          {notification.senderFamily?.nickname}
         </Typography>
         <Typography type="smallCaption" color="tertiary">
           Want to be your friend

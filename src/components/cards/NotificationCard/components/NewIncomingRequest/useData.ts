@@ -6,10 +6,9 @@ import { useAppDispatch } from '@/hooks';
 
 interface Args {
   notification: Notification.Item;
-  onRemove: () => void;
 }
 
-export const useData = ({ notification, onRemove }: Args) => {
+export const useData = ({ notification }: Args) => {
   const dispatch = useAppDispatch();
 
   const onAccept = async () => {
@@ -26,7 +25,6 @@ export const useData = ({ notification, onRemove }: Args) => {
         position: 'bottom',
       });
     }
-    onRemove();
   };
 
   const onDecline = async () => {
@@ -43,7 +41,6 @@ export const useData = ({ notification, onRemove }: Args) => {
         position: 'bottom',
       });
     }
-    onRemove();
   };
 
   return { onDecline, onAccept };

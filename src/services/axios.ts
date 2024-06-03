@@ -15,6 +15,7 @@ const AUTH_ROUTES = [
 export const init = () => {
   // axios.defaults.baseURL = `${API_BASE}/api`;
   axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
+  // axios.defaults.baseURL = `${'http://172.20.10.3:9000'}/api/v1`;
 
   // axios.defaults.baseURL = `${'http://localhost:9000'}/api/v1`;
   // axios.defaults.baseURL = `${'http://192.168.0.104:9090'}/api`;
@@ -27,7 +28,10 @@ export const init = () => {
         const token = authSelectors.getToken(store.getState());
 
         if (token) {
-          config.headers.Authorization = `Bearer ${token}`;
+          // config.headers.Authorization = `Bearer ${token}`;
+
+          // config.headers.Authorization = `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyLCJmYW1pbHlJZCI6MTYsImlhdCI6MTcxNzQxMDQxNSwiZXhwIjoxNzQ4OTQ2NDE1fQ.3x5lgdOynTjdFFl3IuLReqpILounuW-pCYmTGnY1brs`;
+          config.headers.Authorization = `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImZhbWlseUlkIjo5LCJpYXQiOjE3MTc0MTAxMjEsImV4cCI6MTc0ODk0NjEyMX0.8B9SADgY1o5pYwBAIvf13g2fL49B1Fi9UJeFIiMjWKI`;
         }
 
         config.headers['timezoneOffset'] = new Date().getTimezoneOffset() / 60;
