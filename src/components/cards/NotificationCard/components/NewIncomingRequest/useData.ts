@@ -15,7 +15,7 @@ export const useData = ({ notification }: Args) => {
     const response = await dispatch(
       inviteActions.acceptItemAsync({
         id: notification.friendship.id,
-        friendFamilyId: notification.family.id,
+        friendFamilyId: notification.senderFamily.id,
       }),
     ).unwrap();
     if (isApiError(response)) {
@@ -31,7 +31,7 @@ export const useData = ({ notification }: Args) => {
     const response = await dispatch(
       inviteActions.declineItemAsync({
         id: notification.friendship.id,
-        friendFamilyId: notification.family.id,
+        friendFamilyId: notification.senderFamily.id,
       }),
     ).unwrap();
     if (isApiError(response)) {
