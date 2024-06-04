@@ -25,10 +25,6 @@ export const useInitNotifications = () => {
 
       if (permission !== 1) return;
 
-      if (Platform.OS === 'ios') {
-        await messaging().setAPNSToken(APNS);
-      }
-
       const token = await messaging().getToken();
 
       if (!token) return;
