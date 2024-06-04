@@ -22,7 +22,7 @@ export const useCreate = () => {
 
     const data = {
       ...rest,
-      phone: `${country.code} ${phone.number?.replace(/\D/g, '') || ''}`,
+      phoneNumber: `${country.code} ${phone.number?.replace(/\D/g, '') || ''}`,
     };
 
     const response = await dispatch(userActions.createItemAsync(data)).unwrap();
