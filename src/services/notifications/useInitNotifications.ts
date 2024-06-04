@@ -11,6 +11,7 @@ import { uiActions } from '@/bus/ui';
 import { getToken } from '@/bus/auth/selectors';
 import { notificationListenerService } from './listener';
 import { APNS } from '@env';
+import { Platform } from 'react-native';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
@@ -24,12 +25,15 @@ export const useInitNotifications = () => {
 
       if (permission !== 1) return;
 
-      await messaging().setAPNSToken(APNS);
+      if (Platform.OS === 'ios') {
+        await messaging().setAPNSToken(APNS);
+      }
+
       const token = await messaging().getToken();
 
       if (!token) return;
 
-      console.info(token);
+      console.info(Platform.OS, token);
 
       dispatch(userActions.updateDeviceTokenAsync({ token }));
 

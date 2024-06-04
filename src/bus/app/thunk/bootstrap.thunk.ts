@@ -18,6 +18,8 @@ export const bootstrap = createAsyncThunk(
     try {
       const token = getToken(getState() as RootState);
 
+      console.log(token);
+
       if (token) {
         await Promise.allSettled([
           dispatch(userActions.fetchMeAsync()),
