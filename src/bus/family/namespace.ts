@@ -21,7 +21,7 @@ export namespace Family {
   };
 
   export type ReqFetchItems = {
-    phoneNumber: string;
+    phoneNumbers: string[];
   };
   export type ResFetchItems = {
     data: Item[];

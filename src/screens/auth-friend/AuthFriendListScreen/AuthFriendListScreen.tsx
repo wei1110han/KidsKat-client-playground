@@ -89,8 +89,8 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
                   style={styles.emptyTitle}
                   type="footnote"
                   color="tertiary">
-                  No family found{'\n'}search with {value.replace(/\D/g, '')} or
-                  +{value.replace(/\D/g, '')}
+                  No results{'\n'}Search with or without country code. e.g.
+                  9990001111 or +19990001111
                 </Typography>
 
                 <SecondaryButton
@@ -107,13 +107,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           }
           style={styles.list}
           contentContainerStyle={styles.listContainer}
-          data={
-            _value === value && value.replace(/\D/g, '')
-              ? items[0]
-                ? [items[0]]
-                : []
-              : []
-          }
+          data={_value === value && value.replace(/\D/g, '') ? items : []}
           keyExtractor={({ id }) => `${id}`}
           renderItem={({ item }) => (
             <FamilyCard

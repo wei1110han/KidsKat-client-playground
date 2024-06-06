@@ -58,25 +58,19 @@ export const useData = () => {
 
       const { phone, code } = data;
 
-      let _code = code;
+      const phonesArray = !code
+        ? COUNTRY_CODES.filter(
+            ({ code }) => getPhone(`${code} ${value}`).code,
+          ).map(({ code }) => `${code} ${phone}`)
+        : [];
 
-      if (!_code) {
-        const data = COUNTRY_CODES.find(
-          ({ code }) => getPhone(`${code} ${value}`).code,
-        );
+      if (!code && !phonesArray.length) return;
 
-        if (data?.code) {
-          _code = data.code;
-        }
-      }
-
-      if (_code) {
-        dispatch(
-          familyActions.fetchItemsAsync({
-            phoneNumber: `${_code} ${phone}`,
-          }),
-        );
-      }
+      dispatch(
+        familyActions.fetchItemsAsync({
+          phoneNumbers: phonesArray.length ? phonesArray : [`${code} ${phone}`],
+        }),
+      );
     }
   }, [value]);
 

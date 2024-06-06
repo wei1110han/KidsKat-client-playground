@@ -36,6 +36,7 @@ export const init = () => {
 
         config.headers['timezoneOffset'] = new Date().getTimezoneOffset() / 60;
       }
+
       return config;
     },
     error => {
