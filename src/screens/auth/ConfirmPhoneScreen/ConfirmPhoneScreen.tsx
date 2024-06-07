@@ -65,7 +65,7 @@ export const ConfirmPhoneScreen = ({
             onChange={onConfirm}
           />
 
-          {counter < 2 && (
+          {counter < 5 && (
             <TertiaryButton
               size="small"
               disabled={!canResend}
