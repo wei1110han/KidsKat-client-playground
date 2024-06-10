@@ -56,7 +56,7 @@ export const PlateEventCard = ({
   const name = useMemo(() => {
     return (
       <>
-        {event.hostKids?.[0].name}
+        {event.hostKids?.[0]?.name}
         {event.hostKids?.length > 1 && <Text>...</Text>}
       </>
     );
@@ -102,9 +102,9 @@ export const PlateEventCard = ({
         ) : (
           <Avatar
             style={styles.avatar}
-            type={event.hostKids?.[0].type}
+            type={event.hostKids?.[0]?.type}
             size={36}
-            variation={event.hostKids?.[0].avatar}
+            variation={event.hostKids?.[0]?.avatar}
             disabled={!!event.isNotReacted}
           />
         )}
