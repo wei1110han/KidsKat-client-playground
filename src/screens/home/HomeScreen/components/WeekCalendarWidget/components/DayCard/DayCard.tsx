@@ -9,6 +9,7 @@ interface Props {
   timestamp: string;
   hasEvents: boolean;
   disabled: boolean;
+  index: number;
 }
 
 export const DayCard = ({
@@ -17,6 +18,7 @@ export const DayCard = ({
   onPress,
   timestamp,
   disabled,
+  index,
 }: Props) => {
   const { width } = useWindowDimensions();
 
@@ -36,9 +38,10 @@ export const DayCard = ({
       <Typography
         style={{ lineHeight: 15 }}
         type={isActive ? 'footnoteMedium' : 'smallCaption'}>
-        {format(new Date(`${timestamp}T00:00:00`), 'dd')}
+        {index === 0
+          ? 'Today'
+          : format(new Date(`${timestamp}T00:00:00`), 'dd')}
       </Typography>
-
       {hasEvents && !isActive && <View style={[styles.dot]} />}
     </TouchableOpacity>
   );

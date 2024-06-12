@@ -12,33 +12,43 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
 
   const styles = StyleSheet.create({
     wrapper: {
-      borderWidth: 2,
-      borderColor: palette.icon.strokeLight,
-      borderRadius: 24,
-      borderBottomRightRadius: 0,
-
-      padding: 16,
-
+      borderWidth: 1,
+      borderColor: palette.text.secondary,
+      borderRadius: 40,
       flexDirection: 'row',
-
       height: 108,
+      padding: 38,
     },
     section: {
       flex: 0.5,
       justifyContent: 'center',
-      gap: 8,
-    },
-    eventType: {
-      flexDirection: 'row',
-      alignItems: 'flex-end',
-      gap: 8,
+      gap: 4,
+      alignItems: 'center',
     },
     eventTypeTitle: {
       fontSize: 10,
       lineHeight: 12,
     },
     title: {
-      color,
+      color: palette.text.secondary,
+    },
+    avatarContainer: {
+      alignItems: 'center',
+      position: 'absolute',
+      left: 8,
+      top: -20,
+      gap: 6,
+    },
+    iconWrapper: {
+      display: 'flex',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+    },
+    dateWrapper: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
     },
   });
 

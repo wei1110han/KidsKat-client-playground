@@ -24,7 +24,9 @@ type TypographyTypes =
   | 'smallerMediumCaption'
   | 'subHeadlineRegular'
   | 'bodyLight'
-  | 'mediumTitle';
+  | 'mediumTitle'
+  | 'today'
+  | 'plateEventCardName';
 
 interface Props extends TextProps {
   type?: TypographyTypes;

@@ -82,32 +82,21 @@ export const PlateEventCard = ({
           </>
         )}
       </View> */}
-      <Typography
-        style={styles.time}
-        color="secondary"
-        type="subHeadlineSemiBold">
-        {timeRange}
-      </Typography>
-
       <View style={styles.footer}>
+        <Typography
+          style={styles.time}
+          color="tertiary"
+          type="subHeadlineSemiBold">
+          {timeRange}
+        </Typography>
+
         <Typography
           style={styles.childName}
           numberOfLines={1}
-          type="headlineMedium"
+          type="plateEventCardName"
           color="secondary">
           {name}
         </Typography>
-        {isMine ? (
-          <EditIcon color={palette.text.hints} style={styles.avatar} />
-        ) : (
-          <Avatar
-            style={styles.avatar}
-            type={event.hostKids?.[0]?.type}
-            size={36}
-            variation={event.hostKids?.[0]?.avatar}
-            disabled={!!event.isNotReacted}
-          />
-        )}
       </View>
     </TouchableOpacity>
   );

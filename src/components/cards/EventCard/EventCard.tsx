@@ -1,9 +1,4 @@
-import {
-  DISABLED_EVENT_ICONS,
-  EVENT_ICONS,
-  EVENT_TITLES,
-  Event,
-} from '@/bus/event';
+import { DISABLED_EVENT_ICONS, EVENT_ICONS, Event } from '@/bus/event';
 import {
   Text,
   TouchableOpacity,
@@ -12,9 +7,9 @@ import {
 } from 'react-native';
 import { getStyles } from './styles';
 
-import { Typography } from '@/components/base';
+import { Typography, Avatar } from '@/components/base';
 import { useMemo } from 'react';
-
+import { isToday } from 'date-fns';
 import { getTimeRange } from '@/helpers';
 import { dateHandler } from '@/lib';
 
@@ -43,10 +38,10 @@ export const EventCard = ({
   const Icon = (!viewed || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
     event.type
   ];
-  const title = EVENT_TITLES[event.type];
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, true),
+    () =>
+      getTimeRange(event.startDate, event.endDate, true).split('-')[0].trim(),
     [event],
   );
 
@@ -78,29 +73,47 @@ export const EventCard = ({
     );
   }, [event.hostKids]);
 
+  const isTodayEvent = useMemo(() => {
+    const date = new Date(event.startDate);
+    return isToday(date);
+  }, [event.startDate]);
+
   return (
     <TouchableOpacity
       style={styles.wrapper}
       disabled={!pressable}
       onPress={onPress}>
       <View style={styles.section}>
-        <View style={styles.eventType}>
-          {Icon}
-          <Typography style={[styles.title, styles.eventTypeTitle]}>
-            {title}
+        <View style={styles.avatarContainer}>
+          <Avatar
+            type={event.hostKids?.[0]?.type}
+            size={50}
+            variation={event.hostKids?.[0]?.avatar}
+            disabled={!!event.isNotReacted}
+          />
+          <Typography style={styles.title} numberOfLines={1}>
+            {name}
           </Typography>
         </View>
-        <Typography style={styles.title} numberOfLines={1} type="smallTitle">
-          {name}
-        </Typography>
       </View>
       <View style={styles.section}>
-        <Typography color="secondary" type="footnoteMedium">
-          {timeRange}
-        </Typography>
-        <Typography type="footnoteMedium" color="tertiary">
-          {date}
-        </Typography>
+        <View style={styles.iconWrapper}>
+          {Icon}
+          {isTodayEvent ? (
+            <View style={styles.dateWrapper}>
+              <Typography color="secondary" type="today">
+                Today
+              </Typography>
+              <Typography color="secondary" type="footnoteMedium">
+                {timeRange}
+              </Typography>
+            </View>
+          ) : (
+            <Typography type="footnoteMedium" color="tertiary">
+              {date}
+            </Typography>
+          )}
+        </View>
         <Typography type="footnoteMedium" color="tertiary" numberOfLines={2}>
           {event.location}
         </Typography>

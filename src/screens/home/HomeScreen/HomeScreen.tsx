@@ -21,7 +21,7 @@ import { useData } from './useData';
 import { getStyles } from './styles';
 
 import EmptyAnnouncementIcon from './assets/empty-announcement.svg';
-import EmptyScheduledIcon from './assets/empty-scheduled.svg';
+import EmptyScheduledIcon from './assets/question.svg';
 import FriendsIcon from '@/assets/icons/friends.svg';
 import BurgerIcon from '@/assets/icons/burger.svg';
 import palette from '@/themes/palettes/light.palette';

@@ -9,14 +9,13 @@ interface Args {
 export const getStyles = ({ isNotReacted }: Args) => {
   const styles = StyleSheet.create({
     wrapper: {
-      borderWidth: 2,
-      borderColor: isNotReacted ? palette.icon.stroke : palette.border.dark,
-      borderRadius: 12,
-      borderBottomRightRadius: 0,
-
+      borderWidth: 1,
+      borderColor: isNotReacted ? palette.icon.stroke : palette.text.secondary,
+      borderRadius: 40,
+      paddingVertical: 16,
+      paddingHorizontal: 8,
       height: 152,
       width: '48.8%',
-
       justifyContent: 'space-between',
     },
     reschedule: {
@@ -44,14 +43,9 @@ export const getStyles = ({ isNotReacted }: Args) => {
       paddingBottom: 0,
     },
     time: {
-      marginTop: 5,
-      marginBottom: 5,
-
       paddingLeft: 12,
       paddingRight: 0,
-
       height: 20,
-      // fontSize: 13,
     },
 
     avatar: {
@@ -59,14 +53,12 @@ export const getStyles = ({ isNotReacted }: Args) => {
       transform: [{ translateY: -8 }],
     },
     footer: {
-      justifyContent: 'space-between',
       flex: 1,
-
-      padding: 12,
-      paddingTop: 0,
+      paddingTop: 20,
     },
     childName: {
       paddingRight: 48,
+      paddingLeft: 12,
     },
   });
 
