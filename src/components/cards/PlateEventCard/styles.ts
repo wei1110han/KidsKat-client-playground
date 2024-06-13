@@ -1,4 +1,3 @@
-import { EVENT_COLORS, Event } from '@/bus/event';
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
@@ -59,6 +58,11 @@ export const getStyles = ({ isNotReacted }: Args) => {
     childName: {
       paddingRight: 48,
       paddingLeft: 12,
+    },
+    mine: {
+      position: 'absolute',
+      alignSelf: 'center',
+      bottom: -12,
     },
   });
 

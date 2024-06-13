@@ -22,7 +22,6 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
     section: {
       flex: 0.5,
       justifyContent: 'center',
-      gap: 4,
       alignItems: 'center',
     },
     eventTypeTitle: {
@@ -39,6 +38,9 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
       top: -20,
       gap: 6,
     },
+    dataContainer: {
+      marginRight: 14,
+    },
     iconWrapper: {
       display: 'flex',
       flexDirection: 'row',
@@ -49,6 +51,14 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
+    },
+    icon: {
+      position: 'absolute',
+      alignSelf: 'center',
+      bottom: -12,
+    },
+    location: {
+      marginTop: 6,
     },
   });
 

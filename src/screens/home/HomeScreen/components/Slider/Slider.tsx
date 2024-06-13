@@ -1,10 +1,11 @@
 import { Event } from '@/bus/event';
-import { Container, EventCard, EventHostsModal, Dots } from '@/components';
+import { Container, EventCard, ShowLessButton } from '@/components';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { FlatList, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Child } from '@/bus/child';
 import { Family } from '@/bus/family';
+import EmptyIcon from '@/assets/icons/waiting-for-new.svg';
 
 const LIMIT = 5;
 
@@ -18,7 +19,7 @@ interface Props {
 export const Slider = ({ events, setDetailId, setPage, myFamily }: Props) => {
   const [children, setChildren] = useState<Child.Item[] | null>(null);
   const [active, setActive] = useState(0);
-
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
 
@@ -28,8 +29,16 @@ export const Slider = ({ events, setDetailId, setPage, myFamily }: Props) => {
         onMomentumScrollEnd={({ nativeEvent }) =>
           setActive(nativeEvent.contentOffset.x / width)
         }
-        data={events}
+        contentContainerStyle={styles.flatList}
+        data={isExpanded ? events.slice(0, 5) : events.slice(0, 1)}
         keyExtractor={({ id }) => `${id}`}
+        ListEmptyComponent={<EmptyIcon style={styles.empty} />}
+        ListFooterComponent={
+          isExpanded ? (
+            <ShowLessButton onPress={() => setIsExpanded(false)} />
+          ) : null
+        }
+        ListFooterComponentStyle={styles.showLess}
         renderItem={({ item }) => (
           <Container gap="small" style={styles.slide}>
             <EventCard
@@ -38,27 +47,18 @@ export const Slider = ({ events, setDetailId, setPage, myFamily }: Props) => {
               event={item}
               pressable
               onPress={() => setDetailId(item.id)}
+              isExpanded={isExpanded}
+              onMorePress={() => setIsExpanded(true)}
+              isMultipleEvents={events.length > 1}
             />
           </Container>
         )}
         pagingEnabled
         disableIntervalMomentum
-        horizontal
-        showsHorizontalScrollIndicator={false}
         onEndReachedThreshold={1}
         onEndReached={() => {
           setPage(page => (events.length % LIMIT ? page : page + 1));
         }}
-      />
-
-      <Container gap="small">
-        <Dots scroll align="center" active={active} count={events.length} />
-      </Container>
-
-      <EventHostsModal
-        visible={!!children}
-        onClose={() => setChildren(null)}
-        kids={children || []}
       />
     </View>
   );

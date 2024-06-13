@@ -1,21 +1,15 @@
 import { DISABLED_EVENT_ICONS, EVENT_ICONS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import {
-  ImageBackground,
   Text,
   TouchableOpacity,
   TouchableOpacityProps,
   View,
 } from 'react-native';
 import { getStyles } from './styles';
-
-import Background from './assets/bg.png';
-import EditIcon from '@/assets/icons/edit.svg';
-
-import { Avatar, Typography } from '@/components/base';
-
+import { Typography } from '@/components/base';
 import { getTimeRange } from '@/helpers';
-import palette from '@/themes/palettes/light.palette';
+import MineIcon from '@/assets/icons/mine.svg';
 
 interface Props {
   event: Event.Item;
@@ -23,7 +17,6 @@ interface Props {
   onPress?: TouchableOpacityProps['onPress'];
   wrapperStyle?: TouchableOpacityProps['style'];
   viewed?: boolean;
-
   isMine?: boolean;
 }
 
@@ -45,14 +38,6 @@ export const PlateEventCard = ({
     [event],
   );
 
-  const oldTimeRange = useMemo(
-    () =>
-      event.oldStartDate &&
-      event.oldEndDate &&
-      getTimeRange(event.oldStartDate, event.oldEndDate, true),
-    [event],
-  );
-
   const name = useMemo(() => {
     return (
       <>
@@ -69,19 +54,6 @@ export const PlateEventCard = ({
       activeOpacity={0.6}
       onPress={onPress}>
       <View style={styles.header}>{icon}</View>
-      {/* <View style={styles.reschedule}>
-        {!!oldTimeRange && (
-          <>
-            <View style={styles.dot} />
-            <Typography
-              style={styles.rescheduleTitle}
-              type="smallCaption"
-              color="tertiary">
-              {oldTimeRange}
-            </Typography>
-          </>
-        )}
-      </View> */}
       <View style={styles.footer}>
         <Typography
           style={styles.time}
@@ -98,6 +70,7 @@ export const PlateEventCard = ({
           {name}
         </Typography>
       </View>
+      {isMine && <MineIcon style={styles.mine} />}
     </TouchableOpacity>
   );
 };
