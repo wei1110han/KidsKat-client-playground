@@ -47,7 +47,6 @@ export const ProfileSettingsScreen = ({
               title="Subscription"
               onPress={() => navigation.navigate(Routes.SUBSCRIPTION)}
               successful={!!isBought}
-              disabled
             />
             <MenuCard
               title="Contact us"

@@ -16,6 +16,7 @@ export namespace User {
       id: number;
       subscription: Subscription.InternalItem;
     };
+    eventsCount: number;
   };
 
   export type ResFetchMe = Detail;
