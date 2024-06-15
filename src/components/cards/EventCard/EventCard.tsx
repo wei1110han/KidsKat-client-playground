@@ -6,13 +6,12 @@ import {
   View,
 } from 'react-native';
 import { getStyles } from './styles';
-import NewIcon from '@/assets/icons/new.svg';
-import MoreIcon from '@/assets/icons/more.svg';
 import { Typography, Avatar } from '@/components/base';
 import { useMemo } from 'react';
 import { isToday } from 'date-fns';
 import { getTimeRange } from '@/helpers';
 import { dateHandler } from '@/lib';
+import { CardBadge } from '../CardBadge';
 
 interface Props {
   event: Event.Item;
@@ -79,11 +78,6 @@ export const EventCard = ({
     );
   }, [event.hostKids]);
 
-  const isTodayEvent = useMemo(() => {
-    const date = new Date(event.startDate);
-    return isToday(date);
-  }, [event.startDate]);
-
   return (
     <>
       <TouchableOpacity
@@ -107,9 +101,9 @@ export const EventCard = ({
           <View style={styles.dataContainer}>
             <View style={styles.iconWrapper}>
               {Icon}
-              {isTodayEvent ? (
+              {isToday(new Date(event?.startDate)) ? (
                 <View style={styles.dateWrapper}>
-                  <Typography color="secondary" type="today">
+                  <Typography color="secondary" type="boldText">
                     Today
                   </Typography>
                   <Typography color="secondary" type="footnoteMedium">
@@ -117,7 +111,10 @@ export const EventCard = ({
                   </Typography>
                 </View>
               ) : (
-                <Typography type="footnoteMedium" color="tertiary">
+                <Typography
+                  style={styles.date}
+                  type="footnoteMedium"
+                  color="tertiary">
                   {date}
                 </Typography>
               )}
@@ -132,10 +129,14 @@ export const EventCard = ({
           </View>
         </View>
       </TouchableOpacity>
-      {isNew && <NewIcon style={styles.icon} />}
+      {isNew && (
+        <View style={styles.icon}>
+          <CardBadge text="new" />
+        </View>
+      )}
       {isMultipleEvents && !isExpanded && (
-        <TouchableOpacity onPress={onMorePress}>
-          <MoreIcon style={styles.icon} />
+        <TouchableOpacity style={styles.icon} onPress={onMorePress}>
+          <CardBadge isMore text="more" />
         </TouchableOpacity>
       )}
     </>

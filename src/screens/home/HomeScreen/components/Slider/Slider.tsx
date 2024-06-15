@@ -30,7 +30,7 @@ export const Slider = ({ events, setDetailId, setPage, myFamily }: Props) => {
           setActive(nativeEvent.contentOffset.x / width)
         }
         contentContainerStyle={styles.flatList}
-        data={isExpanded ? events.slice(0, 5) : events.slice(0, 1)}
+        data={isExpanded ? events : events.slice(0, 1)}
         keyExtractor={({ id }) => `${id}`}
         ListEmptyComponent={<EmptyIcon style={styles.empty} />}
         ListFooterComponent={

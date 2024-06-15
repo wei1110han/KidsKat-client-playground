@@ -38,9 +38,7 @@ export const DayCard = ({
       <Typography
         style={{ lineHeight: 15 }}
         type={isActive ? 'footnoteMedium' : 'smallCaption'}>
-        {index === 0
-          ? 'Today'
-          : format(new Date(`${timestamp}T00:00:00`), 'dd')}
+        {!index ? 'Today' : format(new Date(`${timestamp}T00:00:00`), 'dd')}
       </Typography>
       {hasEvents && !isActive && <View style={[styles.dot]} />}
     </TouchableOpacity>

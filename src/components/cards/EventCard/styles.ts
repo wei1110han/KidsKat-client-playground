@@ -30,13 +30,13 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
     },
     title: {
       color: palette.text.secondary,
+      marginTop: 4,
     },
     avatarContainer: {
       alignItems: 'center',
-      position: 'absolute',
-      left: 8,
-      top: -20,
-      gap: 6,
+      alignSelf: 'flex-start',
+      marginTop: 8,
+      marginLeft: 5,
     },
     dataContainer: {
       marginRight: 14,
@@ -51,7 +51,9 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
+      marginBottom: 4,
     },
+    date: { alignSelf: 'flex-end', marginBottom: 3 },
     icon: {
       position: 'absolute',
       alignSelf: 'center',

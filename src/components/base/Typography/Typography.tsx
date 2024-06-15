@@ -25,8 +25,8 @@ type TypographyTypes =
   | 'subHeadlineRegular'
   | 'bodyLight'
   | 'mediumTitle'
-  | 'today'
-  | 'plateEventCardName';
+  | 'boldText'
+  | 'headlineLight';
 
 interface Props extends TextProps {
   type?: TypographyTypes;

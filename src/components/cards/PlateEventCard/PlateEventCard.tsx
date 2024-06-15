@@ -9,7 +9,7 @@ import {
 import { getStyles } from './styles';
 import { Typography } from '@/components/base';
 import { getTimeRange } from '@/helpers';
-import MineIcon from '@/assets/icons/mine.svg';
+import { CardBadge } from '../CardBadge';
 
 interface Props {
   event: Event.Item;
@@ -65,12 +65,16 @@ export const PlateEventCard = ({
         <Typography
           style={styles.childName}
           numberOfLines={1}
-          type="plateEventCardName"
+          type="headlineLight"
           color="secondary">
           {name}
         </Typography>
       </View>
-      {isMine && <MineIcon style={styles.mine} />}
+      {isMine && (
+        <View style={styles.mine}>
+          <CardBadge text="mine" />
+        </View>
+      )}
     </TouchableOpacity>
   );
 };

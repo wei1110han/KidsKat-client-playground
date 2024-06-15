@@ -16,12 +16,12 @@ export const getStyles = ({ width }: Args) =>
       paddingTop: 16,
       width,
     },
-    flatList: { paddingBottom: 8 },
+    flatList: { paddingBottom: 8, flexGrow: 1, justifyContent: 'flex-end' },
     empty: {
       alignSelf: 'center',
     },
     showLess: {
       marginTop: 16,
-      alignSelf: 'center',
+      marginHorizontal: 16,
     },
   });
