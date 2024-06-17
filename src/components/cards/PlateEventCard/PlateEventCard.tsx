@@ -41,15 +41,7 @@ export const PlateEventCard = ({
   ];
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, true),
-    [event],
-  );
-
-  const oldTimeRange = useMemo(
-    () =>
-      event.oldStartDate &&
-      event.oldEndDate &&
-      getTimeRange(event.oldStartDate, event.oldEndDate, true),
+    () => getTimeRange(event.startDate, event.endDate, false),
     [event],
   );
 
