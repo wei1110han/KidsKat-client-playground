@@ -45,7 +45,10 @@ export const EventCard = ({
   ];
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, false),
+    () =>
+      getTimeRange(event.startDate, event.endDate, false)
+        ?.split('-')[0]
+        ?.trim(),
     [event],
   );
 
