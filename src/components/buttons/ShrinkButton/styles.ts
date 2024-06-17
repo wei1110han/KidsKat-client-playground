@@ -13,6 +13,7 @@ export const getStyles = (props: Partial<BaseProps>): Styles => {
       alignItems: 'center',
       justifyContent: 'space-between',
       flex: 1,
+      borderRadius: 10,
     },
     text: {
       color: palette.text.secondary,

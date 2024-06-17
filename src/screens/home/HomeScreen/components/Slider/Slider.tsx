@@ -16,6 +16,7 @@ interface Props {
   setPage: Dispatch<SetStateAction<number>>;
   isExpanded: boolean;
   setIsExpanded: Dispatch<SetStateAction<boolean>>;
+  isEventsInView: boolean;
 }
 
 export const Slider = ({
@@ -25,6 +26,7 @@ export const Slider = ({
   myFamily,
   isExpanded,
   setIsExpanded,
+  isEventsInView,
 }: Props) => {
   const [children, setChildren] = useState<Child.Item[] | null>(null);
   const [active, setActive] = useState(0);
@@ -38,11 +40,11 @@ export const Slider = ({
           setActive(nativeEvent.contentOffset.x / width)
         }
         contentContainerStyle={styles.flatList}
-        data={isExpanded ? events.slice(0, 40) : [events[0]]}
+        data={isExpanded ? events : [events[0]]}
         keyExtractor={({ id }) => `${id}`}
         ListEmptyComponent={<EmptyIcon style={styles.empty} />}
         ListFooterComponent={
-          isExpanded && events.length < LIMIT ? (
+          isExpanded && (isEventsInView || events.length < LIMIT) ? (
             <ShrinkButton onPress={() => setIsExpanded(false)} />
           ) : null
         }

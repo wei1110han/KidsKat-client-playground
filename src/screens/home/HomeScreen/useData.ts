@@ -18,6 +18,7 @@ export const useData = () => {
 
   const [page, setPage] = useState(0);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [isEventsInView, setIsEventsInView] = useState<boolean>(false);
 
   const isLoading = useSelector(
     uiSelectors.getLoadings(['event_by_day', 'new_event']),
@@ -116,5 +117,7 @@ export const useData = () => {
     isExpanded,
     setIsExpanded,
     LIMIT,
+    isEventsInView,
+    setIsEventsInView,
   };
 };

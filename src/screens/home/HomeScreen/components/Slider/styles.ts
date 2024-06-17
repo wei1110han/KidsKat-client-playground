@@ -21,7 +21,7 @@ export const getStyles = ({ width }: Args) =>
       alignSelf: 'center',
     },
     showLess: {
-      marginTop: 16,
+      marginTop: 24,
       marginHorizontal: 16,
     },
   });
