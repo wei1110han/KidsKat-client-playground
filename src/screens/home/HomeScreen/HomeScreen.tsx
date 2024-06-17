@@ -4,6 +4,7 @@ import {
   Header,
   IconButton,
   PlateEventCard,
+  ShrinkButton,
   Typography,
 } from '@/components';
 import {
@@ -29,6 +30,7 @@ import { useMemo, useState } from 'react';
 import { Event } from '@/bus/event';
 import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
+import { is } from 'immer/dist/internal';
 
 export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
   const [detailId, setDetailId] = useState(0);
@@ -45,6 +47,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     myFamily,
     setPage,
     invites,
+    isExpanded,
+    setIsExpanded,
+    LIMIT,
   } = useData();
 
   const count = useMemo(
@@ -103,6 +108,8 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             setDetailId={setDetailId}
             events={newEvents}
             myFamily={myFamily}
+            isExpanded={isExpanded}
+            setIsExpanded={setIsExpanded}
           />
         ) : (
           <Container gap="small" style={styles.emptyAnnouncement}>
@@ -143,7 +150,14 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
           </View>
         </Container>
       </ScrollView>
-
+      <Container gap="small">
+        {isExpanded && newEvents.length >= LIMIT && (
+          <ShrinkButton
+            onPress={() => setIsExpanded(false)}
+            style={styles.showLess}
+          />
+        )}
+      </Container>
       <ProfileMenuModal
         onOpenFamilyDetail={() =>
           navigation.navigate(Routes.FAMILY_NAVIGATOR, { id: 0 })

@@ -1,5 +1,5 @@
 import { Event } from '@/bus/event';
-import { Container, EventCard, ShowLessButton } from '@/components';
+import { Container, EventCard, ShrinkButton } from '@/components';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { FlatList, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
@@ -14,12 +14,20 @@ interface Props {
   myFamily: Family.Detail | null;
   setDetailId: Dispatch<SetStateAction<number>>;
   setPage: Dispatch<SetStateAction<number>>;
+  isExpanded: boolean;
+  setIsExpanded: Dispatch<SetStateAction<boolean>>;
 }
 
-export const Slider = ({ events, setDetailId, setPage, myFamily }: Props) => {
+export const Slider = ({
+  events,
+  setDetailId,
+  setPage,
+  myFamily,
+  isExpanded,
+  setIsExpanded,
+}: Props) => {
   const [children, setChildren] = useState<Child.Item[] | null>(null);
   const [active, setActive] = useState(0);
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
 
@@ -30,12 +38,12 @@ export const Slider = ({ events, setDetailId, setPage, myFamily }: Props) => {
           setActive(nativeEvent.contentOffset.x / width)
         }
         contentContainerStyle={styles.flatList}
-        data={isExpanded ? events : events.slice(0, 1)}
+        data={isExpanded ? events.slice(0, 40) : [events[0]]}
         keyExtractor={({ id }) => `${id}`}
         ListEmptyComponent={<EmptyIcon style={styles.empty} />}
         ListFooterComponent={
-          isExpanded ? (
-            <ShowLessButton onPress={() => setIsExpanded(false)} />
+          isExpanded && events.length < LIMIT ? (
+            <ShrinkButton onPress={() => setIsExpanded(false)} />
           ) : null
         }
         ListFooterComponentStyle={styles.showLess}

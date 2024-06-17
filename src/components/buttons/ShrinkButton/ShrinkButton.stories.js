@@ -1,11 +1,11 @@
 import React from 'react';
 import { View } from 'react-native';
-import { ShowLessButton } from './ShowLessButton';
+import { ShrinkButton } from './ShrinkButton';
 import ArrowIcon from '@/assets/icons/arrow-up.svg';
 
-const ShowLessButtonStory = {
-  title: 'components/buttons/ShowLessButton',
-  component: ShowLessButton,
+const ShrinkButtonStory = {
+  title: 'components/buttons/ShrinkButton',
+  component: ShrinkButton,
   args: {
     children: 'Show less',
   },
@@ -18,7 +18,7 @@ const ShowLessButtonStory = {
   ],
 };
 
-export default ShowLessButtonStory;
+export default ShrinkButtonStory;
 
 export const Basic = {};
 

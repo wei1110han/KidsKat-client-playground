@@ -6,7 +6,7 @@ import palette from '@/themes/palettes/light.palette';
 
 interface Props extends Omit<BaseProps, 'pressed'> {}
 
-export const ShowLessButton = (props: Props) => {
+export const ShrinkButton = (props: Props) => {
   return (
     <BaseButton
       {...props}

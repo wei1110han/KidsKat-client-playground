@@ -16,7 +16,7 @@ export const getStyles = ({ width }: Args) =>
       paddingTop: 16,
       width,
     },
-    flatList: { paddingBottom: 8, flexGrow: 1, justifyContent: 'flex-end' },
+    flatList: { paddingBottom: 8 },
     empty: {
       alignSelf: 'center',
     },

@@ -1,7 +1,7 @@
 // styles.js
 
 import { StyleSheet } from 'react-native';
-import palette from '@/themes/palettes/light.palette'; // Assuming this is defined
+import palette from '@/themes/palettes/light.palette';
 
 export const styles = StyleSheet.create({
   badgeBackground: {
@@ -19,13 +19,8 @@ export const styles = StyleSheet.create({
     marginBottom: 2.5,
     marginRight: 3.5,
   },
-  iconImage: {
-    width: 8,
-    height: 4,
-    resizeMode: 'contain',
-  },
   text: {
-    color: 'white',
+    color: palette.colors.white,
     textAlign: 'center',
     marginBottom: 4,
   },

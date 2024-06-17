@@ -7,7 +7,8 @@ export const getStyles = (props: Partial<BaseProps>): Styles => {
   return StyleSheet.create({
     container: {
       borderWidth: 0,
-      height: 'auto',
+      paddingVertical: 6,
+      height: 30,
       textAlign: 'center',
       alignItems: 'center',
       justifyContent: 'space-between',

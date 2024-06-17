@@ -17,6 +17,7 @@ export const useData = () => {
   const dispatch = useAppDispatch();
 
   const [page, setPage] = useState(0);
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
 
   const isLoading = useSelector(
     uiSelectors.getLoadings(['event_by_day', 'new_event']),
@@ -112,5 +113,8 @@ export const useData = () => {
     myFamily,
     child,
     invites,
+    isExpanded,
+    setIsExpanded,
+    LIMIT,
   };
 };
