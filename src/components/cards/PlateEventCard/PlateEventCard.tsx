@@ -1,21 +1,15 @@
 import { DISABLED_EVENT_ICONS, EVENT_ICONS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import {
-  ImageBackground,
   Text,
   TouchableOpacity,
   TouchableOpacityProps,
   View,
 } from 'react-native';
 import { getStyles } from './styles';
-
-import Background from './assets/bg.png';
-import EditIcon from '@/assets/icons/edit.svg';
-
-import { Avatar, Typography } from '@/components/base';
-
+import { Typography } from '@/components/base';
 import { getTimeRange } from '@/helpers';
-import palette from '@/themes/palettes/light.palette';
+import { CardBadge } from '../CardBadge';
 
 interface Props {
   event: Event.Item;
@@ -23,7 +17,6 @@ interface Props {
   onPress?: TouchableOpacityProps['onPress'];
   wrapperStyle?: TouchableOpacityProps['style'];
   viewed?: boolean;
-
   isMine?: boolean;
 }
 
@@ -61,46 +54,27 @@ export const PlateEventCard = ({
       activeOpacity={0.6}
       onPress={onPress}>
       <View style={styles.header}>{icon}</View>
-      {/* <View style={styles.reschedule}>
-        {!!oldTimeRange && (
-          <>
-            <View style={styles.dot} />
-            <Typography
-              style={styles.rescheduleTitle}
-              type="smallCaption"
-              color="tertiary">
-              {oldTimeRange}
-            </Typography>
-          </>
-        )}
-      </View> */}
-      <Typography
-        style={styles.time}
-        color="secondary"
-        type="subHeadlineSemiBold">
-        {timeRange}
-      </Typography>
-
       <View style={styles.footer}>
+        <Typography
+          style={styles.time}
+          color="tertiary"
+          type="subHeadlineSemiBold">
+          {timeRange}
+        </Typography>
+
         <Typography
           style={styles.childName}
           numberOfLines={1}
-          type="headlineMedium"
+          type="headlineLight"
           color="secondary">
           {name}
         </Typography>
-        {isMine ? (
-          <EditIcon color={palette.text.hints} style={styles.avatar} />
-        ) : (
-          <Avatar
-            style={styles.avatar}
-            type={event.hostKids?.[0]?.type}
-            size={36}
-            variation={event.hostKids?.[0]?.avatar}
-            disabled={!!event.isNotReacted}
-          />
-        )}
       </View>
+      {isMine && (
+        <View style={styles.mine}>
+          <CardBadge text="mine" />
+        </View>
+      )}
     </TouchableOpacity>
   );
 };

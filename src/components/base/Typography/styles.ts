@@ -43,6 +43,12 @@ export const styles = StyleSheet.create({
   },
 
   subHeadlineRegular: { fontSize: 15, fontWeight: '400' },
+  headlineLight: {
+    fontSize: 20,
+    fontWeight: '400',
+    lineHeight: 28,
+    fontFamily: Fonts.regular,
+  },
   subHeadline: {
     fontSize: 15,
     fontWeight: '600',
@@ -83,4 +89,10 @@ export const styles = StyleSheet.create({
   },
 
   button: { fontSize: 14, fontWeight: '500', fontFamily: Fonts.medium },
+  boldText: {
+    fontSize: 14,
+    fontWeight: '700',
+    lineHeight: 18,
+    fontFamily: Fonts.bold,
+  },
 });

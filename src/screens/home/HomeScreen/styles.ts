@@ -35,4 +35,10 @@ export const getStyles = ({ width, height }: Args) =>
 
       width: '100%',
     },
+    showLess: {
+      alignSelf: 'center',
+      position: 'absolute',
+      bottom: 10,
+      width: '100%',
+    },
   });

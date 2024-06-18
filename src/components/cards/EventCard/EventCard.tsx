@@ -1,9 +1,4 @@
-import {
-  DISABLED_EVENT_ICONS,
-  EVENT_ICONS,
-  EVENT_TITLES,
-  Event,
-} from '@/bus/event';
+import { DISABLED_EVENT_ICONS, EVENT_ICONS, Event } from '@/bus/event';
 import {
   Text,
   TouchableOpacity,
@@ -11,21 +6,23 @@ import {
   View,
 } from 'react-native';
 import { getStyles } from './styles';
-
-import { Typography } from '@/components/base';
+import { Typography, Avatar } from '@/components/base';
 import { useMemo } from 'react';
-
+import { isToday } from 'date-fns';
 import { getTimeRange } from '@/helpers';
 import { dateHandler } from '@/lib';
+import { CardBadge } from '../CardBadge';
 
 interface Props {
   event: Event.Item;
   pressable?: boolean;
   onPress?: TouchableOpacityProps['onPress'];
   isNew?: boolean;
-
   onExpandHosts?: () => void;
   viewed?: boolean;
+  onMorePress?: () => void;
+  isExpanded?: boolean;
+  isMultipleEvents?: boolean;
 }
 
 export const EventCard = ({
@@ -34,7 +31,10 @@ export const EventCard = ({
   pressable,
   isNew,
   onExpandHosts = () => {},
+  onMorePress = () => {},
+  isExpanded = true,
   viewed = true,
+  isMultipleEvents = true,
 }: Props) => {
   const { styles } = getStyles({
     type: event.type,
@@ -43,10 +43,12 @@ export const EventCard = ({
   const Icon = (!viewed || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
     event.type
   ];
-  const title = EVENT_TITLES[event.type];
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, false),
+    () =>
+      getTimeRange(event.startDate, event.endDate, false)
+        ?.split('-')[0]
+        ?.trim(),
     [event],
   );
 
@@ -79,32 +81,66 @@ export const EventCard = ({
   }, [event.hostKids]);
 
   return (
-    <TouchableOpacity
-      style={styles.wrapper}
-      disabled={!pressable}
-      onPress={onPress}>
-      <View style={styles.section}>
-        <View style={styles.eventType}>
-          {Icon}
-          <Typography style={[styles.title, styles.eventTypeTitle]}>
-            {title}
-          </Typography>
+    <>
+      <TouchableOpacity
+        style={styles.wrapper}
+        disabled={!pressable}
+        onPress={onPress}>
+        <View style={styles.section}>
+          <View style={styles.avatarContainer}>
+            <Avatar
+              type={event.hostKids?.[0]?.type}
+              size={50}
+              variation={event.hostKids?.[0]?.avatar}
+              disabled={!!event.isNotReacted}
+            />
+            <Typography style={styles.title} numberOfLines={1}>
+              {name}
+            </Typography>
+          </View>
         </View>
-        <Typography style={styles.title} numberOfLines={1} type="smallTitle">
-          {name}
-        </Typography>
-      </View>
-      <View style={styles.section}>
-        <Typography color="secondary" type="footnoteMedium">
-          {timeRange}
-        </Typography>
-        <Typography type="footnoteMedium" color="tertiary">
-          {date}
-        </Typography>
-        <Typography type="footnoteMedium" color="tertiary" numberOfLines={2}>
-          {event.location}
-        </Typography>
-      </View>
-    </TouchableOpacity>
+        <View style={styles.section}>
+          <View style={styles.dataContainer}>
+            <View style={styles.iconWrapper}>
+              {Icon}
+              {isToday(new Date(event?.startDate)) ? (
+                <View style={styles.dateWrapper}>
+                  <Typography color="secondary" type="boldText">
+                    Today
+                  </Typography>
+                  <Typography color="secondary" type="footnoteMedium">
+                    {timeRange}
+                  </Typography>
+                </View>
+              ) : (
+                <Typography
+                  style={styles.date}
+                  type="footnoteMedium"
+                  color="tertiary">
+                  {date}
+                </Typography>
+              )}
+            </View>
+            <Typography
+              style={styles.location}
+              type="footnoteMedium"
+              color="tertiary"
+              numberOfLines={2}>
+              {event.location}
+            </Typography>
+          </View>
+        </View>
+      </TouchableOpacity>
+      {isNew && (
+        <View style={styles.icon}>
+          <CardBadge text="new" />
+        </View>
+      )}
+      {isMultipleEvents && !isExpanded && (
+        <TouchableOpacity style={styles.icon} onPress={onMorePress}>
+          <CardBadge isMore text="more" />
+        </TouchableOpacity>
+      )}
+    </>
   );
 };
