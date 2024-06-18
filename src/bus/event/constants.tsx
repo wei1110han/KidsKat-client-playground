@@ -17,6 +17,20 @@ import DisabledActivitiesIcon from '@/assets/icons/events/activities-disabled.sv
 import DisabledPartyIcon from '@/assets/icons/events/party-disabled.svg';
 import DisabledHangoutIcon from '@/assets/icons/events/hangout-disabled.svg';
 import DisabledSleepoverIcon from '@/assets/icons/events/sleepover-disabled.svg';
+import { ReactNode } from 'react';
+
+export interface EventIcons {
+  [key: string]: ReactNode;
+}
+
+export const inviteIconKeyMap: Record<number, keyof EventIcons> = {
+  1: 'INVITE',
+  2: 'BIRTHDAY',
+  3: 'ACTIVITIES',
+  4: 'SLEEPOVER',
+  5: 'PARTY',
+  6: 'HANGOUT',
+};
 
 export const EVENT_COLORS = {
   HEADING_TO: palette.colors.yellow,
@@ -25,7 +39,7 @@ export const EVENT_COLORS = {
   NOT_ACCEPTED: palette.text.disabled,
 };
 
-export const EVENT_ICONS = {
+export const EVENT_ICONS: EventIcons = {
   HEADING_TO: <HeadingToIcon />,
   OPEN_HOUSE: <OpenHouseIcon />,
   INVITE: <InviteIcon />,
@@ -36,7 +50,7 @@ export const EVENT_ICONS = {
   HANGOUT: <HangoutIcon />,
 };
 
-export const DISABLED_EVENT_ICONS = {
+export const DISABLED_EVENT_ICONS: EventIcons = {
   HEADING_TO: <DisabledHeadingToIcon />,
   OPEN_HOUSE: <DisabledOpenHouseIcon />,
   INVITE: <DisabledInviteIcon />,

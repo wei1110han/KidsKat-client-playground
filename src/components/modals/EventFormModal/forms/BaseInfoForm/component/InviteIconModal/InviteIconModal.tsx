@@ -1,26 +1,26 @@
-import React from 'react';
+import React, { Dispatch, SetStateAction, useState } from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import { ActionSheetLayout } from '@/components/layouts';
 import { Typography } from '@/components/base';
-import { EVENT_ICONS } from '@/bus/event';
+import { EVENT_ICONS, DISABLED_EVENT_ICONS } from '@/bus/event';
 import { styles } from './styles';
+import { inviteIconKeyMap } from '@/bus/event/constants';
 
 interface Props {
   onClose: () => void;
   visible: boolean;
-  value: number;
+  activeIcon?: number;
+  onChange: (value: number) => void;
 }
 
-export const InviteIconModal = ({ onClose, visible, value }: Props) => {
-  const Icon = EVENT_ICONS['INVITE'];
-  const Icon1 = EVENT_ICONS['BIRTHDAY'];
-  const Icon2 = EVENT_ICONS['ACTIVITIES'];
-  const Icon3 = EVENT_ICONS['HANGOUT'];
-  const Icon4 = EVENT_ICONS['SLEEPOVER'];
-  const Icon5 = EVENT_ICONS['PARTY'];
-
-  const handleIconPress = (selectedIcon: any) => {
-    console.log('Selected icon:', selectedIcon);
+export const InviteIconModal = ({
+  onClose,
+  visible,
+  activeIcon,
+  onChange,
+}: Props) => {
+  const handleIconPress = (selectedIcon: number) => {
+    onChange(selectedIcon);
     onClose();
   };
 
@@ -34,43 +34,55 @@ export const InviteIconModal = ({ onClose, visible, value }: Props) => {
           <TouchableOpacity
             style={styles.item}
             onPress={() => handleIconPress(2)}>
-            {Icon1}
+            {activeIcon === 2
+              ? EVENT_ICONS[inviteIconKeyMap[2]]
+              : DISABLED_EVENT_ICONS[inviteIconKeyMap[2]]}
             <Typography
               type="smallerCaption"
               children="Birthday"
               style={styles.textUnderIcon}
+              color={activeIcon === 2 ? 'blue' : 'tertiary'}
             />
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.item}
-            onPress={() => handleIconPress(1)}>
-            {Icon2}
+            onPress={() => handleIconPress(3)}>
+            {activeIcon === 3
+              ? EVENT_ICONS[inviteIconKeyMap[3]]
+              : DISABLED_EVENT_ICONS[inviteIconKeyMap[3]]}
             <Typography
               type="smallerCaption"
-              children="Activites"
+              children="Activities"
               style={styles.textUnderIcon}
+              color={activeIcon === 3 ? 'blue' : 'tertiary'}
             />
           </TouchableOpacity>
         </View>
         <View style={styles.column}>
           <TouchableOpacity
             style={styles.item}
-            onPress={() => handleIconPress(3)}>
-            {Icon}
+            onPress={() => handleIconPress(1)}>
+            {activeIcon === 1
+              ? EVENT_ICONS[inviteIconKeyMap[1]]
+              : DISABLED_EVENT_ICONS[inviteIconKeyMap[1]]}
             <Typography
               type="smallerCaption"
               children="All occasions"
               style={styles.textUnderIcon}
+              color={activeIcon === 1 ? 'blue' : 'tertiary'}
             />
           </TouchableOpacity>
           <TouchableOpacity
-            style={[styles.item, { top: 5 }]}
+            style={styles.item}
             onPress={() => handleIconPress(4)}>
-            {Icon4}
+            {activeIcon === 4
+              ? EVENT_ICONS[inviteIconKeyMap[4]]
+              : DISABLED_EVENT_ICONS[inviteIconKeyMap[4]]}
             <Typography
               type="smallerCaption"
               children="Sleepover"
               style={styles.textUnderIcon}
+              color={activeIcon === 4 ? 'blue' : 'tertiary'}
             />
           </TouchableOpacity>
         </View>
@@ -78,21 +90,27 @@ export const InviteIconModal = ({ onClose, visible, value }: Props) => {
           <TouchableOpacity
             style={styles.item}
             onPress={() => handleIconPress(5)}>
-            {Icon5}
+            {activeIcon === 5
+              ? EVENT_ICONS[inviteIconKeyMap[5]]
+              : DISABLED_EVENT_ICONS[inviteIconKeyMap[5]]}
             <Typography
               type="smallerCaption"
               children="Party"
               style={styles.textUnderIcon}
+              color={activeIcon === 5 ? 'blue' : 'tertiary'}
             />
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.item}
             onPress={() => handleIconPress(6)}>
-            {Icon3}
+            {activeIcon === 6
+              ? EVENT_ICONS[inviteIconKeyMap[6]]
+              : DISABLED_EVENT_ICONS[inviteIconKeyMap[6]]}
             <Typography
               type="smallerCaption"
               children="Hangout"
               style={styles.textUnderIcon}
+              color={activeIcon === 6 ? 'blue' : 'tertiary'}
             />
           </TouchableOpacity>
         </View>
@@ -100,3 +118,5 @@ export const InviteIconModal = ({ onClose, visible, value }: Props) => {
     </ActionSheetLayout>
   );
 };
+
+export default InviteIconModal;

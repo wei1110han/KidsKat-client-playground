@@ -20,6 +20,7 @@ import { IconButton, PrimaryButton } from '@/components/buttons';
 import { ShortChildCard } from '@/components/cards';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import moment from 'moment-timezone';
+import { inviteIconKeyMap } from '@/bus/event/constants';
 
 interface ConfirmModalState {
   visible: true;
@@ -36,6 +37,7 @@ interface Props {
   isLoading?: boolean;
   setConfirmModalState: Dispatch<SetStateAction<ConfirmModalState | undefined>>;
   confirmModalState: ConfirmModalState | undefined;
+  inviteIcon: number;
 }
 
 type ModalTypes =
@@ -62,6 +64,7 @@ export const BaseInfoForm = ({
   isLoading,
   confirmModalState,
   setConfirmModalState,
+  inviteIcon,
 }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
@@ -69,6 +72,12 @@ export const BaseInfoForm = ({
 
   const typedType = type as Event.Types;
   const Icon = EVENT_ICONS[typedType];
+  console.log(inviteIcon);
+
+  const InviteIcon =
+    EVENT_ICONS[
+      inviteIconKeyMap[control?._formValues?.eventIcon ?? inviteIcon]
+    ];
 
   const _onSubmit =
     ({ date, endTime, startTime }: Event.Form['date']) =>
@@ -90,7 +99,7 @@ export const BaseInfoForm = ({
       isLoading={isLoading}
       visible={visible}
       onClose={onClose}
-      leftIcon={Icon}
+      leftIcon={typedType === 'INVITE' ? InviteIcon : Icon}
       rightIcon={
         typedType === 'INVITE' && (
           <IconButton
@@ -281,10 +290,17 @@ export const BaseInfoForm = ({
         </Container>
       </ScrollView>
 
-      <InviteIconModal
-        onClose={() => setModalType('')}
-        value={1}
-        visible={modalType === 'invite-icon-modal'}
+      <Controller
+        name="eventIcon"
+        control={control}
+        render={({ field: { value, onChange } }) => (
+          <InviteIconModal
+            onClose={() => setModalType('')}
+            activeIcon={value ?? inviteIcon}
+            onChange={onChange}
+            visible={modalType === 'invite-icon-modal'}
+          />
+        )}
       />
 
       <ConfirmModal

@@ -98,5 +98,11 @@ export const useUpdate = ({ onClose, id }: Args) => {
     setConfirmModalState({ onSubmit: () => update(_data), visible: true });
   };
 
-  return { onUpdate, defaultValues, confirmModalState, setConfirmModalState };
+  return {
+    onUpdate,
+    defaultValues,
+    confirmModalState,
+    setConfirmModalState,
+    inviteIcon: detail?.eventIcon ?? 1,
+  };
 };

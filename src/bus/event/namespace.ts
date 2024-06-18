@@ -15,7 +15,7 @@ export namespace Event {
 
     oldStartDate: string;
     oldEndDate: string;
-
+    eventIcon?: number;
     location: string;
     capacity: number;
     note: string;
@@ -46,12 +46,14 @@ export namespace Event {
     note: string;
     hostKids: number[];
     guestKids: Child.Item[];
+    eventIcon?: number;
   };
 
   export type ReqCreateItem = Omit<Form, 'guestKids' | 'date'> & {
     guestKids: number[];
     startDate: string;
     endDate: string;
+    eventIcon?: number;
   };
   export type ResCreateItem = Item;
 
@@ -62,6 +64,7 @@ export namespace Event {
         guestKids: number[];
         startDate: string;
         endDate: string;
+        eventIcon?: number;
       }
     >;
   };
