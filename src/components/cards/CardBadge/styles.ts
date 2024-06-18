@@ -1,6 +1,4 @@
-// styles.js
-
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import palette from '@/themes/palettes/light.palette';
 
 export const styles = StyleSheet.create({
@@ -21,7 +19,6 @@ export const styles = StyleSheet.create({
   },
   text: {
     color: palette.colors.white,
-    textAlign: 'center',
-    marginBottom: 4,
+    marginBottom: Platform.OS === 'android' ? 2 : 4,
   },
 });
