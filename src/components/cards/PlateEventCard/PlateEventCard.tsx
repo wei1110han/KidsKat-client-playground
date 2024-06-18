@@ -10,6 +10,7 @@ import { getStyles } from './styles';
 import { Typography } from '@/components/base';
 import { getTimeRange } from '@/helpers';
 import { CardBadge } from '../CardBadge';
+import { inviteIconKeyMap } from '@/bus/event/constants';
 
 interface Props {
   event: Event.Item;
@@ -29,8 +30,14 @@ export const PlateEventCard = ({
   isMine,
 }: Props) => {
   const { styles } = getStyles({ isNotReacted: !!event.isNotReacted });
+
+  const iconKey =
+    event.type === 'INVITE'
+      ? inviteIconKeyMap[event?.eventIcon ?? 1]
+      : event.type;
+
   const icon = (event.isNotReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
-    event.type
+    iconKey
   ];
 
   const timeRange = useMemo(

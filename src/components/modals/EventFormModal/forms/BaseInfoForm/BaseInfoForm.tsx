@@ -72,8 +72,6 @@ export const BaseInfoForm = ({
 
   const typedType = type as Event.Types;
   const Icon = EVENT_ICONS[typedType];
-  console.log(inviteIcon);
-
   const InviteIcon =
     EVENT_ICONS[
       inviteIconKeyMap[control?._formValues?.eventIcon ?? inviteIcon]
