@@ -3,10 +3,20 @@ import palette from '@/themes/palettes/light.palette';
 import OpenHouseIcon from '@/assets/icons/events/open-house.svg';
 import HeadingToIcon from '@/assets/icons/events/heading-to.svg';
 import InviteIcon from '@/assets/icons/events/invite.svg';
+import BirthdayIcon from '@/assets/icons/events/birthday.svg';
+import ActivitiesIcon from '@/assets/icons/events/activities.svg';
+import PartyIcon from '@/assets/icons/events/party.svg';
+import HangoutIcon from '@/assets/icons/events/hangout.svg';
+import SleepoverIcon from '@/assets/icons/events/sleepover.svg';
 
 import DisabledOpenHouseIcon from '@/assets/icons/events/open-house-disabled.svg';
 import DisabledHeadingToIcon from '@/assets/icons/events/heading-to-disabled.svg';
 import DisabledInviteIcon from '@/assets/icons/events/invite-disabled.svg';
+import DisabledBirthdayIcon from '@/assets/icons/events/birthday-disabled.svg';
+import DisabledActivitiesIcon from '@/assets/icons/events/activities-disabled.svg';
+import DisabledPartyIcon from '@/assets/icons/events/party-disabled.svg';
+import DisabledHangoutIcon from '@/assets/icons/events/hangout-disabled.svg';
+import DisabledSleepoverIcon from '@/assets/icons/events/sleepover-disabled.svg';
 
 export const EVENT_COLORS = {
   HEADING_TO: palette.colors.yellow,
@@ -19,12 +29,22 @@ export const EVENT_ICONS = {
   HEADING_TO: <HeadingToIcon />,
   OPEN_HOUSE: <OpenHouseIcon />,
   INVITE: <InviteIcon />,
+  BIRTHDAY: <BirthdayIcon />,
+  ACTIVITIES: <ActivitiesIcon />,
+  SLEEPOVER: <SleepoverIcon />,
+  PARTY: <PartyIcon />,
+  HANGOUT: <HangoutIcon />,
 };
 
 export const DISABLED_EVENT_ICONS = {
   HEADING_TO: <DisabledHeadingToIcon />,
   OPEN_HOUSE: <DisabledOpenHouseIcon />,
   INVITE: <DisabledInviteIcon />,
+  BIRTHDAY: <DisabledBirthdayIcon />,
+  ACTIVITIES: <DisabledActivitiesIcon />,
+  SLEEPOVER: <DisabledSleepoverIcon />,
+  PARTY: <DisabledPartyIcon />,
+  HANGOUT: <DisabledHangoutIcon />,
 };
 
 export const EVENT_TITLES = {

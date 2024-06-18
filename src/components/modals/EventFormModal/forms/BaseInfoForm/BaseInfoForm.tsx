@@ -7,12 +7,11 @@ import { View } from 'react-native';
 import { styles } from './styles';
 import { getNewArr, groupKidsByFamily } from '@/helpers';
 import { ScrollView } from 'react-native-gesture-handler';
-import { FriendPickerModal } from './component';
-
+import { FriendPickerModal, InviteIconModal } from './component';
+import EditIcon from '@/assets/icons/pencil.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 import CloseIcon from '@/assets/icons/close.svg';
-
 import palette from '@/themes/palettes/light.palette';
 import { ActionSheetLayout } from '@/components/layouts';
 import { DateTimePicker } from '@/components/DateTimePicker';
@@ -39,7 +38,11 @@ interface Props {
   confirmModalState: ConfirmModalState | undefined;
 }
 
-type ModalTypes = 'friend-picker' | 'hints' | 'date-warning';
+type ModalTypes =
+  | 'friend-picker'
+  | 'hints'
+  | 'date-warning'
+  | 'invite-icon-modal';
 
 const getError = (error: any): any => {
   if (error?.date?.date) return error?.date?.date;
@@ -88,6 +91,15 @@ export const BaseInfoForm = ({
       visible={visible}
       onClose={onClose}
       leftIcon={Icon}
+      rightIcon={
+        typedType === 'INVITE' && (
+          <IconButton
+            padding={0}
+            onPress={() => setModalType('invite-icon-modal')}>
+            <EditIcon />
+          </IconButton>
+        )
+      }
       titleColor={EVENT_COLORS[typedType]}
       title={EVENT_TITLES[typedType]}>
       <ScrollView>
@@ -268,6 +280,12 @@ export const BaseInfoForm = ({
           />
         </Container>
       </ScrollView>
+
+      <InviteIconModal
+        onClose={() => setModalType('')}
+        value={1}
+        visible={modalType === 'invite-icon-modal'}
+      />
 
       <ConfirmModal
         visible={confirmModalState?.visible || false}
