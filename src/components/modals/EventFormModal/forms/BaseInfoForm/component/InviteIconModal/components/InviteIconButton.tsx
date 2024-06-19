@@ -26,9 +26,9 @@ export const InviteIconButton: React.FC<IconProps> = ({
       : DISABLED_INVITE_EVENT_ICONS[iconName]}
     <Typography
       type="smallerCaption"
-      children={label}
       style={styles.textUnderIcon}
-      color={active ? 'blue' : 'tertiary'}
-    />
+      color={active ? 'blue' : 'tertiary'}>
+      {label}
+    </Typography>
   </TouchableOpacity>
 );

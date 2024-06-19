@@ -6,10 +6,9 @@ import {
   View,
 } from 'react-native';
 import { getStyles } from './styles';
-import { Typography, Avatar } from '@/components/base';
+import { Typography, Avatar, CardBadge } from '@/components/base';
 import { useMemo } from 'react';
 import { dateHandler } from '@/lib';
-import { CardBadge } from '../CardBadge';
 import {
   DISABLED_INVITE_EVENT_ICONS,
   INVITE_EVENT_ICONS,

@@ -7,9 +7,8 @@ import {
   View,
 } from 'react-native';
 import { getStyles } from './styles';
-import { Typography } from '@/components/base';
+import { Typography, CardBadge } from '@/components/base';
 import { getTimeRange } from '@/helpers';
-import { CardBadge } from '../CardBadge';
 import {
   DISABLED_INVITE_EVENT_ICONS,
   INVITE_EVENT_ICONS,
