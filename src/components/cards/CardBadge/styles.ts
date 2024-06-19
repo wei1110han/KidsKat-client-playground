@@ -14,8 +14,8 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   },
   icon: {
-    marginBottom: 2.5,
-    marginRight: 3.5,
+    marginBottom: 3,
+    marginRight: 4,
   },
   text: {
     color: palette.colors.white,

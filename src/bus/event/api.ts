@@ -11,13 +11,8 @@ type UpdateParams = {
 };
 
 export const apiEvent = {
-  createItem: (
-    data: Event.ReqCreateItem,
-  ): AxiosPromise<Event.ResCreateItem> => {
-    console.log('DATA', data);
-
-    return axios({ url: '/events', method: 'post', data });
-  },
+  createItem: (data: Event.ReqCreateItem): AxiosPromise<Event.ResCreateItem> =>
+    axios({ url: '/events', method: 'post', data }),
   updateItem: ({ id, data }: UpdateParams): AxiosPromise<Event.ResUpdateItem> =>
     axios({ url: `/events/${id}`, method: 'patch', data }),
 

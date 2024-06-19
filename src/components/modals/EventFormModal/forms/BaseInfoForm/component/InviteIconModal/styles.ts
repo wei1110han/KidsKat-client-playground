@@ -17,14 +17,4 @@ export const styles = StyleSheet.create({
     gap: 32,
     marginTop: 16,
   },
-  item: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 16,
-    textAlign: 'center',
-  },
-  textUnderIcon: {
-    marginTop: 8,
-    textAlign: 'center',
-  },
 });
