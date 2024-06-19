@@ -12,7 +12,10 @@ export const updateItem = createAsyncThunk(
       dispatch(uiActions.toggleLoader({ name: 'user_actions', loading: true }));
 
       await apiUser.updateItem(payload);
-      await dispatch(familyActions.fetchDetailAsync({}));
+
+      if (!payload.data.phoneNumber) {
+        await dispatch(familyActions.fetchDetailAsync({}));
+      }
     } catch (e) {
       console.log('error update user item', e);
 

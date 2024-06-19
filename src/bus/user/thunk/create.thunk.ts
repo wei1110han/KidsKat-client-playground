@@ -14,7 +14,7 @@ export const createItem = createAsyncThunk(
 
       await apiUser.createItem(payload);
 
-      await dispatch(familyActions.fetchDetailAsync({}));
+      // await dispatch(familyActions.fetchDetailAsync({}));
     } catch (e) {
       console.log('error create user item', e);
 
