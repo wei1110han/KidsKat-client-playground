@@ -1,18 +1,17 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { Control, Controller } from 'react-hook-form';
+import { Control, Controller, UseFormWatch } from 'react-hook-form';
 import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { View } from 'react-native';
 import { styles } from './styles';
 import { getNewArr, groupKidsByFamily } from '@/helpers';
 import { ScrollView } from 'react-native-gesture-handler';
-import { FriendPickerModal } from './component';
-
+import { FriendPickerModal, InviteIconModal } from './component';
+import EditIcon from '@/assets/icons/pencil.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 import CloseIcon from '@/assets/icons/close.svg';
-
 import palette from '@/themes/palettes/light.palette';
 import { ActionSheetLayout } from '@/components/layouts';
 import { DateTimePicker } from '@/components/DateTimePicker';
@@ -21,6 +20,7 @@ import { IconButton, PrimaryButton } from '@/components/buttons';
 import { ShortChildCard } from '@/components/cards';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import moment from 'moment-timezone';
+import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 
 interface ConfirmModalState {
   visible: true;
@@ -37,9 +37,15 @@ interface Props {
   isLoading?: boolean;
   setConfirmModalState: Dispatch<SetStateAction<ConfirmModalState | undefined>>;
   confirmModalState: ConfirmModalState | undefined;
+  inviteIcon: number;
+  watch: UseFormWatch<Event.Form>;
 }
 
-type ModalTypes = 'friend-picker' | 'hints' | 'date-warning';
+type ModalTypes =
+  | 'friend-picker'
+  | 'hints'
+  | 'date-warning'
+  | 'invite-icon-modal';
 
 const getError = (error: any): any => {
   if (error?.date?.date) return error?.date?.date;
@@ -59,13 +65,19 @@ export const BaseInfoForm = ({
   isLoading,
   confirmModalState,
   setConfirmModalState,
+  inviteIcon,
+  watch,
 }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
   const { children } = useData();
 
   const typedType = type as Event.Types;
-  const Icon = EVENT_ICONS[typedType];
+
+  const Icon =
+    typedType === 'INVITE'
+      ? INVITE_EVENT_ICONS[watch('eventIcon') ?? inviteIcon]
+      : EVENT_ICONS[typedType];
 
   const _onSubmit =
     ({ date, endTime, startTime }: Event.Form['date']) =>
@@ -88,6 +100,15 @@ export const BaseInfoForm = ({
       visible={visible}
       onClose={onClose}
       leftIcon={Icon}
+      rightIcon={
+        typedType === 'INVITE' && (
+          <IconButton
+            padding={0}
+            onPress={() => setModalType('invite-icon-modal')}>
+            <EditIcon />
+          </IconButton>
+        )
+      }
       titleColor={EVENT_COLORS[typedType]}
       title={EVENT_TITLES[typedType]}>
       <ScrollView>
@@ -268,6 +289,19 @@ export const BaseInfoForm = ({
           />
         </Container>
       </ScrollView>
+
+      <Controller
+        name="eventIcon"
+        control={control}
+        render={({ field: { value, onChange } }) => (
+          <InviteIconModal
+            onClose={() => setModalType('')}
+            activeIcon={value ?? inviteIcon}
+            onChange={onChange}
+            visible={modalType === 'invite-icon-modal'}
+          />
+        )}
+      />
 
       <ConfirmModal
         visible={confirmModalState?.visible || false}

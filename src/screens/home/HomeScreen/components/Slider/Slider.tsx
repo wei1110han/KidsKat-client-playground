@@ -1,5 +1,5 @@
 import { Event } from '@/bus/event';
-import { Container, EventCard, ShrinkButton } from '@/components';
+import { Container, EventCard, ShrinkButton, Typography } from '@/components';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { FlatList, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
@@ -42,7 +42,14 @@ export const Slider = ({
         contentContainerStyle={styles.flatList}
         data={isExpanded ? events : [events[0]]}
         keyExtractor={({ id }) => `${id}`}
-        ListEmptyComponent={<EmptyIcon style={styles.empty} />}
+        ListEmptyComponent={
+          <View style={styles.empty}>
+            <EmptyIcon />
+            <Typography color="tertiary" type="footnoteMedium">
+              Waiting for new announces
+            </Typography>
+          </View>
+        }
         ListFooterComponent={
           isExpanded && (isEventsInView || events.length < LIMIT) ? (
             <ShrinkButton onPress={() => setIsExpanded(false)} />

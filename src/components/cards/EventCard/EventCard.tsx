@@ -6,12 +6,14 @@ import {
   View,
 } from 'react-native';
 import { getStyles } from './styles';
-import { Typography, Avatar } from '@/components/base';
+import { Typography, Avatar, CardBadge } from '@/components/base';
 import { useMemo } from 'react';
-import { isToday } from 'date-fns';
-import { getTimeRange } from '@/helpers';
 import { dateHandler } from '@/lib';
-import { CardBadge } from '../CardBadge';
+import {
+  DISABLED_INVITE_EVENT_ICONS,
+  INVITE_EVENT_ICONS,
+} from '@/bus/event/constants';
+import moment from 'moment';
 
 interface Props {
   event: Event.Item;
@@ -40,17 +42,30 @@ export const EventCard = ({
     type: event.type,
     isNotReacted: !viewed || !!isNew,
   });
-  const Icon = (!viewed || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
+
+  const InviteIcon = (
+    !viewed || isNew ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
+  )[event?.eventIcon ?? 1];
+
+  const eventIcon = (!viewed || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
     event.type
   ];
+  const Icon = event.type === 'INVITE' ? InviteIcon : eventIcon;
 
-  const timeRange = useMemo(
-    () =>
-      getTimeRange(event.startDate, event.endDate, false)
-        ?.split('-')[0]
-        ?.trim(),
-    [event],
-  );
+  const isToday = (dateString: string): boolean => {
+    const startDate = moment(dateString);
+    return startDate.isSame(moment(), 'day');
+  };
+
+  const startTime = useMemo(() => {
+    if (!event.startDate) return '';
+
+    const startDate = moment(event.startDate);
+
+    const formattedStartTime = startDate.format('h:mm a');
+
+    return formattedStartTime;
+  }, [event]);
 
   const date = useMemo(() => {
     if (!event.endDate || !event.startDate) return '';
@@ -103,13 +118,13 @@ export const EventCard = ({
           <View style={styles.dataContainer}>
             <View style={styles.iconWrapper}>
               {Icon}
-              {isToday(new Date(event?.startDate)) ? (
+              {isToday(event?.startDate) ? (
                 <View style={styles.dateWrapper}>
                   <Typography color="secondary" type="boldText">
                     Today
                   </Typography>
                   <Typography color="secondary" type="footnoteMedium">
-                    {timeRange}
+                    {startTime}
                   </Typography>
                 </View>
               ) : (

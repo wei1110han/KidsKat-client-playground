@@ -7,9 +7,12 @@ import {
   View,
 } from 'react-native';
 import { getStyles } from './styles';
-import { Typography } from '@/components/base';
+import { Typography, CardBadge } from '@/components/base';
 import { getTimeRange } from '@/helpers';
-import { CardBadge } from '../CardBadge';
+import {
+  DISABLED_INVITE_EVENT_ICONS,
+  INVITE_EVENT_ICONS,
+} from '@/bus/event/constants';
 
 interface Props {
   event: Event.Item;
@@ -29,9 +32,15 @@ export const PlateEventCard = ({
   isMine,
 }: Props) => {
   const { styles } = getStyles({ isNotReacted: !!event.isNotReacted });
-  const icon = (event.isNotReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
+
+  const InviteIcon = (
+    event.isNotReacted ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
+  )[event?.eventIcon ?? 1];
+
+  const eventIcon = (event.isNotReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
     event.type
   ];
+  const icon = event.type === 'INVITE' ? InviteIcon : eventIcon;
 
   const timeRange = useMemo(
     () => getTimeRange(event.startDate, event.endDate, false),

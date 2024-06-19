@@ -53,8 +53,13 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const date = useMemo(() => getDate(selectedDate), [selectedDate]);
 
   const { onCreate } = useCreate(onClose);
-  const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =
-    useUpdate({ onClose, id });
+  const {
+    onUpdate,
+    defaultValues,
+    confirmModalState,
+    setConfirmModalState,
+    inviteIcon,
+  } = useUpdate({ onClose, id });
 
   const DEFAULT_VALUES: Event.Form = {
     type: '',
@@ -64,6 +69,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     note: '',
     hostKids: [],
     guestKids: [],
+    eventIcon: 1,
   };
 
   const {
@@ -71,6 +77,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     reset,
     formState: { errors },
     handleSubmit,
+    watch,
   } = useForm<Event.Form>({
     defaultValues: DEFAULT_VALUES,
     resolver: yupResolver(schema),
@@ -104,5 +111,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     setDefault,
     handleSubmit,
     date,
+    inviteIcon,
+    watch,
   };
 };

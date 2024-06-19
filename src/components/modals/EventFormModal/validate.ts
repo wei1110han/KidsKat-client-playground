@@ -1,7 +1,16 @@
 import { Event } from '@/bus/event';
 
 import moment from 'moment-timezone';
-import { ObjectSchema, array, date, mixed, object, ref, string } from 'yup';
+import {
+  ObjectSchema,
+  array,
+  date,
+  mixed,
+  object,
+  ref,
+  string,
+  number,
+} from 'yup';
 
 export const schema = object({
   type: string().oneOf(
@@ -53,4 +62,5 @@ export const schema = object({
   guestKids: array()
     .required('At least one guest is required')
     .min(1, 'At least one guest is required'),
+  eventIcon: number(),
 }) as ObjectSchema<Event.Form>;

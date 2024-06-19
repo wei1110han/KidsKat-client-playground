@@ -25,6 +25,7 @@ const palette = {
     default: '#2C2C2C',
     secondary: '#565656',
     tertiary: '#808080',
+    blue: '#096FFD',
     white: '#FAFAFA',
     disabled: '#D5D5D5',
     darkDisabled: '#979797',

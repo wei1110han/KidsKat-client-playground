@@ -42,13 +42,11 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
       marginRight: 14,
     },
     iconWrapper: {
-      display: 'flex',
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,
     },
     dateWrapper: {
-      display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
       marginBottom: 4,
