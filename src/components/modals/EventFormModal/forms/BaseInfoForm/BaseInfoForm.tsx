@@ -20,7 +20,7 @@ import { IconButton, PrimaryButton } from '@/components/buttons';
 import { ShortChildCard } from '@/components/cards';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import moment from 'moment-timezone';
-import { inviteIconKeyMap, INVITE_EVENT_ICONS } from '@/bus/event/constants';
+import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 
 interface ConfirmModalState {
   visible: true;
@@ -76,7 +76,7 @@ export const BaseInfoForm = ({
 
   const Icon =
     typedType === 'INVITE'
-      ? INVITE_EVENT_ICONS[inviteIconKeyMap[watch('eventIcon') ?? inviteIcon]]
+      ? INVITE_EVENT_ICONS[watch('eventIcon') ?? inviteIcon]
       : EVENT_ICONS[typedType];
 
   const _onSubmit =

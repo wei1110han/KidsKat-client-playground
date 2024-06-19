@@ -12,7 +12,6 @@ import { dateHandler } from '@/lib';
 import { CardBadge } from '../CardBadge';
 import {
   DISABLED_INVITE_EVENT_ICONS,
-  inviteIconKeyMap,
   INVITE_EVENT_ICONS,
 } from '@/bus/event/constants';
 import moment from 'moment';
@@ -47,7 +46,7 @@ export const EventCard = ({
 
   const InviteIcon = (
     !viewed || isNew ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
-  )[inviteIconKeyMap[event?.eventIcon ?? 1]];
+  )[event?.eventIcon ?? 1];
 
   const eventIcon = (!viewed || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
     event.type

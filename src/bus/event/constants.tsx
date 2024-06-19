@@ -23,15 +23,6 @@ export interface EventIcons {
   [key: string]: ReactNode;
 }
 
-export const inviteIconKeyMap: Record<number, keyof EventIcons> = {
-  1: 'INVITE',
-  2: 'BIRTHDAY',
-  3: 'ACTIVITIES',
-  4: 'SLEEPOVER',
-  5: 'PARTY',
-  6: 'HANGOUT',
-};
-
 export const EVENT_COLORS = {
   HEADING_TO: palette.colors.yellow,
   OPEN_HOUSE: palette.colors.orange,
@@ -52,21 +43,21 @@ export const DISABLED_EVENT_ICONS: EventIcons = {
 };
 
 export const INVITE_EVENT_ICONS: EventIcons = {
-  INVITE: <InviteIcon />,
-  BIRTHDAY: <BirthdayIcon />,
-  ACTIVITIES: <ActivitiesIcon />,
-  SLEEPOVER: <SleepoverIcon />,
-  PARTY: <PartyIcon />,
-  HANGOUT: <HangoutIcon />,
+  1: <InviteIcon />,
+  2: <BirthdayIcon />,
+  3: <ActivitiesIcon />,
+  4: <SleepoverIcon />,
+  5: <PartyIcon />,
+  6: <HangoutIcon />,
 };
 
 export const DISABLED_INVITE_EVENT_ICONS: EventIcons = {
-  INVITE: <DisabledInviteIcon />,
-  BIRTHDAY: <DisabledBirthdayIcon />,
-  ACTIVITIES: <DisabledActivitiesIcon />,
-  SLEEPOVER: <DisabledSleepoverIcon />,
-  PARTY: <DisabledPartyIcon />,
-  HANGOUT: <DisabledHangoutIcon />,
+  1: <DisabledInviteIcon />,
+  2: <DisabledBirthdayIcon />,
+  3: <DisabledActivitiesIcon />,
+  4: <DisabledSleepoverIcon />,
+  5: <DisabledPartyIcon />,
+  6: <DisabledHangoutIcon />,
 };
 
 export const EVENT_TITLES = {

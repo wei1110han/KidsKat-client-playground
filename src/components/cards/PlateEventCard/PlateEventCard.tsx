@@ -12,7 +12,6 @@ import { getTimeRange } from '@/helpers';
 import { CardBadge } from '../CardBadge';
 import {
   DISABLED_INVITE_EVENT_ICONS,
-  inviteIconKeyMap,
   INVITE_EVENT_ICONS,
 } from '@/bus/event/constants';
 
@@ -37,7 +36,7 @@ export const PlateEventCard = ({
 
   const InviteIcon = (
     event.isNotReacted ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
-  )[inviteIconKeyMap[event?.eventIcon ?? 1]];
+  )[event?.eventIcon ?? 1];
 
   const eventIcon = (event.isNotReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
     event.type
