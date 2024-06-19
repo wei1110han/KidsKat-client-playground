@@ -16,7 +16,7 @@ export const resendCode = createAsyncThunk(
     try {
       dispatch(uiActions.toggleLoader({ name: 'resend_code', loading: true }));
 
-      const response = await apiAuth.resendCode(payload);
+      await apiAuth.resendCode(payload);
     } catch (e) {
       console.log('error resend code thunk', e);
     } finally {
@@ -40,12 +40,13 @@ export const validateCode = createAsyncThunk(
         dispatch(userActions.saveMe(response.data.user));
 
         await Promise.all([
-          dispatch(familyActions.fetchDetailAsync({})),
           dispatch(notificationActions.fetchItemsAsync({})),
           dispatch(tagActions.fetchItemsAsync({})),
           dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' })),
         ]);
       }
+
+      await dispatch(familyActions.fetchDetailAsync({}));
 
       return { ...response.data, isFromUser: payload.isFromUser };
     } catch (e) {

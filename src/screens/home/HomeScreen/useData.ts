@@ -4,7 +4,7 @@ import { useAppDispatch, useQueryRefresh } from '@/hooks';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { generateWeekDays } from './components/WeekCalendarWidget/helpers';
-import { familySelectors } from '@/bus/family';
+import { familyActions, familySelectors } from '@/bus/family';
 import { Invite, inviteActions, inviteSelectors } from '@/bus/invite';
 import { dateActions } from '@/bus/date';
 import moment from 'moment-timezone';
@@ -75,6 +75,11 @@ export const useData = () => {
       }),
       [],
     ),
+  });
+
+  useQueryRefresh({
+    fetcher: familyActions.fetchDetailAsync,
+    params: useMemo(() => ({}), []),
   });
 
   const child = useMemo(
