@@ -19,6 +19,8 @@ export const getStyles = ({ width }: Args) =>
     flatList: { paddingBottom: 8 },
     empty: {
       alignSelf: 'center',
+      alignItems: 'center',
+      gap: 12,
     },
     showLess: {
       marginTop: 24,

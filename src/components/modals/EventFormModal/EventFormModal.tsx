@@ -24,6 +24,7 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
     handleSubmit,
     date,
     inviteIcon,
+    watch,
   } = useData({
     onClose,
     visible,
@@ -72,6 +73,7 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
               confirmModalState={confirmModalState}
               setConfirmModalState={setConfirmModalState}
               inviteIcon={inviteIcon}
+              watch={watch}
             />
           </>
         )}

@@ -12,7 +12,11 @@ import { isToday } from 'date-fns';
 import { getTimeRange } from '@/helpers';
 import { dateHandler } from '@/lib';
 import { CardBadge } from '../CardBadge';
-import { inviteIconKeyMap } from '@/bus/event/constants';
+import {
+  DISABLED_INVITE_EVENT_ICONS,
+  inviteIconKeyMap,
+  INVITE_EVENT_ICONS,
+} from '@/bus/event/constants';
 
 interface Props {
   event: Event.Item;
@@ -42,12 +46,14 @@ export const EventCard = ({
     isNotReacted: !viewed || !!isNew,
   });
 
-  const iconKey =
-    event.type === 'INVITE'
-      ? inviteIconKeyMap[event?.eventIcon ?? 1]
-      : event.type;
+  const InviteIcon = (
+    !viewed || isNew ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
+  )[inviteIconKeyMap[event?.eventIcon ?? 1]];
 
-  const Icon = (!viewed || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[iconKey];
+  const eventIcon = (!viewed || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
+    event.type
+  ];
+  const Icon = event.type === 'INVITE' ? InviteIcon : eventIcon;
 
   const timeRange = useMemo(
     () =>

@@ -43,6 +43,16 @@ export const EVENT_ICONS: EventIcons = {
   HEADING_TO: <HeadingToIcon />,
   OPEN_HOUSE: <OpenHouseIcon />,
   INVITE: <InviteIcon />,
+};
+
+export const DISABLED_EVENT_ICONS: EventIcons = {
+  HEADING_TO: <DisabledHeadingToIcon />,
+  OPEN_HOUSE: <DisabledOpenHouseIcon />,
+  INVITE: <DisabledInviteIcon />,
+};
+
+export const INVITE_EVENT_ICONS: EventIcons = {
+  INVITE: <InviteIcon />,
   BIRTHDAY: <BirthdayIcon />,
   ACTIVITIES: <ActivitiesIcon />,
   SLEEPOVER: <SleepoverIcon />,
@@ -50,9 +60,7 @@ export const EVENT_ICONS: EventIcons = {
   HANGOUT: <HangoutIcon />,
 };
 
-export const DISABLED_EVENT_ICONS: EventIcons = {
-  HEADING_TO: <DisabledHeadingToIcon />,
-  OPEN_HOUSE: <DisabledOpenHouseIcon />,
+export const DISABLED_INVITE_EVENT_ICONS: EventIcons = {
   INVITE: <DisabledInviteIcon />,
   BIRTHDAY: <DisabledBirthdayIcon />,
   ACTIVITIES: <DisabledActivitiesIcon />,

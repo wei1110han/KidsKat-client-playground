@@ -1,6 +1,6 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { Control, Controller } from 'react-hook-form';
+import { Control, Controller, UseFormWatch } from 'react-hook-form';
 import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { View } from 'react-native';
@@ -20,7 +20,7 @@ import { IconButton, PrimaryButton } from '@/components/buttons';
 import { ShortChildCard } from '@/components/cards';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import moment from 'moment-timezone';
-import { inviteIconKeyMap } from '@/bus/event/constants';
+import { inviteIconKeyMap, INVITE_EVENT_ICONS } from '@/bus/event/constants';
 
 interface ConfirmModalState {
   visible: true;
@@ -38,6 +38,7 @@ interface Props {
   setConfirmModalState: Dispatch<SetStateAction<ConfirmModalState | undefined>>;
   confirmModalState: ConfirmModalState | undefined;
   inviteIcon: number;
+  watch: UseFormWatch<Event.Form>;
 }
 
 type ModalTypes =
@@ -65,17 +66,18 @@ export const BaseInfoForm = ({
   confirmModalState,
   setConfirmModalState,
   inviteIcon,
+  watch,
 }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
   const { children } = useData();
 
   const typedType = type as Event.Types;
-  const Icon = EVENT_ICONS[typedType];
-  const InviteIcon =
-    EVENT_ICONS[
-      inviteIconKeyMap[control?._formValues?.eventIcon ?? inviteIcon]
-    ];
+
+  const Icon =
+    typedType === 'INVITE'
+      ? INVITE_EVENT_ICONS[inviteIconKeyMap[watch('eventIcon') ?? inviteIcon]]
+      : EVENT_ICONS[typedType];
 
   const _onSubmit =
     ({ date, endTime, startTime }: Event.Form['date']) =>
@@ -97,7 +99,7 @@ export const BaseInfoForm = ({
       isLoading={isLoading}
       visible={visible}
       onClose={onClose}
-      leftIcon={typedType === 'INVITE' ? InviteIcon : Icon}
+      leftIcon={Icon}
       rightIcon={
         typedType === 'INVITE' && (
           <IconButton

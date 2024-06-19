@@ -77,6 +77,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     reset,
     formState: { errors },
     handleSubmit,
+    watch,
   } = useForm<Event.Form>({
     defaultValues: DEFAULT_VALUES,
     resolver: yupResolver(schema),
@@ -111,5 +112,6 @@ export const useData = ({ onClose, visible, id }: Args) => {
     handleSubmit,
     date,
     inviteIcon,
+    watch,
   };
 };

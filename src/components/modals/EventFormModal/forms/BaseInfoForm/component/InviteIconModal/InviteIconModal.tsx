@@ -1,8 +1,11 @@
-import React, { Dispatch, SetStateAction, useState } from 'react';
+import React from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import { ActionSheetLayout } from '@/components/layouts';
 import { Typography } from '@/components/base';
-import { EVENT_ICONS, DISABLED_EVENT_ICONS } from '@/bus/event';
+import {
+  INVITE_EVENT_ICONS,
+  DISABLED_INVITE_EVENT_ICONS,
+} from '@/bus/event/constants';
 import { styles } from './styles';
 import { inviteIconKeyMap } from '@/bus/event/constants';
 
@@ -35,8 +38,8 @@ export const InviteIconModal = ({
             style={styles.item}
             onPress={() => handleIconPress(2)}>
             {activeIcon === 2
-              ? EVENT_ICONS[inviteIconKeyMap[2]]
-              : DISABLED_EVENT_ICONS[inviteIconKeyMap[2]]}
+              ? INVITE_EVENT_ICONS[inviteIconKeyMap[2]]
+              : DISABLED_INVITE_EVENT_ICONS[inviteIconKeyMap[2]]}
             <Typography
               type="smallerCaption"
               children="Birthday"
@@ -48,8 +51,8 @@ export const InviteIconModal = ({
             style={styles.item}
             onPress={() => handleIconPress(3)}>
             {activeIcon === 3
-              ? EVENT_ICONS[inviteIconKeyMap[3]]
-              : DISABLED_EVENT_ICONS[inviteIconKeyMap[3]]}
+              ? INVITE_EVENT_ICONS[inviteIconKeyMap[3]]
+              : DISABLED_INVITE_EVENT_ICONS[inviteIconKeyMap[3]]}
             <Typography
               type="smallerCaption"
               children="Activities"
@@ -63,8 +66,8 @@ export const InviteIconModal = ({
             style={styles.item}
             onPress={() => handleIconPress(1)}>
             {activeIcon === 1
-              ? EVENT_ICONS[inviteIconKeyMap[1]]
-              : DISABLED_EVENT_ICONS[inviteIconKeyMap[1]]}
+              ? INVITE_EVENT_ICONS[inviteIconKeyMap[1]]
+              : DISABLED_INVITE_EVENT_ICONS[inviteIconKeyMap[1]]}
             <Typography
               type="smallerCaption"
               children="All occasions"
@@ -76,8 +79,8 @@ export const InviteIconModal = ({
             style={styles.item}
             onPress={() => handleIconPress(4)}>
             {activeIcon === 4
-              ? EVENT_ICONS[inviteIconKeyMap[4]]
-              : DISABLED_EVENT_ICONS[inviteIconKeyMap[4]]}
+              ? INVITE_EVENT_ICONS[inviteIconKeyMap[4]]
+              : DISABLED_INVITE_EVENT_ICONS[inviteIconKeyMap[4]]}
             <Typography
               type="smallerCaption"
               children="Sleepover"
@@ -91,8 +94,8 @@ export const InviteIconModal = ({
             style={styles.item}
             onPress={() => handleIconPress(5)}>
             {activeIcon === 5
-              ? EVENT_ICONS[inviteIconKeyMap[5]]
-              : DISABLED_EVENT_ICONS[inviteIconKeyMap[5]]}
+              ? INVITE_EVENT_ICONS[inviteIconKeyMap[5]]
+              : DISABLED_INVITE_EVENT_ICONS[inviteIconKeyMap[5]]}
             <Typography
               type="smallerCaption"
               children="Party"
@@ -104,8 +107,8 @@ export const InviteIconModal = ({
             style={styles.item}
             onPress={() => handleIconPress(6)}>
             {activeIcon === 6
-              ? EVENT_ICONS[inviteIconKeyMap[6]]
-              : DISABLED_EVENT_ICONS[inviteIconKeyMap[6]]}
+              ? INVITE_EVENT_ICONS[inviteIconKeyMap[6]]
+              : DISABLED_INVITE_EVENT_ICONS[inviteIconKeyMap[6]]}
             <Typography
               type="smallerCaption"
               children="Hangout"
