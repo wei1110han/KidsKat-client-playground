@@ -6,6 +6,7 @@ const palette = {
     orange: '#FF7B33',
     darkOrange: '#FF5A00',
     pink: '#D70FDB',
+    white: '#FFFFFF',
   },
   system: {
     error: '#FF003D',

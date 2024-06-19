@@ -1,0 +1,1 @@
+export { ShrinkButton } from './ShrinkButton';

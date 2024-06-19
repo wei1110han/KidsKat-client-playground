@@ -1,10 +1,11 @@
 import { Event } from '@/bus/event';
-import { Container, EventCard, EventHostsModal, Dots } from '@/components';
+import { Container, EventCard, ShrinkButton } from '@/components';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { FlatList, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Child } from '@/bus/child';
 import { Family } from '@/bus/family';
+import EmptyIcon from '@/assets/icons/waiting-for-new.svg';
 
 const LIMIT = 5;
 
@@ -13,12 +14,22 @@ interface Props {
   myFamily: Family.Detail | null;
   setDetailId: Dispatch<SetStateAction<number>>;
   setPage: Dispatch<SetStateAction<number>>;
+  isExpanded: boolean;
+  setIsExpanded: Dispatch<SetStateAction<boolean>>;
+  isEventsInView: boolean;
 }
 
-export const Slider = ({ events, setDetailId, setPage, myFamily }: Props) => {
+export const Slider = ({
+  events,
+  setDetailId,
+  setPage,
+  myFamily,
+  isExpanded,
+  setIsExpanded,
+  isEventsInView,
+}: Props) => {
   const [children, setChildren] = useState<Child.Item[] | null>(null);
   const [active, setActive] = useState(0);
-
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
 
@@ -28,8 +39,16 @@ export const Slider = ({ events, setDetailId, setPage, myFamily }: Props) => {
         onMomentumScrollEnd={({ nativeEvent }) =>
           setActive(nativeEvent.contentOffset.x / width)
         }
-        data={events}
+        contentContainerStyle={styles.flatList}
+        data={isExpanded ? events : [events[0]]}
         keyExtractor={({ id }) => `${id}`}
+        ListEmptyComponent={<EmptyIcon style={styles.empty} />}
+        ListFooterComponent={
+          isExpanded && (isEventsInView || events.length < LIMIT) ? (
+            <ShrinkButton onPress={() => setIsExpanded(false)} />
+          ) : null
+        }
+        ListFooterComponentStyle={styles.showLess}
         renderItem={({ item }) => (
           <Container gap="small" style={styles.slide}>
             <EventCard
@@ -38,27 +57,18 @@ export const Slider = ({ events, setDetailId, setPage, myFamily }: Props) => {
               event={item}
               pressable
               onPress={() => setDetailId(item.id)}
+              isExpanded={isExpanded}
+              onMorePress={() => setIsExpanded(true)}
+              isMultipleEvents={events.length > 1}
             />
           </Container>
         )}
         pagingEnabled
         disableIntervalMomentum
-        horizontal
-        showsHorizontalScrollIndicator={false}
         onEndReachedThreshold={1}
         onEndReached={() => {
           setPage(page => (events.length % LIMIT ? page : page + 1));
         }}
-      />
-
-      <Container gap="small">
-        <Dots scroll align="center" active={active} count={events.length} />
-      </Container>
-
-      <EventHostsModal
-        visible={!!children}
-        onClose={() => setChildren(null)}
-        kids={children || []}
       />
     </View>
   );
