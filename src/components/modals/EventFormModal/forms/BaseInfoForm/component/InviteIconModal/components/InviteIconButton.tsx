@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { Typography } from '@/components/base';
 import {
   INVITE_EVENT_ICONS,
