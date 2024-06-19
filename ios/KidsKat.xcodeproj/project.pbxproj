@@ -551,7 +551,7 @@
 				CODE_SIGN_ENTITLEMENTS = KidsKat/KidsKat.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 37;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_TEAM = HA87MND4XW;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = KidsKat/Info.plist;
@@ -584,7 +584,7 @@
 				CODE_SIGN_ENTITLEMENTS = KidsKat/KidsKat.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 37;
+				CURRENT_PROJECT_VERSION = 38;
 				DEVELOPMENT_TEAM = HA87MND4XW;
 				INFOPLIST_FILE = KidsKat/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
