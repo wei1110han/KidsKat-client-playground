@@ -26,7 +26,6 @@ export const init = () => {
     async config => {
       if (config.headers) {
         const token = authSelectors.getToken(store.getState());
-
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
 

@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native';
+import palette from '@/themes/palettes/light.palette';
 
 export const styles = StyleSheet.create({
   wrapper: {
@@ -28,5 +29,20 @@ export const styles = StyleSheet.create({
   },
   full: {
     flex: 1,
+  },
+  avatar: {
+    marginBottom: 32,
+    marginTop: 28,
+    alignItems: 'center',
+  },
+  labels: {
+    marginTop: 12,
+    flexDirection: 'row',
+    gap: 5,
+  },
+  meWrapper: {
+    borderRadius: 24,
+    paddingHorizontal: 5,
+    backgroundColor: palette.colors.yellow,
   },
 });

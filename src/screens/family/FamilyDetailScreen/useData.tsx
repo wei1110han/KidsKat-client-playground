@@ -2,7 +2,7 @@ import { Child } from '@/bus/child';
 import { familyActions, familySelectors } from '@/bus/family';
 import { friendActions } from '@/bus/friend';
 import { uiSelectors } from '@/bus/ui';
-import { User } from '@/bus/user';
+import { User, userSelectors } from '@/bus/user';
 import { ChildCard, ParentCard } from '@/components';
 import { isApiError } from '@/guards';
 import { showToast, sortChildren } from '@/helpers';
@@ -18,6 +18,7 @@ export const useData = (id: number) => {
   const dispatch = useAppDispatch();
 
   const [phone, setPhone] = useState('');
+  const user = useSelector(userSelectors.getMe);
 
   const family = useSelector(familySelectors[id ? 'getDetail' : 'getMyDetail']);
   const isLoading = useSelector(
@@ -44,12 +45,13 @@ export const useData = (id: number) => {
 
     return [
       {
-        title: 'Parents',
+        title: 'Parent | Planner',
         data: family.parents,
         renderComponent: (parent: User.Detail, id: number) => {
           return (
             <ParentCard
               key={parent.id}
+              isMe={user?.id === parent.id}
               isCanEdit={!id}
               parent={parent}
               onPressEdit={() =>
@@ -61,7 +63,7 @@ export const useData = (id: number) => {
         },
       },
       {
-        title: 'Kids',
+        title: 'Kid',
         data: sortChildren(kids),
         renderComponent: (child: Child.Item, id: number) => (
           <ChildCard
@@ -76,7 +78,7 @@ export const useData = (id: number) => {
         ),
       },
       {
-        title: 'Pets',
+        title: 'Pet',
         data: sortChildren(pets),
         renderComponent: (child: Child.Item, id: number) => {
           return (

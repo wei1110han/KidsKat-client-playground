@@ -31,10 +31,10 @@ export const ChildAvatars = [
   ({ color = palette.colors.pink, ...rest }: Props) => (
     <Icon5 {...rest} color={color} />
   ),
-  ({ color = palette.colors.yellow, ...rest }: Props) => (
+  ({ color = palette.colors.blue, ...rest }: Props) => (
     <Icon6 {...rest} color={color} />
   ),
-  ({ color = palette.colors.blue, ...rest }: Props) => (
+  ({ color = palette.colors.yellow, ...rest }: Props) => (
     <Icon7 {...rest} color={color} />
   ),
 ];

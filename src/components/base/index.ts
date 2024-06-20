@@ -7,3 +7,4 @@ export * from './Avatar';
 export * from './Switch';
 export * from './Dots';
 export * from './CardBadge';
+export * from './TagLabel';
