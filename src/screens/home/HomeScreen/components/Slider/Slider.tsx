@@ -36,6 +36,7 @@ export const Slider = ({
   return (
     <View style={styles.wrapper}>
       <FlatList
+        scrollEnabled={false}
         onMomentumScrollEnd={({ nativeEvent }) =>
           setActive(nativeEvent.contentOffset.x / width)
         }
@@ -67,6 +68,7 @@ export const Slider = ({
               isExpanded={isExpanded}
               onMorePress={() => setIsExpanded(true)}
               isMultipleEvents={events.length > 1}
+              viewed={item.viewed}
             />
           </Container>
         )}

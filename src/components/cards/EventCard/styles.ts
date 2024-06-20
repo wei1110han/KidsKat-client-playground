@@ -34,9 +34,9 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
     },
     avatarContainer: {
       alignItems: 'center',
-      alignSelf: 'flex-start',
+      alignSelf: 'center',
       marginTop: 8,
-      marginLeft: 5,
+      right: 48,
     },
     dataContainer: {
       marginRight: 14,
