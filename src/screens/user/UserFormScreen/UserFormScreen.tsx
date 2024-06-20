@@ -1,4 +1,5 @@
 import {
+  Avatar,
   ConfirmModal,
   Container,
   Header,
@@ -7,7 +8,8 @@ import {
   Loader,
   PhoneInput,
   PrimaryButton,
-  SecondaryButton,
+  TagLabel,
+  TertiaryButton,
   Typography,
 } from '@/components';
 
@@ -22,7 +24,6 @@ import {
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
-import CloseIcon from '@/assets/icons/close.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { useData } from './useData';
@@ -48,6 +49,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
     onRemove,
     isLoading,
     resetField,
+    user,
   } = useData({
     id,
   });
@@ -68,6 +70,21 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
             </Header>
 
             <ScrollView style={styles.content} scrollEnabled>
+              <View style={styles.avatar}>
+                <Avatar type={'PARENT'} variation={1} size={76} />
+                {user?.id === id && (
+                  <View style={styles.labels}>
+                    <View style={styles.meWrapper}>
+                      {user?.id === id && (
+                        <Typography type="tagLabel" color="white">
+                          me
+                        </Typography>
+                      )}
+                    </View>
+                  </View>
+                )}
+              </View>
+
               <Controller
                 control={control}
                 name="name"
@@ -121,6 +138,14 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
             </ScrollView>
             <View style={styles.footer}>
               <View style={styles.buttons}>
+                {!!id && (
+                  <TertiaryButton
+                    wrapperStyle={styles.button}
+                    rightIcon={TrashIcon}
+                    onPress={() => setIsOpenedConfirmModal(true)}>
+                    Delete profile
+                  </TertiaryButton>
+                )}
                 <PrimaryButton
                   disabled={!isDirty || !isValid}
                   wrapperStyle={[styles.button, !id && styles.full]}
@@ -130,24 +155,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
                   onPress={onSubmit}>
                   Save
                 </PrimaryButton>
-                {!!id && (
-                  <SecondaryButton
-                    wrapperStyle={styles.button}
-                    rightIcon={props => (
-                      <CloseIcon {...props} height={12} width={12} />
-                    )}
-                    onPress={navigation.goBack}>
-                    Cancel
-                  </SecondaryButton>
-                )}
               </View>
-              {!!id && (
-                <SecondaryButton
-                  rightIcon={TrashIcon}
-                  onPress={() => setIsOpenedConfirmModal(true)}>
-                  Remove user
-                </SecondaryButton>
-              )}
             </View>
           </Container>
         </KeyboardAvoidingView>

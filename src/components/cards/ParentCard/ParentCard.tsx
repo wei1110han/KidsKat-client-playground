@@ -1,5 +1,5 @@
 import { User } from '@/bus/user';
-import { Avatar, Typography } from '@/components/base';
+import { Avatar, TagLabel, Typography } from '@/components/base';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
@@ -45,8 +45,6 @@ export const ParentCard = ({
     }`;
   }, [parent.phoneNumber]);
 
-  console.log(isMe);
-
   return (
     <View style={styles.wrapper}>
       <Avatar variation={1} size={40} type={'PARENT'} />
@@ -64,11 +62,9 @@ export const ParentCard = ({
         </TouchableOpacity>
       </View>
       {isMe && (
-        <View style={styles.meWrapper}>
-          <Typography type="tagLabel" color="white">
-            me
-          </Typography>
-        </View>
+        <TagLabel backgroundColor={palette.colors.yellow} textColor={'white'}>
+          me
+        </TagLabel>
       )}
       {isCanEdit && (
         <IconButton onPress={onPressEdit} padding={4}>

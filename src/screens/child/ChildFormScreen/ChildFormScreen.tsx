@@ -164,6 +164,14 @@ export const ChildFormScreen = ({
       </ScrollView>
       <Container gap="small" style={styles.footer}>
         <View style={styles.buttons}>
+          {!!route.params?.id && (
+            <TertiaryButton
+              wrapperStyle={styles.button}
+              rightIcon={TrashIcon}
+              onPress={() => setIsOpenedConfirmModal(true)}>
+              Delete profile
+            </TertiaryButton>
+          )}
           <PrimaryButton
             wrapperStyle={styles.button}
             rightIcon={props => (
@@ -173,25 +181,8 @@ export const ChildFormScreen = ({
             disabled={!isDirty || !isValid}>
             Save
           </PrimaryButton>
-
-          {!!family?.kids.length && (
-            <SecondaryButton
-              rightIcon={props => (
-                <CloseIcon {...props} height={12} width={12} />
-              )}
-              wrapperStyle={styles.button}
-              onPress={() => navigation.navigate(navigateTo as any)}>
-              Cancel
-            </SecondaryButton>
-          )}
         </View>
-        {!!route.params?.id && (
-          <SecondaryButton
-            rightIcon={TrashIcon}
-            onPress={() => setIsOpenedConfirmModal(true)}>
-            Remove
-          </SecondaryButton>
-        )}
+
         {navigateTo === 'CHILDREN_LIST' && !family?.kids?.length && (
           <TertiaryButton
             onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>

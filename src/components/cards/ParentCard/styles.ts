@@ -18,10 +18,4 @@ export const styles = StyleSheet.create({
     gap: 2,
     flex: 1,
   },
-  meWrapper: {
-    backgroundColor: palette.colors.yellow,
-    borderRadius: 24,
-
-    paddingHorizontal: 5,
-  },
 });
