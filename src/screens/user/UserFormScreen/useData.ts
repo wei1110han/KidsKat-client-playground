@@ -1,4 +1,4 @@
-import { User, userActions } from '@/bus/user';
+import { User, userActions, userSelectors } from '@/bus/user';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import { schema } from './validate';
@@ -32,6 +32,7 @@ export const useData = ({ id }: Args) => {
   const dispatch = useAppDispatch();
 
   const isLoading = useSelector(uiSelectors.getLoading('user_actions'));
+  const user = useSelector(userSelectors.getMe);
 
   const { defaultValues, onUpdate } = useUpdate(id);
   const { onCreate } = useCreate();
@@ -94,5 +95,6 @@ export const useData = ({ id }: Args) => {
     onRemove,
     isLoading,
     resetField,
+    user,
   };
 };
