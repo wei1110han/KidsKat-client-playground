@@ -6,17 +6,16 @@ import { useConfig } from './useConfig';
 
 import { TouchableOpacity } from 'react-native';
 import { PlusButton } from './components';
-import { ReminderScreen } from '@/screens';
+
 import { useSelector } from 'react-redux';
 import { uiActions, uiSelectors } from '@/bus/ui';
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { useAppDispatch, useQueryRefresh } from '@/hooks';
+import { useAppDispatch } from '@/hooks';
 
 import { BadgeButton } from './components';
 import { Loader } from '@/components';
 import { Routes } from '@/navigation/helpers/Routes';
-import { familyActions } from '@/bus/family';
 
 export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: { screen?: Routes.HOME };
@@ -45,11 +44,6 @@ export const ClientNavigator = () => {
       dispatch(uiActions.updateRoute(''));
     }
   }, [route]);
-
-  useQueryRefresh({
-    fetcher: familyActions.fetchDetailAsync,
-    params: useMemo(() => ({}), []),
-  });
 
   return (
     <>

@@ -7,6 +7,9 @@ import {
 
 import { FriendNavigator } from './FriendNavigator';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useQueryRefresh } from '@/hooks';
+import { familyActions } from '@/bus/family';
+import { useMemo } from 'react';
 
 export type CalendarStackParamList = {
   [Routes.CALENDAR]: undefined;
@@ -19,6 +22,11 @@ export interface CalendarScreenProps<Route extends keyof CalendarStackParamList>
 const CalendarStack = createStackNavigator<CalendarStackParamList>();
 
 export const CalendarNavigator = () => {
+  useQueryRefresh({
+    fetcher: familyActions.fetchDetailAsync,
+    params: useMemo(() => ({}), []),
+  });
+
   return (
     <CalendarStack.Navigator screenOptions={OPTIONS}>
       <CalendarStack.Screen name={Routes.CALENDAR} component={CalendarScreen} />

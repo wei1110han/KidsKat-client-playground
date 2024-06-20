@@ -17,6 +17,7 @@ interface Props {
 
   parent: User.Detail;
   isCanEdit: boolean;
+  isMe: boolean;
 }
 
 export const ParentCard = ({
@@ -24,6 +25,7 @@ export const ParentCard = ({
   parent,
   isCanEdit,
   onPhoneAction,
+  isMe,
 }: Props) => {
   const phone = useMemo(() => {
     const parsed = parse(parent.phoneNumber);
@@ -43,6 +45,8 @@ export const ParentCard = ({
     }`;
   }, [parent.phoneNumber]);
 
+  console.log(isMe);
+
   return (
     <View style={styles.wrapper}>
       <Avatar variation={1} size={40} type={'PARENT'} />
@@ -59,6 +63,13 @@ export const ParentCard = ({
           </Typography>
         </TouchableOpacity>
       </View>
+      {isMe && (
+        <View style={styles.meWrapper}>
+          <Typography type="tagLabel" color="white">
+            me
+          </Typography>
+        </View>
+      )}
       {isCanEdit && (
         <IconButton onPress={onPressEdit} padding={4}>
           <EditIcon color={palette.text.hints} />

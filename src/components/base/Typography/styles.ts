@@ -76,6 +76,11 @@ export const styles = StyleSheet.create({
     fontWeight: '400',
     fontFamily: Fonts.medium,
   },
+  tagLabel: {
+    fontSize: 11,
+    fontWeight: '500',
+    fontFamily: Fonts.medium,
+  },
   badge: {
     fontSize: 11,
     fontWeight: '400',
