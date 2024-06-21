@@ -61,7 +61,7 @@ export const ChildrenListScreen = ({
           <PrimaryButton
             rightIcon={ArrowNextIcon}
             wrapperStyle={styles.button}
-            onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
+            onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
             Next
           </PrimaryButton>
         </View>
