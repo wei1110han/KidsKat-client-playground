@@ -43,7 +43,7 @@ export const Slider = ({
   return (
     <View style={styles.wrapper}>
       <FlatList
-        nestedScrollEnabled
+        scrollEnabled={false}
         contentContainerStyle={styles.flatList}
         data={isExpanded ? events : [events[0]]}
         keyExtractor={({ id }) => `${id}`}
