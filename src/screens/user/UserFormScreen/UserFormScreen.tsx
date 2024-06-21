@@ -66,7 +66,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
                   <BackArrowIcon color={palette.text.default} />
                 </IconButton>
               }>
-              {id ? 'Parent profile' : 'Add parent'}
+              {id ? 'Parent | planner' : 'Add parent or planner'}
             </Header>
 
             <ScrollView style={styles.content} scrollEnabled>
@@ -131,8 +131,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
               />
               {!id && (
                 <Typography type="footnote" color="secondary">
-                  *This will create an account for this parent to join you in
-                  managing activities together.
+                  *You will be able to login with this phone number
                 </Typography>
               )}
             </ScrollView>

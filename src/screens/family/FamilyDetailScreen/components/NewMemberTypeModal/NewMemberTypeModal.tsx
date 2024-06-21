@@ -26,7 +26,7 @@ export const NewMemberTypeModal = ({
   };
 
   return (
-    <ActionSheetLayout {...rest} title="New member">
+    <ActionSheetLayout {...rest} title="">
       <Container gap="small" style={styles.wrapper}>
         {family && family?.parents.length < 11 && (
           <SecondaryButton onPress={onSelect(onAddKid)} rightIcon={PlusIcon}>
@@ -35,7 +35,7 @@ export const NewMemberTypeModal = ({
         )}
         {family && family?.parents.length < 5 && (
           <SecondaryButton onPress={onSelect(onAddParent)} rightIcon={PlusIcon}>
-            Add parent
+            Add parent or planner
           </SecondaryButton>
         )}
       </Container>
