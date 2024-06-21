@@ -11,7 +11,6 @@ import {
   WelcomeScreen,
 } from '@/screens';
 import { ChildNavigator } from './ChildNavigator';
-import { AuthFriendNavigator } from './AuthFriendNavigator';
 import { Routes } from '../helpers/Routes';
 
 export type AuthStackParamList = {
@@ -20,7 +19,6 @@ export type AuthStackParamList = {
   [Routes.SIGN_UP]: undefined;
   [Routes.CONFIRM_PHONE]: { phone: string; isSignUp?: true; parentId?: number };
   [Routes.CHILD_NAVIGATOR]: { screen: typeof Routes.CHILD_FORM };
-  [Routes.AUTH_FRIEND_NAVIGATOR]: undefined;
   [Routes.FINISH_SIGN_UP]: undefined;
   [Routes.ONBOARDING]: undefined;
   [Routes.CLIENT_NAVIGATOR]: undefined;
@@ -43,10 +41,7 @@ export const AuthNavigator = () => {
       <AuthStack.Screen name={Routes.CHILD_NAVIGATOR}>
         {props => <ChildNavigator {...props} isAuth />}
       </AuthStack.Screen>
-      <AuthStack.Screen
-        name={Routes.AUTH_FRIEND_NAVIGATOR}
-        component={AuthFriendNavigator}
-      />
+
       <AuthStack.Screen
         name={Routes.FINISH_SIGN_UP}
         component={FinishSignUpScreen}

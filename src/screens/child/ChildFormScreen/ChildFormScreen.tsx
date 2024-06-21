@@ -166,7 +166,7 @@ export const ChildFormScreen = ({
           {isAuth && (
             <TertiaryButton
               wrapperStyle={styles.button}
-              onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
+              onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
               I’ll do this later
             </TertiaryButton>
           )}
