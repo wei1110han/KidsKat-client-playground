@@ -64,7 +64,7 @@ export const ChildFormScreen = ({
       <Container gap="small">
         <Header
           leftIcon={
-            !isAuth &&
+            (!isAuth || !!route.params?.id) &&
             !!family?.kids.length && (
               <IconButton
                 onPress={() =>
@@ -163,7 +163,7 @@ export const ChildFormScreen = ({
       </ScrollView>
       <Container gap="small" style={styles.footer}>
         <View style={styles.buttons}>
-          {isAuth && (
+          {isAuth && !route.params?.id && (
             <TertiaryButton
               wrapperStyle={styles.button}
               onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
