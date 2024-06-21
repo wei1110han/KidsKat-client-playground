@@ -30,6 +30,7 @@ export const CopyFromModal = ({ onClose, onNext, visible }: Props) => {
       type: event.type,
       capacity: event.capacity || 0,
       guestKids: event.guestKids || [],
+      eventIcon: event.eventIcon,
     };
 
     onNext(form);

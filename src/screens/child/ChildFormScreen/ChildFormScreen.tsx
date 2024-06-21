@@ -78,7 +78,7 @@ export const ChildFormScreen = ({
               </IconButton>
             )
           }>
-          {route.params?.id ? 'Kid profile' : 'Add kid'}
+          {route.params?.id ? 'Kid' : 'Add kid'}
         </Header>
       </Container>
 
