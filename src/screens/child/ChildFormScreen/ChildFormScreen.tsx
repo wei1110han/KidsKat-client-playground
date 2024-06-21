@@ -16,7 +16,6 @@ import {
   Input,
   Loader,
   PrimaryButton,
-  SecondaryButton,
   TertiaryButton,
   Typography,
 } from '@/components';
@@ -24,7 +23,6 @@ import {
 import ArrowBackIcon from '@/assets/icons/back-arrow.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
-import CloseIcon from '@/assets/icons/close.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { Controller } from 'react-hook-form';
@@ -58,6 +56,7 @@ export const ChildFormScreen = ({
   } = useData({
     id: route.params?.id,
     navigateTo,
+    isAuth,
   });
 
   return (
@@ -164,6 +163,13 @@ export const ChildFormScreen = ({
       </ScrollView>
       <Container gap="small" style={styles.footer}>
         <View style={styles.buttons}>
+          {isAuth && (
+            <TertiaryButton
+              wrapperStyle={styles.button}
+              onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
+              I’ll do this later
+            </TertiaryButton>
+          )}
           {!!route.params?.id && (
             <TertiaryButton
               wrapperStyle={styles.button}
@@ -182,13 +188,6 @@ export const ChildFormScreen = ({
             Save
           </PrimaryButton>
         </View>
-
-        {navigateTo === 'CHILDREN_LIST' && !family?.kids?.length && (
-          <TertiaryButton
-            onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
-            I’ll do this later
-          </TertiaryButton>
-        )}
       </Container>
 
       <Loader visible={isLoading} />
