@@ -34,12 +34,10 @@ export const PlateEventCard = ({
   const { styles } = getStyles({ isNotReacted: !!event.isNotReacted });
 
   const InviteIcon = (
-    event.isNotReacted ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
+    !viewed ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
   )[event?.eventIcon ?? 1];
 
-  const eventIcon = (event.isNotReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
-    event.type
-  ];
+  const eventIcon = (!viewed ? DISABLED_EVENT_ICONS : EVENT_ICONS)[event.type];
   const icon = event.type === 'INVITE' ? InviteIcon : eventIcon;
 
   const timeRange = useMemo(
@@ -58,7 +56,7 @@ export const PlateEventCard = ({
 
   return (
     <TouchableOpacity
-      style={[styles.wrapper, wrapperStyle]}
+      style={[styles.wrapper, !viewed && styles.new, wrapperStyle]}
       disabled={!pressable}
       activeOpacity={0.6}
       onPress={onPress}>

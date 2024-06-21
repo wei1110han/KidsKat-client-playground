@@ -36,6 +36,7 @@ export const Slider = ({
   return (
     <View style={styles.wrapper}>
       <FlatList
+        nestedScrollEnabled
         onMomentumScrollEnd={({ nativeEvent }) =>
           setActive(nativeEvent.contentOffset.x / width)
         }
