@@ -15,7 +15,9 @@ export const TagLabel = ({
 }: Props) => {
   return (
     <View {...rest} style={[styles.wrapper, { backgroundColor }]}>
-      <Typography color={textColor}>{children}</Typography>
+      <Typography color={textColor} type="tagLabel">
+        {children}
+      </Typography>
     </View>
   );
 };

@@ -26,4 +26,9 @@ export const getStyles = ({ width }: Args) =>
       marginTop: 24,
       marginHorizontal: 16,
     },
+    expandButton: {
+      position: 'absolute',
+      alignSelf: 'center',
+      bottom: -12,
+    },
   });

@@ -65,6 +65,7 @@ export namespace Event {
         startDate: string;
         endDate: string;
         eventIcon: number;
+        viewed: boolean;
       }
     >;
   };

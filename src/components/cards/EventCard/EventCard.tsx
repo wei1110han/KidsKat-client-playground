@@ -22,9 +22,6 @@ interface Props {
   isNew?: boolean;
   onExpandHosts?: () => void;
   viewed?: boolean;
-  onMorePress?: () => void;
-  isExpanded?: boolean;
-  isMultipleEvents?: boolean;
 }
 
 export const EventCard = ({
@@ -33,10 +30,7 @@ export const EventCard = ({
   pressable,
   isNew,
   onExpandHosts = () => {},
-  onMorePress = () => {},
-  isExpanded = true,
   viewed = true,
-  isMultipleEvents = true,
 }: Props) => {
   const { styles } = getStyles({
     type: event.type,
@@ -44,10 +38,10 @@ export const EventCard = ({
   });
 
   const InviteIcon = (
-    !viewed || isNew ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
+    !viewed || !isNew ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
   )[event?.eventIcon ?? 1];
 
-  const eventIcon = (!viewed || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
+  const eventIcon = (!viewed || !isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
     event.type
   ];
   const Icon = event.type === 'INVITE' ? InviteIcon : eventIcon;
@@ -96,66 +90,60 @@ export const EventCard = ({
   }, [event.hostKids]);
 
   return (
-    <>
-      <TouchableOpacity
-        style={styles.wrapper}
-        disabled={!pressable}
-        onPress={onPress}>
-        <View style={styles.section}>
-          <View style={styles.avatarContainer}>
-            <Avatar
-              type={event.hostKids?.[0]?.type}
-              size={50}
-              variation={event.hostKids?.[0]?.avatar}
-              disabled={!!event.isNotReacted}
-            />
-            <Typography style={styles.title} numberOfLines={1}>
-              {name}
-            </Typography>
-          </View>
+    <TouchableOpacity
+      activeOpacity={0.6}
+      style={styles.wrapper}
+      disabled={!pressable}
+      onPress={onPress}>
+      <View style={styles.section}>
+        <View style={styles.avatarContainer}>
+          <Avatar
+            type={event.hostKids?.[0]?.type}
+            size={50}
+            variation={event.hostKids?.[0]?.avatar}
+            disabled={!!event.isNotReacted}
+          />
+          <Typography style={styles.title} numberOfLines={1}>
+            {name}
+          </Typography>
         </View>
-        <View style={styles.section}>
-          <View style={styles.dataContainer}>
-            <View style={styles.iconWrapper}>
-              {Icon}
-              {isToday(event?.startDate) ? (
-                <View style={styles.dateWrapper}>
-                  <Typography color="secondary" type="boldText">
-                    Today
-                  </Typography>
-                  <Typography color="secondary" type="footnoteMedium">
-                    {startTime}
-                  </Typography>
-                </View>
-              ) : (
-                <Typography
-                  style={styles.date}
-                  type="footnoteMedium"
-                  color="tertiary">
-                  {date}
+      </View>
+      <View style={styles.section}>
+        <View style={styles.dataContainer}>
+          <View style={styles.iconWrapper}>
+            {Icon}
+            {isToday(event?.startDate) ? (
+              <View style={styles.dateWrapper}>
+                <Typography color="secondary" type="boldText">
+                  Today
                 </Typography>
-              )}
-            </View>
-            <Typography
-              style={styles.location}
-              type="footnoteMedium"
-              color="tertiary"
-              numberOfLines={2}>
-              {event.location}
-            </Typography>
+                <Typography color="secondary" type="footnoteMedium">
+                  {startTime}
+                </Typography>
+              </View>
+            ) : (
+              <Typography
+                style={styles.date}
+                type="footnoteMedium"
+                color="tertiary">
+                {date}
+              </Typography>
+            )}
           </View>
+          <Typography
+            style={styles.location}
+            type="footnoteMedium"
+            color="tertiary"
+            numberOfLines={2}>
+            {event.location}
+          </Typography>
         </View>
-      </TouchableOpacity>
+      </View>
       {isNew && (
         <View style={styles.icon}>
           <CardBadge text="new" />
         </View>
       )}
-      {isMultipleEvents && !isExpanded && (
-        <TouchableOpacity style={styles.icon} onPress={onMorePress}>
-          <CardBadge isMore text="more" />
-        </TouchableOpacity>
-      )}
-    </>
+    </TouchableOpacity>
   );
 };
