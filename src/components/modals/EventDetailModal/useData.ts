@@ -42,6 +42,19 @@ export const useData = ({ id, onClose }: Props) => {
     _setId(id);
   }, [id]);
 
+  useEffect(() => {
+    if (id) {
+      dispatch(
+        eventActions.updateItemAsync({
+          id,
+          data: {
+            viewed: true,
+          },
+        }),
+      );
+    }
+  }, [id]);
+
   const accepted = useMemo(
     () =>
       detail?.guestKids?.filter(

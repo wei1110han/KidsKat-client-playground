@@ -1,9 +1,19 @@
 import { Event } from '@/bus/event';
-import { Container, EventCard, ShrinkButton, Typography } from '@/components';
+import {
+  Container,
+  EventCard,
+  ShrinkButton,
+  Typography,
+  CardBadge,
+} from '@/components';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { FlatList, View, useWindowDimensions } from 'react-native';
+import {
+  FlatList,
+  TouchableOpacity,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import { getStyles } from './styles';
-import { Child } from '@/bus/child';
 import { Family } from '@/bus/family';
 import EmptyIcon from '@/assets/icons/waiting-for-new.svg';
 
@@ -23,13 +33,10 @@ export const Slider = ({
   events,
   setDetailId,
   setPage,
-  myFamily,
   isExpanded,
   setIsExpanded,
   isEventsInView,
 }: Props) => {
-  const [children, setChildren] = useState<Child.Item[] | null>(null);
-  const [active, setActive] = useState(0);
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
 
@@ -37,9 +44,6 @@ export const Slider = ({
     <View style={styles.wrapper}>
       <FlatList
         scrollEnabled={false}
-        onMomentumScrollEnd={({ nativeEvent }) =>
-          setActive(nativeEvent.contentOffset.x / width)
-        }
         contentContainerStyle={styles.flatList}
         data={isExpanded ? events : [events[0]]}
         keyExtractor={({ id }) => `${id}`}
@@ -60,16 +64,20 @@ export const Slider = ({
         renderItem={({ item }) => (
           <Container gap="small" style={styles.slide}>
             <EventCard
-              onExpandHosts={() => setChildren(item.hostKids)}
+              onExpandHosts={() => {}}
               isNew
               event={item}
               pressable
               onPress={() => setDetailId(item.id)}
-              isExpanded={isExpanded}
-              onMorePress={() => setIsExpanded(true)}
-              isMultipleEvents={events.length > 1}
-              viewed={item.viewed}
             />
+
+            {events.length > 1 && !isExpanded && (
+              <TouchableOpacity
+                style={styles.expandButton}
+                onPress={() => setIsExpanded(!isExpanded)}>
+                <CardBadge isMore text="more" />
+              </TouchableOpacity>
+            )}
           </Container>
         )}
         pagingEnabled

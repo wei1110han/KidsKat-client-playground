@@ -17,6 +17,10 @@ export const getStyles = ({ isNotReacted }: Args) => {
       width: '48.8%',
       justifyContent: 'space-between',
     },
+    new: {
+      borderStyle: 'dashed',
+      borderColor: palette.text.disabled,
+    },
     reschedule: {
       marginVertical: 5,
 
