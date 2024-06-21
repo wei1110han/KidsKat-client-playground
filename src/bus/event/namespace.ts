@@ -22,7 +22,7 @@ export namespace Event {
     hostFamily: number;
     status: Statuses;
 
-    isNotReacted?: boolean;
+    isReacted?: boolean;
     viewed: boolean;
   };
 

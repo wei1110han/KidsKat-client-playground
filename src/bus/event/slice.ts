@@ -17,7 +17,7 @@ import { Event } from './namespace';
 
 const excludeEvent = (id: number) => (event: Event.Item) => event.id !== id;
 
-const changeNotReactedEvent = (
+const changeIsReactedEvent = (
   id: number,
   events: Event.Item[],
   hasChildren: boolean,
@@ -28,7 +28,7 @@ const changeNotReactedEvent = (
 
   const event = {
     ...events[index],
-    isNotReacted: !hasChildren,
+    isReacted: hasChildren,
   };
 
   return [...events.slice(0, index), event, ...events.slice(index + 1)];
@@ -113,25 +113,25 @@ const slice = createSlice({
       if (!isApiError(data)) {
         const { date, id, type } = data;
 
-        state.mainItems[date] = changeNotReactedEvent(
+        state.mainItems[date] = changeIsReactedEvent(
           id,
           state.mainItems[date] || [],
-          data.hasChildren,
+          true,
         );
-        state.subItems[date] = changeNotReactedEvent(
+        state.subItems[date] = changeIsReactedEvent(
           id,
           state.subItems[date] || [],
-          data.hasChildren,
+          true,
         );
-        state.friendsItems[date] = changeNotReactedEvent(
+        state.friendsItems[date] = changeIsReactedEvent(
           id,
           state.friendsItems[date] || [],
-          data.hasChildren,
+          true,
         );
-        state.lastItems[type] = changeNotReactedEvent(
+        state.lastItems[type] = changeIsReactedEvent(
           id,
           state.lastItems[type] || [],
-          data.hasChildren,
+          true,
         );
 
         state.newItems = state.newItems.filter(event => id !== event.id);
@@ -139,7 +139,7 @@ const slice = createSlice({
         if (state.detail?.id === id) {
           state.detail = {
             ...state.detail,
-            viewed: true,
+            isReacted: true,
           };
         }
       }

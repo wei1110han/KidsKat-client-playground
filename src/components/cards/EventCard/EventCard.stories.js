@@ -54,9 +54,9 @@ const EventCardMeta = {
         <EventCard event={EVENT2} isNew />
         <EventCard event={EVENT3} />
 
-        <EventCard event={EVENT1} isNew isNotReacted />
-        <EventCard event={EVENT2} isNotReacted />
-        <EventCard event={EVENT3} isNotReacted />
+        <EventCard event={EVENT1} isNew isReacted />
+        <EventCard event={EVENT2} isReacted />
+        <EventCard event={EVENT3} isReacted />
       </View>
     ),
   ],
