@@ -31,7 +31,7 @@ export const PlateEventCard = ({
   viewed = true,
   isMine,
 }: Props) => {
-  const { styles } = getStyles({ isNotReacted: !!event.isNotReacted });
+  const { styles } = getStyles({ isNotReacted: !event.isReacted });
 
   const InviteIcon = (
     !viewed ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS

@@ -37,13 +37,9 @@ export const EventCard = ({
     isNotReacted: !viewed || !!isNew,
   });
 
-  const InviteIcon = (
-    !viewed || !isNew ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
-  )[event?.eventIcon ?? 1];
+  const InviteIcon = INVITE_EVENT_ICONS[event?.eventIcon ?? 1];
 
-  const eventIcon = (!viewed || !isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
-    event.type
-  ];
+  const eventIcon = EVENT_ICONS[event.type];
   const Icon = event.type === 'INVITE' ? InviteIcon : eventIcon;
 
   const isToday = (dateString: string): boolean => {
@@ -101,7 +97,6 @@ export const EventCard = ({
             type={event.hostKids?.[0]?.type}
             size={50}
             variation={event.hostKids?.[0]?.avatar}
-            disabled={!!event.isNotReacted}
           />
           <Typography style={styles.title} numberOfLines={1}>
             {name}
