@@ -22,6 +22,7 @@ interface Props {
   isNew?: boolean;
   onExpandHosts?: () => void;
   viewed?: boolean;
+  staticDate?: string;
 }
 
 export const EventCard = ({
@@ -31,6 +32,7 @@ export const EventCard = ({
   isNew,
   onExpandHosts = () => {},
   viewed = true,
+  staticDate,
 }: Props) => {
   const { styles } = getStyles({
     type: event.type,
@@ -98,16 +100,24 @@ export const EventCard = ({
             size={56}
             variation={event.hostKids?.[0]?.avatar}
           />
-          <Typography style={styles.title} numberOfLines={1}>
+          <Typography
+            type="footnoteMedium"
+            color="secondary"
+            style={styles.title}
+            numberOfLines={1}>
             {name}
           </Typography>
         </View>
       </View>
-      <View style={styles.section}>
+      <View style={[styles.section, { flex: 0.6 }]}>
         <View style={styles.dataContainer}>
           <View style={styles.iconWrapper}>
             {Icon}
-            {isToday(event?.startDate) ? (
+            {staticDate ? (
+              <Typography color="secondary" type="footnoteMedium">
+                {staticDate}
+              </Typography>
+            ) : isToday(event?.startDate) ? (
               <View style={styles.dateWrapper}>
                 <Typography color="secondary" type="boldText">
                   Today

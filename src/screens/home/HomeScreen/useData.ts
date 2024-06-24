@@ -60,7 +60,7 @@ export const useData = () => {
     params: useMemo(
       () => ({
         startDate: moment().utc().format('YYYY-MM-DD'),
-        endDate: moment().utc().add(6, 'day').format('YYYY-MM-DD'),
+        endDate: moment().utc().add(7, 'day').format('YYYY-MM-DD'),
         myKidId: childId || undefined,
       }),
       [childId, today],
