@@ -95,7 +95,7 @@ export const EventCard = ({
         <View style={styles.avatarContainer}>
           <Avatar
             type={event.hostKids?.[0]?.type}
-            size={50}
+            size={56}
             variation={event.hostKids?.[0]?.avatar}
           />
           <Typography style={styles.title} numberOfLines={1}>
