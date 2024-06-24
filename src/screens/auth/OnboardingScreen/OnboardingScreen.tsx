@@ -1,9 +1,7 @@
-import { Container, Dots, PrimaryButton, Typography } from '@/components';
 import { SafeAreaView, ScrollView, useWindowDimensions } from 'react-native';
 
 import { useData } from './useData';
 
-import ChevronIcon from '@/assets/icons/chevron.svg';
 import { getStyles } from './styles';
 
 import { Slide1 } from './slides/Slide1';
