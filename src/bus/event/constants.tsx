@@ -25,7 +25,7 @@ export interface EventIcons {
 
 export const EVENT_COLORS = {
   HEADING_TO: palette.colors.yellow,
-  OPEN_HOUSE: palette.colors.orange,
+  OPEN_HOUSE: palette.colors.darkOrange,
   INVITE: palette.colors.blue,
   NOT_ACCEPTED: palette.text.disabled,
 };

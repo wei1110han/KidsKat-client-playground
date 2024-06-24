@@ -51,13 +51,14 @@ export const AppNavigator = () => {
       }}>
       <AppStack.Navigator
         screenOptions={OPTIONS}
-        initialRouteName={
-          user ? Routes.CLIENT_NAVIGATOR : Routes.AUTH_NAVIGATOR
-        }>
-        <AppStack.Screen
+        // initialRouteName={
+        //   user ? Routes.CLIENT_NAVIGATOR : Routes.AUTH_NAVIGATOR
+        // }
+      >
+        {/* <AppStack.Screen
           name={Routes.AUTH_NAVIGATOR}
           component={AuthNavigator}
-        />
+        /> */}
 
         <AppStack.Screen
           name={Routes.ONBOARDING}

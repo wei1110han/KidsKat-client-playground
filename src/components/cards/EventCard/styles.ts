@@ -29,12 +29,12 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
       lineHeight: 12,
     },
     title: {
-      color: palette.text.secondary,
       marginTop: 4,
     },
     avatarContainer: {
-      alignSelf: 'flex-start',
       marginTop: 8,
+      alignSelf: 'flex-start',
+      alignItems: 'center',
     },
     dataContainer: {
       marginRight: 14,

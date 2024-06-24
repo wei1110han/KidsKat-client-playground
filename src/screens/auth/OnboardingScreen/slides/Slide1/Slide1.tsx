@@ -1,12 +1,18 @@
-import { Avatar, Container, Typography } from '@/components';
+import { Avatar, Typography } from '@/components';
 
 import { styles } from './styles';
 
-export const Slide1 = () => {
+import { Props } from '../interfaces';
+import { Layout } from '../layout';
+
+export const Slide1 = ({ onPressNext }: Props) => {
   return (
-    <Container>
-      <Avatar />
-      <Typography>A new way to invite your friends:-)</Typography>
-    </Container>
+    <Layout onPressNext={onPressNext}>
+      <Avatar size={76} />
+
+      <Typography style={styles.title} type="titleRegular">
+        A new way to invite your friends:-)
+      </Typography>
+    </Layout>
   );
 };
