@@ -23,14 +23,7 @@ export const TypePickerForm = ({ onNext, onOpenCopy, ...rest }: Props) => {
   const [isOpenedHints, setIsOpenedHints] = useState(false);
 
   return (
-    <ActionSheetLayout
-      {...rest}
-      rightIcon={
-        <IconButton padding={4} onPress={() => setIsOpenedHints(true)}>
-          <InfoIcon />
-        </IconButton>
-      }
-      title="New event">
+    <ActionSheetLayout {...rest} title="Create new">
       <Container gap="small" style={styles.content}>
         <View style={styles.row}>
           <EventTypeButton

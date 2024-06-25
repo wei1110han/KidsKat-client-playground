@@ -19,7 +19,6 @@ interface Props {
   event: Event.Item;
   pressable?: boolean;
   onPress?: TouchableOpacityProps['onPress'];
-  isNew?: boolean;
   onExpandHosts?: () => void;
   viewed?: boolean;
   staticDate?: string;
@@ -29,14 +28,13 @@ export const EventCard = ({
   event,
   onPress = () => {},
   pressable,
-  isNew,
   onExpandHosts = () => {},
   viewed = true,
   staticDate,
 }: Props) => {
   const { styles } = getStyles({
     type: event.type,
-    isNotReacted: !viewed || !!isNew,
+    isNotReacted: !viewed || !event.isReacted,
   });
 
   const InviteIcon = INVITE_EVENT_ICONS[event?.eventIcon ?? 1];
@@ -144,7 +142,7 @@ export const EventCard = ({
           </Typography>
         </View>
       </View>
-      {isNew && (
+      {!event.viewed && (
         <View style={styles.icon}>
           <CardBadge text="new" />
         </View>

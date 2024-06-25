@@ -19,16 +19,26 @@ import EmptyIcon from './assets/icon.svg';
 
 import { useData } from './useData';
 import { getStyles } from './styles';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Notification } from '@/bus/notification';
+import { ClientScreenProps } from '@/navigation/navigators/client';
+import { Routes } from '@/navigation/helpers/Routes';
 
-export const NotificationListScreen = () => {
+export const NotificationListScreen = ({
+  route,
+}: ClientScreenProps<Routes.NOTIFICATION_LIST>) => {
   const [isOpenedWarning, setIsOpenedWarning] = useState(false);
-  const [detailId, setDetailId] = useState(0);
+  const [detailId, setDetailId] = useState(route.params?.eventId || 0);
   const [isOpenedAlert, setIsOpenedAlert] = useState(false);
 
   const { isLoading, items, onClearAll, onRemove } = useData();
+
+  useEffect(() => {
+    if (route.params?.eventId) {
+      setDetailId(route.params.eventId);
+    }
+  }, [route.params?.eventId]);
 
   const { height } = useWindowDimensions();
   const styles = getStyles(height);

@@ -7,7 +7,7 @@ import EditIcon from '@/assets/icons/edit.svg';
 
 import DotsIcon from '@/assets/icons/dots.svg';
 import { IconButton } from '@/components/buttons';
-import { useMemo } from 'react';
+import { memo, useMemo } from 'react';
 import palette from '@/themes/palettes/light.palette';
 import { Day as DayInterface } from '@/helpers';
 
@@ -71,6 +71,7 @@ export const Day = ({
   );
 
   const isMyEvent = (event: Event.Item) => event.hostFamily === family?.id;
+  const isToday = today === day.date;
 
   return (
     <TouchableOpacity
@@ -82,8 +83,10 @@ export const Day = ({
       )}
       style={styles.wrapper}>
       <View style={styles.content}>
-        <Typography type="caption">
-          {dateHandler.format(`${day.date}T00:00:00`, 'DD')}
+        <Typography
+          color={isToday ? 'pink' : 'default'}
+          type={isToday ? 'tagLabel' : 'caption'}>
+          {isToday ? 'Today' : dateHandler.format(`${day.date}T00:00:00`, 'DD')}
         </Typography>
 
         <View style={styles.events}>
@@ -115,7 +118,7 @@ export const Day = ({
 
           {events.length > 3 && (
             <IconButton
-              padding={1}
+              padding={0}
               style={styles.dots}
               onPress={onOpenFullSchedule}>
               <DotsIcon />

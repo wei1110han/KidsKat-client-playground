@@ -48,7 +48,7 @@ export const useData = ({ id, onClose }: Props) => {
   }, [id]);
 
   useEffect(() => {
-    if (detail?.id === id && !isMine) {
+    if (!detail?.viewed && detail?.id === id && !isMine) {
       dispatch(
         eventActions.updateItemAsync({
           id,
@@ -128,7 +128,7 @@ export const useData = ({ id, onClose }: Props) => {
 
   return {
     onAccept,
-    isLoading,
+    isLoading: isLoading && detail?.id !== id,
     detail,
     isMine,
     selectedChildren,

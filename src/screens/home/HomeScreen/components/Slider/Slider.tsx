@@ -65,7 +65,6 @@ export const Slider = ({
           <Container gap="small" style={styles.slide}>
             <EventCard
               onExpandHosts={() => {}}
-              isNew
               event={item}
               pressable
               onPress={() => setDetailId(item.id)}

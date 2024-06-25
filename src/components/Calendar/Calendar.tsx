@@ -54,29 +54,13 @@ export const Calendar = ({
         const isSwipeToNext = (nativeEvent.translationX as number) < -20;
         const isSwipeToPrev = (nativeEvent.translationX as number) > 20;
 
-        if (isSwipeToNext) {
-          setCurrentDate(prev => {
-            const nextMonth = moment(prev).add(1, 'month');
-            const currentDate = moment().add(3, 'month');
-
-            if (getDate(nextMonth) === getDate(currentDate)) {
-              return prev;
-            }
-
-            return nextMonth;
-          });
-        } else if (isSwipeToPrev) {
-          setCurrentDate(prev => {
-            const prevMonth = moment(prev).add(-1, 'month');
-            const currentDate = moment().add(-2, 'month');
-
-            if (getDate(prevMonth) === getDate(currentDate)) {
-              return prev;
-            }
-
-            return prevMonth;
-          });
-        }
+        setCurrentDate(prev =>
+          isSwipeToNext
+            ? moment(prev).add(1, 'month')
+            : isSwipeToPrev
+            ? moment(prev).add(-1, 'month')
+            : prev,
+        );
       }}>
       <View style={wrapperStyles || styles.wrapper}>
         <Layout date={month.date.toISOString()} withoutTitle={withoutTitle}>

@@ -35,7 +35,7 @@ export const UpdatedEvent = ({ notification, onPress, onRemove }: Props) => {
 
     return (
       <>
-        {notification.event.hostKids[0].name}
+        {notification.event.hostKids[0]?.name}
         {notification.event.hostKids.length > 1 ? <Text>...</Text> : ''}
       </>
     );

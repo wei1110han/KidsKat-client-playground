@@ -12,6 +12,7 @@ import { getToken } from '@/bus/auth/selectors';
 import { notificationListenerService } from './listener';
 import { APNS } from '@env';
 import { Platform } from 'react-native';
+import { Notification } from '@/bus/notification';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
@@ -46,16 +47,32 @@ export const useInitNotifications = () => {
   }, [bootstrapToken]);
 
   const eventListener = useCallback(
-    (e: any) => {
+    ({ notification }: Notification.Data) => {
       if (logged) {
-        dispatch(uiActions.updateRoute(Routes.NOTIFICATION_LIST));
+        try {
+          const _notification: Notification.Item = JSON.parse(
+            notification || '{}',
+          );
+
+          const payload = _notification?.event
+            ? { eventId: _notification.event.id }
+            : {};
+
+          dispatch(
+            uiActions.updateRoute({ name: Routes.NOTIFICATION_LIST, payload }),
+          );
+        } catch (e) {
+          console.log('error parse notification');
+        }
       }
     },
     [logged],
   );
 
   const setEvents = useCallback(() => {
-    messaging().onNotificationOpenedApp(eventListener);
+    messaging().onNotificationOpenedApp(({ data }) =>
+      eventListener(data as Notification.Data),
+    );
   }, [eventListener]);
 
   useEffect(() => {
@@ -63,7 +80,10 @@ export const useInitNotifications = () => {
 
     notifee.onForegroundEvent(event => {
       if (event.type === EventType.PRESS) {
-        eventListener(event);
+        event.detail.notification?.data;
+        eventListener(
+          (event.detail.notification?.data || {}) as Notification.Data,
+        );
       }
     });
   }, [setEvents]);

@@ -47,8 +47,6 @@ export const getStyles = ({ isNotReacted }: Args) => {
     },
     time: {
       paddingLeft: 12,
-      paddingRight: 0,
-      height: 20,
     },
 
     avatar: {

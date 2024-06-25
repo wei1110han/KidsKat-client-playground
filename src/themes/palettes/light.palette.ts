@@ -31,6 +31,7 @@ const palette = {
     darkDisabled: '#979797',
     hints: '#AAAAAA',
     error: '#FF003D',
+    pink: '#D70FDB',
   },
   border: {
     default: '#3C3C435C',
