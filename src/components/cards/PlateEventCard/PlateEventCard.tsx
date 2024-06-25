@@ -31,15 +31,17 @@ export const PlateEventCard = ({
   viewed = true,
   isMine,
 }: Props) => {
-  const { styles } = getStyles({ isNotReacted: !event.isReacted });
+  const { styles } = getStyles({ isNotReacted: !event.isReacted && !isMine });
 
   const InviteIcon = (
-    !event.isReacted ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
+    !event.isReacted && !isMine
+      ? DISABLED_INVITE_EVENT_ICONS
+      : INVITE_EVENT_ICONS
   )[event?.eventIcon ?? 1];
 
-  const eventIcon = (!event.isReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
-    event.type
-  ];
+  const eventIcon = (
+    !event.isReacted && !isMine ? DISABLED_EVENT_ICONS : EVENT_ICONS
+  )[event.type];
   const icon = event.type === 'INVITE' ? InviteIcon : eventIcon;
 
   const timeRange = useMemo(

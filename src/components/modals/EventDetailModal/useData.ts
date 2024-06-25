@@ -128,7 +128,7 @@ export const useData = ({ id, onClose }: Props) => {
 
   return {
     onAccept,
-    isLoading,
+    isLoading: isLoading && detail?.id !== id,
     detail,
     isMine,
     selectedChildren,

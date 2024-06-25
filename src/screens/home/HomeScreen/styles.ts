@@ -22,6 +22,7 @@ export const getStyles = ({ width, height }: Args) =>
       flexWrap: 'wrap',
       gap: 12,
       marginTop: 20,
+      marginBottom: 12,
     },
     eventByDate: {
       width: width * 0.5 - 22,
