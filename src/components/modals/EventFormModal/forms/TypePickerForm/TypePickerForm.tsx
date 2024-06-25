@@ -1,22 +1,15 @@
 import { Event } from '@/bus/event';
 import { Container } from '@/components/base';
-import {
-  ColouredButton,
-  IconButton,
-  SecondaryButton,
-} from '@/components/buttons';
+import { IconButton, TertiaryButton } from '@/components/buttons';
 import { ActionSheetLayout } from '@/components/layouts';
 
-import HouseHouseIcon from '@/assets/icons/events/open-house.svg';
-import HeadingToIcon from '@/assets/icons/events/heading-to.svg';
-import InviteIcon from '@/assets/icons/events/invite.svg';
-import CopyFromIcon from '@/assets/icons/copy-from.svg';
 import InfoIcon from '@/assets/icons/info.svg';
 
 import { styles } from './styles';
 
 import { useState } from 'react';
-import { HintModal } from './components';
+import { EventTypeButton, HintModal } from './components';
+import { View } from 'react-native';
 
 interface Props {
   visible: boolean;
@@ -39,34 +32,29 @@ export const TypePickerForm = ({ onNext, onOpenCopy, ...rest }: Props) => {
       }
       title="New event">
       <Container gap="small" style={styles.content}>
-        <ColouredButton
-          rightIcon={props => (
-            <HouseHouseIcon {...props} height={24} width={24} />
-          )}
-          onPress={() => onNext('OPEN_HOUSE')}
-          color="orange">
-          Open house
-        </ColouredButton>
+        <View style={styles.row}>
+          <EventTypeButton
+            onPress={() => onNext('OPEN_HOUSE')}
+            type="OPEN_HOUSE"
+            flex={1}
+          />
+          <EventTypeButton
+            onPress={() => onNext('HEADING_TO')}
+            type="HEADING_TO"
+            flex={1}
+          />
+        </View>
+        <EventTypeButton onPress={() => onNext('INVITE')} type="INVITE" />
 
-        <ColouredButton
-          rightIcon={props => (
-            <HeadingToIcon {...props} height={32} width={32} />
-          )}
-          onPress={() => onNext('HEADING_TO')}
-          color="yellow">
-          Heading to
-        </ColouredButton>
-
-        <ColouredButton
-          rightIcon={props => <InviteIcon {...props} height={24} width={24} />}
-          onPress={() => onNext('INVITE')}
-          color="blue">
-          Invite
-        </ColouredButton>
-
+        <TertiaryButton
+          onPress={() => setIsOpenedHints(true)}
+          rightIcon={props => <InfoIcon {...props} width={20} height={20} />}>
+          Which one to use?
+        </TertiaryButton>
+        {/* 
         <SecondaryButton rightIcon={CopyFromIcon} onPress={onOpenCopy}>
           Copy existing
-        </SecondaryButton>
+        </SecondaryButton> */}
       </Container>
 
       <HintModal

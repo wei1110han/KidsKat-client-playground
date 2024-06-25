@@ -1,0 +1,1 @@
+export { HeadingToSlideOnboarding } from './HeadingToSlideOnboarding';
