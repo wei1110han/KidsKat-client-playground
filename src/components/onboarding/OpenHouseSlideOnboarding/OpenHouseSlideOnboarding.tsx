@@ -55,7 +55,7 @@ export const OpenHouseSlideOnboarding = () => {
       <View style={styles.eventCard}>
         <ArrowIcon />
 
-        <EventCard staticDate="10-11 am" event={EVENT} />
+        <EventCard staticDate="3-5 pm" event={EVENT} />
       </View>
     </>
   );
