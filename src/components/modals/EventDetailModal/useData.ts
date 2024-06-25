@@ -27,6 +27,11 @@ export const useData = ({ id, onClose }: Props) => {
   const detail = useSelector(eventSelectors.getDetail);
   const myFamily = useSelector(familySelectors.getMyDetail);
 
+  const isMine = useMemo(
+    () => detail?.hostFamily === myFamily?.id,
+    [myFamily, detail],
+  );
+
   useQueryRefresh({
     fetcher: eventActions.fetchDetailAsync,
     params: useMemo(() => ({ id: _id }), [_id]),
@@ -43,7 +48,7 @@ export const useData = ({ id, onClose }: Props) => {
   }, [id]);
 
   useEffect(() => {
-    if (id) {
+    if (detail?.id === id && !isMine) {
       dispatch(
         eventActions.updateItemAsync({
           id,
@@ -53,7 +58,7 @@ export const useData = ({ id, onClose }: Props) => {
         }),
       );
     }
-  }, [id]);
+  }, [detail, isMine]);
 
   const accepted = useMemo(
     () =>
@@ -79,11 +84,6 @@ export const useData = ({ id, onClose }: Props) => {
       setIsChildrenSet(true);
     }
   }, [isChildrenSet, accepted, detail]);
-
-  const isMine = useMemo(
-    () => detail?.hostFamily === myFamily?.id,
-    [myFamily, detail],
-  );
 
   const onAccept = async () => {
     if (!detail) return;
