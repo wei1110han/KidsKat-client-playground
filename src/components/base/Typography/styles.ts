@@ -94,6 +94,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '500',
     fontFamily: Fonts.medium,
+    lineHeight: 14,
   },
   badge: {
     fontSize: 11,
@@ -105,6 +106,11 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '600',
     fontFamily: Fonts.semiBold,
+  },
+  hint: {
+    fontSize: 10,
+    fontWeight: '400',
+    fontFamily: Fonts.regular,
   },
 
   button: { fontSize: 14, fontWeight: '500', fontFamily: Fonts.medium },

@@ -7,3 +7,5 @@ export * from './CancelEventModal';
 export * from './PickFriendsModal';
 export * from './EventHostsModal';
 export * from './EventHostsModal';
+export * from './NoteModal';
+export * from './EventActionsModal';

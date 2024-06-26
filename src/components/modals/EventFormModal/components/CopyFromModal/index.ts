@@ -1,1 +1,0 @@
-export { CopyFromModal } from './CopyFromModal';

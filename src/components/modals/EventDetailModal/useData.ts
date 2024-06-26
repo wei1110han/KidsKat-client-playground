@@ -13,7 +13,7 @@ interface Props {
   onClose: () => void;
 }
 
-type ModalTypes = 'cancel' | 'form' | 'hosts';
+type ModalTypes = 'actions' | 'form' | 'form_duplicate' | 'hosts' | 'note';
 
 export const useData = ({ id, onClose }: Props) => {
   const dispatch = useAppDispatch();

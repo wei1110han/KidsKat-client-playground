@@ -38,9 +38,8 @@ export namespace Event {
     type: Types | '';
     location: string;
     date: {
-      endTime: string;
-      startTime: string;
-      date: Date;
+      startDate: Date;
+      endDate: Date;
     };
     capacity?: number;
     note: string;

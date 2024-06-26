@@ -1,1 +1,0 @@
-export { NoteAccordion } from './NoteAccordion';
