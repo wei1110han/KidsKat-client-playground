@@ -95,14 +95,11 @@ export const BaseInfoForm = ({
       : EVENT_ICONS[typedType];
 
   const _onSubmit =
-    ({ date, endTime, startTime }: Event.Form['date']) =>
+    ({ endDate, startDate }: Event.Form['date']) =>
     () => {
-      const isInThePast = (time: string) =>
-        moment(`${moment(date).utc().format('YYYY-MM-DD')}T${time}`).diff(
-          moment(),
-        ) < 0;
+      const isInThePast = (date: Date) => moment(date).diff(moment()) < 0;
 
-      if (isInThePast(startTime) || isInThePast(endTime)) {
+      if (isInThePast(endDate) || isInThePast(startDate)) {
         return setModalType('date-warning');
       }
 

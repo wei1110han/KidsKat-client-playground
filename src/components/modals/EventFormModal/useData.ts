@@ -23,9 +23,10 @@ const getDate = (selectedDate: string) => {
   const currentDate = selectedDate ? moment(selectedDate) : moment();
 
   return {
-    date: moment(`${currentDate.format('YYYY-MM-DD')}T00:00:00Z`).toDate(),
-    startTime: START_TIME,
-    endTime: END_TIME,
+    startDate: moment(
+      `${currentDate.format('YYYY-MM-DD')}T${START_TIME}`,
+    ).toDate(),
+    endDate: moment(`${currentDate.format('YYYY-MM-DD')}T${END_TIME}`).toDate(),
   };
 };
 
