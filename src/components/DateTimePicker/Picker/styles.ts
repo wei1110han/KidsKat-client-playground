@@ -10,6 +10,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 22,
     paddingVertical: 14,
 
-    backgroundColor: '#000',
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

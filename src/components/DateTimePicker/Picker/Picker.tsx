@@ -2,6 +2,12 @@ import { Typography } from '@/components/base';
 import moment from 'moment-timezone';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { styles } from './styles';
+import { Pressable, View } from 'react-native';
+
+import NativePicker from '@react-native-community/datetimepicker';
+import palette from '@/themes/palettes/light.palette';
+import { useState } from 'react';
+import { PickerModal } from './PickerModal';
 
 interface Props {
   value: Date;
@@ -9,13 +15,23 @@ interface Props {
 }
 
 export const Picker = ({ onChange, value }: Props) => {
-  console.log(value);
+  const [isOpened, setIsOpened] = useState(false);
 
   return (
-    <TouchableOpacity style={styles.wrapper}>
-      <Typography type="button">
-        {moment(value).format('ddd D h:mm a')}
-      </Typography>
-    </TouchableOpacity>
+    <View style={styles.wrapper}>
+      <Pressable onPress={() => setIsOpened(true)}>
+        <Typography type="button">
+          {moment(value).format('ddd D  h:mm a')}
+        </Typography>
+      </Pressable>
+
+      {isOpened && (
+        <PickerModal
+          onClose={() => setIsOpened(false)}
+          date={value}
+          onChange={onChange}
+        />
+      )}
+    </View>
   );
 };

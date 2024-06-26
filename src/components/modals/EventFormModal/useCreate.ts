@@ -17,15 +17,14 @@ export const useCreate = (onClose: (id: number) => void) => {
     guestKids,
     date,
     capacity,
-    eventIcon,
+
     ...data
   }: Event.Form) => {
     const newData = {
       ...data,
       guestKids: guestKids.map(({ id }) => id),
-      startDate: getDate(date.date, date.startTime),
-      endDate: getDate(date.date, date.endTime),
-      eventIcon: eventIcon,
+      startDate: date.startDate.toISOString(),
+      endDate: date.endDate.toISOString(),
     };
 
     const response = await dispatch(
