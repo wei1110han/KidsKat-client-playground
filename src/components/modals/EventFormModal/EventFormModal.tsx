@@ -1,15 +1,20 @@
 import { useData } from './useData';
 import { TypePickerForm, BaseInfoForm } from './forms';
 import { Controller } from 'react-hook-form';
-import { CopyFromModal } from './components';
+
+import { Event } from '@/bus/event';
+import { useEffect } from 'react';
+import { getFormDate } from './helpers';
 
 interface Props {
   visible: boolean;
   onClose: (id: number) => void;
   id?: number;
+
+  copyFrom?: Event.Detail;
 }
 
-export const EventFormModal = ({ onClose, visible, id }: Props) => {
+export const EventFormModal = ({ onClose, visible, id, copyFrom }: Props) => {
   const {
     control,
     isValid,
@@ -21,8 +26,6 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
     step,
     setStep,
     setDefault,
-    handleSubmit,
-    date,
     inviteIcon,
     watch,
   } = useData({
@@ -32,6 +35,25 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
   });
 
   const isStep = (index: number) => index === step;
+
+  useEffect(() => {
+    if (copyFrom) {
+      const form: Event.Form = {
+        date: getFormDate(copyFrom.startDate, copyFrom.endDate),
+        hostKids: copyFrom.hostKids.map(({ id }) => id),
+        location: copyFrom.location,
+        note: copyFrom.note,
+        type: copyFrom.type,
+        capacity: copyFrom.capacity || 0,
+        guestKids: copyFrom.guestKids || [],
+        eventIcon: copyFrom.eventIcon,
+      };
+
+      reset(form);
+
+      setStep(2);
+    }
+  }, [copyFrom]);
 
   return (
     <>
@@ -48,16 +70,6 @@ export const EventFormModal = ({ onClose, visible, id }: Props) => {
               visible={isStep(1)}
               onClose={() => onClose(0)}
               onOpenCopy={() => setStep(3)}
-            />
-            <CopyFromModal
-              onClose={() => onClose(0)}
-              onNext={form => {
-                setStep(2);
-
-                reset({ ...form, date });
-                handleSubmit(() => {})();
-              }}
-              visible={isStep(3)}
             />
             <BaseInfoForm
               type={value}

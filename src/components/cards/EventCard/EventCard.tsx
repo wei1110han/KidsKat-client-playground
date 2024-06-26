@@ -14,6 +14,7 @@ import {
   INVITE_EVENT_ICONS,
 } from '@/bus/event/constants';
 import moment from 'moment';
+import { useEventDate } from '@/hooks';
 
 interface Props {
   event: Event.Item;
@@ -37,44 +38,12 @@ export const EventCard = ({
     isNotReacted: !viewed || !event.isReacted,
   });
 
-  const InviteIcon = INVITE_EVENT_ICONS[event?.eventIcon ?? 1];
+  const inviteIcon = INVITE_EVENT_ICONS[event?.eventIcon ?? 1];
 
   const eventIcon = EVENT_ICONS[event.type];
-  const Icon = event.type === 'INVITE' ? InviteIcon : eventIcon;
+  const icon = event.type === 'INVITE' ? inviteIcon : eventIcon;
 
-  const isToday = (dateString: string): boolean => {
-    const startDate = moment(dateString);
-    return startDate.isSame(moment(), 'day');
-  };
-
-  const startTime = useMemo(() => {
-    if (!event.startDate) return '';
-
-    const startDate = moment(event.startDate);
-
-    const formattedStartTime = startDate.format('h:mm a');
-
-    return formattedStartTime;
-  }, [event]);
-
-  const date = useMemo(() => {
-    if (!event.endDate || !event.startDate) return '';
-
-    const getDate = (date: string) =>
-      `${`${date.split('T')[0]}T00:00:00`.split('T')[0]}T00:00:00`;
-
-    const startDate = dateHandler.format(
-      new Date(event.startDate),
-      'ddd MM/DD',
-    );
-    const endDate = dateHandler.format(new Date(event.endDate), 'ddd MM/DD');
-
-    if (getDate(endDate) === getDate(startDate)) {
-      return startDate;
-    }
-
-    return `${startDate} - ${endDate}`;
-  }, [event]);
+  const { date, isToday, startTime } = useEventDate({ event });
 
   const name = useMemo(() => {
     return (
@@ -110,7 +79,7 @@ export const EventCard = ({
       <View style={[styles.section, { flex: 0.6 }]}>
         <View style={styles.dataContainer}>
           <View style={styles.iconWrapper}>
-            {Icon}
+            {icon}
             {staticDate ? (
               <Typography color="secondary" type="footnoteMedium">
                 {staticDate}

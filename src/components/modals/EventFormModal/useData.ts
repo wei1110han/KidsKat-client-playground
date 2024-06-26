@@ -109,8 +109,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     step,
     setStep,
     setDefault,
-    handleSubmit,
-    date,
+
     inviteIcon,
     watch,
   };

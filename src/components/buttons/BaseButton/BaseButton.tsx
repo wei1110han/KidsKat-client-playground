@@ -43,9 +43,15 @@ export const Component = ({
       style={[styles.container, { backgroundColor }, style]}
       {...rest}>
       <View style={styles.content}>
-        {leftIcon?.({ color: styles.text.color })}
+        {leftIcon?.({
+          color: styles.text.color,
+          style: disabled ? { opacity: 0.6 } : {},
+        })}
         <Text style={[styles.text]}>{children}</Text>
-        {rightIcon?.({ color: styles.text.color })}
+        {rightIcon?.({
+          color: styles.text.color,
+          style: disabled ? { opacity: 0.6 } : {},
+        })}
       </View>
     </Animated.View>
   );
