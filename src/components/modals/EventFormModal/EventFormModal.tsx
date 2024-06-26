@@ -5,16 +5,26 @@ import { Controller } from 'react-hook-form';
 import { Event } from '@/bus/event';
 import { useEffect } from 'react';
 import { getFormDate } from './helpers';
+import { getEventDate } from '@/helpers';
 
 interface Props {
   visible: boolean;
+
   onClose: (id: number) => void;
+  onGlobalClose?: () => void;
+
   id?: number;
 
   copyFrom?: Event.Detail;
 }
 
-export const EventFormModal = ({ onClose, visible, id, copyFrom }: Props) => {
+export const EventFormModal = ({
+  onClose,
+  visible,
+  id,
+  copyFrom,
+  onGlobalClose,
+}: Props) => {
   const {
     control,
     isValid,
@@ -26,7 +36,7 @@ export const EventFormModal = ({ onClose, visible, id, copyFrom }: Props) => {
     step,
     setStep,
     setDefault,
-    inviteIcon,
+    detail,
     watch,
   } = useData({
     onClose,
@@ -84,8 +94,11 @@ export const EventFormModal = ({ onClose, visible, id, copyFrom }: Props) => {
               isLoading={isLoading}
               confirmModalState={confirmModalState}
               setConfirmModalState={setConfirmModalState}
-              inviteIcon={inviteIcon}
               watch={watch}
+              onGlobalClose={onGlobalClose}
+              id={id}
+              eventDate={detail?.startDate && getEventDate(detail)}
+              eventType={detail?.type}
             />
           </>
         )}

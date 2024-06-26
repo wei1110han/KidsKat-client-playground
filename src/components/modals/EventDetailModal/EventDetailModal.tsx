@@ -206,6 +206,10 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       />
 
       <EventFormModal
+        onGlobalClose={() => {
+          onClose();
+          setModalType('');
+        }}
         visible={['form', 'form_duplicate'].includes(modalType)}
         onClose={id => {
           if (id) {

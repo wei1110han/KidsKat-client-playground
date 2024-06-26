@@ -14,6 +14,7 @@ import { dateSelectors } from '@/bus/date';
 import { Routes } from '@/navigation/helpers/Routes';
 import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
 import moment from 'moment';
+import { familySelectors } from '@/bus/family';
 
 const START_TIME = '13:00:00';
 const END_TIME = '15:00:00';
@@ -38,9 +39,11 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const [step, setStep] = useState(0);
   const dateFromCalendar = useSelector(dateSelectors.getCalendar);
   const dateFromHome = useSelector(dateSelectors.getHome);
+  const family = useSelector(familySelectors.getMyDetail);
 
   const isLoading = useSelector(uiSelectors.getLoading('event_actions'));
 
+  const children = useMemo(() => family?.kids || [], [family]);
   const selectedDate = useMemo(() => {
     const currentRoute = getCurrentRoute();
 
@@ -58,7 +61,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     defaultValues,
     confirmModalState,
     setConfirmModalState,
-    inviteIcon,
+    detail,
   } = useUpdate({ onClose, id });
 
   const DEFAULT_VALUES: Event.Form = {
@@ -67,7 +70,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     date,
     capacity: 100,
     note: '',
-    hostKids: [],
+    hostKids: children[0] ? [children[0].id] : [],
     guestKids: [],
     eventIcon: 1,
   };
@@ -109,8 +112,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     step,
     setStep,
     setDefault,
-
-    inviteIcon,
     watch,
+    detail,
   };
 };

@@ -1,3 +1,4 @@
+import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -33,7 +34,7 @@ export const styles = StyleSheet.create({
     marginVertical: 8,
   },
   receivers: {
-    gap: 8,
+    gap: 16,
     paddingTop: 8,
   },
   receiver: {
@@ -42,5 +43,22 @@ export const styles = StyleSheet.create({
   },
   receiverClose: {
     marginTop: -8,
+  },
+  footer: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  button: {
+    flex: 1,
+  },
+  noteWrapper: {
+    borderWidth: 1,
+    borderColor: palette.text.disabled,
+    borderRadius: 24,
+
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+
+    marginBottom: 12,
   },
 });

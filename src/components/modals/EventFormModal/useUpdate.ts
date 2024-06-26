@@ -35,6 +35,7 @@ export const useUpdate = ({ onClose, id }: Args) => {
       note: detail.note,
       type: detail.type,
       capacity: detail.capacity || 0,
+      eventIcon: detail?.eventIcon ?? 1,
     } as Event.Form;
   }, [detail]);
 
@@ -103,6 +104,6 @@ export const useUpdate = ({ onClose, id }: Args) => {
     defaultValues,
     confirmModalState,
     setConfirmModalState,
-    inviteIcon: detail?.eventIcon ?? 1,
+    detail,
   };
 };
