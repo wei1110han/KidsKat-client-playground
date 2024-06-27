@@ -20,6 +20,7 @@ export const notificationListenerService = new (class Listener {
     await notifee.displayNotification({
       title: data.notification?.title,
       body: data.notification?.body,
+      data: data.data,
       android: {
         channelId,
         smallIcon: 'notification_icon',

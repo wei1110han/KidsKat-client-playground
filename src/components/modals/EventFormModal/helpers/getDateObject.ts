@@ -6,43 +6,31 @@ export const getDateObject = (
   defaultDate: Event.Form['date'],
   newDate: Event.Form['date'],
 ) => {
-  const newDateObject = new Date(newDate.date);
   const isDifferentDate =
-    new Date(defaultDate.date).toISOString().split('T')[0] !==
-    newDateObject.toISOString().split('T')[0];
-  const isDifferentStartTime = defaultDate.startTime !== newDate.startTime;
-  const isDifferentEndTime = defaultDate.endTime !== newDate.endTime;
+    moment(defaultDate.startDate).format('YYYY-MM-DD') !==
+    moment(newDate.startDate).format('YYYY-MM-DD');
+  const isDifferentStartDate =
+    defaultDate.startDate.toISOString() !== newDate.startDate.toISOString();
+  const isDifferentEndDate =
+    defaultDate.endDate.toISOString() !== newDate.endDate.toISOString();
 
-  if (isDifferentDate || (isDifferentEndTime && isDifferentStartTime)) {
+  if (isDifferentDate || (isDifferentEndDate && isDifferentStartDate)) {
     return {
       isDifferent: isDifferentDate,
       date: {
-        startDate: removeTimezone(
-          new Date(
-            `${newDateObject.toISOString().split('T')[0]}T${
-              newDate.startTime
-            }Z`,
-          ),
-        ).toISOString(),
-        endDate: removeTimezone(
-          new Date(
-            `${newDateObject.toISOString().split('T')[0]}T${newDate.endTime}Z`,
-          ),
-        ).toISOString(),
+        startDate: newDate.startDate.toISOString(),
+        endDate: newDate.startDate.toISOString(),
       },
     };
   }
 
-  if (isDifferentEndTime || isDifferentStartTime) {
+  if (isDifferentEndDate || isDifferentStartDate) {
     return {
       isDifferent: false,
       date: {
-        [isDifferentEndTime ? 'endDate' : 'startDate']: removeTimezone(
-          new Date(
-            `${newDateObject.toISOString().split('T')[0]}T${
-              newDate[isDifferentEndTime ? 'endTime' : 'startTime']
-            }Z`,
-          ),
+        [isDifferentEndDate ? 'endDate' : 'startDate']: (isDifferentEndDate
+          ? newDate.endDate
+          : newDate.startDate
         ).toISOString(),
       },
     };

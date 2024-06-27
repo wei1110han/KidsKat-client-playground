@@ -1,9 +1,4 @@
-import {
-  DISABLED_EVENT_ICONS,
-  EVENT_ICONS,
-  EVENT_TITLES,
-  Event,
-} from '@/bus/event';
+import { DISABLED_EVENT_ICONS, EVENT_ICONS, Event } from '@/bus/event';
 import {
   Text,
   TouchableOpacity,
@@ -11,63 +6,44 @@ import {
   View,
 } from 'react-native';
 import { getStyles } from './styles';
-
-import { Typography } from '@/components/base';
+import { Typography, Avatar, CardBadge } from '@/components/base';
 import { useMemo } from 'react';
-
-import { getTimeRange } from '@/helpers';
 import { dateHandler } from '@/lib';
+import {
+  DISABLED_INVITE_EVENT_ICONS,
+  INVITE_EVENT_ICONS,
+} from '@/bus/event/constants';
+import moment from 'moment';
+import { useEventDate } from '@/hooks';
 
 interface Props {
   event: Event.Item;
   pressable?: boolean;
   onPress?: TouchableOpacityProps['onPress'];
-  isNew?: boolean;
-
   onExpandHosts?: () => void;
   viewed?: boolean;
+  staticDate?: string;
 }
 
 export const EventCard = ({
   event,
   onPress = () => {},
   pressable,
-  isNew,
   onExpandHosts = () => {},
   viewed = true,
+  staticDate,
 }: Props) => {
   const { styles } = getStyles({
     type: event.type,
-    isNotReacted: !viewed || !!isNew,
+    isNotReacted: !viewed || !event.isReacted,
   });
-  const Icon = (!viewed || isNew ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
-    event.type
-  ];
-  const title = EVENT_TITLES[event.type];
 
-  const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, true),
-    [event],
-  );
+  const inviteIcon = INVITE_EVENT_ICONS[event?.eventIcon ?? 1];
 
-  const date = useMemo(() => {
-    if (!event.endDate || !event.startDate) return '';
+  const eventIcon = EVENT_ICONS[event.type];
+  const icon = event.type === 'INVITE' ? inviteIcon : eventIcon;
 
-    const getDate = (date: string) =>
-      `${`${date.split('T')[0]}T00:00:00`.split('T')[0]}T00:00:00`;
-
-    const startDate = dateHandler.format(
-      new Date(event.startDate),
-      'ddd MM/DD',
-    );
-    const endDate = dateHandler.format(new Date(event.endDate), 'ddd MM/DD');
-
-    if (getDate(endDate) === getDate(startDate)) {
-      return startDate;
-    }
-
-    return `${startDate} - ${endDate}`;
-  }, [event]);
+  const { date, isToday, startTime } = useEventDate({ event });
 
   const name = useMemo(() => {
     return (
@@ -80,31 +56,66 @@ export const EventCard = ({
 
   return (
     <TouchableOpacity
+      activeOpacity={0.6}
       style={styles.wrapper}
       disabled={!pressable}
       onPress={onPress}>
       <View style={styles.section}>
-        <View style={styles.eventType}>
-          {Icon}
-          <Typography style={[styles.title, styles.eventTypeTitle]}>
-            {title}
+        <View style={styles.avatarContainer}>
+          <Avatar
+            type={event.hostKids?.[0]?.type}
+            size={56}
+            variation={event.hostKids?.[0]?.avatar}
+          />
+          <Typography
+            type="footnoteMedium"
+            color="secondary"
+            style={styles.title}
+            numberOfLines={1}>
+            {name}
           </Typography>
         </View>
-        <Typography style={styles.title} numberOfLines={1} type="smallTitle">
-          {name}
-        </Typography>
       </View>
-      <View style={styles.section}>
-        <Typography color="secondary" type="footnoteMedium">
-          {timeRange}
-        </Typography>
-        <Typography type="footnoteMedium" color="tertiary">
-          {date}
-        </Typography>
-        <Typography type="footnoteMedium" color="tertiary" numberOfLines={2}>
-          {event.location}
-        </Typography>
+      <View style={[styles.section, { flex: 0.6 }]}>
+        <View style={styles.dataContainer}>
+          <View style={styles.iconWrapper}>
+            {icon}
+            {staticDate ? (
+              <Typography color="secondary" type="footnoteMedium">
+                {staticDate}
+              </Typography>
+            ) : isToday(event?.startDate) ? (
+              <View style={styles.dateWrapper}>
+                <Typography color="secondary" type="boldText">
+                  Today
+                </Typography>
+                <Typography color="secondary" type="footnoteMedium">
+                  {startTime}
+                </Typography>
+              </View>
+            ) : (
+              <Typography
+                style={styles.date}
+                type="footnoteMedium"
+                color="tertiary">
+                {date}
+              </Typography>
+            )}
+          </View>
+          <Typography
+            style={styles.location}
+            type="footnoteMedium"
+            color="tertiary"
+            numberOfLines={2}>
+            {event.location}
+          </Typography>
+        </View>
       </View>
+      {!event.viewed && (
+        <View style={styles.icon}>
+          <CardBadge text="new" />
+        </View>
+      )}
     </TouchableOpacity>
   );
 };

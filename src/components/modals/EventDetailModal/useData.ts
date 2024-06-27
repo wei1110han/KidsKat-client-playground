@@ -13,7 +13,7 @@ interface Props {
   onClose: () => void;
 }
 
-type ModalTypes = 'cancel' | 'form' | 'hosts';
+type ModalTypes = 'actions' | 'form' | 'form_duplicate' | 'hosts' | 'note';
 
 export const useData = ({ id, onClose }: Props) => {
   const dispatch = useAppDispatch();
@@ -26,6 +26,11 @@ export const useData = ({ id, onClose }: Props) => {
   const isLoading = useSelector(uiSelectors.getLoading('event_detail'));
   const detail = useSelector(eventSelectors.getDetail);
   const myFamily = useSelector(familySelectors.getMyDetail);
+
+  const isMine = useMemo(
+    () => detail?.hostFamily === myFamily?.id,
+    [myFamily, detail],
+  );
 
   useQueryRefresh({
     fetcher: eventActions.fetchDetailAsync,
@@ -41,6 +46,19 @@ export const useData = ({ id, onClose }: Props) => {
   useEffect(() => {
     _setId(id);
   }, [id]);
+
+  useEffect(() => {
+    if (!detail?.viewed && detail?.id === id && !isMine) {
+      dispatch(
+        eventActions.updateItemAsync({
+          id,
+          data: {
+            viewed: true,
+          },
+        }),
+      );
+    }
+  }, [detail, isMine]);
 
   const accepted = useMemo(
     () =>
@@ -66,11 +84,6 @@ export const useData = ({ id, onClose }: Props) => {
       setIsChildrenSet(true);
     }
   }, [isChildrenSet, accepted, detail]);
-
-  const isMine = useMemo(
-    () => detail?.hostFamily === myFamily?.id,
-    [myFamily, detail],
-  );
 
   const onAccept = async () => {
     if (!detail) return;
@@ -115,7 +128,7 @@ export const useData = ({ id, onClose }: Props) => {
 
   return {
     onAccept,
-    isLoading,
+    isLoading: isLoading && detail?.id !== id,
     detail,
     isMine,
     selectedChildren,

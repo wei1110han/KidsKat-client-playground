@@ -9,7 +9,7 @@ const initialState: UiState = {
   forms: [],
   refresh: [],
 
-  route: '',
+  route: null,
 };
 
 const slice = createSlice({
@@ -54,7 +54,7 @@ const slice = createSlice({
       }
     },
 
-    updateRoute: (state, action: PayloadAction<string>) => {
+    updateRoute: (state, action: PayloadAction<Ui.Route | null>) => {
       state.route = action.payload;
     },
   },

@@ -1,0 +1,1 @@
+export { GuestMessage } from './GuestMessage';

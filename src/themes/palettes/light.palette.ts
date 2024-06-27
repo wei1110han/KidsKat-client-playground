@@ -6,6 +6,7 @@ const palette = {
     orange: '#FF7B33',
     darkOrange: '#FF5A00',
     pink: '#D70FDB',
+    white: '#FFFFFF',
   },
   system: {
     error: '#FF003D',
@@ -24,11 +25,13 @@ const palette = {
     default: '#2C2C2C',
     secondary: '#565656',
     tertiary: '#808080',
+    blue: '#096FFD',
     white: '#FAFAFA',
     disabled: '#D5D5D5',
     darkDisabled: '#979797',
     hints: '#AAAAAA',
     error: '#FF003D',
+    pink: '#D70FDB',
   },
   border: {
     default: '#3C3C435C',

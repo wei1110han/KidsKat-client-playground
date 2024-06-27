@@ -23,7 +23,9 @@ export const WelcomeScreen = ({
       </View>
       <SafeAreaView style={styles.wrapper}>
         <Container style={styles.content} gap="small">
-          <Typography type="title">Let’s Playdate!</Typography>
+          <Typography style={styles.title} type="title">
+            Let’s Playdate!
+          </Typography>
         </Container>
 
         <Container style={styles.footer}>

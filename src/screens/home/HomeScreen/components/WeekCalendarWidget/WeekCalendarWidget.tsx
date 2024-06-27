@@ -27,6 +27,7 @@ export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
       <View style={styles.container}>
         {week.map((timestamp, _index) => (
           <DayCard
+            index={_index}
             key={timestamp}
             onPress={() => setActive(timestamp)}
             timestamp={timestamp}

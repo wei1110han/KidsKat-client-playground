@@ -14,7 +14,11 @@ export const apiEvent = {
   createItem: (data: Event.ReqCreateItem): AxiosPromise<Event.ResCreateItem> =>
     axios({ url: '/events', method: 'post', data }),
   updateItem: ({ id, data }: UpdateParams): AxiosPromise<Event.ResUpdateItem> =>
-    axios({ url: `/events/${id}`, method: 'patch', data }),
+    axios({
+      url: data?.viewed !== undefined ? `events/${id}/viewed` : `/events/${id}`,
+      method: 'patch',
+      data,
+    }),
 
   cancelItem: ({
     id,
@@ -59,7 +63,7 @@ export const apiEvent = {
 
     const params = {
       ..._params,
-      viewed: false,
+      isReacted: false,
       startDate: new Date().toISOString().split('T')[0],
       endDate,
     };

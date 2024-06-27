@@ -14,6 +14,7 @@ import { dateSelectors } from '@/bus/date';
 import { Routes } from '@/navigation/helpers/Routes';
 import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
 import moment from 'moment';
+import { familySelectors } from '@/bus/family';
 
 const START_TIME = '13:00:00';
 const END_TIME = '15:00:00';
@@ -22,9 +23,10 @@ const getDate = (selectedDate: string) => {
   const currentDate = selectedDate ? moment(selectedDate) : moment();
 
   return {
-    date: moment(`${currentDate.format('YYYY-MM-DD')}T00:00:00Z`).toDate(),
-    startTime: START_TIME,
-    endTime: END_TIME,
+    startDate: moment(
+      `${currentDate.format('YYYY-MM-DD')}T${START_TIME}`,
+    ).toDate(),
+    endDate: moment(`${currentDate.format('YYYY-MM-DD')}T${END_TIME}`).toDate(),
   };
 };
 
@@ -38,9 +40,11 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const [step, setStep] = useState(0);
   const dateFromCalendar = useSelector(dateSelectors.getCalendar);
   const dateFromHome = useSelector(dateSelectors.getHome);
+  const family = useSelector(familySelectors.getMyDetail);
 
   const isLoading = useSelector(uiSelectors.getLoading('event_actions'));
 
+  const children = useMemo(() => family?.kids || [], [family]);
   const selectedDate = useMemo(() => {
     const currentRoute = getCurrentRoute();
 
@@ -53,8 +57,13 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const date = useMemo(() => getDate(selectedDate), [selectedDate]);
 
   const { onCreate } = useCreate(onClose);
-  const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =
-    useUpdate({ onClose, id });
+  const {
+    onUpdate,
+    defaultValues,
+    confirmModalState,
+    setConfirmModalState,
+    detail,
+  } = useUpdate({ onClose, id });
 
   const DEFAULT_VALUES: Event.Form = {
     type: '',
@@ -62,8 +71,9 @@ export const useData = ({ onClose, visible, id }: Args) => {
     date,
     capacity: 100,
     note: '',
-    hostKids: [],
+    hostKids: children[0] ? [children[0].id] : [],
     guestKids: [],
+    eventIcon: 1,
   };
 
   const {
@@ -71,6 +81,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     reset,
     formState: { errors },
     handleSubmit,
+    watch,
   } = useForm<Event.Form>({
     defaultValues: DEFAULT_VALUES,
     resolver: yupResolver(schema),
@@ -102,7 +113,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     step,
     setStep,
     setDefault,
-    handleSubmit,
-    date,
+    watch,
+    detail,
   };
 };

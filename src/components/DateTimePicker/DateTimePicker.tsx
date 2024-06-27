@@ -1,103 +1,69 @@
 import { Text, View } from 'react-native';
 
-import MinusIcon from '@/assets/icons/minus.svg';
-import palette from '@/themes/palettes/light.palette';
-import { TimePicker } from './TimePicker';
 import { styles } from './styles';
-import { DatePicker } from './DatePicker';
-import moment from 'moment';
+import { Picker } from './Picker';
+import { Typography } from '../base';
+import moment from 'moment-timezone';
 
 interface Props {
   value: {
-    date: Date;
-    endTime: string;
-    startTime: string;
+    endDate: Date;
+    startDate: Date;
   };
   error?: string;
   onChange: (value: Props['value']) => void;
 }
 
-const makeDate = (time: string) => `2023-12-13T${time}`;
-
 export const DateTimePicker = ({ value, onChange, error }: Props) => {
-  const onChangeEndTime = (endTime: string) => {
-    const getStartTime = () => {
-      if (moment(makeDate(value.startTime)).diff(makeDate(endTime)) > 0) {
-        const startTime = moment(makeDate(endTime))
-          .add(-2, 'hour')
-          .format('HH:mm:ss');
+  const onChangeStartDate = (startDate: Date) => {
+    const isNotAllowed = moment(startDate).isAfter(value.endDate);
 
-        const startHrs = startTime.split(':')[0];
-        const endHrs = endTime.split(':')[0];
+    if (isNotAllowed) {
+      return onChange({
+        startDate,
+        endDate: moment(startDate).add(2, 'hour').toDate(),
+      });
+    }
 
-        if (endHrs === '00' && endHrs !== startHrs) {
-          return '00:00:00';
-        }
-
-        if (+endHrs - +startHrs < 0) {
-          return '00:00:0';
-        }
-
-        return startTime;
-      }
-
-      return value.startTime;
-    };
-
-    onChange({ ...value, startTime: getStartTime(), endTime });
+    onChange({
+      ...value,
+      startDate,
+    });
   };
 
-  const onChangeStartTime = (startTime: string) => {
-    const getEndTime = () => {
-      if (moment(makeDate(startTime)).diff(makeDate(value.endTime)) > 0) {
-        const endTime = moment(makeDate(startTime))
-          .add(2, 'hour')
-          .format('HH:mm:ss');
+  const onChangeEndDate = (endDate: Date) => {
+    const isNotAllowed = moment(endDate).isBefore(value.startDate);
 
-        const startHrs = startTime.split(':')[0];
-        const endHrs = endTime.split(':')[0];
+    const isNotNewStartDateAllowed = moment(endDate)
+      .add(-2, 'hours')
+      .isBefore(moment());
 
-        if (endHrs === '00' && endHrs !== startHrs) {
-          return '23:59:59';
-        }
-
-        if (+endHrs - +startHrs < 0) {
-          return '23:59:59';
-        }
-
-        return endTime;
+    if (isNotAllowed) {
+      if (!isNotNewStartDateAllowed) {
+        return onChange({
+          endDate,
+          startDate: moment(endDate).add(-2, 'hours').toDate(),
+        });
       }
 
-      return value.endTime;
-    };
+      return onChange({
+        endDate,
+        startDate: moment().toDate(),
+      });
+    }
 
-    onChange({ ...value, endTime: getEndTime(), startTime });
+    onChange({
+      ...value,
+      endDate,
+    });
   };
 
   return (
     <View>
       <View style={styles.wrapper}>
-        <View style={styles.time}>
-          <TimePicker
-            date={value.date}
-            error={error}
-            value={value.startTime}
-            onChange={onChangeStartTime}
-          />
-          <MinusIcon color={palette.text.default} />
-          <TimePicker
-            date={value.date}
-            error={error}
-            value={value.endTime}
-            onChange={onChangeEndTime}
-          />
-        </View>
-
-        <DatePicker
-          error={error}
-          onChange={date => onChange({ ...value, date })}
-          value={value.date}
-        />
+        <Picker onChange={onChangeStartDate} value={value.startDate} />
+        <Typography>-</Typography>
+        <Picker onChange={onChangeEndDate} value={value.endDate} />
       </View>
 
       {<Text style={styles.error}>{error}</Text>}

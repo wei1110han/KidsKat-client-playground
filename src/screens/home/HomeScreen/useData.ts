@@ -1,14 +1,12 @@
 import { eventActions, eventSelectors } from '@/bus/event';
 import { uiSelectors } from '@/bus/ui';
 import { useAppDispatch, useQueryRefresh } from '@/hooks';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { generateWeekDays } from './components/WeekCalendarWidget/helpers';
-import { familySelectors } from '@/bus/family';
+import { familyActions, familySelectors } from '@/bus/family';
 import { Invite, inviteActions, inviteSelectors } from '@/bus/invite';
 import { dateActions } from '@/bus/date';
 import moment from 'moment-timezone';
-import { dateHandler } from '@/lib';
 import { refreshSelectors } from '@/bus/refresh';
 
 const LIMIT = 5;
@@ -17,6 +15,8 @@ export const useData = () => {
   const dispatch = useAppDispatch();
 
   const [page, setPage] = useState(0);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isEventsInView, setIsEventsInView] = useState(false);
 
   const isLoading = useSelector(
     uiSelectors.getLoadings(['event_by_day', 'new_event']),
@@ -60,7 +60,7 @@ export const useData = () => {
     params: useMemo(
       () => ({
         startDate: moment().utc().format('YYYY-MM-DD'),
-        endDate: moment().utc().add(6, 'day').format('YYYY-MM-DD'),
+        endDate: moment().utc().add(7, 'day').format('YYYY-MM-DD'),
         myKidId: childId || undefined,
       }),
       [childId, today],
@@ -75,6 +75,11 @@ export const useData = () => {
       }),
       [],
     ),
+  });
+
+  useQueryRefresh({
+    fetcher: familyActions.fetchDetailAsync,
+    params: useMemo(() => ({}), []),
   });
 
   const child = useMemo(
@@ -112,5 +117,10 @@ export const useData = () => {
     myFamily,
     child,
     invites,
+    isExpanded,
+    setIsExpanded,
+    LIMIT,
+    isEventsInView,
+    setIsEventsInView,
   };
 };

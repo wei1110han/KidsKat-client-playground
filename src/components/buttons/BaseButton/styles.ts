@@ -15,6 +15,7 @@ export const getStyles = (props: Args) => {
     container: {
       alignItems: 'center',
       justifyContent: 'center',
+      flexDirection: 'row',
       paddingHorizontal: 14,
       paddingVertical: 10,
       borderRadius: 50,
@@ -27,8 +28,11 @@ export const getStyles = (props: Args) => {
     content: {
       flexDirection: 'row',
       alignItems: 'center',
-      color: 'red',
+      justifyContent: 'center',
       gap: 8,
+
+      // width: '100%',
+      flex: 1,
     },
     text: {
       fontSize: SIZES.small === props.height ? 12 : 14,

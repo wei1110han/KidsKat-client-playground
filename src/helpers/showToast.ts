@@ -4,10 +4,13 @@ interface ToastArgs {
   title: string;
   description?: string;
 
-  type: 'info' | 'error';
+  type: 'info' | 'error' | 'new_info';
   position?: 'top' | 'bottom';
   bottomOffset?: number;
   topOffset?: number;
+  props?: {
+    icon: 'dog' | 'calm_face' | 'excited_face';
+  };
 }
 
 export const showToast = ({

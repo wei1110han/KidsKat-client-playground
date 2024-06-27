@@ -3,31 +3,8 @@ import { Text, TextProps } from 'react-native';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 
-type TypographyTypes =
-  | 'badge'
-  | 'title'
-  | 'headline'
-  | 'headlineMedium'
-  | 'subHeadline'
-  | 'body'
-  | 'bodySemiBold'
-  | 'bodySmall'
-  | 'footnote'
-  | 'footnoteMedium'
-  | 'caption'
-  | 'button'
-  | 'subTitle'
-  | 'subHeadlineSemiBold'
-  | 'smallTitle'
-  | 'smallCaption'
-  | 'smallerCaption'
-  | 'smallerMediumCaption'
-  | 'subHeadlineRegular'
-  | 'bodyLight'
-  | 'mediumTitle';
-
 interface Props extends TextProps {
-  type?: TypographyTypes;
+  type?: keyof typeof styles;
   children: React.ReactNode;
   error?: boolean;
   color?: keyof typeof palette.text;

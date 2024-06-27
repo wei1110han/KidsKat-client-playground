@@ -10,6 +10,7 @@
     "test": "jest",
     "clean-android": "cd android && ./gradlew clean && cd ..",
     "build-android": "cd android && ./gradlew assembleRelease && cd ..",
+    "build-android-bundle": "cd android && ./gradlew bundleRelease && cd ..",
     "storybook-generate": "sb-rn-get-stories",
     "storybook-watch": "sb-rn-watcher"
   },
@@ -37,6 +38,7 @@
     "react-native-dotenv": "^3.4.9",
     "react-native-gesture-handler": "^2.12.1",
     "react-native-iap": "^12.10.8",
+    "react-native-intersection-observer": "^0.2.0",
     "react-native-mask-input": "^1.2.3",
     "react-native-push-notification": "^8.1.1",
     "react-native-reanimated": "3.7.0",

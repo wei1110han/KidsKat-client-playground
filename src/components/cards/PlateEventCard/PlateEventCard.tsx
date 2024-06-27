@@ -1,21 +1,18 @@
 import { DISABLED_EVENT_ICONS, EVENT_ICONS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import {
-  ImageBackground,
   Text,
   TouchableOpacity,
   TouchableOpacityProps,
   View,
 } from 'react-native';
 import { getStyles } from './styles';
-
-import Background from './assets/bg.png';
-import EditIcon from '@/assets/icons/edit.svg';
-
-import { Avatar, Typography } from '@/components/base';
-
+import { Typography, CardBadge } from '@/components/base';
 import { getTimeRange } from '@/helpers';
-import palette from '@/themes/palettes/light.palette';
+import {
+  DISABLED_INVITE_EVENT_ICONS,
+  INVITE_EVENT_ICONS,
+} from '@/bus/event/constants';
 
 interface Props {
   event: Event.Item;
@@ -23,7 +20,6 @@ interface Props {
   onPress?: TouchableOpacityProps['onPress'];
   wrapperStyle?: TouchableOpacityProps['style'];
   viewed?: boolean;
-
   isMine?: boolean;
 }
 
@@ -35,21 +31,21 @@ export const PlateEventCard = ({
   viewed = true,
   isMine,
 }: Props) => {
-  const { styles } = getStyles({ isNotReacted: !!event.isNotReacted });
-  const icon = (event.isNotReacted ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
-    event.type
-  ];
+  const { styles } = getStyles({ isNotReacted: !event.isReacted && !isMine });
+
+  const InviteIcon = (
+    !event.isReacted && !isMine
+      ? DISABLED_INVITE_EVENT_ICONS
+      : INVITE_EVENT_ICONS
+  )[event?.eventIcon ?? 1];
+
+  const eventIcon = (
+    !event.isReacted && !isMine ? DISABLED_EVENT_ICONS : EVENT_ICONS
+  )[event.type];
+  const icon = event.type === 'INVITE' ? InviteIcon : eventIcon;
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, true),
-    [event],
-  );
-
-  const oldTimeRange = useMemo(
-    () =>
-      event.oldStartDate &&
-      event.oldEndDate &&
-      getTimeRange(event.oldStartDate, event.oldEndDate, true),
+    () => getTimeRange(event.startDate, event.endDate, false),
     [event],
   );
 
@@ -64,51 +60,34 @@ export const PlateEventCard = ({
 
   return (
     <TouchableOpacity
-      style={[styles.wrapper, wrapperStyle]}
+      style={[styles.wrapper, !viewed && styles.new, wrapperStyle]}
       disabled={!pressable}
       activeOpacity={0.6}
       onPress={onPress}>
       <View style={styles.header}>{icon}</View>
-      {/* <View style={styles.reschedule}>
-        {!!oldTimeRange && (
-          <>
-            <View style={styles.dot} />
-            <Typography
-              style={styles.rescheduleTitle}
-              type="smallCaption"
-              color="tertiary">
-              {oldTimeRange}
-            </Typography>
-          </>
-        )}
-      </View> */}
-      <Typography
-        style={styles.time}
-        color="secondary"
-        type="subHeadlineSemiBold">
-        {timeRange}
-      </Typography>
-
       <View style={styles.footer}>
+        <Typography
+          style={styles.time}
+          color="tertiary"
+          type="subHeadlineSemiBold"
+          ellipsizeMode="tail"
+          numberOfLines={1}>
+          {timeRange}
+        </Typography>
+
         <Typography
           style={styles.childName}
           numberOfLines={1}
-          type="headlineMedium"
+          type="headlineLight"
           color="secondary">
           {name}
         </Typography>
-        {isMine ? (
-          <EditIcon color={palette.text.hints} style={styles.avatar} />
-        ) : (
-          <Avatar
-            style={styles.avatar}
-            type={event.hostKids?.[0]?.type}
-            size={36}
-            variation={event.hostKids?.[0]?.avatar}
-            disabled={!!event.isNotReacted}
-          />
-        )}
       </View>
+      {isMine && (
+        <View style={styles.mine}>
+          <CardBadge text="mine" />
+        </View>
+      )}
     </TouchableOpacity>
   );
 };

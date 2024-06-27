@@ -7,12 +7,28 @@ interface Args {
 export const getStyles = ({ width }: Args) =>
   StyleSheet.create({
     wrapper: {
-      marginTop: 32,
-      marginBottom: 36,
+      marginVertical: 24,
       gap: 16,
+      position: 'relative',
+      marginBottom: 24,
     },
     slide: {
-      paddingTop: 8,
+      paddingTop: 16,
       width,
+    },
+    flatList: { paddingBottom: 8 },
+    empty: {
+      alignSelf: 'center',
+      alignItems: 'center',
+      gap: 12,
+    },
+    showLess: {
+      marginTop: 24,
+      marginHorizontal: 16,
+    },
+    expandButton: {
+      position: 'absolute',
+      alignSelf: 'center',
+      bottom: -12,
     },
   });

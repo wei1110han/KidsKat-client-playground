@@ -23,6 +23,14 @@ export const styles = StyleSheet.create({
     lineHeight: 24,
     fontFamily: Fonts.medium,
   },
+  titleRegular: {
+    fontSize: 24,
+    fontFamily: Fonts.regular,
+  },
+  titleBold: {
+    fontSize: 24,
+    fontFamily: Fonts.bold,
+  },
   subTitle: {
     fontSize: 20,
     fontWeight: '600',
@@ -43,6 +51,12 @@ export const styles = StyleSheet.create({
   },
 
   subHeadlineRegular: { fontSize: 15, fontWeight: '400' },
+  headlineLight: {
+    fontSize: 20,
+    fontWeight: '400',
+    lineHeight: 28,
+    fontFamily: Fonts.regular,
+  },
   subHeadline: {
     fontSize: 15,
     fontWeight: '600',
@@ -55,6 +69,7 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.medium,
   },
   body: { fontSize: 16 },
+  bodyBold: { fontSize: 16, fontWeight: '600', fontFamily: Fonts.bold },
   bodySemiBold: { fontSize: 16, fontWeight: '500', fontFamily: Fonts.medium },
   bodyLight: { fontSize: 16, fontWeight: '300', fontFamily: Fonts.light },
 
@@ -62,6 +77,11 @@ export const styles = StyleSheet.create({
 
   footnote: { fontSize: 13 },
   footnoteMedium: { fontSize: 13, fontWeight: '500', fontFamily: Fonts.medium },
+  footnoteBold: {
+    fontSize: 13,
+    fontWeight: '700',
+    fontFamily: Fonts.bold,
+  },
 
   caption: { fontSize: 12, fontWeight: '500', fontFamily: Fonts.medium },
   smallCaption: { fontSize: 12, fontWeight: '400', fontFamily: Fonts.medium },
@@ -69,6 +89,12 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '400',
     fontFamily: Fonts.medium,
+  },
+  tagLabel: {
+    fontSize: 11,
+    fontWeight: '500',
+    fontFamily: Fonts.medium,
+    lineHeight: 14,
   },
   badge: {
     fontSize: 11,
@@ -81,6 +107,17 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
     fontFamily: Fonts.semiBold,
   },
+  hint: {
+    fontSize: 10,
+    fontWeight: '400',
+    fontFamily: Fonts.regular,
+  },
 
   button: { fontSize: 14, fontWeight: '500', fontFamily: Fonts.medium },
+  boldText: {
+    fontSize: 14,
+    fontWeight: '700',
+    lineHeight: 18,
+    fontFamily: Fonts.bold,
+  },
 });

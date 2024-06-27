@@ -1,7 +1,16 @@
 import { Event } from '@/bus/event';
 
 import moment from 'moment-timezone';
-import { ObjectSchema, array, date, mixed, object, ref, string } from 'yup';
+import {
+  ObjectSchema,
+  array,
+  date,
+  mixed,
+  object,
+  ref,
+  string,
+  number,
+} from 'yup';
 
 export const schema = object({
   type: string().oneOf(
@@ -12,20 +21,16 @@ export const schema = object({
     .max(70, 'Location is too long')
     .required('Location is required'),
   date: object({
-    date: date().required('Date is required'),
-    startTime: string().required(),
-    endTime: string()
-      .required()
+    startDate: date().required('Start date is required'),
+    endDate: date()
+      .required('End date is required')
       .test(
         'is-greater',
         'End time must be greater than start time',
-        function (endTime) {
-          const startTime = this.resolve(ref('startTime'));
+        function (endDate) {
+          const startDate = this.resolve(ref('startDate'));
 
-          return (
-            new Date(`2000-01-01 ${endTime}`) >=
-            new Date(`2000-01-01 ${startTime}`)
-          );
+          return endDate >= (startDate as Date);
         },
       ),
   }),
@@ -53,4 +58,5 @@ export const schema = object({
   guestKids: array()
     .required('At least one guest is required')
     .min(1, 'At least one guest is required'),
+  eventIcon: number(),
 }) as ObjectSchema<Event.Form>;

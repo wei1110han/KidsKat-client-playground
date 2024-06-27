@@ -8,7 +8,7 @@ import { ScrollView, useWindowDimensions } from 'react-native';
 import { useSelector } from 'react-redux';
 import { Routes } from '@/navigation/helpers/Routes';
 
-const LAST_SLIDE_INDEX = 3;
+const LAST_SLIDE_INDEX = 6;
 
 export const useData = () => {
   const dispatch = useAppDispatch();

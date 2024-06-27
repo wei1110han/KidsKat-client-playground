@@ -1,33 +1,20 @@
-import { Container, Dots, Poll, PrimaryButton, Typography } from '@/components';
-import {
-  SafeAreaView,
-  ScrollView,
-  View,
-  useWindowDimensions,
-} from 'react-native';
-import { POLL_OPTIONS, SLIDES } from './constant';
+import { SafeAreaView, ScrollView, useWindowDimensions } from 'react-native';
+
 import { useData } from './useData';
 
-import ChevronIcon from '@/assets/icons/chevron.svg';
 import { getStyles } from './styles';
-import { OnboardingCard } from './components';
+
+import { Slide1 } from './slides/Slide1';
+import { Slide2, Slide3, Slide4, Slide5, Slide6 } from './slides';
 
 export const OnboardingScreen = () => {
-  const { active, ref, onNext, setActive } = useData();
+  const { ref, onNext, setActive } = useData();
 
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
 
   return (
     <SafeAreaView style={styles.wrapper}>
-      <Container gap="small" style={styles.title}>
-        <Container>
-          <Typography type="bodySmall" color="hints">
-            Discover 3 event options
-          </Typography>
-        </Container>
-      </Container>
-
       <ScrollView
         ref={ref}
         onMomentumScrollEnd={({ nativeEvent }) =>
@@ -37,31 +24,13 @@ export const OnboardingScreen = () => {
         pagingEnabled
         horizontal
         style={styles.scroll}>
-        {SLIDES.map(({ description, event, title }) => (
-          <Container gap="small" key={title} style={styles.slideWrapper}>
-            <Container>
-              <Typography style={styles.slideTitle} type="title">
-                {title}
-              </Typography>
-              <Typography color="tertiary" type="bodySmall">
-                {description}
-              </Typography>
-            </Container>
-
-            <View style={styles.eventWrapper}>
-              <OnboardingCard {...event} />
-            </View>
-
-            {event.type === 'INVITE' && <Poll items={POLL_OPTIONS} />}
-          </Container>
-        ))}
+        <Slide1 onPressNext={onNext} />
+        <Slide2 onPressNext={onNext} />
+        <Slide3 onPressNext={onNext} />
+        <Slide4 onPressNext={onNext} />
+        <Slide5 onPressNext={onNext} />
+        <Slide6 onPressNext={onNext} />
       </ScrollView>
-      <Container gap="small" style={styles.footer}>
-        <Dots align="center" active={active} count={3} />
-        <PrimaryButton onPress={onNext} rightIcon={ChevronIcon}>
-          Next
-        </PrimaryButton>
-      </Container>
     </SafeAreaView>
   );
 };

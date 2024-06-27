@@ -8,7 +8,7 @@ import {
   ViewProps,
 } from 'react-native';
 import { getStyles } from './styles';
-import { Dispatch, SetStateAction, useRef, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
 import palette from '@/themes/palettes/light.palette';
 
 const CELLS = [0, 1, 2, 3];
@@ -31,6 +31,10 @@ export const CodeInput = ({
 
   const ref = useRef<(TextInput | null)[]>([]);
   const styles = getStyles({ error, editable });
+
+  useEffect(() => {
+    ref.current[0]?.focus();
+  }, []);
 
   const onChangeText = (index: number) => (_value: string) => {
     setError('');

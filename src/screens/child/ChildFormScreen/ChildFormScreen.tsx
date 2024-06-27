@@ -16,7 +16,6 @@ import {
   Input,
   Loader,
   PrimaryButton,
-  SecondaryButton,
   TertiaryButton,
   Typography,
 } from '@/components';
@@ -24,7 +23,6 @@ import {
 import ArrowBackIcon from '@/assets/icons/back-arrow.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
-import CloseIcon from '@/assets/icons/close.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { Controller } from 'react-hook-form';
@@ -58,6 +56,7 @@ export const ChildFormScreen = ({
   } = useData({
     id: route.params?.id,
     navigateTo,
+    isAuth,
   });
 
   return (
@@ -65,7 +64,7 @@ export const ChildFormScreen = ({
       <Container gap="small">
         <Header
           leftIcon={
-            !isAuth &&
+            (!isAuth || !!route.params?.id) &&
             !!family?.kids.length && (
               <IconButton
                 onPress={() =>
@@ -78,7 +77,7 @@ export const ChildFormScreen = ({
               </IconButton>
             )
           }>
-          {route.params?.id ? 'Kid profile' : 'Add kid'}
+          {route.params?.id ? 'Kid' : 'Add kid'}
         </Header>
       </Container>
 
@@ -164,6 +163,21 @@ export const ChildFormScreen = ({
       </ScrollView>
       <Container gap="small" style={styles.footer}>
         <View style={styles.buttons}>
+          {isAuth && !route.params?.id && (
+            <TertiaryButton
+              wrapperStyle={styles.button}
+              onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
+              I’ll do this later
+            </TertiaryButton>
+          )}
+          {!!route.params?.id && (
+            <TertiaryButton
+              wrapperStyle={styles.button}
+              rightIcon={TrashIcon}
+              onPress={() => setIsOpenedConfirmModal(true)}>
+              Delete profile
+            </TertiaryButton>
+          )}
           <PrimaryButton
             wrapperStyle={styles.button}
             rightIcon={props => (
@@ -173,31 +187,7 @@ export const ChildFormScreen = ({
             disabled={!isDirty || !isValid}>
             Save
           </PrimaryButton>
-
-          {!!family?.kids.length && (
-            <SecondaryButton
-              rightIcon={props => (
-                <CloseIcon {...props} height={12} width={12} />
-              )}
-              wrapperStyle={styles.button}
-              onPress={() => navigation.navigate(navigateTo as any)}>
-              Cancel
-            </SecondaryButton>
-          )}
         </View>
-        {!!route.params?.id && (
-          <SecondaryButton
-            rightIcon={TrashIcon}
-            onPress={() => setIsOpenedConfirmModal(true)}>
-            Remove
-          </SecondaryButton>
-        )}
-        {navigateTo === 'CHILDREN_LIST' && !family?.kids?.length && (
-          <TertiaryButton
-            onPress={() => navigation.navigate(Routes.AUTH_FRIEND_NAVIGATOR)}>
-            I’ll do this later
-          </TertiaryButton>
-        )}
       </Container>
 
       <Loader visible={isLoading} />

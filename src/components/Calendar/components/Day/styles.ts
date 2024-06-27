@@ -44,7 +44,7 @@ export const getStyles = ({
       gap: 4,
     },
     dots: {
-      aspectRatio: 3 / 1,
+      aspectRatio: 5 / 1,
     },
     event: {
       height: 15,

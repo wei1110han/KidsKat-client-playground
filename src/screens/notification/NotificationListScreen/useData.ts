@@ -1,3 +1,4 @@
+import { familyActions } from '@/bus/family';
 import { notificationActions, notificationSelectors } from '@/bus/notification';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
@@ -15,7 +16,7 @@ export const useData = () => {
   );
 
   useQueryRefresh({
-    fetcher: notificationActions.fetchItemsAsync,
+    fetcher: familyActions.fetchDetailAsync,
     params: useMemo(() => ({}), []),
   });
 

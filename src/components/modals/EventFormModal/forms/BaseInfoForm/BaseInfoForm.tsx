@@ -1,26 +1,31 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { Control, Controller } from 'react-hook-form';
+import { Control, Controller, UseFormWatch } from 'react-hook-form';
 import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { getNewArr, groupKidsByFamily } from '@/helpers';
 import { ScrollView } from 'react-native-gesture-handler';
-import { FriendPickerModal } from './component';
-
+import { FriendPickerModal, InviteIconModal, NoteModal } from './component';
+import EditIcon from '@/assets/icons/pencil.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 import CloseIcon from '@/assets/icons/close.svg';
-
 import palette from '@/themes/palettes/light.palette';
 import { ActionSheetLayout } from '@/components/layouts';
 import { DateTimePicker } from '@/components/DateTimePicker';
 import { Input, MultilineInput } from '@/components/inputs';
-import { IconButton, PrimaryButton } from '@/components/buttons';
+import {
+  IconButton,
+  PrimaryButton,
+  SecondaryButton,
+} from '@/components/buttons';
 import { ShortChildCard } from '@/components/cards';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import moment from 'moment-timezone';
+import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
+import { CancelEventModal } from '@/components/modals/CancelEventModal';
 
 interface ConfirmModalState {
   visible: true;
@@ -37,9 +42,21 @@ interface Props {
   isLoading?: boolean;
   setConfirmModalState: Dispatch<SetStateAction<ConfirmModalState | undefined>>;
   confirmModalState: ConfirmModalState | undefined;
+  watch: UseFormWatch<Event.Form>;
+
+  onGlobalClose?: () => void;
+  eventDate?: string;
+  id?: number;
+  eventType?: Event.Types;
 }
 
-type ModalTypes = 'friend-picker' | 'hints' | 'date-warning';
+type ModalTypes =
+  | 'friend-picker'
+  | 'hints'
+  | 'date-warning'
+  | 'invite-icon-modal'
+  | 'cancel-event'
+  | 'note';
 
 const getError = (error: any): any => {
   if (error?.date?.date) return error?.date?.date;
@@ -59,23 +76,30 @@ export const BaseInfoForm = ({
   isLoading,
   confirmModalState,
   setConfirmModalState,
+  watch,
+  onGlobalClose = () => {},
+
+  eventDate = '',
+  eventType,
+  id = 0,
 }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
   const { children } = useData();
 
   const typedType = type as Event.Types;
-  const Icon = EVENT_ICONS[typedType];
+
+  const Icon =
+    typedType === 'INVITE'
+      ? INVITE_EVENT_ICONS[watch('eventIcon') ?? 1]
+      : EVENT_ICONS[typedType];
 
   const _onSubmit =
-    ({ date, endTime, startTime }: Event.Form['date']) =>
+    ({ endDate, startDate }: Event.Form['date']) =>
     () => {
-      const isInThePast = (time: string) =>
-        moment(`${moment(date).utc().format('YYYY-MM-DD')}T${time}`).diff(
-          moment(),
-        ) < 0;
+      const isInThePast = (date: Date) => moment(date).diff(moment()) < 0;
 
-      if (isInThePast(startTime) || isInThePast(endTime)) {
+      if (isInThePast(endDate) || isInThePast(startDate)) {
         return setModalType('date-warning');
       }
 
@@ -88,6 +112,15 @@ export const BaseInfoForm = ({
       visible={visible}
       onClose={onClose}
       leftIcon={Icon}
+      rightIcon={
+        typedType === 'INVITE' && (
+          <IconButton
+            padding={0}
+            onPress={() => setModalType('invite-icon-modal')}>
+            <EditIcon />
+          </IconButton>
+        )
+      }
       titleColor={EVENT_COLORS[typedType]}
       title={EVENT_TITLES[typedType]}>
       <ScrollView>
@@ -117,36 +150,6 @@ export const BaseInfoForm = ({
               />
             )}
           />
-          {/* {type === 'OPEN_HOUSE' && (
-            <View style={styles.capacityWrapper}>
-              <View style={styles.capacityTitle}>
-                <Typography color="tertiary" type="footnote">
-                  Max number of guests
-                </Typography>
-                <IconButton padding={4} onPress={() => setModalType('hints')}>
-                  <InfoIcon height={13} width={13} />
-                </IconButton>
-              </View>
-
-              <Controller
-                control={control}
-                name="capacity"
-                render={({
-                  field: { value, onChange },
-                  fieldState: { error },
-                }) => (
-                  <Input
-                    wrapperStyle={styles.capacityInput}
-                    value={`${value}`}
-                    error={error?.message}
-                    placeholder="My place: Current address"
-                    onChangeText={onChange}
-                    keyboardType="number-pad"
-                  />
-                )}
-              />
-            </View>
-          )} */}
 
           <Controller
             control={control}
@@ -192,7 +195,7 @@ export const BaseInfoForm = ({
               <View style={styles.childrenWrapper}>
                 <View style={styles.header}>
                   <Typography color="tertiary" type="footnote">
-                    To
+                    Share with
                   </Typography>
 
                   {!!error && (
@@ -238,36 +241,76 @@ export const BaseInfoForm = ({
               </View>
             )}
           />
+
           <Controller
             control={control}
             name="note"
             render={({ field: { value, onChange }, fieldState: { error } }) => (
-              <MultilineInput
-                value={`${value}`}
-                error={error?.message}
-                placeholder="Note from host"
-                onChangeText={onChange}
-                maxChars={500}
-              />
+              <>
+                <TouchableOpacity
+                  style={styles.noteWrapper}
+                  activeOpacity={0.6}
+                  onPress={() => setModalType('note')}>
+                  <Typography
+                    type="bodySmall"
+                    color={value ? 'default' : 'tertiary'}>
+                    {value || 'Note from host'}
+                  </Typography>
+                </TouchableOpacity>
+
+                <NoteModal
+                  onClose={() => setModalType('')}
+                  visible={modalType === 'note'}
+                  note={value}
+                  onChange={onChange}
+                />
+              </>
             )}
           />
 
-          <Controller
-            name="date"
-            control={control}
-            render={({ field: { value } }) => (
-              <PrimaryButton
+          <View style={styles.footer}>
+            <Controller
+              name="date"
+              control={control}
+              render={({ field: { value } }) => (
+                <PrimaryButton
+                  wrapperStyle={styles.button}
+                  rightIcon={props => (
+                    <CheckMarkIcon {...props} height={15} width={15} />
+                  )}
+                  disabled={!isValid}
+                  onPress={_onSubmit(value)}>
+                  Save
+                </PrimaryButton>
+              )}
+            />
+
+            {!!id && (
+              <SecondaryButton
+                wrapperStyle={styles.button}
+                onPress={() => setModalType('cancel-event')}
                 rightIcon={props => (
-                  <CheckMarkIcon {...props} height={15} width={15} />
-                )}
-                disabled={!isValid}
-                onPress={_onSubmit(value)}>
-                Save
-              </PrimaryButton>
+                  <CloseIcon {...props} width={12} height={12} />
+                )}>
+                Cancel event
+              </SecondaryButton>
             )}
-          />
+          </View>
         </Container>
       </ScrollView>
+
+      <Controller
+        name="eventIcon"
+        control={control}
+        render={({ field: { value, onChange } }) => (
+          <InviteIconModal
+            onClose={() => setModalType('')}
+            activeIcon={value ?? 1}
+            onChange={onChange}
+            visible={modalType === 'invite-icon-modal'}
+          />
+        )}
+      />
 
       <ConfirmModal
         visible={confirmModalState?.visible || false}
@@ -293,6 +336,15 @@ export const BaseInfoForm = ({
         buttonTitle="Ok"
         title="Max number of guests"
         subTitle="Once the number of accepted guests reaches this limit, this Open House will no longer be visible to additional guests."
+      />
+
+      <CancelEventModal
+        onClose={() => setModalType('')}
+        onGlobalClose={onGlobalClose}
+        visible={modalType === 'cancel-event'}
+        date={eventDate}
+        id={id}
+        type={eventType}
       />
     </ActionSheetLayout>
   );
