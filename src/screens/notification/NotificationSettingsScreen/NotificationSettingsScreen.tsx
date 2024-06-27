@@ -15,11 +15,25 @@ import { useData } from './useData';
 
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useState } from 'react';
+import { User } from '@/bus/user';
+
+const calculateIsOpenedReminders = (settings: User.UpdateSettingsForm) => {
+  const keys: (keyof User.UpdateSettingsForm)[] = [
+    'eventReminderOneDayBefore',
+    'eventReminderOneHourBefore',
+    'eventReminderOneWeekBefore',
+  ];
+
+  return keys.some(key => settings[key]);
+};
 
 export const NotificationSettingsScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.NOTIFICATION_SETTINGS>) => {
-  const { form, onChange, onChangeReminderOptions } = useData();
+  const { form, onChange } = useData();
+
+  const [isOpened, setIsOpened] = useState(calculateIsOpenedReminders(form));
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -39,33 +53,37 @@ export const NotificationSettingsScreen = ({
               Event invitations
             </Typography>
             <Switch
-              onChange={onChange('eventInvitations')}
-              value={form.eventInvitations}
+              onChange={onChange('eventInvitationReceived')}
+              value={form.eventInvitationReceived}
             />
           </View>
 
           <View style={styles.field}>
             <Typography type="subHeadlineSemiBold">Event replies</Typography>
             <Switch
-              onChange={onChange('eventReplies')}
-              value={form.eventReplies}
+              onChange={onChange('eventReplyReceived')}
+              value={form.eventReplyReceived}
             />
           </View>
 
           <View style={styles.field}>
             <Typography type="subHeadlineSemiBold">Event reminders</Typography>
             <Switch
-              onChange={onChange('eventReminders')}
-              value={form.eventReminders}
+              onChange={() => {
+                setIsOpened(!isOpened);
+
+                if (isOpened) {
+                  onChange('eventReminderOneWeekBefore')(false);
+                  onChange('eventReminderOneDayBefore')(false);
+                  onChange('eventReminderOneHourBefore')(false);
+                }
+              }}
+              value={isOpened}
             />
           </View>
         </View>
 
-        <Options
-          state={form.remindersOptions}
-          onToggle={onChangeReminderOptions}
-          isActive={form.eventReminders}
-        />
+        <Options state={form} onToggle={onChange} isActive={isOpened} />
       </Container>
     </SafeAreaView>
   );

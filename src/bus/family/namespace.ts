@@ -3,12 +3,12 @@ import { Invite } from '../invite';
 import { User } from '../user';
 
 export namespace Family {
-  export type Statuses = 'ACCEPTED' | 'PENDING' | 'DECLINED' | 'null';
+  export type Statuses = 'ACCEPTED' | 'PENDING' | 'REJECTED' | 'null';
   export type Item = {
     id: number;
     nickname: string;
-    kidsCount?: number;
-    parentsCount?: number;
+    kids: Child.Item[];
+    parents: User.Detail[];
     friendshipStatus: Statuses | null;
   };
   export type Detail = {
@@ -21,10 +21,10 @@ export namespace Family {
   };
 
   export type ReqFetchItems = {
-    phoneNumber: string;
+    phoneNumbers: string[];
   };
   export type ResFetchItems = {
-    families: Item[];
+    data: Item[];
   };
 
   export type UpdateItemStatusPayload = {
@@ -37,13 +37,9 @@ export namespace Family {
     withoutLoading?: boolean;
   };
 
-  export type ResFetchDetail = {
-    family: Detail;
-  };
+  export type ResFetchDetail = Detail;
   export type ReqUpdateMyDetail = {
     nickname: string;
   };
-  export type ResUpdateMyDetail = {
-    family: Detail;
-  };
+  export type ResUpdateMyDetail = Detail;
 }

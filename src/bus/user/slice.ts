@@ -41,13 +41,13 @@ const slice = createSlice({
       const payload = action.payload;
 
       if (!isApiError(payload)) {
-        state.me = payload.user;
+        state.me = payload;
       }
     });
     builder.addCase(fetchDetail.fulfilled, (state, action) => {
       const payload = action.payload;
       if (!isApiError(payload)) {
-        state.detail = payload.parent;
+        state.detail = payload;
       }
     });
   },

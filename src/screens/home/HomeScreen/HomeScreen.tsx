@@ -44,12 +44,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     newEvents,
     myFamily,
     setPage,
-    child,
     invites,
   } = useData();
 
   const count = useMemo(
-    () => (invites.incoming.length > 99 ? '99+' : invites.incoming.length),
+    () => (invites?.incoming?.length > 99 ? '99+' : invites?.incoming?.length),
     [invites],
   );
 

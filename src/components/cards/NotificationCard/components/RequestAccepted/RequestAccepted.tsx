@@ -19,7 +19,7 @@ export const RequestAccepted = ({ notification, onRemove }: Props) => {
     <Layout>
       <View style={styles.wrapper}>
         <Typography numberOfLines={1} style={styles.title} type="headline">
-          {notification.family?.nickname}
+          {notification.senderFamily?.nickname}
         </Typography>
         <Typography type="smallCaption" color="tertiary">
           Request accepted

@@ -8,15 +8,16 @@ const AUTH_ROUTES = [
   '/auth/sign-out',
   '/auth/sign-in',
   '/auth/sign-up',
-  '/auth/verify',
-  '/auth/resend-code',
+  '/auth/verify-code',
+  '/auth/send-code',
 ];
 
 export const init = () => {
-  axios.defaults.baseURL = `${API_BASE}/api`;
-  // axios.defaults.baseURL = `${API_BASE_DEV}/api`;
+  // axios.defaults.baseURL = `${API_BASE}/api/v1`;
+  axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
+  // axios.defaults.baseURL = `${'http://10.0.2.2:9000'}/api/v1`;
 
-  // axios.defaults.baseURL = `${'http://192.168.1.6:9090'}/api`;
+  // axios.defaults.baseURL = `${'http://localhost:9000'}/api/v1`;
   // axios.defaults.baseURL = `${'http://192.168.0.104:9090'}/api`;
 
   axios.defaults.timeout = 8000;
@@ -27,11 +28,15 @@ export const init = () => {
         const token = authSelectors.getToken(store.getState());
 
         if (token) {
-          config.headers.Authorization = `${token}`;
+          config.headers.Authorization = `Bearer ${token}`;
+
+          // config.headers.Authorization = `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyLCJmYW1pbHlJZCI6MTYsImlhdCI6MTcxNzQxMDQxNSwiZXhwIjoxNzQ4OTQ2NDE1fQ.3x5lgdOynTjdFFl3IuLReqpILounuW-pCYmTGnY1brs`;
+          // config.headers.Authorization = `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImZhbWlseUlkIjo5LCJpYXQiOjE3MTc0MTAxMjEsImV4cCI6MTc0ODk0NjEyMX0.8B9SADgY1o5pYwBAIvf13g2fL49B1Fi9UJeFIiMjWKI`;
         }
 
         config.headers['timezoneOffset'] = new Date().getTimezoneOffset() / 60;
       }
+
       return config;
     },
     error => {
@@ -55,16 +60,7 @@ export const init = () => {
       }
 
       if (error.response?.status !== 401) {
-        console.info('\n');
-        console.log(
-          'server data response:\n',
-          JSON.stringify(error.response?.data),
-          '\n',
-        );
-        console.log('request body:\n', error.config?.data, '\n');
-        console.log('params:\n', error.config?.params, '\n');
-        console.log('url:\n', error.config?.url, '\n');
-        console.info('\n');
+        console.log('url: ', error.config?.url);
       }
 
       return Promise.reject(error);

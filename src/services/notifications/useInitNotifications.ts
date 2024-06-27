@@ -8,11 +8,10 @@ import { userActions } from '@/bus/user';
 import { Routes } from '@/navigation/helpers/Routes';
 import { uiActions } from '@/bus/ui';
 
-import analytics from '@react-native-firebase/analytics';
-
 import { getToken } from '@/bus/auth/selectors';
 import { notificationListenerService } from './listener';
 import { APNS } from '@env';
+import { Platform } from 'react-native';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
@@ -30,9 +29,7 @@ export const useInitNotifications = () => {
 
       if (!token) return;
 
-      await analytics().logEvent('apns_token_generated');
-
-      console.info(token);
+      console.info(Platform.OS, token);
 
       dispatch(userActions.updateDeviceTokenAsync({ token }));
 
@@ -50,8 +47,6 @@ export const useInitNotifications = () => {
 
   const eventListener = useCallback(
     (e: any) => {
-      console.log(e);
-
       if (logged) {
         dispatch(uiActions.updateRoute(Routes.NOTIFICATION_LIST));
       }

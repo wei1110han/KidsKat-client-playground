@@ -83,37 +83,27 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
 
         <FlatList
           ListEmptyComponent={
-            value ? (
-              <Container gap="small" style={styles.empty}>
-                <Typography
-                  style={styles.emptyTitle}
-                  type="footnote"
-                  color="tertiary">
-                  No family found{'\n'}search with {value.replace(/\D/g, '')} or
-                  +{value.replace(/\D/g, '')}
-                </Typography>
+            <Container gap="small" style={styles.empty}>
+              <Typography
+                style={styles.emptyTitle}
+                type="footnote"
+                color="tertiary">
+                No results{'\n'}Search with or without country code. e.g.
+                9990001111 or +19990001111
+              </Typography>
 
-                <SecondaryButton
-                  wrapperStyle={styles.inviteButton}
-                  disabled
-                  rightIcon={MessageIcon}
-                  onPress={onShare}>
-                  Invite friend to KidsKat
-                </SecondaryButton>
-              </Container>
-            ) : (
-              <></>
-            )
+              <SecondaryButton
+                wrapperStyle={styles.inviteButton}
+                disabled
+                rightIcon={MessageIcon}
+                onPress={onShare}>
+                Invite friend to KidsKat
+              </SecondaryButton>
+            </Container>
           }
           style={styles.list}
           contentContainerStyle={styles.listContainer}
-          data={
-            _value === value && value.replace(/\D/g, '')
-              ? items[0]
-                ? [items[0]]
-                : []
-              : []
-          }
+          data={_value === value && value.replace(/\D/g, '') ? items : []}
           keyExtractor={({ id }) => `${id}`}
           renderItem={({ item }) => (
             <FamilyCard

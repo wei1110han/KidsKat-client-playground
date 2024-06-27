@@ -4,12 +4,14 @@ import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { AuthScreenProps, AuthStackParamList } from '@/navigation';
 import { useAppDispatch } from '@/hooks';
-import { useNavigation } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Routes } from '@/navigation/helpers/Routes';
+import { showToast } from '@/helpers';
 
 const MINUTE = 60000;
+const ONE_HOUR = MINUTE * 60;
 
 type Args = AuthStackParamList[Routes.CONFIRM_PHONE] & {
   isFromUser?: boolean;
@@ -18,6 +20,8 @@ type Args = AuthStackParamList[Routes.CONFIRM_PHONE] & {
 export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
   const dispatch = useAppDispatch();
   const [error, setError] = useState('');
+
+  const [counter, setCounter] = useState(0);
 
   const navigation =
     useNavigation<AuthScreenProps<Routes.CONFIRM_PHONE>['navigation']>();
@@ -40,9 +44,31 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     }
   }, [canResend]);
 
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    if (!counter && isFocused) {
+      const timer = setTimeout(() => setCounter(0), ONE_HOUR);
+
+      return () => {
+        clearTimeout(timer);
+      };
+    }
+  }, [isFocused, counter]);
+
   const onResend = async () => {
+    if (counter > 2) {
+      showToast({
+        title: "You've reached the 3-attempt limit.\nPlease retry in 1 hour.",
+        type: 'error',
+        position: 'bottom',
+      });
+      return setCounter(counter + 1);
+    }
+
     setCanResend(false);
     dispatch(authActions.resendCodeAsync({ phoneNumber: phone }));
+    setCounter(prev => prev + 1);
   };
   const onConfirm = async (verificationCode: string) => {
     const [code, ...phoneNumberArr] = phone.split(' ');
@@ -50,7 +76,7 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
 
     const response = await dispatch(
       authActions.validateCodeAsync({
-        verificationCode: +verificationCode,
+        code: verificationCode,
         phoneNumber: `${code} ${phoneNumber.replace(/\D/g, '')}`,
         parentId,
         isFromUser,
@@ -82,5 +108,13 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     });
   };
 
-  return { canResend, onResend, onConfirm, isLoading, error, setError };
+  return {
+    canResend,
+    onResend,
+    onConfirm,
+    isLoading,
+    error,
+    setError,
+    counter,
+  };
 };

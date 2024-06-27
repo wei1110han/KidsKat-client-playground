@@ -7,14 +7,14 @@ export const apiNotification = {
   ): AxiosPromise<Notification.ResFetchItems> =>
     axios({
       method: 'get',
-      url: '/notification',
+      url: '/notifications',
       params,
     }),
   removeItems: (
     params: Notification.ReqRemoveItems,
   ): AxiosPromise<Notification.ResRemoveItems> =>
     axios({
-      url: '/notification',
+      url: '/notifications',
       method: 'delete',
     }),
 
@@ -22,7 +22,7 @@ export const apiNotification = {
     id,
   }: Notification.ReqRemoveItem): AxiosPromise<Notification.ResRemoveItem> =>
     axios({
-      url: `/notification/${id}`,
+      url: `/notifications/${id}`,
       method: 'delete',
     }),
 };

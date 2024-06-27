@@ -1,6 +1,6 @@
 import { uiActions } from '@/bus/ui';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { Event } from '../namespace';
+import { Event } from '@/bus/event';
 import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
 import moment from 'moment-timezone';
@@ -47,7 +47,7 @@ export const fetchDetail = createAsyncThunk(
 
       const response = await apiEvent.fetchDetail(rest);
 
-      return response.data.event;
+      return response.data;
     } catch (e) {
       console.log('error fetch event detail', e);
 
@@ -160,7 +160,7 @@ export const fetchMainItems = createAsyncThunk(
 
       return {
         ...response.data,
-        events: groupEventByStartDate(response.data.events),
+        events: groupEventByStartDate(response.data.data),
       };
     } catch (e) {
       console.log('error fetch event main items', e);
@@ -209,9 +209,10 @@ export const fetchSubItems = createAsyncThunk(
       );
 
       const response = await apiEvent.fetchSubItems(rest);
+
       return {
         ...response.data,
-        events: groupEventByStartDate(response.data.events),
+        events: groupEventByStartDate(response.data.data),
       };
     } catch (e) {
       console.log('error fetch event sub items', e);
@@ -260,7 +261,7 @@ export const fetchLastItems = createAsyncThunk(
 
       return {
         type: payload.type,
-        events: response.data.events,
+        events: response.data.data,
       };
     } catch (e) {
       console.log('error fetch event last items', e);
@@ -282,7 +283,7 @@ export const fetchFriendsItems = createAsyncThunk(
 
       return {
         ...response.data,
-        events: groupEventByStartDate(response.data.events),
+        events: groupEventByStartDate(response.data.data),
       };
     } catch (e) {
       console.log('error fetch event friends items', e);

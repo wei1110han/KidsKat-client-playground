@@ -23,7 +23,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.items = data.notifications;
+        state.items = data.data;
       }
     });
     builder.addCase(removeItems.fulfilled, (state, action) => {

@@ -5,15 +5,15 @@ export const apiFamily = {
   fetchItems: (
     params: Family.ReqFetchItems,
   ): AxiosPromise<Family.ResFetchItems> =>
-    axios({ url: '/family', method: 'get', params }),
+    axios({ url: '/families', method: 'get', params }),
 
   fetchDetail: ({
     id,
   }: Family.ReqFetchDetail): AxiosPromise<Family.ResFetchDetail> =>
-    axios({ url: `/family/${id ? id : 'my'}`, method: 'get' }),
+    axios({ url: `/families/${id ? id : 'my'}`, method: 'get' }),
 
   updateMyDetail: (
     data: Family.ReqUpdateMyDetail,
   ): AxiosPromise<Family.ResUpdateMyDetail> =>
-    axios({ data, url: '/family', method: 'put' }),
+    axios({ data, url: '/families', method: 'patch' }),
 };

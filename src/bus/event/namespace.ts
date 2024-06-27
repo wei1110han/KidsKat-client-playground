@@ -53,28 +53,19 @@ export namespace Event {
     startDate: string;
     endDate: string;
   };
-  export type ResCreateItem = {
-    event: Item;
-  };
-
-  export type GuestKid = {
-    id: number;
-    forRemoving?: boolean;
-  };
+  export type ResCreateItem = Item;
 
   export type ReqUpdateItem = {
     id: number;
     data: Partial<
       Omit<Form, 'guestKids' | 'date'> & {
-        guestKids: GuestKid[];
+        guestKids: number[];
         startDate: string;
         endDate: string;
       }
     >;
   };
-  export type ResUpdateItem = {
-    event: Detail;
-  };
+  export type ResUpdateItem = Detail;
 
   export type ReqCancelItem = {
     id: number;
@@ -89,9 +80,7 @@ export namespace Event {
     id: number;
     withoutLoading?: boolean;
   };
-  export type ResFetchDetail = {
-    event: Detail;
-  };
+  export type ResFetchDetail = Detail;
 
   export type ReqFetchFriendsItems = {
     endDate: string;
@@ -99,7 +88,7 @@ export namespace Event {
     friendKidId?: number;
   };
   export type ResFetchFriendsItems = {
-    events: Item[];
+    data: Item[];
   };
 
   export type ReqFetchMainItems = {
@@ -109,7 +98,7 @@ export namespace Event {
     withoutLoading?: boolean;
   };
   export type ResFetchMainItems = {
-    events: Item[];
+    data: Item[];
     withoutLoading?: boolean;
   };
 
@@ -120,7 +109,7 @@ export namespace Event {
     withoutLoading?: boolean;
   };
   export type ResFetchSubItems = {
-    events: Item[];
+    data: Item[];
   };
 
   export type ReqFetchNewItems = {
@@ -132,14 +121,14 @@ export namespace Event {
     withoutLoading?: boolean;
   };
   export type ResFetchNewItems = {
-    events: Item[];
+    data: Item[];
   };
 
   export type ReqFetchLastItems = {
     type: Types;
   };
   export type ResFetchLastItems = {
-    events: Item[];
+    data: Item[];
   };
 
   export type ReqAcceptItem = {

@@ -91,7 +91,6 @@ const slice = createSlice({
   },
   extraReducers: builder => {
     builder.addCase(createItem.fulfilled, (state, action) => {});
-    builder.addCase(updateItem.fulfilled, (state, action) => {});
     builder.addCase(cancelItem.fulfilled, (state, action) => {
       const data = action.payload;
 
@@ -174,8 +173,8 @@ const slice = createSlice({
       const data = action.payload;
       if (!isApiError(data)) {
         state.newItems = data.offset
-          ? [...state.newItems, ...data.events]
-          : data.events;
+          ? [...state.newItems, ...data.data]
+          : data.data;
       }
     });
     builder.addCase(fetchFriendsItems.fulfilled, (state, action) => {

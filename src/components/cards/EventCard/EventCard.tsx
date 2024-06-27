@@ -46,7 +46,7 @@ export const EventCard = ({
   const title = EVENT_TITLES[event.type];
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, true),
+    () => getTimeRange(event.startDate, event.endDate, false),
     [event],
   );
 
@@ -72,7 +72,7 @@ export const EventCard = ({
   const name = useMemo(() => {
     return (
       <>
-        {event.hostKids?.[0].name}
+        {event.hostKids?.[0]?.name}
         {event.hostKids?.length > 1 && <Text onPress={onExpandHosts}>...</Text>}
       </>
     );

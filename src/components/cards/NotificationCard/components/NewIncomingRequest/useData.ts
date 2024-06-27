@@ -6,17 +6,16 @@ import { useAppDispatch } from '@/hooks';
 
 interface Args {
   notification: Notification.Item;
-  onRemove: () => void;
 }
 
-export const useData = ({ notification, onRemove }: Args) => {
+export const useData = ({ notification }: Args) => {
   const dispatch = useAppDispatch();
 
   const onAccept = async () => {
     const response = await dispatch(
       inviteActions.acceptItemAsync({
         id: notification.friendship.id,
-        friendFamilyId: notification.family.id,
+        friendFamilyId: notification.senderFamily.id,
       }),
     ).unwrap();
     if (isApiError(response)) {
@@ -26,14 +25,13 @@ export const useData = ({ notification, onRemove }: Args) => {
         position: 'bottom',
       });
     }
-    onRemove();
   };
 
   const onDecline = async () => {
     const response = await dispatch(
       inviteActions.declineItemAsync({
         id: notification.friendship.id,
-        friendFamilyId: notification.family.id,
+        friendFamilyId: notification.senderFamily.id,
       }),
     ).unwrap();
     if (isApiError(response)) {
@@ -43,7 +41,6 @@ export const useData = ({ notification, onRemove }: Args) => {
         position: 'bottom',
       });
     }
-    onRemove();
   };
 
   return { onDecline, onAccept };

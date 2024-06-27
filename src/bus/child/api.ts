@@ -7,20 +7,20 @@ export const apiChild = {
   ): AxiosPromise<Child.ResFetchItems> =>
     axios({
       method: 'get',
-      url: '/kid',
+      url: '/kids',
       params,
     }),
   fetchDetail: ({
     id,
   }: Child.ReqFetchDetail): AxiosPromise<Child.ResFetchDetail> =>
     axios({
-      url: `/kid/${id}`,
+      url: `/kids/${id}`,
       method: 'get',
     }),
 
   createItem: (data: Child.ReqCreateItem): AxiosPromise<Child.ResCreateItem> =>
     axios({
-      url: '/kid',
+      url: '/kids',
       method: 'post',
       data,
     }),
@@ -30,8 +30,8 @@ export const apiChild = {
     id,
   }: Child.ReqUpdateItem): AxiosPromise<Child.ResUpdateItem> =>
     axios({
-      url: `/kid/${id}`,
-      method: 'put',
+      url: `/kids/${id}`,
+      method: 'patch',
       data,
     }),
 
@@ -39,7 +39,7 @@ export const apiChild = {
     id,
   }: Child.ReqRemoveItem): AxiosPromise<Child.ResCreateItem> =>
     axios({
-      url: `/kid/${id}`,
+      url: `/kids/${id}`,
       method: 'delete',
     }),
 };

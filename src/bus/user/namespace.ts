@@ -1,17 +1,16 @@
 import { Subscription } from '../subscription';
 
 export namespace User {
-  export type ReminderTypes = 'day' | 'hour' | 'week';
-
   export type Detail = {
     phoneNumber: string;
     name: string;
     id: number;
     notificationSettings: {
-      eventReminders: boolean;
-      eventReplies: boolean;
-      eventInvitations: boolean;
-      reminderTypes: ReminderTypes[];
+      eventReminderOneDayBefore: boolean;
+      eventReminderOneHourBefore: boolean;
+      eventReminderOneWeekBefore: boolean;
+      eventInvitationReceived: boolean;
+      eventReplyReceived: boolean;
     };
     family: {
       id: number;
@@ -19,10 +18,7 @@ export namespace User {
     };
   };
 
-  export type ResFetchMe = {
-    user: Detail;
-  };
-
+  export type ResFetchMe = Detail;
   export type Form = {
     name: string;
     phone: {
@@ -32,27 +28,19 @@ export namespace User {
   };
 
   export type ReqCreateItem = Omit<Form, 'phone'> & {
-    phone: {
-      number: string;
-      code: string;
-    };
+    phoneNumber: string;
   };
 
   export type ReqUpdateItem = {
     data: Partial<
       Omit<Form, 'phone'> & {
-        phone: {
-          number: string;
-          code: string;
-        };
+        phoneNumber: string;
       }
     >;
     id: number;
   };
 
-  export type ResFetchDetail = {
-    parent: Detail;
-  };
+  export type ResFetchDetail = Detail;
   export type ReqFetchDetail = { id: number };
 
   export type ReqRemoveItem = {
@@ -64,20 +52,11 @@ export namespace User {
   };
 
   export type UpdateSettingsForm = {
-    eventInvitations: boolean;
-    eventReplies: boolean;
-    eventReminders: boolean;
-
-    remindersOptions: {
-      oneHour: boolean;
-      oneDay: boolean;
-      oneWeek: boolean;
-    };
+    eventReminderOneDayBefore: boolean;
+    eventReminderOneHourBefore: boolean;
+    eventReminderOneWeekBefore: boolean;
+    eventInvitationReceived: boolean;
+    eventReplyReceived: boolean;
   };
-  export type ReqUpdateSettings = Omit<
-    UpdateSettingsForm,
-    'remindersOptions'
-  > & {
-    reminderTypes: ReminderTypes[];
-  };
+  export type ReqUpdateSettings = UpdateSettingsForm;
 }

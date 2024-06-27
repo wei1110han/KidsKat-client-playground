@@ -58,9 +58,17 @@ export const useData = () => {
 
       const { phone, code } = data;
 
+      const phonesArray = !code
+        ? COUNTRY_CODES.filter(
+            ({ code }) => getPhone(`${code} ${value}`).code,
+          ).map(({ code }) => `${code} ${phone}`)
+        : [];
+
+      if (!code && !phonesArray.length) return;
+
       dispatch(
         familyActions.fetchItemsAsync({
-          phoneNumber: `${code}${phone}`,
+          phoneNumbers: phonesArray.length ? phonesArray : [`${code} ${phone}`],
         }),
       );
     }

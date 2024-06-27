@@ -29,24 +29,18 @@ export namespace Child {
 
   export type ReqFetchItems = {};
   export type ResFetchItems = {
-    kids: Item[];
+    data: Item[];
   };
 
   export type ReqFetchDetail = {
     id: number;
   };
-  export type ResFetchDetail = {
-    kid: Detail;
-  };
-
+  export type ResFetchDetail = Detail;
   export type ReqCreateItem = Omit<Form, 'type' | 'age'> & {
     type: Type;
     birthYear: number;
   };
-  export type ResCreateItem = {
-    kid: Item;
-  };
-
+  export type ResCreateItem = Item;
   export type ReqRemoveItem = {
     id: number;
   };
@@ -59,7 +53,5 @@ export namespace Child {
       birthYear: number;
     };
   };
-  export type ResUpdateItem = {
-    kid: Item;
-  };
+  export type ResUpdateItem = Item;
 }

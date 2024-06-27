@@ -13,13 +13,8 @@ export namespace Auth {
     accepted?: boolean;
   };
 
-  type Phone = {
-    code: string;
-    number: string;
-  };
-
   export type ReqSignUp = Omit<SignUpForm, 'accepted' | 'phone'> & {
-    phone: Phone;
+    phoneNumber: string;
   };
 
   export type ReqSignIn = {
@@ -32,7 +27,7 @@ export namespace Auth {
 
   export type ReqValidateCode = {
     phoneNumber: string;
-    verificationCode: number;
+    code: string;
     isFromUser?: boolean;
     parentId?: number;
   };

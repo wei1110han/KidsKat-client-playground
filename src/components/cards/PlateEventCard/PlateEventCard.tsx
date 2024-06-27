@@ -41,22 +41,14 @@ export const PlateEventCard = ({
   ];
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, true),
-    [event],
-  );
-
-  const oldTimeRange = useMemo(
-    () =>
-      event.oldStartDate &&
-      event.oldEndDate &&
-      getTimeRange(event.oldStartDate, event.oldEndDate, true),
+    () => getTimeRange(event.startDate, event.endDate, false),
     [event],
   );
 
   const name = useMemo(() => {
     return (
       <>
-        {event.hostKids?.[0].name}
+        {event.hostKids?.[0]?.name}
         {event.hostKids?.length > 1 && <Text>...</Text>}
       </>
     );
@@ -102,9 +94,9 @@ export const PlateEventCard = ({
         ) : (
           <Avatar
             style={styles.avatar}
-            type={event.hostKids?.[0].type}
+            type={event.hostKids?.[0]?.type}
             size={36}
-            variation={event.hostKids?.[0].avatar}
+            variation={event.hostKids?.[0]?.avatar}
             disabled={!!event.isNotReacted}
           />
         )}

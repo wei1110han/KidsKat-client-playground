@@ -28,13 +28,20 @@ export const ConfirmPhoneScreen = ({
 }: Props) => {
   const { phone } = route.params;
 
-  const { canResend, onResend, onConfirm, isLoading, error, setError } =
-    useData({
-      ...route.params,
-      isSignUp: route.params?.isSignUp,
-      isFromUser,
-      parentId: route.params?.parentId,
-    });
+  const {
+    canResend,
+    onResend,
+    onConfirm,
+    isLoading,
+    error,
+    setError,
+    counter,
+  } = useData({
+    ...route.params,
+    isSignUp: route.params?.isSignUp,
+    isFromUser,
+    parentId: route.params?.parentId,
+  });
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -58,13 +65,15 @@ export const ConfirmPhoneScreen = ({
             onChange={onConfirm}
           />
 
-          <TertiaryButton
-            size="small"
-            disabled={!canResend}
-            onPress={onResend}
-            style={styles.button}>
-            I haven’t received my code
-          </TertiaryButton>
+          {counter < 5 && (
+            <TertiaryButton
+              size="small"
+              disabled={!canResend}
+              onPress={onResend}
+              style={styles.button}>
+              I haven’t received my code
+            </TertiaryButton>
+          )}
         </ScrollView>
       </Container>
 

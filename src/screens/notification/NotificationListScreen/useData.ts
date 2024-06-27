@@ -1,13 +1,10 @@
-import {
-  Notification,
-  notificationActions,
-  notificationSelectors,
-} from '@/bus/notification';
+import { familyActions } from '@/bus/family';
+import { notificationActions, notificationSelectors } from '@/bus/notification';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useAppDispatch, useQueryRefresh } from '@/hooks';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
 export const useData = () => {
@@ -20,6 +17,11 @@ export const useData = () => {
 
   useQueryRefresh({
     fetcher: notificationActions.fetchItemsAsync,
+    params: useMemo(() => ({}), []),
+  });
+
+  useQueryRefresh({
+    fetcher: familyActions.fetchDetailAsync,
     params: useMemo(() => ({}), []),
   });
 

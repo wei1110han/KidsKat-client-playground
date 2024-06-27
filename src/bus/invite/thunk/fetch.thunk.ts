@@ -18,7 +18,7 @@ export const fetchItems = createAsyncThunk(
 
       return {
         type: rest.type,
-        requests: response.data.requests,
+        requests: response.data.data,
       };
     } catch (e) {
       console.log('error fetch invite items thunk', e);

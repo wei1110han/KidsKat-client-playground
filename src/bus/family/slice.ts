@@ -37,7 +37,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.items = data.families;
+        state.items = data.data;
       }
     });
 
@@ -47,14 +47,14 @@ const slice = createSlice({
       if (!isApiError(payload)) {
         const { data, id } = payload;
 
-        state[id ? 'detail' : 'myDetail'] = data.family;
+        state[id ? 'detail' : 'myDetail'] = data;
       }
     });
 
     builder.addCase(updateMyDetail.fulfilled, (state, action) => {
       const data = action.payload;
       if (!isApiError(data)) {
-        state.myDetail = data.family;
+        state.myDetail = data;
       }
     });
   },

@@ -55,15 +55,6 @@ export const FriendListScreen = ({
   const { height } = useWindowDimensions();
   const styles = getStyles(height);
 
-  const transformFamily = useCallback(
-    (family: Friend.Item): Family.Item => ({
-      ...family,
-      kidsCount: family.kids.length,
-      parentsCount: family.parents.length,
-    }),
-    [],
-  );
-
   const count = useMemo(
     () => (invites.incoming.length > 99 ? '99+' : invites.incoming.length),
     [invites],
@@ -133,7 +124,7 @@ export const FriendListScreen = ({
                   navigation.navigate(Routes.FAMILY_NAVIGATOR, { id: item.id })
                 }
                 onAdd={() => {}}
-                family={transformFamily(item)}
+                family={item}
               />
             )
           }

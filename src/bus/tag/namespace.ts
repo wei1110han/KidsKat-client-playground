@@ -10,16 +10,13 @@ export namespace Tag {
     withoutLoading?: boolean;
   };
   export type ResFetchItems = {
-    tags: Item[];
+    data: Item[];
   };
 
   export type ReqFetchDetail = {
     id: number;
   };
-  export type ResFetchDetail = {
-    tag: Detail;
-  };
-
+  export type ResFetchDetail = Detail;
   export type Form = {
     title: string;
     kids: Child.Item[];
@@ -28,20 +25,14 @@ export namespace Tag {
   export type ReqCreateItem = Omit<Form, 'kids'> & {
     kids: number[];
   };
-  export type ResCreateItem = {
-    tag: Item;
-  };
-
+  export type ResCreateItem = Item;
   export type ReqUpdateItem = {
     id: number;
     data: Omit<Form, 'kids'> & {
       kids: number[];
     };
   };
-  export type ResUpdateItem = {
-    tag: Item;
-  };
-
+  export type ResUpdateItem = Item;
   export type ReqRemoveItem = {
     id: number;
   };

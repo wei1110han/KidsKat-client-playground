@@ -14,8 +14,8 @@ import palette from '@/themes/palettes/light.palette';
 interface Props {
   isActive: boolean;
 
-  state: User.UpdateSettingsForm['remindersOptions'];
-  onToggle: (key: keyof User.UpdateSettingsForm['remindersOptions']) => void;
+  state: User.UpdateSettingsForm;
+  onToggle: (key: keyof User.UpdateSettingsForm) => (value: boolean) => void;
 }
 
 export const Options = ({ isActive, state, onToggle }: Props) => {
@@ -40,9 +40,13 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
         <TouchableOpacity
           style={styles.button}
           activeOpacity={0.6}
-          onPress={() => onToggle('oneHour')}>
+          onPress={() =>
+            onToggle('eventReminderOneHourBefore')(
+              !state.eventReminderOneHourBefore,
+            )
+          }>
           <Typography type="bodySmall">1 hour before</Typography>
-          {state.oneHour ? (
+          {state.eventReminderOneHourBefore ? (
             <View style={[styles.circleBasis, styles.circle]}>
               <CheckMarkIcon
                 color={palette.text.white}
@@ -58,9 +62,13 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
           <TouchableOpacity
             style={styles.button}
             activeOpacity={0.6}
-            onPress={() => onToggle('oneDay')}>
+            onPress={() =>
+              onToggle('eventReminderOneDayBefore')(
+                !state.eventReminderOneDayBefore,
+              )
+            }>
             <Typography type="bodySmall">1 day before</Typography>
-            {state.oneDay ? (
+            {state.eventReminderOneDayBefore ? (
               <View style={[styles.circleBasis, styles.circle]}>
                 <CheckMarkIcon
                   color={palette.text.white}
@@ -76,9 +84,13 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
         <TouchableOpacity
           style={styles.button}
           activeOpacity={0.6}
-          onPress={() => onToggle('oneWeek')}>
+          onPress={() =>
+            onToggle('eventReminderOneWeekBefore')(
+              !state.eventReminderOneWeekBefore,
+            )
+          }>
           <Typography type="bodySmall">1 week before</Typography>
-          {state.oneWeek ? (
+          {state.eventReminderOneWeekBefore ? (
             <View style={[styles.circleBasis, styles.circle]}>
               <CheckMarkIcon
                 color={palette.text.white}

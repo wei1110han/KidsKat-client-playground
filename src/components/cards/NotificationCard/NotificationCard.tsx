@@ -24,26 +24,24 @@ export const NotificationCard = ({
 }: Props) => {
   const props = useMemo(() => ({ notification, onRemove }), [notification]);
 
-  const renderCard = useMemo(() => {
+  return useMemo(() => {
     switch (notification.type) {
-      case 'REQUEST_ACCEPTED':
+      case 'FRIENDSHIP_REQUEST_ACCEPTED':
         return <RequestAccepted {...props} />;
-      case 'REQUEST_NOT_ACCEPTED':
+      case 'FRIENDSHIP_REQUEST_REJECTED':
         return <RequestNotAccepted {...props} />;
-      case 'FRIENDSHIP_CONNECTION':
+      case 'FRIENDSHIP_REQUEST_RECEIVED':
         return <NewIncomingRequest {...props} />;
-      case 'CREATED_EVENT':
+      case 'NEW_EVENT_CREATED':
         return <CreatedEvent {...props} onPress={onPressOnEvent} />;
-      case 'REPLIED_EVENT':
+      case 'INVITATION_REPLIED':
         return <RepliedEvent {...props} onPress={onPressOnEvent} />;
-      case 'UPDATED_EVENT':
+      case 'EVENT_UPDATED':
         return <UpdatedEvent {...props} onPress={onPressOnEvent} />;
-      case 'CANCELED_EVENT':
+      case 'EVENT_CANCELED':
         return <CanceledEvent {...props} />;
       default:
         return <></>;
     }
   }, [props]);
-
-  return renderCard;
 };

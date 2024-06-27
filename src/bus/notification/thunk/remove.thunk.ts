@@ -38,7 +38,7 @@ export const removeItem = createAsyncThunk(
         uiActions.toggleLoader({ name: 'notification_actions', loading: true }),
       );
 
-      const response = await apiNotification.removeItem(payload);
+      await apiNotification.removeItem(payload);
 
       return payload.id;
     } catch (e) {

@@ -8,6 +8,8 @@ export const styles = StyleSheet.create({
   children: {
     marginVertical: 16,
     marginTop: 36,
+
+    minHeight: 80,
   },
   list: {
     marginTop: 24,
