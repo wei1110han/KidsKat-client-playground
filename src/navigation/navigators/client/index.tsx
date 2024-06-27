@@ -9,13 +9,14 @@ import { PlusButton } from './components';
 
 import { useSelector } from 'react-redux';
 import { uiActions, uiSelectors } from '@/bus/ui';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { useAppDispatch } from '@/hooks';
+import { useAppDispatch, useQueryRefresh } from '@/hooks';
 
 import { BadgeButton } from './components';
 import { Loader } from '@/components';
 import { Routes } from '@/navigation/helpers/Routes';
+import { notificationActions } from '@/bus/notification';
 
 export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: { screen?: Routes.HOME };
@@ -49,6 +50,11 @@ export const ClientNavigator = () => {
       dispatch(uiActions.updateRoute(null));
     }
   }, [route]);
+
+  useQueryRefresh({
+    fetcher: notificationActions.fetchItemsAsync,
+    params: useMemo(() => ({}), []),
+  });
 
   return (
     <>
