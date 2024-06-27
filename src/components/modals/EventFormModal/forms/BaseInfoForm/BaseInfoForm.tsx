@@ -280,7 +280,7 @@ export const BaseInfoForm = ({
                   )}
                   disabled={!isValid}
                   onPress={_onSubmit(value)}>
-                  Save
+                  {id ? 'Save' : 'Create'}
                 </PrimaryButton>
               )}
             />

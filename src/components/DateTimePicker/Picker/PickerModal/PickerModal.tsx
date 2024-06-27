@@ -34,6 +34,34 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
     return moment().toDate();
   }, [today]);
 
+  // const renderAndroidPicker = useMemo(() => {
+  //   if(!pickerState.date && !pickerState.time) {
+  //     return <></>
+  //   }
+
+  //   return             <NativePicker
+  //   value={date}
+  //   mode={pickerState.date ? 'date' : 'time'}
+  //   locale="en"
+  //   accentColor={palette.colors.blue}
+  //   textColor={palette.text.default}
+  //   minimumDate={minDate}
+  //   themeVariant="light"
+  //   display="inline"
+  //   onChange={(e, date) => {
+  //     if (date) {
+  //       setSelectedDate(date);
+  //     }
+
+  //     setPickerState({
+  //       date: false,
+  //       time: false,
+  //     });
+  //   }}
+  // />
+
+  // }, [pickerState])
+
   if (Platform.OS === 'android') {
     return (
       <ActionSheetLayout visible onClose={onClose} title="">
@@ -60,7 +88,7 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
 
           {(pickerState.date || pickerState.time) && (
             <NativePicker
-              value={date}
+              value={selectedDate}
               mode={pickerState.date ? 'date' : 'time'}
               locale="en"
               accentColor={palette.colors.blue}
