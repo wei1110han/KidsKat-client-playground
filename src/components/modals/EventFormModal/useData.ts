@@ -74,6 +74,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     hostKids: children[0] ? [children[0].id] : [],
     guestKids: [],
     eventIcon: 1,
+    emails: [],
   };
 
   const {

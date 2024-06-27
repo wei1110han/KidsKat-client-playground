@@ -1,13 +1,23 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { Control, Controller, UseFormWatch } from 'react-hook-form';
+import {
+  Control,
+  Controller,
+  UseFormWatch,
+  useFieldArray,
+} from 'react-hook-form';
 import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { getNewArr, groupKidsByFamily } from '@/helpers';
 import { ScrollView } from 'react-native-gesture-handler';
-import { FriendPickerModal, InviteIconModal, NoteModal } from './component';
+import {
+  EmailField,
+  FriendPickerModal,
+  InviteIconModal,
+  NoteModal,
+} from './component';
 import EditIcon from '@/assets/icons/pencil.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
@@ -105,6 +115,11 @@ export const BaseInfoForm = ({
 
       onSubmit();
     };
+
+  const { append, fields, remove } = useFieldArray({
+    control,
+    name: 'emails',
+  });
 
   return (
     <ActionSheetLayout
@@ -241,6 +256,46 @@ export const BaseInfoForm = ({
               </View>
             )}
           />
+
+          <Controller
+            name="type"
+            control={control}
+            render={({ field: { value } }) => (
+              <TouchableOpacity
+                onPress={() => append({ value: '' })}
+                activeOpacity={0.6}
+                style={styles.emailAddButton}>
+                <Typography
+                  type="footnote"
+                  style={{
+                    color: EVENT_COLORS[value as keyof typeof EVENT_COLORS],
+                  }}>
+                  Add guest with email
+                </Typography>
+              </TouchableOpacity>
+            )}
+          />
+
+          <View>
+            {fields.map(({ id }, index) => (
+              <Controller
+                key={id}
+                name={`emails.${index}.value`}
+                control={control}
+                render={({
+                  field: { onChange, value },
+                  fieldState: { error },
+                }) => (
+                  <EmailField
+                    onRemove={() => remove(index)}
+                    value={value}
+                    onChange={onChange}
+                    error={error?.message}
+                  />
+                )}
+              />
+            ))}
+          </View>
 
           <Controller
             control={control}

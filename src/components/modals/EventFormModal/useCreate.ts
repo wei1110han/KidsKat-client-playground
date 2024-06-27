@@ -17,7 +17,7 @@ export const useCreate = (onClose: (id: number) => void) => {
     guestKids,
     date,
     capacity,
-
+    emails,
     ...data
   }: Event.Form) => {
     const newData = {
@@ -25,6 +25,7 @@ export const useCreate = (onClose: (id: number) => void) => {
       guestKids: guestKids.map(({ id }) => id),
       startDate: date.startDate.toISOString(),
       endDate: date.endDate.toISOString(),
+      // emails: emails.map(({ value }) => value),
     };
 
     const response = await dispatch(

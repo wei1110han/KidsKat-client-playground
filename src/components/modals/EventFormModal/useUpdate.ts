@@ -36,6 +36,7 @@ export const useUpdate = ({ onClose, id }: Args) => {
       type: detail.type,
       capacity: detail.capacity || 0,
       eventIcon: detail?.eventIcon ?? 1,
+      emails: [],
     } as Event.Form;
   }, [detail]);
 
@@ -75,6 +76,7 @@ export const useUpdate = ({ onClose, id }: Args) => {
     guestKids,
     date,
     capacity,
+    emails,
     ...data
   }: Event.Form) => {
     if (!id || !defaultValues) return;
@@ -88,6 +90,7 @@ export const useUpdate = ({ onClose, id }: Args) => {
       ...data,
       ..._date,
       guestKids: guestKids.map(({ id }) => id),
+      // emails: emails.map(({value}) => value)
     };
 
     const _data = capacity ? { ...newData, capacity: +capacity } : newData;

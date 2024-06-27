@@ -44,6 +44,10 @@ export const styles = StyleSheet.create({
   receiverClose: {
     marginTop: -8,
   },
+  emailAddButton: {
+    marginBottom: 16,
+    marginLeft: 8,
+  },
   footer: {
     flexDirection: 'row',
     gap: 8,

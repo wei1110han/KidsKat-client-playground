@@ -34,6 +34,10 @@ export namespace Event {
     guestKids: Child.Item[];
   };
 
+  export type Email = {
+    value: string;
+  };
+
   export type Form = {
     type: Types | '';
     location: string;
@@ -46,9 +50,10 @@ export namespace Event {
     hostKids: number[];
     guestKids: Child.Item[];
     eventIcon: number;
+    emails: Email[];
   };
 
-  export type ReqCreateItem = Omit<Form, 'guestKids' | 'date'> & {
+  export type ReqCreateItem = Omit<Form, 'guestKids' | 'date' | 'emails'> & {
     guestKids: number[];
     startDate: string;
     endDate: string;
@@ -59,7 +64,7 @@ export namespace Event {
   export type ReqUpdateItem = {
     id: number;
     data: Partial<
-      Omit<Form, 'guestKids' | 'date'> & {
+      Omit<Form, 'guestKids' | 'date' | 'emails'> & {
         guestKids: number[];
         startDate: string;
         endDate: string;

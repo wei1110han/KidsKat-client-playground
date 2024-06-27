@@ -13,7 +13,7 @@ const palette = {
     shadow: 'rgba(0,0,0,0.25)',
   },
   background: {
-    default: '#FAFAFA',
+    default: '#fff',
     disabled: '#979797',
     dark: '#F5F5F5',
     gray: '#F8F8F8',
