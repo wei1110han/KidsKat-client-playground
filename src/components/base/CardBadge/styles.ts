@@ -2,23 +2,30 @@ import { Platform, StyleSheet } from 'react-native';
 import palette from '@/themes/palettes/light.palette';
 
 export const styles = StyleSheet.create({
-  badgeBackground: {
+  wrapper: {
     width: 55,
-    height: 30,
+    height: 22,
+  },
+  background: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 0,
+
+    alignItems: 'center',
     justifyContent: 'center',
-    alignItems: 'center',
   },
+
   content: {
-    flexDirection: 'row',
+    marginTop: 1,
+    zIndex: 1,
+
     alignItems: 'center',
-    textAlign: 'center',
-  },
-  icon: {
-    marginBottom: 3,
-    marginRight: 4,
-  },
-  text: {
-    color: palette.colors.white,
-    marginBottom: Platform.OS === 'android' ? 2 : 4,
+    flexDirection: 'row',
+    justifyContent: 'center',
+
+    gap: 4,
   },
 });
