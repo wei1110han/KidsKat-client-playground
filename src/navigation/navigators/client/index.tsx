@@ -9,19 +9,22 @@ import { PlusButton } from './components';
 
 import { useSelector } from 'react-redux';
 import { uiActions, uiSelectors } from '@/bus/ui';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { useAppDispatch } from '@/hooks';
+import { useAppDispatch, useQueryRefresh } from '@/hooks';
 
 import { BadgeButton } from './components';
 import { Loader } from '@/components';
 import { Routes } from '@/navigation/helpers/Routes';
+import { notificationActions } from '@/bus/notification';
 
 export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: { screen?: Routes.HOME };
   [Routes.CALENDAR_NAVIGATOR]: {};
   [Routes.EVENT_CREATE_NAVIGATOR]: {};
-  [Routes.NOTIFICATION_LIST]: {};
+  [Routes.NOTIFICATION_LIST]: {
+    eventId?: number;
+  };
 };
 export interface ClientScreenProps<Route extends keyof ClientTabParamList>
   extends StackScreenProps<ClientTabParamList, Route> {}
@@ -40,10 +43,18 @@ export const ClientNavigator = () => {
 
   useEffect(() => {
     if (route) {
-      navigation.navigate(route as keyof ClientTabParamList, {});
-      dispatch(uiActions.updateRoute(''));
+      navigation.navigate(
+        route.name as keyof ClientTabParamList,
+        route.payload,
+      );
+      dispatch(uiActions.updateRoute(null));
     }
   }, [route]);
+
+  useQueryRefresh({
+    fetcher: notificationActions.fetchItemsAsync,
+    params: useMemo(() => ({}), []),
+  });
 
   return (
     <>
@@ -67,7 +78,7 @@ export const ClientNavigator = () => {
                         ? () =>
                             navigation.navigate(name, {
                               screen: mainScreen,
-                            })
+                            } as any)
                         : props.onPress
                     }
                     activeOpacity={0.6}

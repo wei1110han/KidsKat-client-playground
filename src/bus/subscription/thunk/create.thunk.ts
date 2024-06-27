@@ -3,16 +3,13 @@ import { Subscription } from '../namespace';
 import { getTypedError } from '@/helpers';
 import { uiActions } from '@/bus/ui';
 import {
-  deepLinkToSubscriptions,
   finishTransaction,
   requestSubscription,
-  getAvailablePurchases,
   acknowledgePurchaseAndroid,
   SubscriptionPurchase,
 } from 'react-native-iap';
 import { SUBSCRIPTIONS } from '../constants';
 import { isIAPError } from '@/guards';
-import { subscriptionApi } from '../api';
 import { Platform } from 'react-native';
 
 const confirmSubscription = async (

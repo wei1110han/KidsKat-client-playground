@@ -4,24 +4,17 @@ import {
   Header,
   IconButton,
   PlateEventCard,
+  ShrinkButton,
   Typography,
 } from '@/components';
-import {
-  SafeAreaView,
-  ScrollView,
-  View,
-  useWindowDimensions,
-} from 'react-native';
-
+import { SafeAreaView, View, useWindowDimensions } from 'react-native';
+import { IOScrollView, InView } from 'react-native-intersection-observer';
 import { HomeScreenProps } from '@/navigation/navigators/client/navigators';
-
 import { ProfileMenuModal, Slider, WeekCalendarWidget } from './components';
 import { useData } from './useData';
-
 import { getStyles } from './styles';
-
 import EmptyAnnouncementIcon from './assets/empty-announcement.svg';
-import EmptyScheduledIcon from './assets/empty-scheduled.svg';
+import EmptyScheduledIcon from './assets/question.svg';
 import FriendsIcon from '@/assets/icons/friends.svg';
 import BurgerIcon from '@/assets/icons/burger.svg';
 import palette from '@/themes/palettes/light.palette';
@@ -45,6 +38,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     myFamily,
     setPage,
     invites,
+    isExpanded,
+    setIsExpanded,
+    LIMIT,
+    isEventsInView,
+    setIsEventsInView,
   } = useData();
 
   const count = useMemo(
@@ -96,13 +94,16 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
           {/* {child ? child.name : 'Family'} */}
         </Header>
       </Container>
-      <ScrollView>
+      <IOScrollView>
         {newEvents.length ? (
           <Slider
             setPage={setPage}
             setDetailId={setDetailId}
             events={newEvents}
             myFamily={myFamily}
+            isExpanded={isExpanded}
+            setIsExpanded={setIsExpanded}
+            isEventsInView={isEventsInView}
           />
         ) : (
           <Container gap="small" style={styles.emptyAnnouncement}>
@@ -112,38 +113,47 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             </Typography>
           </Container>
         )}
-        <Container gap="small">
-          <WeekCalendarWidget
-            events={eventsByDate}
-            active={active}
-            setActive={setActive}
+        <InView onChange={(inView: boolean) => setIsEventsInView(inView)}>
+          <Container gap="small">
+            <WeekCalendarWidget
+              events={eventsByDate}
+              active={active}
+              setActive={setActive}
+            />
+            <View style={styles.eventsByDate}>
+              {scheduledEvents.length ? (
+                scheduledEvents.map(event => (
+                  <PlateEventCard
+                    key={event.id}
+                    event={event}
+                    viewed={isMyEvent(event) || event?.viewed}
+                    wrapperStyle={styles.eventByDate}
+                    onPress={() => setDetailId(event.id)}
+                    pressable
+                    isMine={myFamily?.id === event.hostFamily}
+                  />
+                ))
+              ) : (
+                <View style={styles.emptyScheduled}>
+                  <EmptyScheduledIcon />
+
+                  <Typography type="footnote" color="tertiary">
+                    Nothing planned yet
+                  </Typography>
+                </View>
+              )}
+            </View>
+          </Container>
+        </InView>
+      </IOScrollView>
+      <Container gap="small">
+        {isExpanded && !isEventsInView && newEvents.length >= LIMIT && (
+          <ShrinkButton
+            onPress={() => setIsExpanded(false)}
+            style={styles.showLess}
           />
-          <View style={styles.eventsByDate}>
-            {scheduledEvents.length ? (
-              scheduledEvents.map(event => (
-                <PlateEventCard
-                  key={event.id}
-                  event={event}
-                  viewed={isMyEvent(event) || event?.viewed}
-                  wrapperStyle={styles.eventByDate}
-                  onPress={() => setDetailId(event.id)}
-                  pressable
-                  isMine={myFamily?.id === event.hostFamily}
-                />
-              ))
-            ) : (
-              <View style={styles.emptyScheduled}>
-                <EmptyScheduledIcon />
-
-                <Typography type="footnote" color="tertiary">
-                  Nothing planned yet
-                </Typography>
-              </View>
-            )}
-          </View>
-        </Container>
-      </ScrollView>
-
+        )}
+      </Container>
       <ProfileMenuModal
         onOpenFamilyDetail={() =>
           navigation.navigate(Routes.FAMILY_NAVIGATOR, { id: 0 })

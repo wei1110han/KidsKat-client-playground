@@ -32,7 +32,10 @@ export const useData = () => {
     [family],
   );
 
-  const range = useMemo(() => getDateRange(currentDate.toISOString()), []);
+  const range = useMemo(
+    () => getDateRange(currentDate.toISOString()),
+    [currentDate],
+  );
 
   useEffect(() => {
     dispatch(dateActions.saveCalendar(today));

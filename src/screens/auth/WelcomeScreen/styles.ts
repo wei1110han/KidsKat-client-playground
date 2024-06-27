@@ -19,7 +19,9 @@ export const styles = StyleSheet.create({
 
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 80,
+  },
+  title: {
+    marginBottom: 80,
   },
   footer: {
     gap: 8,

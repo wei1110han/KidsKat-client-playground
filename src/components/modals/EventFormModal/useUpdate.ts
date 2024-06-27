@@ -35,6 +35,7 @@ export const useUpdate = ({ onClose, id }: Args) => {
       note: detail.note,
       type: detail.type,
       capacity: detail.capacity || 0,
+      eventIcon: detail?.eventIcon ?? 1,
     } as Event.Form;
   }, [detail]);
 
@@ -98,5 +99,11 @@ export const useUpdate = ({ onClose, id }: Args) => {
     setConfirmModalState({ onSubmit: () => update(_data), visible: true });
   };
 
-  return { onUpdate, defaultValues, confirmModalState, setConfirmModalState };
+  return {
+    onUpdate,
+    defaultValues,
+    confirmModalState,
+    setConfirmModalState,
+    detail,
+  };
 };

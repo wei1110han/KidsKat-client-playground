@@ -1,5 +1,5 @@
 import { User } from '@/bus/user';
-import { Avatar, Typography } from '@/components/base';
+import { Avatar, TagLabel, Typography } from '@/components/base';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
@@ -17,6 +17,7 @@ interface Props {
 
   parent: User.Detail;
   isCanEdit: boolean;
+  isMe: boolean;
 }
 
 export const ParentCard = ({
@@ -24,6 +25,7 @@ export const ParentCard = ({
   parent,
   isCanEdit,
   onPhoneAction,
+  isMe,
 }: Props) => {
   const phone = useMemo(() => {
     const parsed = parse(parent.phoneNumber);
@@ -59,6 +61,11 @@ export const ParentCard = ({
           </Typography>
         </TouchableOpacity>
       </View>
+      {isMe && (
+        <TagLabel backgroundColor={palette.colors.yellow} textColor={'white'}>
+          me
+        </TagLabel>
+      )}
       {isCanEdit && (
         <IconButton onPress={onPressEdit} padding={4}>
           <EditIcon color={palette.text.hints} />

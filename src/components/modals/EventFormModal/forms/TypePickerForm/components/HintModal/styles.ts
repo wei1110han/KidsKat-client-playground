@@ -9,6 +9,10 @@ export const getStyles = (width: number) =>
     description: {
       marginTop: 8,
     },
+    slide: {
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
     dots: {
       alignItems: 'center',
       marginTop: 40,

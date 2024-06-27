@@ -16,11 +16,6 @@ export const useData = () => {
   );
 
   useQueryRefresh({
-    fetcher: notificationActions.fetchItemsAsync,
-    params: useMemo(() => ({}), []),
-  });
-
-  useQueryRefresh({
     fetcher: familyActions.fetchDetailAsync,
     params: useMemo(() => ({}), []),
   });

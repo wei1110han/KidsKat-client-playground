@@ -5,6 +5,12 @@ import { Container, Dots, Typography } from '@/components/base';
 import { EventCard } from '@/components/cards';
 import { getStyles } from './styles';
 import { useState } from 'react';
+import {
+  EventsSlideOnboarding,
+  HeadingToSlideOnboarding,
+  InviteSlideOnboarding,
+  OpenHouseSlideOnboarding,
+} from '@/components/onboarding';
 
 interface Args {
   visible: boolean;
@@ -18,10 +24,7 @@ export const HintModal = ({ onClose, visible }: Args) => {
   const styles = getStyles(width);
 
   return (
-    <ActionSheetLayout
-      title="Discover 3 event options"
-      onClose={onClose}
-      visible={visible}>
+    <ActionSheetLayout title="" onClose={onClose} visible={visible}>
       <ScrollView
         showsHorizontalScrollIndicator={false}
         pagingEnabled
@@ -29,24 +32,21 @@ export const HintModal = ({ onClose, visible }: Args) => {
           setActive(Math.ceil(nativeEvent.contentOffset.x / width))
         }
         horizontal>
-        {SLIDES.map(({ description, event, title }) => (
-          <Container key={title} style={styles.content}>
-            <Container key={title}>
-              <Typography type="title">{title}</Typography>
-              <Typography
-                style={styles.description}
-                color="tertiary"
-                type="bodySmall">
-                {description}
-              </Typography>
-            </Container>
-
-            <EventCard event={event} />
-          </Container>
-        ))}
+        <Container style={[styles.slide, { width }]}>
+          <EventsSlideOnboarding />
+        </Container>
+        <Container style={[styles.slide, { width }]}>
+          <InviteSlideOnboarding />
+        </Container>
+        <Container style={[styles.slide, { width }]}>
+          <HeadingToSlideOnboarding />
+        </Container>
+        <Container style={[styles.slide, { width }]}>
+          <OpenHouseSlideOnboarding />
+        </Container>
       </ScrollView>
       <View style={styles.dots}>
-        <Dots count={3} active={active} />
+        <Dots count={4} active={active} />
       </View>
     </ActionSheetLayout>
   );

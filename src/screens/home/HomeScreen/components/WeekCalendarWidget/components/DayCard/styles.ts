@@ -10,8 +10,8 @@ interface Args {
 export const getStyles = ({ isActive, disabled, width }: Args) =>
   StyleSheet.create({
     wrapper: {
-      height: 40,
-      width: 40,
+      height: 42,
+      width: 42,
 
       alignItems: 'center',
       justifyContent: 'center',

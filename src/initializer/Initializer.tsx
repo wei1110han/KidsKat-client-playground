@@ -10,9 +10,9 @@ type TProps = {
 export const Initializer: FC<TProps> = ({ children }) => {
   const { initialized } = useData();
 
-  if (!initialized) {
-    return <View style={{ backgroundColor: palette.background.default }} />;
-  }
+  // if (!initialized) {
+  //   return <View style={{ backgroundColor: palette.background.default }} />;
+  // }
 
   return <>{children}</>;
 };

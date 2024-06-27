@@ -26,8 +26,6 @@ export const SupportFormScreen = ({
 }: ProfileScreenProps<Routes.SUPPORT_FORM>) => {
   const { control, isDirty, isValid, onSubmit, isLoading } = useData();
 
-  // console.log('FjdsjfsjfdjsdjfsjdfjsdfjsdfjsjdfjsdfjsdfjsjfsjfsjdfjsfjsdfjsjfFjdsjfsjfdjsdjfsjdfjsdfjsdfjsjdfjsdfjsdfjsjfsjfsjdfjsfjsdfjsjfFjdsjfsjfdjsdjfsjdfjsdfjsdfjsjdfjsdfjsdfjsjfsjfsjdfjsfjsdfjsjfFjdsjfsjfdjsdjfsjdfjsdfjsdfjsjdfjsdfjsdfjsjfsjfsjdfjsfjsdfjsjfFjdsjfsjfdjsdjfsjdfjsdfjsdfjsjdfjsdfjsdfjsjfsjfsjdfjsfjsdfjsjfFjdsjfsjfdjsdjfsjdfjsdfjsdfjsjdfjsdfjsdfjsjfsjfsjdfjsfjsdfjsjfFjdsjfsjfdjsdjfsjdfjsdfjsdfjsjdfjsdfjsdfjsjfsjfsjdfjsfjsdfjsjf');
-
   return (
     <SafeAreaView style={styles.wrapper}>
       <Loader visible={isLoading} />

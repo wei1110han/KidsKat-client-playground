@@ -54,7 +54,7 @@ export const AvatarPickerModal = ({
               <Avatar
                 type={type}
                 variation={index}
-                size={selectedIndex === index ? 60 : 40}
+                size={selectedIndex === index ? 64 : 45}
               />
             </TouchableOpacity>
           ))}
@@ -71,7 +71,7 @@ export const AvatarPickerModal = ({
                 <Avatar
                   type={type}
                   variation={index + 4}
-                  size={selectedIndex === index + 4 ? 60 : 40}
+                  size={selectedIndex === index + 4 ? 64 : 45}
                 />
               </TouchableOpacity>
             ))}

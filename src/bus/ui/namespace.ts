@@ -47,4 +47,9 @@ export namespace Ui {
   };
 
   export type Refresh = 'new_events';
+
+  export type Route = {
+    name: string;
+    payload: any;
+  };
 }
