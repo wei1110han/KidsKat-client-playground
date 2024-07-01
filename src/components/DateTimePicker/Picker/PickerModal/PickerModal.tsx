@@ -20,6 +20,8 @@ interface Props {
   onClose: () => void;
 }
 
+const isAndroid = Platform.OS === 'android';
+
 export const PickerModal = ({ date, onChange, onClose }: Props) => {
   const [selectedDate, setSelectedDate] = useState(date);
 
@@ -34,35 +36,34 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
     return moment().toDate();
   }, [today]);
 
-  // const renderAndroidPicker = useMemo(() => {
-  //   if(!pickerState.date && !pickerState.time) {
-  //     return <></>
-  //   }
+  const renderAndroid = useMemo(
+    () =>
+      (pickerState.date || pickerState.time) && (
+        <NativePicker
+          value={selectedDate}
+          mode={pickerState.date ? 'date' : 'time'}
+          locale="en"
+          accentColor={palette.colors.blue}
+          textColor={palette.text.default}
+          minimumDate={minDate}
+          themeVariant="light"
+          display="inline"
+          onChange={(e, date) => {
+            if (date) {
+              setTimeout(() => setSelectedDate(date), 50);
+            }
 
-  //   return             <NativePicker
-  //   value={date}
-  //   mode={pickerState.date ? 'date' : 'time'}
-  //   locale="en"
-  //   accentColor={palette.colors.blue}
-  //   textColor={palette.text.default}
-  //   minimumDate={minDate}
-  //   themeVariant="light"
-  //   display="inline"
-  //   onChange={(e, date) => {
-  //     if (date) {
-  //       setSelectedDate(date);
-  //     }
+            setPickerState({
+              date: false,
+              time: false,
+            });
+          }}
+        />
+      ),
+    [selectedDate, minDate, pickerState],
+  );
 
-  //     setPickerState({
-  //       date: false,
-  //       time: false,
-  //     });
-  //   }}
-  // />
-
-  // }, [pickerState])
-
-  if (Platform.OS === 'android') {
+  if (isAndroid) {
     return (
       <ActionSheetLayout visible onClose={onClose} title="">
         <Container gap="small">
@@ -85,29 +86,7 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
               </Typography>
             </TouchableOpacity>
           </View>
-
-          {(pickerState.date || pickerState.time) && (
-            <NativePicker
-              value={selectedDate}
-              mode={pickerState.date ? 'date' : 'time'}
-              locale="en"
-              accentColor={palette.colors.blue}
-              textColor={palette.text.default}
-              minimumDate={minDate}
-              themeVariant="light"
-              display="inline"
-              onChange={(e, date) => {
-                if (date) {
-                  setSelectedDate(date);
-                }
-
-                setPickerState({
-                  date: false,
-                  time: false,
-                });
-              }}
-            />
-          )}
+          {renderAndroid}
 
           <PrimaryButton
             rightIcon={props => (
