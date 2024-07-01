@@ -20,7 +20,7 @@ export const ShortChildCard = ({ child, isActive, onPress }: Props) => {
       onPress={onPress}>
       <Avatar
         disabled={!isActive}
-        size={38}
+        size={44}
         type={child.type}
         variation={child.avatar}
       />
