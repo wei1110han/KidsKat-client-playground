@@ -104,6 +104,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             isExpanded={isExpanded}
             setIsExpanded={setIsExpanded}
             isEventsInView={isEventsInView}
+            setIsEventsInView={setIsEventsInView}
           />
         ) : (
           <Container gap="small" style={styles.emptyAnnouncement}>
@@ -113,38 +114,37 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             </Typography>
           </Container>
         )}
-        <InView onChange={(inView: boolean) => setIsEventsInView(inView)}>
-          <Container gap="small">
-            <WeekCalendarWidget
-              events={eventsByDate}
-              active={active}
-              setActive={setActive}
-            />
-            <View style={styles.eventsByDate}>
-              {scheduledEvents.length ? (
-                scheduledEvents.map(event => (
-                  <PlateEventCard
-                    key={event.id}
-                    event={event}
-                    viewed={isMyEvent(event) || event?.viewed}
-                    wrapperStyle={styles.eventByDate}
-                    onPress={() => setDetailId(event.id)}
-                    pressable
-                    isMine={myFamily?.id === event.hostFamily}
-                  />
-                ))
-              ) : (
-                <View style={styles.emptyScheduled}>
-                  <EmptyScheduledIcon />
 
-                  <Typography type="footnote" color="tertiary">
-                    Nothing planned yet
-                  </Typography>
-                </View>
-              )}
-            </View>
-          </Container>
-        </InView>
+        <Container gap="small">
+          <WeekCalendarWidget
+            events={eventsByDate}
+            active={active}
+            setActive={setActive}
+          />
+          <View style={styles.eventsByDate}>
+            {scheduledEvents.length ? (
+              scheduledEvents.map(event => (
+                <PlateEventCard
+                  key={event.id}
+                  event={event}
+                  viewed={isMyEvent(event) || event?.viewed}
+                  wrapperStyle={styles.eventByDate}
+                  onPress={() => setDetailId(event.id)}
+                  pressable
+                  isMine={myFamily?.id === event.hostFamily}
+                />
+              ))
+            ) : (
+              <View style={styles.emptyScheduled}>
+                <EmptyScheduledIcon />
+
+                <Typography type="footnote" color="tertiary">
+                  Nothing planned yet
+                </Typography>
+              </View>
+            )}
+          </View>
+        </Container>
       </IOScrollView>
       <Container gap="small">
         {isExpanded && !isEventsInView && newEvents.length >= LIMIT && (

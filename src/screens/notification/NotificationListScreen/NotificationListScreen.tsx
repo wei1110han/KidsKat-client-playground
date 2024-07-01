@@ -3,6 +3,7 @@ import {
   Container,
   EventDetailModal,
   Header,
+  IconButton,
   NotificationCard,
   TertiaryButton,
   Typography,
@@ -43,21 +44,13 @@ export const NotificationListScreen = ({
   const { height } = useWindowDimensions();
   const styles = getStyles(height);
 
-  const onPressOnEvent = (item: Notification.Item) => {
-    if (item.event) {
-      if (item.event.status === 'CANCELED') {
-        return setIsOpenedWarning(true);
-      }
-      setDetailId(item.event.id);
-    }
-  };
-
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
         <Header
           rightIcon={
             <TertiaryButton
+              wrapperStyle={{ width: 112 }}
               rightIcon={TrashIcon}
               onPress={() => setIsOpenedWarning(true)}
               size="small">
