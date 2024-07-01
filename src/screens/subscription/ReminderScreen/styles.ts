@@ -19,16 +19,15 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   text: {
-    marginTop: 24,
+    marginTop: 64,
     gap: 16,
-
     alignItems: 'center',
   },
   footer: {
     gap: 8,
     marginVertical: 16,
   },
-  textCenter: {
-    textAlign: 'center',
+  underlineText: {
+    textDecorationLine: 'underline',
   },
 });

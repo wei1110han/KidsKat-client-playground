@@ -1,9 +1,11 @@
 import {
+  BasicCard,
   Container,
   Header,
   IconButton,
   PrimaryButton,
   Typography,
+  UnlimitedCard,
 } from '@/components';
 import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
@@ -45,30 +47,8 @@ export const SubscriptionScreen = ({
           Subscription
         </Header>
       </Container>
-
-      <View style={styles.content}>
-        <Icon style={styles.icon} />
-
-        <View style={styles.subscription}>
-          <Typography type="caption" color="tertiary">
-            Free trial ends{' '}
-            <Typography type="caption" color="secondary">
-              {endDate}
-            </Typography>
-          </Typography>
-          <Typography type="bodySemiBold">
-            {subscription.price} / year
-          </Typography>
-          <Typography type="caption" color="tertiary">
-            Continue with Unlimited for{' '}
-            <Typography type="caption" color="secondary">
-              {subscription.price}/year
-            </Typography>
-            ,{'\n'}
-            or stay on Basic for free.
-          </Typography>
-        </View>
-      </View>
+      <UnlimitedCard price={subscription?.price} endDate={endDate} />
+      <BasicCard />
 
       <Container gap="small">
         <TouchableOpacity

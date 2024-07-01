@@ -1,29 +1,27 @@
+import React from 'react';
 import { Modal, SafeAreaView, View } from 'react-native';
 import { styles } from './styles';
 import {
+  ColouredBackgroundButton,
   Container,
   Header,
   IconButton,
-  PrimaryButton,
-  TertiaryButton,
   Typography,
 } from '@/components';
-
 import CloseIcon from '@/assets/icons/close.svg';
 import Icon from './assets/icon.svg';
-
 import palette from '@/themes/palettes/light.palette';
 import { useData } from './useData';
 import { useMemo } from 'react';
 import { format } from 'date-fns';
 import { ToastLayout } from '@/layouts';
+import { SubscriptionDivider } from '@/components/base/SubscriptionDivider';
 
 export const ReminderScreen = () => {
   const { user, isOpened, subscription, onSubscribe, onClose } = useData();
 
   const endDate = useMemo(() => {
     if (!user?.family.subscription?.endOfTrial) return 'Unknown';
-
     return format(
       new Date(user.family.subscription?.endOfTrial),
       'LLLL do yyyy',
@@ -51,31 +49,29 @@ export const ReminderScreen = () => {
           />
 
           <Typography style={styles.title} type="mediumTitle">
-            Subscription
+            Reminder
           </Typography>
+
           <View style={styles.content}>
             <Icon />
-
             <View style={styles.text}>
-              <Typography color="tertiary" type="smallCaption">
-                Your <Typography type="smallCaption">free trial</Typography>{' '}
-                will end on {endDate}.
-              </Typography>
-              <Typography color="tertiary" type="smallCaption">
-                Continue for{' '}
-                <Typography type="bodySemiBold">
-                  ${subscription.price} / year?
-                </Typography>
+              <Typography type="bodySemiBold">
+                <Typography color="pink" type="largeText">
+                  Unlimited
+                </Typography>{' '}
+                free trial ends on{' '}
+                <Typography style={styles.underlineText}>{endDate}</Typography>.
               </Typography>
             </View>
+
+            <SubscriptionDivider price={subscription?.price} />
           </View>
-
           <View style={styles.footer}>
-            <PrimaryButton onPress={onSubscribe}>Subscribe</PrimaryButton>
-
-            <TertiaryButton onPress={onClose}>
-              I'll do this later
-            </TertiaryButton>
+            <ColouredBackgroundButton
+              onPress={onSubscribe}
+              text={'Continue with “Unlimited”'}
+              color="pink"
+            />
           </View>
         </Container>
       </SafeAreaView>
