@@ -9,7 +9,7 @@ interface Props extends Omit<BaseProps, 'pressed'> {
   text?: string;
 }
 
-export const ColouredBackgroundButton = ({
+export const ColouredBackgroundButton: React.FC<Props> = ({
   color = 'black',
   text = '',
   ...reset

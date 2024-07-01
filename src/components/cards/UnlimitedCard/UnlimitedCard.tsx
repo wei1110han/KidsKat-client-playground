@@ -1,6 +1,7 @@
+import React from 'react';
+import { View } from 'react-native';
 import { Typography } from '@/components/base';
 import { ColouredBackgroundButton } from '@/components/buttons';
-import { View } from 'react-native';
 import { getStyles } from './styles';
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
   endDate?: string;
 }
 
-export const UnlimitedCard = ({
+export const UnlimitedCard: React.FC<Props> = ({
   price,
   isCurrent = false,
   isTrial = false,
@@ -19,6 +20,31 @@ export const UnlimitedCard = ({
   endDate,
 }: Props) => {
   const styles = getStyles();
+
+  const renderFooterContent = () => {
+    if (!isUnlimitedButton) {
+      return (
+        <Typography type="smallCaption">
+          Next renew on{' '}
+          <Typography style={styles.underlineText} type="smallCaption">
+            {endDate}
+          </Typography>
+        </Typography>
+      );
+    }
+
+    const buttonText = isTrial
+      ? 'Continue with Unlimited after trial ends'
+      : 'Continue with “Unlimited”';
+
+    return (
+      <ColouredBackgroundButton
+        onPress={() => {}}
+        text={buttonText}
+        color="pink"
+      />
+    );
+  };
 
   return (
     <View style={styles.wrapper}>
@@ -28,9 +54,11 @@ export const UnlimitedCard = ({
         </Typography>
         <Typography type="smallCaption">${price} / year</Typography>
       </View>
+
       <Typography type="bodySemiBold" style={styles.unlimited}>
         Unlimited access to all features
       </Typography>
+
       {isCurrent && (
         <Typography
           color="pink"
@@ -39,26 +67,10 @@ export const UnlimitedCard = ({
           This is your current plan
         </Typography>
       )}
+
       <View
         style={[styles.footer, !isUnlimitedButton && { alignItems: 'center' }]}>
-        {isUnlimitedButton ? (
-          <ColouredBackgroundButton
-            onPress={() => {}}
-            text={
-              isTrial
-                ? 'Continue with Unlimited after trial ends'
-                : 'Continue with “Unlimited”'
-            }
-            color="pink"
-          />
-        ) : (
-          <Typography type="smallCaption">
-            Next renew on{' '}
-            <Typography style={styles.underlineText} type="smallCaption">
-              {endDate}
-            </Typography>
-          </Typography>
-        )}
+        {renderFooterContent()}
       </View>
     </View>
   );
