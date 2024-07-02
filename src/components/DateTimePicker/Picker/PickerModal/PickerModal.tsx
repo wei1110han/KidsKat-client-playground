@@ -12,6 +12,7 @@ import { styles } from './styles';
 import moment from 'moment-timezone';
 import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
+import { showToast } from '@/helpers';
 
 interface Props {
   date: Date;
@@ -19,6 +20,8 @@ interface Props {
 
   onClose: () => void;
 }
+
+const isAndroid = Platform.OS === 'android';
 
 export const PickerModal = ({ date, onChange, onClose }: Props) => {
   const [selectedDate, setSelectedDate] = useState(date);
@@ -34,35 +37,47 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
     return moment().toDate();
   }, [today]);
 
-  // const renderAndroidPicker = useMemo(() => {
-  //   if(!pickerState.date && !pickerState.time) {
-  //     return <></>
-  //   }
+  console.log(minDate);
 
-  //   return             <NativePicker
-  //   value={date}
-  //   mode={pickerState.date ? 'date' : 'time'}
-  //   locale="en"
-  //   accentColor={palette.colors.blue}
-  //   textColor={palette.text.default}
-  //   minimumDate={minDate}
-  //   themeVariant="light"
-  //   display="inline"
-  //   onChange={(e, date) => {
-  //     if (date) {
-  //       setSelectedDate(date);
-  //     }
+  const renderAndroid = useMemo(
+    () =>
+      (pickerState.date || pickerState.time) && (
+        <NativePicker
+          value={selectedDate}
+          mode={pickerState.date ? 'date' : 'time'}
+          locale="en"
+          accentColor={palette.colors.blue}
+          textColor={palette.text.default}
+          minimumDate={minDate}
+          themeVariant="light"
+          display="inline"
+          minuteInterval={5}
+          onChange={(e, date) => {
+            if (date) {
+              console.log(date, minDate, moment(date).isBefore(minDate));
 
-  //     setPickerState({
-  //       date: false,
-  //       time: false,
-  //     });
-  //   }}
-  // />
+              if (moment(date).isBefore(minDate)) {
+                showToast({
+                  title: 'Date is incorrect',
+                  type: 'error',
+                  position: 'top',
+                });
+              } else {
+                setTimeout(() => setSelectedDate(date), 50);
+              }
+            }
 
-  // }, [pickerState])
+            setPickerState({
+              date: false,
+              time: false,
+            });
+          }}
+        />
+      ),
+    [selectedDate, minDate, pickerState],
+  );
 
-  if (Platform.OS === 'android') {
+  if (isAndroid) {
     return (
       <ActionSheetLayout visible onClose={onClose} title="">
         <Container gap="small">
@@ -85,29 +100,7 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
               </Typography>
             </TouchableOpacity>
           </View>
-
-          {(pickerState.date || pickerState.time) && (
-            <NativePicker
-              value={selectedDate}
-              mode={pickerState.date ? 'date' : 'time'}
-              locale="en"
-              accentColor={palette.colors.blue}
-              textColor={palette.text.default}
-              minimumDate={minDate}
-              themeVariant="light"
-              display="inline"
-              onChange={(e, date) => {
-                if (date) {
-                  setSelectedDate(date);
-                }
-
-                setPickerState({
-                  date: false,
-                  time: false,
-                });
-              }}
-            />
-          )}
+          {renderAndroid}
 
           <PrimaryButton
             rightIcon={props => (

@@ -31,7 +31,6 @@ export const getStyles = (props: Args) => {
       justifyContent: 'center',
       gap: 8,
 
-      // width: '100%',
       flex: 1,
     },
     text: {

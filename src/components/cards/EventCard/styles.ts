@@ -28,13 +28,13 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
       fontSize: 10,
       lineHeight: 12,
     },
-    title: {
-      marginTop: 4,
-    },
     avatarContainer: {
       marginTop: 8,
       alignSelf: 'flex-start',
-      alignItems: 'center',
+
+      alignItems: 'flex-start',
+
+      gap: 4,
     },
     dataContainer: {
       marginRight: 14,
