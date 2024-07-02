@@ -12,6 +12,7 @@ import { styles } from './styles';
 import moment from 'moment-timezone';
 import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
+import { showToast } from '@/helpers';
 
 interface Props {
   date: Date;
@@ -36,6 +37,8 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
     return moment().toDate();
   }, [today]);
 
+  console.log(minDate);
+
   const renderAndroid = useMemo(
     () =>
       (pickerState.date || pickerState.time) && (
@@ -48,9 +51,20 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
           minimumDate={minDate}
           themeVariant="light"
           display="inline"
+          minuteInterval={5}
           onChange={(e, date) => {
             if (date) {
-              setTimeout(() => setSelectedDate(date), 50);
+              console.log(date, minDate, moment(date).isBefore(minDate));
+
+              if (moment(date).isBefore(minDate)) {
+                showToast({
+                  title: 'Date is incorrect',
+                  type: 'error',
+                  position: 'top',
+                });
+              } else {
+                setTimeout(() => setSelectedDate(date), 50);
+              }
             }
 
             setPickerState({
