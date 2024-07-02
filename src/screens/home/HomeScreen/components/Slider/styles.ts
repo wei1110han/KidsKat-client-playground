@@ -13,10 +13,19 @@ export const getStyles = ({ width }: Args) =>
       marginBottom: 24,
     },
     slide: {
-      paddingTop: 16,
       width,
     },
-    flatList: { paddingBottom: 8 },
+    indicator: {
+      position: 'absolute',
+      bottom: -69,
+
+      left: 0,
+      right: 0,
+    },
+    indicatorContent: {
+      height: 1,
+    },
+    flatList: { paddingBottom: 8, gap: 16 },
     empty: {
       alignSelf: 'center',
       alignItems: 'center',

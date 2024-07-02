@@ -69,7 +69,6 @@ const slice = createSlice({
         ...(state.lastItems[data.type] || []),
         data,
       ].slice(0, 5);
-      state.newItems = [...state.newItems, data];
     },
 
     removeItem: (state, action: PayloadAction<Event.Item>) => {

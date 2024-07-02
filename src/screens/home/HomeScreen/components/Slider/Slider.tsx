@@ -16,6 +16,7 @@ import {
 import { getStyles } from './styles';
 import { Family } from '@/bus/family';
 import EmptyIcon from '@/assets/icons/waiting-for-new.svg';
+import { InView } from 'react-native-intersection-observer';
 
 const LIMIT = 5;
 
@@ -27,6 +28,7 @@ interface Props {
   isExpanded: boolean;
   setIsExpanded: Dispatch<SetStateAction<boolean>>;
   isEventsInView: boolean;
+  setIsEventsInView: Dispatch<SetStateAction<boolean>>;
 }
 
 export const Slider = ({
@@ -36,6 +38,7 @@ export const Slider = ({
   isExpanded,
   setIsExpanded,
   isEventsInView,
+  setIsEventsInView,
 }: Props) => {
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
@@ -63,7 +66,7 @@ export const Slider = ({
           ) : null
         }
         ListFooterComponentStyle={styles.showLess}
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
           <Container gap="small" style={styles.slide}>
             <EventCard
               onExpandHosts={() => {}}
@@ -78,6 +81,15 @@ export const Slider = ({
                 onPress={() => setIsExpanded(!isExpanded)}>
                 <CardBadge isMore text="more" />
               </TouchableOpacity>
+            )}
+
+            {index === events.length - 1 && (
+              <View style={styles.indicator}>
+                <InView
+                  onChange={(inView: boolean) => setIsEventsInView(inView)}>
+                  <View style={styles.indicatorContent} />
+                </InView>
+              </View>
             )}
           </Container>
         )}
