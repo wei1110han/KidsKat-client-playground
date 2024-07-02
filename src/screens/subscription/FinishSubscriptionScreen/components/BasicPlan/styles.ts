@@ -1,7 +1,7 @@
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
-export const getStyles = () =>
+export const getStyles = (isActive: boolean) =>
   StyleSheet.create({
     wrapper: {
       marginHorizontal: 12,
@@ -13,13 +13,11 @@ export const getStyles = () =>
       justifyContent: 'flex-start',
       marginTop: 36,
     },
-    unlimitedWrapper: { alignItems: 'center', marginTop: 16 },
-    unlimited: { textAlign: 'center', marginTop: 12 },
-    unlimitedText: { textAlign: 'center', marginTop: 20 },
-    footer: {
-      marginTop: 16,
-    },
-    underlineText: {
-      textDecorationLine: 'underline',
+    basicWrapper: { alignItems: 'center', marginTop: 16 },
+    basic: { textAlign: 'center', marginTop: 32, marginHorizontal: 20 },
+    basicText: { textAlign: 'center' },
+    footer: { marginTop: isActive ? 24 : 36 },
+    btn: {
+      marginHorizontal: 24,
     },
   });

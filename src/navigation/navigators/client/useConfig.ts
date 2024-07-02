@@ -17,11 +17,12 @@ const SKIP_TAB_BAR = [
   Routes.NOTIFICATION_SETTINGS,
   Routes.SUPPORT_FORM,
   Routes.PRIVACY_AND_TERMS,
-  Routes.SUBSCRIPTION,
+  Routes.FINISH_SUBSCRIPTION,
   Routes.FAMILY_NICKNAME_FORM,
   Routes.AUTH_FRIEND_LIST,
   Routes.FRIEND_LIST,
   Routes.FRIEND_NAVIGATOR,
+  Routes.SUBSCRIPTION_CONTROL,
 ];
 
 export const useConfig = (): BottomTabNavigationOptions => {

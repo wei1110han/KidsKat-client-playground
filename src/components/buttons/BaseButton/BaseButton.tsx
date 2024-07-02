@@ -9,6 +9,8 @@ export interface Props extends BaseProps {
   getStyles: (props: Partial<BaseProps>) => Styles;
   pressedBackground: string;
   defaultBackground: string;
+
+  isTouchableOpacity?: boolean;
 }
 
 export const Component = ({
@@ -22,9 +24,10 @@ export const Component = ({
   defaultBackground,
   pressedBackground,
   getStyles: _getStyles,
+  isTouchableOpacity,
   ...rest
 }: Props) => {
-  const { backgroundColor } = useAnimation({
+  const { backgroundColor, opacity } = useAnimation({
     defaultBackground,
     pressed,
     pressedBackground,
@@ -40,7 +43,12 @@ export const Component = ({
 
   return (
     <Animated.View
-      style={[styles.container, { backgroundColor }, style]}
+      style={[
+        styles.container,
+        { backgroundColor },
+        isTouchableOpacity && { opacity },
+        style,
+      ]}
       {...rest}>
       <View style={styles.content}>
         {leftIcon?.({

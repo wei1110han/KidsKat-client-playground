@@ -5,18 +5,15 @@ import { PrimaryButton } from '@/components/buttons';
 import { getStyles } from './styles';
 
 interface Props {
-  isCurrent?: boolean;
-  isChangeButton?: boolean;
+  isActive: boolean;
+  isTrial: boolean;
 }
 
-export const BasicCard: React.FC<Props> = ({
-  isCurrent = false,
-  isChangeButton = false,
-}: Props) => {
-  const styles = getStyles(isChangeButton);
+export const BasicPlan: React.FC<Props> = ({ isActive, isTrial }: Props) => {
+  const styles = getStyles(isActive);
 
   const renderFooterContent = () => {
-    if (isChangeButton) {
+    if (!isActive) {
       return (
         <PrimaryButton style={styles.btn} onPress={() => {}}>
           Change to Basic
@@ -24,9 +21,9 @@ export const BasicCard: React.FC<Props> = ({
       );
     }
 
-    const footerText = isCurrent
-      ? 'This is your current plan'
-      : 'Default plan after unsubscribe';
+    const footerText = isTrial
+      ? 'Default plan after trial ends'
+      : 'This is your current plan';
 
     return (
       <Typography color="blue" type="footnoteMedium" style={styles.basicText}>
@@ -52,5 +49,3 @@ export const BasicCard: React.FC<Props> = ({
     </View>
   );
 };
-
-export default BasicCard;

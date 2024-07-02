@@ -26,8 +26,7 @@ export const styles = StyleSheet.create({
 
     height: 40,
 
-    marginTop: 16,
-    marginBottom: 32,
+    marginTop: 40,
   },
   footer: { marginTop: 8 },
 });

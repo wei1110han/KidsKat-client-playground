@@ -3,21 +3,22 @@ import { StyleSheet } from 'react-native';
 
 export const getStyles = () =>
   StyleSheet.create({
-    subscriptionContainer: {
+    wrapper: {
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',
       marginTop: 32,
+
+      gap: 8,
     },
-    subscription: {
+    plan: {
       alignItems: 'center',
       justifyContent: 'center',
       paddingHorizontal: 16,
     },
-    separator: {
+    divider: {
       width: 1,
       height: '100%',
       backgroundColor: palette.border.default,
-      marginHorizontal: 8,
     },
   });

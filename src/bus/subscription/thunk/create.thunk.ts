@@ -58,7 +58,7 @@ export const createItem = createAsyncThunk(
       });
 
       if (purchase) {
-        const result = await confirmSubscription(purchase);
+        // const result = await finishTransaction({purchase, developerPayloadAndroid: JSON.stringify({})});
 
         // await subscriptionApi.createItem({
         //   info: purchase,

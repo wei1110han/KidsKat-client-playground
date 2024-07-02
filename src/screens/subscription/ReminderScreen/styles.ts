@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   text: {
-    marginTop: 64,
+    marginTop: 72,
     gap: 16,
     alignItems: 'center',
   },

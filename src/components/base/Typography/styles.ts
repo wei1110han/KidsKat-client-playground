@@ -90,6 +90,11 @@ export const styles = StyleSheet.create({
     fontWeight: '400',
     fontFamily: Fonts.medium,
   },
+  smallerLightCaption: {
+    fontSize: 11,
+    fontWeight: '300',
+    fontFamily: Fonts.light,
+  },
   tagLabel: {
     fontSize: 11,
     fontWeight: '500',

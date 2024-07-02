@@ -15,7 +15,7 @@ import { useData } from './useData';
 import { useMemo } from 'react';
 import { format } from 'date-fns';
 import { ToastLayout } from '@/layouts';
-import { SubscriptionDivider } from '@/components/base/SubscriptionDivider';
+import { SubscriptionDivider } from './components';
 
 export const ReminderScreen = () => {
   const { user, isOpened, subscription, onSubscribe, onClose } = useData();
@@ -67,11 +67,9 @@ export const ReminderScreen = () => {
             <SubscriptionDivider price={subscription?.price} />
           </View>
           <View style={styles.footer}>
-            <ColouredBackgroundButton
-              onPress={onSubscribe}
-              text={'Continue with “Unlimited”'}
-              color="pink"
-            />
+            <ColouredBackgroundButton onPress={onSubscribe} color="pink">
+              Continue with “Unlimited”
+            </ColouredBackgroundButton>
           </View>
         </Container>
       </SafeAreaView>

@@ -1,15 +1,13 @@
 import {
-  BasicCard,
   Container,
   Header,
   IconButton,
   PrimaryButton,
+  SubscriptionPlan,
   Typography,
-  UnlimitedCard,
 } from '@/components';
-import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { Linking, SafeAreaView, TouchableOpacity } from 'react-native';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
-import Icon from './assets/icon.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
@@ -20,10 +18,12 @@ import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 
 import { SUBSCRIPTION_POLICY_URL } from '@env';
 import { Routes } from '@/navigation/helpers/Routes';
+import moment from 'moment-timezone';
 
-export const SubscriptionScreen = ({
+export const SubscriptionControlScreen = ({
   navigation,
-}: ProfileScreenProps<Routes.SUBSCRIPTION>) => {
+  route,
+}: ProfileScreenProps<Routes.SUBSCRIPTION_CONTROL>) => {
   const { user, subscription, onSubscribe } = useData();
 
   const endDate = useMemo(() => {
@@ -35,6 +35,15 @@ export const SubscriptionScreen = ({
     );
   }, [user]);
 
+  const isTrial = useMemo(
+    () =>
+      !!user?.family.subscription?.endOfTrial &&
+      moment(user?.family.subscription?.endOfTrial).isAfter(moment()),
+    [user],
+  );
+
+  const isSubscribed = true;
+
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
@@ -44,11 +53,28 @@ export const SubscriptionScreen = ({
               <BackArrowIcon color={palette.text.default} />
             </IconButton>
           }>
-          Subscription
+          {route.params.isManaging ? 'Manage subscription' : 'Subscription'}
         </Header>
       </Container>
-      <UnlimitedCard price={subscription?.price} endDate={endDate} />
-      <BasicCard />
+
+      <SubscriptionPlan
+        isActive={isSubscribed}
+        isTrial={isTrial}
+        isDefaultScreen={!route.params?.isManaging}
+        price={`${subscription?.price || '0'} / year`}
+        type="FULL"
+        onPress={() => navigation.navigate(Routes.FINISH_SUBSCRIPTION)}
+        endDate={endDate}
+      />
+
+      <SubscriptionPlan
+        isActive={!isSubscribed}
+        isTrial={isTrial}
+        isDefaultScreen={!route.params?.isManaging}
+        price="free"
+        type="BASE"
+        onPress={() => {}}
+      />
 
       <Container gap="small">
         <TouchableOpacity
@@ -59,10 +85,6 @@ export const SubscriptionScreen = ({
             Subscription Policy
           </Typography>
         </TouchableOpacity>
-      </Container>
-
-      <Container gap="small" style={styles.footer}>
-        <PrimaryButton onPress={onSubscribe}>Subscribe</PrimaryButton>
       </Container>
     </SafeAreaView>
   );
