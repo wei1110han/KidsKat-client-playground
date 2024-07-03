@@ -29,4 +29,12 @@ export const styles = StyleSheet.create({
     marginTop: 40,
   },
   footer: { marginTop: 8 },
+  textCenter: {
+    textAlign: 'center',
+
+    marginTop: 20,
+  },
+  underline: {
+    textDecorationLine: 'underline',
+  },
 });
