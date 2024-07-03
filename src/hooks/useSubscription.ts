@@ -18,10 +18,16 @@ export const useSubscription = () => {
   const subscription = useMemo(() => {
     const [subscription] = subscriptions;
 
+    console.log(subscriptions);
+
     if (Platform.OS === 'ios') {
       const _subscription = subscription as SubscriptionIOS;
 
       return { price: `${_subscription?.localizedPrice || 0}` };
+    }
+
+    if (!subscription) {
+      return { price: 'unknown', offer: { token: '' } };
     }
 
     const { subscriptionOfferDetails } = subscription as SubscriptionAndroid;

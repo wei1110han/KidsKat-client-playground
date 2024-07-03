@@ -151,7 +151,7 @@ export const BaseInfoForm = ({
               <View style={styles.childrenWrapper}>
                 <View style={styles.header}>
                   <Typography color={'tertiary'} type="footnote">
-                    From
+                    From:
                   </Typography>
                   {!!error && (
                     <Typography color="error" type="smallerCaption">
@@ -188,7 +188,7 @@ export const BaseInfoForm = ({
               <View style={styles.childrenWrapper}>
                 <View style={styles.header}>
                   <Typography color="tertiary" type="footnote">
-                    Share with
+                    Share with:
                   </Typography>
 
                   {!!error && (
