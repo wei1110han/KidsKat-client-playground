@@ -59,7 +59,7 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
     icon: {
       position: 'absolute',
       alignItems: 'center',
-      bottom: -12,
+      bottom: -14,
       left: 0,
       right: 0,
     },
