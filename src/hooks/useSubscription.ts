@@ -73,7 +73,7 @@ export const useSubscription = () => {
     [user],
   );
 
-  const isSubscribed = false;
+  const isSubscribed = true;
 
   return {
     onSubscribe,
