@@ -72,7 +72,7 @@ export const EventDetailCard = ({ event, onExpandHosts, isMine }: Props) => {
             {date}
           </Typography>
         )}
-        <Typography type="footnoteMedium" color="tertiary">
+        <Typography type="footnoteMedium" color="tertiary" numberOfLines={1}>
           {event.location}
         </Typography>
       </View>

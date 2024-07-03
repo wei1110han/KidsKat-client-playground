@@ -6,8 +6,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   counter: {
-    height: 44,
-    width: 44,
+    height: 38,
+    width: 38,
 
     borderRadius: 44,
 

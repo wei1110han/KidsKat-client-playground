@@ -13,20 +13,16 @@ import CloseIcon from '@/assets/icons/close.svg';
 import Icon from './assets/icon.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useData } from './useData';
-import { useMemo } from 'react';
-import { format } from 'date-fns';
 import { ToastLayout } from '@/layouts';
 
 export const ReminderScreen = () => {
-  const { user, isOpened, subscription, onSubscribe, onClose } = useData();
-
-  const endDate = useMemo(() => {
-    if (!user?.family.subscription?.endOfTrial) return 'Unknown';
-    return format(
-      new Date(user.family.subscription?.endOfTrial),
-      'LLLL do yyyy',
-    );
-  }, [user]);
+  const {
+    isOpened,
+    subscription,
+    onSubscribe,
+    onClose,
+    endTrialDateFormatted,
+  } = useData();
 
   return (
     <Modal
@@ -60,7 +56,10 @@ export const ReminderScreen = () => {
                   Unlimited
                 </Typography>{' '}
                 free trial ends on{' '}
-                <Typography style={styles.underlineText}>{endDate}</Typography>.
+                <Typography style={styles.underlineText}>
+                  {endTrialDateFormatted}
+                </Typography>
+                .
               </Typography>
             </View>
 
