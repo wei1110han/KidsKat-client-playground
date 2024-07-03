@@ -19,8 +19,6 @@ export const useData = () => {
     >();
 
   const _onSubscribe = async () => {
-    console.log(isSubscribed);
-
     if (isSubscribed) {
       return navigation.navigate(Routes.FINISH_SUBSCRIPTION);
     }
