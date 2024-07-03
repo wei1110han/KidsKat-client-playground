@@ -12,7 +12,9 @@ import { Routes } from '@/navigation/helpers/Routes';
 export type HomeStackParamList = {
   [Routes.HOME]: undefined;
   [Routes.FRIEND_NAVIGATOR]: undefined;
-  [Routes.PROFILE_NAVIGATOR]: { screen: Routes.PROFILE_SETTINGS };
+  [Routes.PROFILE_NAVIGATOR]: {
+    screen: Routes.PROFILE_SETTINGS | Routes.SUBSCRIPTION;
+  };
   [Routes.FAMILY_NAVIGATOR]: { id: number };
 };
 
