@@ -31,12 +31,12 @@ export const DayCard = ({
       disabled={disabled}
       activeOpacity={0.6}>
       <Typography
-        style={{ lineHeight: 12, fontSize: 11 }}
+        style={{ lineHeight: 12 }}
         type={isActive ? 'smallerMediumCaption' : 'smallerCaption'}>
         {format(new Date(`${timestamp}T00:00:00`), 'iiiii')}
       </Typography>
       <Typography
-        style={{ lineHeight: 15 }}
+        style={{ fontSize: !index ? 11 : 12, lineHeight: 15 }}
         type={isActive ? 'footnoteMedium' : 'smallCaption'}>
         {!index ? 'Today' : format(new Date(`${timestamp}T00:00:00`), 'dd')}
       </Typography>

@@ -32,7 +32,7 @@ export const getStyles = ({ width, height }: Args) =>
       justifyContent: 'center',
       gap: 8,
 
-      marginTop: 103,
+      marginTop: 63,
 
       width: '100%',
     },
