@@ -7,6 +7,7 @@ import {
   Header,
   IconButton,
   Typography,
+  SubscriptionDivider,
 } from '@/components';
 import CloseIcon from '@/assets/icons/close.svg';
 import Icon from './assets/icon.svg';
@@ -15,7 +16,6 @@ import { useData } from './useData';
 import { useMemo } from 'react';
 import { format } from 'date-fns';
 import { ToastLayout } from '@/layouts';
-import { SubscriptionDivider } from './components';
 
 export const ReminderScreen = () => {
   const { user, isOpened, subscription, onSubscribe, onClose } = useData();

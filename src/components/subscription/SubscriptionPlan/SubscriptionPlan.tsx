@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 import { styles } from './styles';
-import { Container, Typography } from '../base';
+import { Container, Typography } from '../../base';
 import { ReactNode } from 'react';
 import { BasicFooter, FullFooter } from './footers';
 import palette from '@/themes/palettes/light.palette';

@@ -1,4 +1,4 @@
-import { SubscriptionPlan } from '@/components/SubscriptionPlan';
+import { SubscriptionPlan } from '@/components/subscription/SubscriptionPlan';
 import { Container, Typography } from '@/components/base';
 import { ActionSheetLayout } from '@/components/layouts';
 import { Linking, TouchableOpacity } from 'react-native';
