@@ -6,10 +6,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   counter: {
-    height: 32,
-    width: 32,
+    height: 44,
+    width: 44,
 
-    borderRadius: 32,
+    borderRadius: 44,
 
     alignItems: 'center',
     justifyContent: 'center',

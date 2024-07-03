@@ -9,9 +9,9 @@ export const styles = StyleSheet.create({
   background: {
     position: 'absolute',
     left: 0,
-    top: 0,
+    top: -4,
     right: 0,
-    bottom: 0,
+    bottom: 4,
     zIndex: 0,
 
     alignItems: 'center',
@@ -19,7 +19,9 @@ export const styles = StyleSheet.create({
   },
 
   content: {
-    marginTop: 1,
+    height: 12,
+
+    marginTop: -1,
     zIndex: 1,
 
     alignItems: 'center',
@@ -27,5 +29,15 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
 
     gap: 4,
+  },
+  moreIcon: {
+    marginTop: 4,
+  },
+  shadow: {
+    shadowColor: palette.system.shadow,
+    shadowOpacity: 1,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 3,
   },
 });

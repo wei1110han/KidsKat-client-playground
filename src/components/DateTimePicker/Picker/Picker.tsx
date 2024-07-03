@@ -21,7 +21,7 @@ export const Picker = ({ onChange, value }: Props) => {
     <View style={styles.wrapper}>
       <Pressable onPress={() => setIsOpened(true)}>
         <Typography type="button">
-          {moment(value).format('ddd D  h:mm a')}
+          {moment(value).format('MMM D  h:mm a')}
         </Typography>
       </Pressable>
 

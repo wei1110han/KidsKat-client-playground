@@ -112,15 +112,8 @@ export const BaseInfoForm = ({
       visible={visible}
       onClose={onClose}
       leftIcon={Icon}
-      rightIcon={
-        typedType === 'INVITE' && (
-          <IconButton
-            padding={0}
-            onPress={() => setModalType('invite-icon-modal')}>
-            <EditIcon />
-          </IconButton>
-        )
-      }
+      onTitlePress={() => setModalType('invite-icon-modal')}
+      rightIcon={typedType === 'INVITE' && <EditIcon />}
       titleColor={EVENT_COLORS[typedType]}
       title={EVENT_TITLES[typedType]}>
       <ScrollView>
