@@ -74,6 +74,7 @@ export const styles = StyleSheet.create({
   bodyLight: { fontSize: 16, fontWeight: '300', fontFamily: Fonts.light },
 
   bodySmall: { fontSize: 14 },
+  bodySmallBold: { fontSize: 14, fontWeight: '700', fontFamily: Fonts.bold },
 
   footnote: { fontSize: 13 },
   footnoteMedium: { fontSize: 13, fontWeight: '500', fontFamily: Fonts.medium },

@@ -11,12 +11,10 @@ import Icon from './assets/icon.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
-import { useData } from './useData';
-import { useMemo } from 'react';
-import { format } from 'date-fns';
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 
 import { Routes } from '@/navigation/helpers/Routes';
+import { useSubscription } from '@/hooks';
 
 const COLORS = {
   BASIC: 'blue',
@@ -31,18 +29,7 @@ const TITLES = {
 export const FinishSubscriptionScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.FINISH_SUBSCRIPTION>) => {
-  const { user, subscription } = useData();
-
-  const endDate = useMemo(() => {
-    if (!user?.family.subscription) return 'Unknown';
-
-    return format(
-      new Date(user.family.subscription?.endOfTrial),
-      'LLLL do yyyy',
-    );
-  }, [user]);
-
-  const isSubscribed = true;
+  const { isSubscribed, subscription, endDateFormatted } = useSubscription();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -84,7 +71,7 @@ export const FinishSubscriptionScreen = ({
               style={styles.underscore}
               color="tertiary"
               type="footnoteMedium">
-              {endDate}
+              {endDateFormatted}
             </Typography>
           </Typography>
         )}

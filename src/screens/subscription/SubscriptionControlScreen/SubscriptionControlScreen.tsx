@@ -2,7 +2,6 @@ import {
   Container,
   Header,
   IconButton,
-  PrimaryButton,
   SubscriptionPlan,
   Typography,
 } from '@/components';
@@ -12,37 +11,23 @@ import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { useData } from './useData';
-import { useMemo } from 'react';
-import { format } from 'date-fns';
+import { useState } from 'react';
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 
 import { SUBSCRIPTION_POLICY_URL } from '@env';
 import { Routes } from '@/navigation/helpers/Routes';
-import moment from 'moment-timezone';
+
+import { UnsubscribeModal } from './components';
 
 export const SubscriptionControlScreen = ({
   navigation,
   route,
 }: ProfileScreenProps<Routes.SUBSCRIPTION_CONTROL>) => {
-  const { user, subscription, onSubscribe } = useData();
+  const [isOpenedUnsubscribeModal, setIsOpenedUnsubscribeModal] =
+    useState(false);
 
-  const endDate = useMemo(() => {
-    if (!user?.family.subscription) return 'Unknown';
-
-    return format(
-      new Date(user.family.subscription?.endOfTrial),
-      'LLLL do yyyy',
-    );
-  }, [user]);
-
-  const isTrial = useMemo(
-    () =>
-      !!user?.family.subscription?.endOfTrial &&
-      moment(user?.family.subscription?.endOfTrial).isAfter(moment()),
-    [user],
-  );
-
-  const isSubscribed = true;
+  const { subscription, endDateFormatted, isSubscribed, isTrial, onSubscribe } =
+    useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -63,8 +48,9 @@ export const SubscriptionControlScreen = ({
         isDefaultScreen={!route.params?.isManaging}
         price={`${subscription?.price || '0'} / year`}
         type="FULL"
-        onPress={() => navigation.navigate(Routes.FINISH_SUBSCRIPTION)}
-        endDate={endDate}
+        onPress={onSubscribe}
+        // onPress={() => navigation.navigate(Routes.FINISH_SUBSCRIPTION)}
+        endDate={endDateFormatted}
       />
 
       <SubscriptionPlan
@@ -73,7 +59,7 @@ export const SubscriptionControlScreen = ({
         isDefaultScreen={!route.params?.isManaging}
         price="free"
         type="BASE"
-        onPress={() => {}}
+        onPress={() => setIsOpenedUnsubscribeModal(true)}
       />
 
       <Container gap="small">
@@ -86,6 +72,16 @@ export const SubscriptionControlScreen = ({
           </Typography>
         </TouchableOpacity>
       </Container>
+
+      <UnsubscribeModal
+        endDate={new Date().toISOString()}
+        visible={isOpenedUnsubscribeModal}
+        onClose={() => setIsOpenedUnsubscribeModal(false)}
+        onBack={() => {
+          setIsOpenedUnsubscribeModal(false);
+          navigation.goBack();
+        }}
+      />
     </SafeAreaView>
   );
 };

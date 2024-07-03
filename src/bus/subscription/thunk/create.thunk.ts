@@ -43,8 +43,6 @@ export const createItem = createAsyncThunk(
         throw new Error('Payload is missing on android');
       }
 
-      // await deepLinkToSubscriptions({ sku: SUBSCRIPTIONS.YEARLY });
-
       const purchase = await requestSubscription({
         ...(Platform.OS === 'android' && {
           subscriptionOffers: [
@@ -58,7 +56,10 @@ export const createItem = createAsyncThunk(
       });
 
       if (purchase) {
-        // const result = await finishTransaction({purchase, developerPayloadAndroid: JSON.stringify({})});
+        await finishTransaction({
+          purchase: purchase as SubscriptionPurchase,
+          developerPayloadAndroid: JSON.stringify({}),
+        });
 
         // await subscriptionApi.createItem({
         //   info: purchase,
