@@ -74,6 +74,7 @@ export const styles = StyleSheet.create({
   bodyLight: { fontSize: 16, fontWeight: '300', fontFamily: Fonts.light },
 
   bodySmall: { fontSize: 14 },
+  bodySmallBold: { fontSize: 14, fontWeight: '700', fontFamily: Fonts.bold },
 
   footnote: { fontSize: 13 },
   footnoteMedium: { fontSize: 13, fontWeight: '500', fontFamily: Fonts.medium },
@@ -89,6 +90,11 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '400',
     fontFamily: Fonts.medium,
+  },
+  smallerLightCaption: {
+    fontSize: 11,
+    fontWeight: '300',
+    fontFamily: Fonts.light,
   },
   tagLabel: {
     fontSize: 11,
@@ -118,6 +124,12 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     lineHeight: 18,
+    fontFamily: Fonts.bold,
+  },
+  largeText: {
+    fontSize: 16,
+    fontWeight: '700',
+    lineHeight: 22,
     fontFamily: Fonts.bold,
   },
 });

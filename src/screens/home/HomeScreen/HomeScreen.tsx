@@ -150,8 +150,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         {isExpanded && !isEventsInView && newEvents.length >= LIMIT && (
           <ShrinkButton
             onPress={() => setIsExpanded(false)}
-            style={styles.showLess}
-          />
+            style={styles.showLess}>
+            Show less
+          </ShrinkButton>
         )}
       </Container>
       <ProfileMenuModal

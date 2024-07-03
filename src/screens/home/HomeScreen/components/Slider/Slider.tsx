@@ -60,7 +60,9 @@ export const Slider = ({
         }
         ListFooterComponent={
           isExpanded && (isEventsInView || events.length < LIMIT) ? (
-            <ShrinkButton onPress={() => setIsExpanded(false)} />
+            <ShrinkButton onPress={() => setIsExpanded(false)}>
+              Show less
+            </ShrinkButton>
           ) : null
         }
         ListFooterComponentStyle={styles.showLess}

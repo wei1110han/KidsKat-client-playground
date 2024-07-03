@@ -5,12 +5,22 @@ import { styles } from './styles';
 import PlusIcon from '@/assets/icons/plus.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useState } from 'react';
-import { EventFormModal } from '@/components';
+import { ConfirmModal, EventFormModal, GetUnlimitedModal } from '@/components';
+import { useSelector } from 'react-redux';
+import { userSelectors } from '@/bus/user';
+import { useNavigation } from '@react-navigation/native';
+import { Routes } from '@/navigation/helpers/Routes';
+import { HomeScreenProps } from '../../navigators';
+import { subscriptionSelectors } from '@/bus/subscription';
+import { useSubscription } from '@/hooks';
 
 interface Props extends BottomTabBarButtonProps {}
 
 export const PlusButton = ({ children, ...rest }: Props) => {
   const [isOpened, setIsOpened] = useState(false);
+
+  const user = useSelector(userSelectors.getMe);
+  const { isSubscribed } = useSubscription();
 
   return (
     <>
@@ -23,8 +33,14 @@ export const PlusButton = ({ children, ...rest }: Props) => {
           <PlusIcon color={palette.colors.black} />
         </View>
       </TouchableOpacity>
-
-      <EventFormModal onClose={() => setIsOpened(false)} visible={isOpened} />
+      {isSubscribed || (user?.eventsCount || 0) < 1 ? (
+        <EventFormModal onClose={() => setIsOpened(false)} visible={isOpened} />
+      ) : (
+        <GetUnlimitedModal
+          visible={isOpened}
+          onClose={() => setIsOpened(false)}
+        />
+      )}
     </>
   );
 };

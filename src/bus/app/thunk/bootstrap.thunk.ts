@@ -8,7 +8,6 @@ import { familyActions } from '@/bus/family';
 import { tagActions } from '@/bus/tag';
 import { subscriptionActions } from '@/bus/subscription';
 import { notificationActions } from '@/bus/notification';
-import { inviteActions } from '@/bus/invite';
 import { Routes } from '@/navigation/helpers/Routes';
 import SplashScreen from 'react-native-splash-screen';
 
@@ -18,14 +17,12 @@ export const bootstrap = createAsyncThunk(
     try {
       const token = getToken(getState() as RootState);
 
-      console.log(token);
-
       if (token) {
         await Promise.allSettled([
           dispatch(userActions.fetchMeAsync()),
           dispatch(familyActions.fetchDetailAsync({})),
           dispatch(tagActions.fetchItemsAsync({})),
-          // dispatch(subscriptionActions.fetchItemsAsync({})),
+          dispatch(subscriptionActions.fetchItemsAsync({})),
           dispatch(notificationActions.fetchItemsAsync({})),
         ]);
       } else {

@@ -19,8 +19,8 @@ export const styles = StyleSheet.create({
   },
   subscription: {
     alignItems: 'center',
-    gap: 16,
-    marginTop: 40,
+
+    marginTop: 45,
   },
   select: {
     flexDirection: 'row',

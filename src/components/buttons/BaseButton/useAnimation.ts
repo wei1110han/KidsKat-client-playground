@@ -27,5 +27,10 @@ export const useAnimation = ({
     outputRange: [defaultBackground, pressedBackground],
   });
 
-  return { backgroundColor };
+  const opacity = animation.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 0.6],
+  });
+
+  return { backgroundColor, opacity };
 };

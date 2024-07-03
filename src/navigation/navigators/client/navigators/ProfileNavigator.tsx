@@ -4,7 +4,8 @@ import {
   NotificationSettingsScreen,
   PrivacyAndTermsScreen,
   ProfileSettingsScreen,
-  SubscriptionScreen,
+  SubscriptionControlScreen,
+  FinishSubscriptionScreen,
   SupportFormScreen,
 } from '@/screens';
 import {
@@ -17,7 +18,8 @@ export type ProfileStackParamList = {
   [Routes.NOTIFICATION_SETTINGS]: undefined;
   [Routes.SUPPORT_FORM]: undefined;
   [Routes.PRIVACY_AND_TERMS]: undefined;
-  [Routes.SUBSCRIPTION]: undefined;
+  [Routes.FINISH_SUBSCRIPTION]: undefined;
+  [Routes.SUBSCRIPTION_CONTROL]: { isManaging?: boolean };
 };
 
 export interface ProfileScreenProps<Route extends keyof ProfileStackParamList>
@@ -46,8 +48,12 @@ export const ProfileNavigator = () => {
         component={PrivacyAndTermsScreen}
       />
       <ProfileStack.Screen
-        name={Routes.SUBSCRIPTION}
-        component={SubscriptionScreen}
+        name={Routes.FINISH_SUBSCRIPTION}
+        component={FinishSubscriptionScreen}
+      />
+      <ProfileStack.Screen
+        name={Routes.SUBSCRIPTION_CONTROL}
+        component={SubscriptionControlScreen}
       />
     </ProfileStack.Navigator>
   );

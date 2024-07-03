@@ -1,21 +1,19 @@
-import { subscriptionActions, subscriptionSelectors } from '@/bus/subscription';
-import { userSelectors } from '@/bus/user';
-import { isApiError, isIAPError } from '@/guards';
-import { showToast } from '@/helpers';
-import { useAppDispatch } from '@/hooks';
-import { useNavigation } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
+import { useAppDispatch } from './useAppDispatch';
 import { useMemo } from 'react';
+import { userSelectors } from '@/bus/user';
+import { subscriptionActions, subscriptionSelectors } from '@/bus/subscription';
 import { Platform } from 'react-native';
 import { SubscriptionAndroid, SubscriptionIOS } from 'react-native-iap';
-import { useSelector } from 'react-redux';
+import { isApiError, isIAPError } from '@/guards';
+import { showToast } from '@/helpers';
+import moment from 'moment-timezone';
 
-export const useData = () => {
+export const useSubscription = () => {
   const dispatch = useAppDispatch();
 
   const user = useSelector(userSelectors.getMe);
   const subscriptions = useSelector(subscriptionSelectors.getItems);
-
-  const navigation = useNavigation();
 
   const subscription = useMemo(() => {
     const [subscription] = subscriptions;
@@ -46,17 +44,43 @@ export const useData = () => {
     ).unwrap();
 
     if (isApiError(response)) {
-      return showToast({
+      showToast({
         title: response.error.message,
         type: 'error',
         position: 'bottom',
       });
+
+      return true;
     }
 
-    if (isIAPError(response)) return;
-
-    navigation.goBack();
+    if (isIAPError(response)) return false;
   };
 
-  return { user, subscription, onSubscribe };
+  const endTrialDateFormatted = useMemo(() => {
+    if (!user?.family.subscription) return 'Unknown';
+
+    return moment(user.family.subscription?.endOfTrial).format('MMMM Do YYYY');
+  }, [user]);
+
+  const endDateFormatted = useMemo(() => {
+    return moment().format('MMMM Do YYYY');
+  }, []);
+
+  const isTrial = useMemo(
+    () =>
+      !!user?.family.subscription?.endOfTrial &&
+      moment(user?.family.subscription?.endOfTrial).isAfter(moment()),
+    [user],
+  );
+
+  const isSubscribed = false;
+
+  return {
+    onSubscribe,
+    subscription,
+    endTrialDateFormatted,
+    endDateFormatted,
+    isTrial,
+    isSubscribed,
+  };
 };

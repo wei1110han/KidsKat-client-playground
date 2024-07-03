@@ -17,6 +17,7 @@ import { BadgeButton } from './components';
 import { Loader } from '@/components';
 import { Routes } from '@/navigation/helpers/Routes';
 import { notificationActions } from '@/bus/notification';
+import { ReminderScreen } from '@/screens';
 
 export type ClientTabParamList = {
   [Routes.HOME_NAVIGATOR]: { screen?: Routes.HOME };
@@ -91,7 +92,7 @@ export const ClientNavigator = () => {
           />
         ))}
       </ClientTab.Navigator>
-      {/* <ReminderScreen /> */}
+      <ReminderScreen />
     </>
   );
 };

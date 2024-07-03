@@ -13,8 +13,8 @@ export const ShrinkButton = (props: Props) => {
       defaultBackground={palette.icon.strokeLight}
       pressedBackground={palette.icon.strokeLight}
       getStyles={getStyles}
-      children={'Show less'}
       leftIcon={ArrowIcon}
+      isTouchableOpacity
     />
   );
 };
