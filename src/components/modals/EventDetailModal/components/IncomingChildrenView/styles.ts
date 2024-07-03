@@ -22,9 +22,9 @@ export const styles = StyleSheet.create({
     marginTop: 2,
   },
   circle: {
-    height: 32,
-    width: 32,
-    borderRadius: 32,
+    height: 44,
+    width: 44,
+    borderRadius: 44,
 
     alignItems: 'center',
     justifyContent: 'center',
