@@ -50,7 +50,6 @@ export const ProfileSettingsScreen = ({
                   isManaging: false,
                 })
               }
-              successful={!!isBought}
               // disabled
             />
             <MenuCard
