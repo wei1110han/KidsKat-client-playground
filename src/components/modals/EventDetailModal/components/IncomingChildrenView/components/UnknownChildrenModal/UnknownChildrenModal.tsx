@@ -55,7 +55,7 @@ export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
           {known.coming.map(child => (
             <ShortChildCard key={child.id} child={child} isActive />
           ))}
-          {!!unknown.coming.length && (
+          {!unknown.coming.length && (
             <CountCard
               textColor="white"
               color={EVENT_COLORS[type]}
@@ -67,7 +67,7 @@ export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
           {known.notComing.map(child => (
             <ShortChildCard key={child.id} child={child} isActive={false} />
           ))}
-          {!!unknown.notComing.length && (
+          {!unknown.notComing.length && (
             <CountCard
               textColor="white"
               color={palette.text.disabled}

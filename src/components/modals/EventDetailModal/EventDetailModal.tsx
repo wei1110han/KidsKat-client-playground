@@ -170,7 +170,6 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 )}
                 {(!isEnded || isMine) && (
                   <SecondaryButton
-                    disabled={!isCanEdited}
                     rightIcon={isEnded ? DuplicateIcon : ShareIcon}
                     onPress={() => {
                       if (!isEnded) {

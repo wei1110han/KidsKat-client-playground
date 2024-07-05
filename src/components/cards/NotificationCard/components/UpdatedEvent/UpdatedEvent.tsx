@@ -44,6 +44,7 @@ export const UpdatedEvent = ({ notification, onPress, onRemove }: Props) => {
     <Layout onPress={onPress}>
       <View style={styles.wrapper}>
         <Typography
+          numberOfLines={1}
           style={[
             styles.title,
             { color: EVENT_COLORS[notification.event?.type as Event.Types] },
