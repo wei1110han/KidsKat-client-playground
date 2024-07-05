@@ -19,7 +19,10 @@ const confirmSubscription = async (
     const purchases = purchase as SubscriptionPurchase[];
 
     if (purchases[0].purchaseToken) {
-      acknowledgePurchaseAndroid({ token: purchases[0].purchaseToken });
+      await acknowledgePurchaseAndroid({
+        token: purchases[0].purchaseToken,
+        developerPayload: '',
+      });
 
       return purchases[0];
     }
@@ -56,26 +59,22 @@ export const createItem = createAsyncThunk(
       });
 
       if (purchase) {
-        await finishTransaction({
-          purchase: purchase as SubscriptionPurchase,
-          developerPayloadAndroid: JSON.stringify({}),
-        });
-
-        // await subscriptionApi.createItem({
-        //   info: purchase,
-        //   device: Platform.OS,
-        // });
+        await confirmSubscription(purchase);
 
         return true;
       }
 
       return false;
-    } catch (e) {
+    } catch (e: any) {
       console.log('error create subscription item', e);
 
       if (isIAPError(e)) return e;
-
-      // deepLinkToSubscriptions({ sku: SUBSCRIPTIONS.YEARLY });
+      if (
+        ['E_ALREADY_OWNED', 'E_USER_CANCELLED', 'E_SERVICE_ERROR'].includes(
+          e.code,
+        )
+      )
+        return e;
 
       return getTypedError(e);
     } finally {

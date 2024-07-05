@@ -15,6 +15,8 @@ export const useSubscription = () => {
   const user = useSelector(userSelectors.getMe);
   const subscriptions = useSelector(subscriptionSelectors.getItems);
 
+  const isBought = useSelector(subscriptionSelectors.getIsBought);
+
   const subscription = useMemo(() => {
     const [subscription] = subscriptions;
 
@@ -56,10 +58,29 @@ export const useSubscription = () => {
         position: 'bottom',
       });
 
-      return true;
+      return false;
     }
 
-    if (isIAPError(response)) return false;
+    const isError = [
+      'E_ALREADY_OWNED',
+      'E_USER_CANCELLED',
+      'E_SERVICE_ERROR',
+    ].includes(response.code);
+
+    if (isIAPError(response) || isError) {
+      const isShowError = ['E_SERVICE_ERROR'].includes(response.code);
+
+      if (isShowError) {
+        showToast({
+          title: response.message,
+          type: 'error',
+          position: 'bottom',
+        });
+      }
+      return false;
+    }
+
+    return true;
   };
 
   const endTrialDateFormatted = useMemo(() => {
@@ -79,7 +100,7 @@ export const useSubscription = () => {
     [user],
   );
 
-  const isSubscribed = true;
+  const isSubscribed = Platform.OS === 'android' ? false && isBought : false;
 
   return {
     onSubscribe,

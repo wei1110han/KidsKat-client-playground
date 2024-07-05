@@ -19,9 +19,9 @@ export const styles = StyleSheet.create({
   },
 
   content: {
-    height: 12,
+    height: Platform.OS === 'ios' ? 12 : 14,
 
-    marginTop: -1,
+    marginTop: Platform.OS === 'android' ? -4 : -1,
     zIndex: 1,
 
     alignItems: 'center',
