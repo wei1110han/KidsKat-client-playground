@@ -55,11 +55,16 @@ export const EventDetailCard = ({ event, onExpandHosts, isMine }: Props) => {
       <View style={styles.leftSection}>
         <View style={styles.eventType}>
           {icon}
-          <Typography type="hint" style={{ color: EVENT_COLORS[event.type] }}>
+          <Typography
+            type="hint"
+            style={[
+              { color: EVENT_COLORS[event.type] },
+              event.type === 'HEADING_TO' && { marginBottom: 4 },
+            ]}>
             {EVENT_TITLES[event.type]}
           </Typography>
         </View>
-        <Typography type="smallTitle" color="secondary">
+        <Typography numberOfLines={1} type="smallTitle" color="secondary">
           {name}
         </Typography>
       </View>

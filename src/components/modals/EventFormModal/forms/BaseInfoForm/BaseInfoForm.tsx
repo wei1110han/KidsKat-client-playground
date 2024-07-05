@@ -112,7 +112,11 @@ export const BaseInfoForm = ({
       visible={visible}
       onClose={onClose}
       leftIcon={Icon}
-      onTitlePress={() => setModalType('invite-icon-modal')}
+      onTitlePress={
+        typedType === 'INVITE'
+          ? () => setModalType('invite-icon-modal')
+          : undefined
+      }
       rightIcon={typedType === 'INVITE' && <EditIcon />}
       titleColor={EVENT_COLORS[typedType]}
       title={EVENT_TITLES[typedType]}>

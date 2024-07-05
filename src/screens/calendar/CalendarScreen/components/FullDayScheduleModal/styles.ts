@@ -5,5 +5,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
+
+    paddingBottom: 12,
   },
 });
