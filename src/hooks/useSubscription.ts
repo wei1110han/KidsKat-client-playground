@@ -1,26 +1,24 @@
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from './useAppDispatch';
 import { useMemo } from 'react';
-import { userSelectors } from '@/bus/user';
 import { subscriptionActions, subscriptionSelectors } from '@/bus/subscription';
 import { Platform } from 'react-native';
 import { SubscriptionAndroid, SubscriptionIOS } from 'react-native-iap';
 import { isApiError, isIAPError } from '@/guards';
 import { showToast } from '@/helpers';
 import moment from 'moment-timezone';
+import { familySelectors } from '@/bus/family';
 
 export const useSubscription = () => {
   const dispatch = useAppDispatch();
 
-  const user = useSelector(userSelectors.getMe);
+  const family = useSelector(familySelectors.getMyDetail);
   const subscriptions = useSelector(subscriptionSelectors.getItems);
 
   const isBought = useSelector(subscriptionSelectors.getIsBought);
 
   const subscription = useMemo(() => {
     const [subscription] = subscriptions;
-
-    console.log(subscriptions);
 
     if (Platform.OS === 'ios') {
       const _subscription = subscription as SubscriptionIOS;
@@ -84,10 +82,10 @@ export const useSubscription = () => {
   };
 
   const endTrialDateFormatted = useMemo(() => {
-    if (!user?.family.subscription) return 'Unknown';
+    if (!family?.subscription) return 'Unknown';
 
-    return moment(user.family.subscription?.endOfTrial).format('MMMM Do YYYY');
-  }, [user]);
+    return moment(family.subscription?.trialEndDate).format('MMMM Do YYYY');
+  }, [family]);
 
   const endDateFormatted = useMemo(() => {
     return moment().format('MMMM Do YYYY');
@@ -95,9 +93,9 @@ export const useSubscription = () => {
 
   const isTrial = useMemo(
     () =>
-      !!user?.family.subscription?.endOfTrial &&
-      moment(user?.family.subscription?.endOfTrial).isAfter(moment()),
-    [user],
+      !!family?.subscription?.trialEndDate &&
+      moment(family.subscription.trialEndDate).isAfter(moment()),
+    [family],
   );
 
   const isSubscribed = Platform.OS === 'android' ? false && isBought : false;
