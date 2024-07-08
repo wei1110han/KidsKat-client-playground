@@ -19,7 +19,12 @@ export const EventTypeButton = ({ onPress, type, flex }: Props) => {
       activeOpacity={0.6}
       onPress={onPress}>
       {icon}
-      <View style={[styles.plate, { backgroundColor: EVENT_COLORS[type] }]}>
+      <View
+        style={[
+          styles.plate,
+          { backgroundColor: EVENT_COLORS[type] },
+          type === 'HEADING_TO' && { marginTop: -6 },
+        ]}>
         <Typography color="white" type="bodyBold">
           {EVENT_TITLES[type]}
         </Typography>

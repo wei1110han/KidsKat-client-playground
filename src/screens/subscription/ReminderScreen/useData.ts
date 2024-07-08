@@ -1,5 +1,5 @@
+import { familyActions, familySelectors } from '@/bus/family';
 import { subscriptionActions } from '@/bus/subscription';
-import { userActions, userSelectors } from '@/bus/user';
 import { useAppDispatch, useSubscription } from '@/hooks';
 import moment from 'moment-timezone';
 
@@ -11,31 +11,29 @@ export const useData = () => {
 
   const [isOpened, setIsOpened] = useState(false);
 
-  const user = useSelector(userSelectors.getMe);
+  const family = useSelector(familySelectors.getMyDetail);
 
   const { endTrialDateFormatted, isSubscribed, onSubscribe, subscription } =
     useSubscription();
 
   useEffect(() => {
-    if (!user) {
+    if (!family) {
       return;
     }
 
     if (
-      moment(
-        new Date(user.family.subscription?.nextTrialReminder),
-      ).isBefore() &&
+      moment(family?.subscription?.nextTrialReminderDate).isBefore() &&
       !isSubscribed
     ) {
       dispatch(subscriptionActions.updateTrialAsync());
       setIsOpened(true);
     }
-  }, [user]);
+  }, [family]);
 
   const onClose = () => {
     setIsOpened(false);
 
-    dispatch(userActions.fetchMeAsync());
+    dispatch(familyActions.fetchDetailAsync({ withoutLoading: true }));
   };
 
   const _onSubscribe = async () => {
@@ -45,7 +43,6 @@ export const useData = () => {
   };
 
   return {
-    user,
     isOpened,
     subscription,
     onSubscribe: _onSubscribe,
