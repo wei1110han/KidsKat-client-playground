@@ -511,7 +511,7 @@ PODS:
     - RNFBApp
   - RNGestureHandler (2.12.1):
     - React-Core
-  - RNIap (12.10.8):
+  - RNIap (12.15.1):
     - React-Core
   - RNNotifee (7.8.0):
     - React-Core
@@ -776,7 +776,7 @@ SPEC CHECKSUMS:
   RNFBApp: 1c8688e63b58bb57e6a6e9032aa227f8df8371bf
   RNFBMessaging: 9b16c72d001787aca05e2fb997e5c979b821dbb4
   RNGestureHandler: c0d04458598fcb26052494ae23dda8f8f5162b13
-  RNIap: 99a559a3642155b47aa0622f9693632010a0b4f7
+  RNIap: 17583f958d35788a87948e94072ff6edd3580497
   RNNotifee: f3c01b391dd8e98e67f539f9a35a9cbcd3bae744
   RNReanimated: 0f4742827f6364455d957e5cc5cf4a18f221e845
   RNScreens: 85d3880b52d34db7b8eeebe2f1a0e807c05e69fa

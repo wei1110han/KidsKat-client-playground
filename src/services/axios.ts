@@ -13,8 +13,8 @@ const AUTH_ROUTES = [
 ];
 
 export const init = () => {
-  // axios.defaults.baseURL = `${API_BASE}/api/v1`;
-  axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
+  axios.defaults.baseURL = `${API_BASE}/api/v1`;
+  // axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
   // axios.defaults.baseURL = `${'http://10.0.2.2:9000'}/api/v1`;
 
   // axios.defaults.baseURL = `${'http://localhost:9000'}/api/v1`;
