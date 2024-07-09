@@ -60,7 +60,11 @@ export const PlateEventCard = ({
 
   return (
     <TouchableOpacity
-      style={[styles.wrapper, !viewed && styles.new, wrapperStyle]}
+      style={[
+        styles.wrapper,
+        !event.isReacted && styles.isNotReacted,
+        wrapperStyle,
+      ]}
       disabled={!pressable}
       activeOpacity={0.6}
       onPress={onPress}>

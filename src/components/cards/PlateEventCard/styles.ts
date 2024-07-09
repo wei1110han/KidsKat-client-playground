@@ -9,7 +9,7 @@ export const getStyles = ({ isNotReacted }: Args) => {
   const styles = StyleSheet.create({
     wrapper: {
       borderWidth: 1,
-      borderColor: isNotReacted ? palette.icon.stroke : palette.text.secondary,
+      borderColor: palette.text.secondary,
       borderRadius: 40,
       paddingVertical: 16,
       paddingHorizontal: 8,
@@ -17,7 +17,7 @@ export const getStyles = ({ isNotReacted }: Args) => {
       width: '48.8%',
       justifyContent: 'space-between',
     },
-    new: {
+    isNotReacted: {
       borderStyle: 'dashed',
       borderColor: palette.text.disabled,
     },
