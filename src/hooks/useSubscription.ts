@@ -8,10 +8,12 @@ import { isApiError, isIAPError } from '@/guards';
 import { showToast } from '@/helpers';
 import moment from 'moment-timezone';
 import { familySelectors } from '@/bus/family';
+import { userSelectors } from '@/bus/user';
 
 export const useSubscription = () => {
   const dispatch = useAppDispatch();
 
+  const user = useSelector(userSelectors.getMe);
   const family = useSelector(familySelectors.getMyDetail);
   const subscriptions = useSelector(subscriptionSelectors.getItems);
 
@@ -98,6 +100,11 @@ export const useSubscription = () => {
     [family],
   );
 
+  const isSubscriptionKeeper = useMemo(
+    () => family?.subscription.ownerId === user?.id,
+    [user, family],
+  );
+
   const isSubscribed = Platform.OS === 'android' ? true && isBought : true;
 
   return {
@@ -107,5 +114,6 @@ export const useSubscription = () => {
     endDateFormatted,
     isTrial,
     isSubscribed,
+    isSubscriptionKeeper,
   };
 };
