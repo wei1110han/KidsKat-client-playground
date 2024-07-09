@@ -98,7 +98,7 @@ export const useSubscription = () => {
     [family],
   );
 
-  const isSubscribed = Platform.OS === 'android' ? false && isBought : false;
+  const isSubscribed = Platform.OS === 'android' ? true && isBought : true;
 
   return {
     onSubscribe,

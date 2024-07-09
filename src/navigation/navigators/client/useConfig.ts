@@ -44,10 +44,10 @@ export const useConfig = (): BottomTabNavigationOptions => {
       marginBottom: bottom + 8,
 
       shadowColor: palette.system.shadow,
-      shadowOpacity: 1, // 20% opacity
-      shadowRadius: 10, // Blur 10
-      shadowOffset: { width: 0, height: 4 }, // x 0, y 4
-      elevation: 5,
+      shadowOpacity: 1,
+      shadowRadius: 4,
+      shadowOffset: { width: 0, height: 4 },
+      elevation: 4,
 
       display: SKIP_TAB_BAR.includes(
         getCurrentRoute() as (typeof SKIP_TAB_BAR)[0],
