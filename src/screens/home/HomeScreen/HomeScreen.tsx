@@ -36,7 +36,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     eventsByDate,
     newEvents,
     myFamily,
-    setPage,
     invites,
     isExpanded,
     setIsExpanded,
@@ -97,7 +96,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
       <IOScrollView>
         {newEvents.length ? (
           <Slider
-            setPage={setPage}
             setDetailId={setDetailId}
             events={newEvents}
             myFamily={myFamily}

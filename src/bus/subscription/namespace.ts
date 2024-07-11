@@ -11,6 +11,7 @@ export namespace Subscription {
     endDate: string;
     nextTrialReminderDate: string;
     trialEndDate: string;
+    ownerId: number;
   };
   export type Item = ISubscription;
 

@@ -7,6 +7,7 @@ import ArrowIcon from '../assets/arrow.svg';
 import { EventTypePlate, GuestMessage, HostMessage } from '../components';
 import { EVENT_COLORS, Event } from '@/bus/event';
 import { View } from 'react-native';
+import { EventTypeLayout } from '../layouts';
 
 const EVENT: Event.Item = {
   capacity: 0,
@@ -27,21 +28,13 @@ const EVENT: Event.Item = {
 
 export const OpenHouseSlideOnboarding = () => {
   return (
-    <>
-      <View style={styles.title}>
-        <Typography style={styles.titleText} type="subTitle">
-          Vivi’s
-        </Typography>
-        <EventTypePlate withoutStaticSizes type="OPEN_HOUSE" />
-        <Typography style={styles.titleText} type="subTitle">
-          example
-        </Typography>
-      </View>
-      <View style={styles.chat}>
-        <HostMessage avatar={3}>
-          No school today, just chilling at my house.
-        </HostMessage>
-        <GuestMessage>
+    <EventTypeLayout
+      event={EVENT}
+      hostMessage="No school today, just chilling at my house."
+      name="Vivi"
+      staticDate="3-5 pm"
+      guestMessage={
+        <>
           Sending an “
           <Typography
             type="footnoteBold"
@@ -50,13 +43,8 @@ export const OpenHouseSlideOnboarding = () => {
           </Typography>
           ”, so my friends can come by for a casual playdate, nothing too
           formal.
-        </GuestMessage>
-      </View>
-      <View style={styles.eventCard}>
-        <ArrowIcon />
-
-        <EventCard staticDate="3-5 pm" event={EVENT} />
-      </View>
-    </>
+        </>
+      }
+    />
   );
 };

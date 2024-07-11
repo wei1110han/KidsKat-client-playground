@@ -45,6 +45,7 @@ export const useData = ({ id, onClose }: Props) => {
 
   useEffect(() => {
     _setId(id);
+    setIsChildrenSet(false);
   }, [id]);
 
   useEffect(() => {
@@ -70,10 +71,8 @@ export const useData = ({ id, onClose }: Props) => {
   );
 
   useEffect(() => {
-    if (!id) {
-      dispatch(eventActions.clearDetail());
-      setIsChildrenSet(false);
-    }
+    dispatch(eventActions.clearDetail());
+    setIsChildrenSet(false);
   }, [id]);
 
   useEffect(() => {
