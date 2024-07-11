@@ -101,7 +101,7 @@ export const useSubscription = () => {
   );
 
   const isSubscriptionKeeper = useMemo(
-    () => family?.subscription.ownerId === user?.id,
+    () => family?.subscription?.ownerId === user?.id,
     [user, family],
   );
 

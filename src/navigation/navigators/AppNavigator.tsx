@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 import { DefaultTheme } from '@react-navigation/native';
 
@@ -18,7 +18,6 @@ import { ClientNavigator } from './client';
 
 import { useInitNotifications } from '@/services/notifications';
 import { Routes } from '../helpers/Routes';
-import { showToast } from '@/helpers';
 
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;

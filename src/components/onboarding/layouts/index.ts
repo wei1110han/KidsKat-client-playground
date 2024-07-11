@@ -1,0 +1,1 @@
+export { EventTypeLayout } from './EventTypeLayout';
