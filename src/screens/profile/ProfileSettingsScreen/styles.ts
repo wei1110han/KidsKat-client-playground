@@ -11,12 +11,15 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   options: {
-    gap: 8,
+    gap: 12,
     marginBottom: 52,
   },
   button: {
     marginBottom: 32,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  signOut: {
+    marginLeft: 16,
   },
 });

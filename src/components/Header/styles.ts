@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   },
   title: {
     height: 32,
-    lineHeight: 28,
+    lineHeight: 32,
   },
   titleWrapper: {
     flex: 1,

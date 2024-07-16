@@ -9,6 +9,7 @@ import {
 import { FlatList, SafeAreaView, View } from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
+import FaceIcon from '@/layouts/ToastLayout/toasts/NewInfoToast/assets/calm-face.svg';
 import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
 
 import palette from '@/themes/palettes/light.palette';
@@ -29,6 +30,8 @@ export const FriendInviteListScreen = ({
       friendshipStatus: invite.status,
       nickname: invite.familyNickname,
       id: invite.id,
+      kids: [],
+      parents: [],
     }),
     [],
   );
@@ -57,6 +60,18 @@ export const FriendInviteListScreen = ({
             onDecline={() => onDecline(item)}
           />
         )}
+        ListEmptyComponent={
+          !outgoing.length && !incoming.length ? (
+            <View style={styles.empty}>
+              <FaceIcon />
+              <Typography type="bodySmall" color="secondary">
+                No requests
+              </Typography>
+            </View>
+          ) : (
+            <></>
+          )
+        }
         ListFooterComponent={
           outgoing.length ? (
             <>
