@@ -46,7 +46,7 @@ export const useData = () => {
   const onShare = () => {
     Share.share({
       message: 'Join to KidsKat',
-      url: '',
+      url: 'https://www.kidskat.net/',
     });
   };
 
