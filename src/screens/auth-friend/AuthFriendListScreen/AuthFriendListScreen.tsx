@@ -83,23 +83,28 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
 
         <FlatList
           ListEmptyComponent={
-            <Container gap="small" style={styles.empty}>
-              <Typography
-                style={styles.emptyTitle}
-                type="footnote"
-                color="tertiary">
-                No results{'\n'}Search with or without country code. e.g.
-                9990001111 or +19990001111
-              </Typography>
+            value ? (
+              <Container gap="small" style={styles.empty}>
+                <Typography
+                  style={styles.emptyTitle}
+                  type="footnote"
+                  color="tertiary">
+                  No results{'\n'}
+                  {'\n'}Search with or without country code. e.g.
+                  {'\n'}9990001111 or +19990001111
+                </Typography>
 
-              <SecondaryButton
-                wrapperStyle={styles.inviteButton}
-                disabled
-                rightIcon={MessageIcon}
-                onPress={onShare}>
-                Invite friend to KidsKat
-              </SecondaryButton>
-            </Container>
+                <SecondaryButton
+                  wrapperStyle={styles.inviteButton}
+                  disabled
+                  rightIcon={MessageIcon}
+                  onPress={onShare}>
+                  Invite friend to KidsKat
+                </SecondaryButton>
+              </Container>
+            ) : (
+              <></>
+            )
           }
           style={styles.list}
           contentContainerStyle={styles.listContainer}
@@ -116,7 +121,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
       </View>
 
       <Container gap="small" style={styles.footer}>
-        {isClient && (
+        {!isClient && (
           <PrimaryButton disabled rightIcon={MessageIcon} onPress={onShare}>
             Invite friend to KidsKat
           </PrimaryButton>

@@ -22,4 +22,10 @@ export const styles = StyleSheet.create({
     marginTop: 24,
     paddingTop: 24,
   },
+  empty: {
+    marginTop: 102,
+
+    alignItems: 'center',
+    gap: 25,
+  },
 });

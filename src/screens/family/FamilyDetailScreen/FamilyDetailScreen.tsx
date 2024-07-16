@@ -86,8 +86,10 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
           )}
 
           <ScrollView style={styles.list}>
-            {sections.map(({ data, title, renderComponent }) => (
-              <View key={title} style={styles.section}>
+            {sections.map(({ data, title, renderComponent }, index) => (
+              <View
+                key={title}
+                style={[styles.section, !index && !id && { marginTop: 16 }]}>
                 <Typography type="subHeadlineSemiBold">{title}</Typography>
 
                 <View style={styles.items}>

@@ -24,18 +24,18 @@ import ClockIcon from '@/assets/icons/clock.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 import SearchIcon from '@/assets/icons/search.svg';
 import MessageIcon from '@/assets/icons/message.svg';
+import SadDogIcon from '@/assets/icons/sad-dog.svg';
 
 import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
 
 import palette from '@/themes/palettes/light.palette';
-import { getStyles } from './styles';
-import { useCallback, useMemo } from 'react';
-import { Friend } from '@/bus/friend';
-import { Family } from '@/bus/family';
+
 import { TagForm } from './components';
 import { Child } from '@/bus/child';
 import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
+import { getStyles } from './styles';
+import { useMemo } from 'react';
 
 export const FriendListScreen = ({
   navigation,
@@ -131,7 +131,10 @@ export const FriendListScreen = ({
           ListEmptyComponent={
             isLoading ? null : (
               <View style={styles.empty}>
-                <Typography type="bodySmall">No friends yet!</Typography>
+                <SadDogIcon style={styles.emptyIcon} />
+                <Typography type="bodySmall" color="secondary">
+                  No friends yet!
+                </Typography>
 
                 <View style={styles.emptyButtons}>
                   <PrimaryButton
