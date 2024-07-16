@@ -96,7 +96,6 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
 
                 <SecondaryButton
                   wrapperStyle={styles.inviteButton}
-                  disabled
                   rightIcon={MessageIcon}
                   onPress={onShare}>
                   Invite friend to KidsKat
@@ -122,7 +121,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
 
       <Container gap="small" style={styles.footer}>
         {!isClient && (
-          <PrimaryButton disabled rightIcon={MessageIcon} onPress={onShare}>
+          <PrimaryButton rightIcon={MessageIcon} onPress={onShare}>
             Invite friend to KidsKat
           </PrimaryButton>
         )}
