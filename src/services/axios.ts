@@ -60,7 +60,12 @@ export const init = () => {
       }
 
       if (error.response?.status !== 401) {
-        // console.log('url: ', error.config?.url);
+        console.log(
+          'url: ',
+          error.config?.url,
+          '\n',
+          JSON.stringify(error.response?.data || {}),
+        );
       }
 
       return Promise.reject(error);

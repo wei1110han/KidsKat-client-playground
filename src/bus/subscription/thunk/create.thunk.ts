@@ -11,6 +11,7 @@ import {
 import { SUBSCRIPTIONS } from '../constants';
 import { isIAPError } from '@/guards';
 import { Platform } from 'react-native';
+import { apiSubscription } from '../api';
 
 const confirmSubscription = async (
   purchase: SubscriptionPurchase | SubscriptionPurchase[],
@@ -58,8 +59,21 @@ export const createItem = createAsyncThunk(
         sku: SUBSCRIPTIONS.YEARLY,
       });
 
+      console.log(purchase);
+
       if (purchase) {
         await confirmSubscription(purchase);
+
+        if (Platform.OS === 'ios') {
+          const _purchase = purchase as SubscriptionPurchase;
+
+          const response = await apiSubscription.createIosItem({
+            transactionId: _purchase.transactionId as string,
+            receiptData: _purchase,
+          });
+
+          console.log(response.data);
+        }
 
         return true;
       }

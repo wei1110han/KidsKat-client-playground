@@ -101,11 +101,11 @@ export const useSubscription = () => {
   );
 
   const isSubscriptionKeeper = useMemo(
-    () => family?.subscription?.ownerId === user?.id,
+    () => true || family?.subscription?.ownerId === user?.id,
     [user, family],
   );
 
-  const isSubscribed = Platform.OS === 'android' ? true && isBought : true;
+  const isSubscribed = false && isBought;
 
   return {
     onSubscribe,
