@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 
 import EditIcon from '@/assets/icons/edit.svg';
@@ -21,11 +21,11 @@ export const ChildCard = ({ child, onPressEdit, onPressClose }: Props) => {
     <View style={styles.wrapper}>
       <Avatar variation={child.avatar} size={40} type={child.type} />
       <View style={styles.content}>
-        <Typography type="subHeadline" numberOfLines={1}>
+        <Typography style={styles.text} type="subHeadline" numberOfLines={1}>
           {child.name}
         </Typography>
 
-        <Typography color="tertiary" type="footnote">
+        <Typography style={styles.text} color="tertiary" type="footnote">
           {getAge(child.birthYear)} y.o
         </Typography>
       </View>

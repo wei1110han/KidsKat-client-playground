@@ -10,6 +10,8 @@ export const fetchItems = createAsyncThunk(
   'family/fetchItems',
   async (payload: Family.ReqFetchItems, { dispatch }) => {
     try {
+      dispatch(familyActions.clearItems());
+
       dispatch(
         uiActions.toggleLoader({ name: 'family', loading: true, global: true }),
       );

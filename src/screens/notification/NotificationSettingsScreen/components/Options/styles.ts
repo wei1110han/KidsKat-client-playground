@@ -23,15 +23,15 @@ export const styles = StyleSheet.create({
   button: {
     paddingHorizontal: 16,
     paddingRight: 12,
-    paddingVertical: 12,
+    paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
   circleBasis: {
-    height: 32,
-    width: 32,
-    borderRadius: 64,
+    height: 40,
+    width: 40,
+    borderRadius: 128,
   },
   circle: {
     justifyContent: 'center',

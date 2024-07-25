@@ -20,6 +20,7 @@ import {
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import MessageIcon from '@/assets/icons/message.svg';
 import SearchIcon from '@/assets/icons/search.svg';
+import EmptyIcon from '@/layouts/ToastLayout/toasts/NewInfoToast/assets/dog.svg';
 
 import { AuthFriendScreenProps } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
@@ -27,6 +28,7 @@ import { getStyles } from './styles';
 import { useData } from './useData';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useState } from 'react';
+import { useDebounce } from '@/hooks';
 
 interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {
   isClient?: boolean;
@@ -85,13 +87,14 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           ListEmptyComponent={
             value ? (
               <Container gap="small" style={styles.empty}>
+                <EmptyIcon />
                 <Typography
                   style={styles.emptyTitle}
                   type="footnote"
                   color="tertiary">
                   No results{'\n'}
-                  {'\n'}Search with or without country code. e.g.
-                  {'\n'}9990001111 or +19990001111
+                  {'\n'}Search with or without country code.
+                  {'\n'}e.g. 9990001111 or +19990001111
                 </Typography>
 
                 <SecondaryButton
@@ -107,7 +110,11 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           }
           style={styles.list}
           contentContainerStyle={styles.listContainer}
-          data={_value === value && value.replace(/\D/g, '') ? items : []}
+          data={
+            useDebounce(_value === value && value.replace(/\D/g, ''), 100)
+              ? items
+              : []
+          }
           keyExtractor={({ id }) => `${id}`}
           renderItem={({ item }) => (
             <FamilyCard

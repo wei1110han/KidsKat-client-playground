@@ -50,8 +50,8 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
             <View style={[styles.circleBasis, styles.circle]}>
               <CheckMarkIcon
                 color={palette.text.white}
-                height={16}
-                width={16}
+                height={20}
+                width={20}
               />
             </View>
           ) : (
@@ -72,8 +72,8 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
               <View style={[styles.circleBasis, styles.circle]}>
                 <CheckMarkIcon
                   color={palette.text.white}
-                  height={16}
-                  width={16}
+                  height={20}
+                  width={20}
                 />
               </View>
             ) : (
@@ -94,8 +94,8 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
             <View style={[styles.circleBasis, styles.circle]}>
               <CheckMarkIcon
                 color={palette.text.white}
-                height={16}
-                width={16}
+                height={20}
+                width={20}
               />
             </View>
           ) : (

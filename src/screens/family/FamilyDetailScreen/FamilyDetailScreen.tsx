@@ -57,12 +57,13 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
                     <PlusIcon color={palette.text.default} />
                   </IconButton>
                 ) : (
-                  <TertiaryButton
-                    rightIcon={TrashIcon}
-                    size="small"
+                  <TouchableOpacity
+                    activeOpacity={0.6}
+                    style={styles.unfriend}
                     onPress={() => setModalType('unfriend')}>
-                    Unfriend
-                  </TertiaryButton>
+                    <Typography type="caption">Unfriend</Typography>
+                    <TrashIcon color={palette.text.default} />
+                  </TouchableOpacity>
                 )
               }>
               {id ? family?.nickname : 'Profile'}

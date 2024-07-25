@@ -58,9 +58,14 @@ export const useInitNotifications = () => {
             ? { eventId: _notification.event.id }
             : {};
 
-          dispatch(
-            uiActions.updateRoute({ name: Routes.NOTIFICATION_LIST, payload }),
-          );
+          if (_notification.event?.status !== 'CANCELED') {
+            dispatch(
+              uiActions.updateRoute({
+                name: Routes.NOTIFICATION_LIST,
+                payload,
+              }),
+            );
+          }
         } catch (e) {
           console.log('error parse notification');
         }

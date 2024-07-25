@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   wrapper: {
-    borderRadius: 30,
+    borderRadius: 128,
     borderColor: palette.icon.stroke,
     borderWidth: 1,
 
@@ -15,7 +15,10 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   content: {
-    gap: 2,
+    gap: 0,
     flex: 1,
+  },
+  text: {
+    lineHeight: 20,
   },
 });
