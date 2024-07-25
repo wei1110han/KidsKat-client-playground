@@ -14,6 +14,6 @@ export const styles = StyleSheet.create({
     right: 0,
     left: 0,
 
-    bottom: 128,
+    bottom: 90,
   },
 });

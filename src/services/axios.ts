@@ -20,12 +20,13 @@ export const init = () => {
   // axios.defaults.baseURL = `${'http://localhost:9000'}/api/v1`;
   // axios.defaults.baseURL = `${'http://192.168.0.104:9090'}/api`;
 
-  axios.defaults.timeout = 8000;
+  axios.defaults.timeout = 12000;
 
   axios.interceptors.request.use(
     async config => {
       if (config.headers) {
         const token = authSelectors.getToken(store.getState());
+
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
 
@@ -59,7 +60,7 @@ export const init = () => {
       }
 
       if (error.response?.status !== 401) {
-        console.log('url: ', error.config?.url);
+        // console.log('url: ', error.config?.url);
       }
 
       return Promise.reject(error);

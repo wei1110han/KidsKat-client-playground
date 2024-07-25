@@ -14,7 +14,6 @@ export namespace User {
     };
     family: {
       id: number;
-      subscription: Subscription.InternalItem;
     };
     eventsCount: number;
   };

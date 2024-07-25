@@ -80,7 +80,7 @@ android {
         applicationId "com.kidskat"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1010
+        versionCode 1018
         versionName "1.0"
 
 
@@ -90,14 +90,18 @@ android {
     }
     signingConfigs {
         release {
+
             if (project.hasProperty('STORE_FILE')) {
                 storeFile file(STORE_FILE)
                 storePassword STORE_PASSWORD
                 keyAlias KEY_ALIAS
                 keyPassword KEY_PASSWORD
             }
+
+
         }
         debug {
+
             if (project.hasProperty('STORE_FILE')) {
                 storeFile file(STORE_FILE)
                 storePassword STORE_PASSWORD
@@ -109,6 +113,7 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
+
         }
         release {
             // Caution! In production, you need to generate your own keystore file.
@@ -116,6 +121,7 @@ android {
             signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+
         }
     }
 }
@@ -124,6 +130,8 @@ dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
     implementation platform('com.google.firebase:firebase-bom:28.2.1')
+    implementation "com.android.billingclient:billing-ktx:7.0.0"
+
 
     debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}")
     debugImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {

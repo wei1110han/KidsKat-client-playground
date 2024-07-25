@@ -14,7 +14,6 @@ const LIMIT = 5;
 export const useData = () => {
   const dispatch = useAppDispatch();
 
-  const [page, setPage] = useState(0);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isEventsInView, setIsEventsInView] = useState(false);
 
@@ -34,10 +33,6 @@ export const useData = () => {
 
   const invites = useSelector(inviteSelectors.getItems);
   const family = useSelector(familySelectors.getMyDetail);
-
-  useEffect(() => {
-    setPage(0);
-  }, [childId]);
 
   useEffect(() => {
     setActive(today);
@@ -110,7 +105,6 @@ export const useData = () => {
     setIsOpenedMenu,
     childId,
     setChildId,
-    setPage,
     newEvents: _newEvents,
     eventsByDate,
     isLoading,

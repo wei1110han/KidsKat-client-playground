@@ -3,6 +3,7 @@ import {
   Modal,
   ModalProps,
   Pressable,
+  TouchableOpacity,
   View,
   useWindowDimensions,
 } from 'react-native';
@@ -28,6 +29,8 @@ interface Props extends Omit<ModalProps, Excluded> {
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
 
+  onTitlePress?: () => void;
+
   isLoading?: boolean;
 }
 
@@ -39,6 +42,7 @@ export const ActionSheetLayout = ({
   leftIcon,
   isLoading = false,
   rightIcon,
+  onTitlePress,
   ...rest
 }: Props) => {
   const { bottom, top } = useSafeAreaInsets();
@@ -63,17 +67,26 @@ export const ActionSheetLayout = ({
           <Container
             gap="small"
             style={[styles.header, !title && { marginBottom: 0 }]}>
-            <View style={styles.titleWrapper}>
-              {leftIcon}
-              {!!title && (
-                <Typography
-                  type="smallTitle"
-                  style={[styles.title, !!titleColor && { color: titleColor }]}>
-                  {title}
-                </Typography>
-              )}
-              {rightIcon}
-            </View>
+            <TouchableOpacity
+              activeOpacity={0.6}
+              onPress={onTitlePress}
+              disabled={!onTitlePress}>
+              <View style={styles.titleWrapper}>
+                {leftIcon}
+                {!!title && (
+                  <Typography
+                    type="smallTitle"
+                    style={[
+                      styles.title,
+                      !!titleColor && { color: titleColor },
+                    ]}>
+                    {title}
+                  </Typography>
+                )}
+                {rightIcon}
+              </View>
+            </TouchableOpacity>
+
             <IconButton onPress={onClose}>
               <CloseIcon width={14} height={14} color={palette.text.hints} />
             </IconButton>

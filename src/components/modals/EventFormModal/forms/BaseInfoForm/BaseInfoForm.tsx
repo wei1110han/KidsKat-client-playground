@@ -112,15 +112,12 @@ export const BaseInfoForm = ({
       visible={visible}
       onClose={onClose}
       leftIcon={Icon}
-      rightIcon={
-        typedType === 'INVITE' && (
-          <IconButton
-            padding={0}
-            onPress={() => setModalType('invite-icon-modal')}>
-            <EditIcon />
-          </IconButton>
-        )
+      onTitlePress={
+        typedType === 'INVITE'
+          ? () => setModalType('invite-icon-modal')
+          : undefined
       }
+      rightIcon={typedType === 'INVITE' && <EditIcon />}
       titleColor={EVENT_COLORS[typedType]}
       title={EVENT_TITLES[typedType]}>
       <ScrollView>
@@ -158,7 +155,7 @@ export const BaseInfoForm = ({
               <View style={styles.childrenWrapper}>
                 <View style={styles.header}>
                   <Typography color={'tertiary'} type="footnote">
-                    From
+                    From:
                   </Typography>
                   {!!error && (
                     <Typography color="error" type="smallerCaption">
@@ -195,7 +192,7 @@ export const BaseInfoForm = ({
               <View style={styles.childrenWrapper}>
                 <View style={styles.header}>
                   <Typography color="tertiary" type="footnote">
-                    Share with
+                    Share with:
                   </Typography>
 
                   {!!error && (

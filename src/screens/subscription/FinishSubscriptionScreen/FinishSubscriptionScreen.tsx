@@ -29,7 +29,8 @@ const TITLES = {
 export const FinishSubscriptionScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.FINISH_SUBSCRIPTION>) => {
-  const { isSubscribed, subscription, endDateFormatted } = useSubscription();
+  const { isSubscribed, subscription, endDateFormatted, isSubscriptionKeeper } =
+    useSubscription();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -77,7 +78,13 @@ export const FinishSubscriptionScreen = ({
         )}
       </Container>
       <Container gap="small" style={styles.footer}>
+        {!isSubscriptionKeeper && (
+          <Typography color="disabled" type="footnoteMedium">
+            *Only subscription holder can manage the plan
+          </Typography>
+        )}
         <PrimaryButton
+          disabled={!isSubscriptionKeeper}
           onPress={() =>
             navigation.navigate(Routes.SUBSCRIPTION_CONTROL, {
               isManaging: true,

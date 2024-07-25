@@ -22,7 +22,7 @@ import { Routes } from '@/navigation/helpers/Routes';
 export const ProfileSettingsScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.PROFILE_SETTINGS>) => {
-  const { onLogout, isBought } = useData();
+  const { onLogout } = useData();
   const [isOpened, setIsOpened] = useState(false);
 
   return (
@@ -50,7 +50,6 @@ export const ProfileSettingsScreen = ({
                   isManaging: false,
                 })
               }
-              successful={!!isBought}
               // disabled
             />
             <MenuCard
@@ -60,6 +59,7 @@ export const ProfileSettingsScreen = ({
           </View>
 
           <TouchableOpacity
+            style={styles.signOut}
             activeOpacity={0.6}
             onPress={() => setIsOpened(true)}>
             <Typography type="footnoteMedium">Sign out</Typography>

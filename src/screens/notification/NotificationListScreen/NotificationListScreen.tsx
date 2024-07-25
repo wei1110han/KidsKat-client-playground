@@ -22,9 +22,9 @@ import { useData } from './useData';
 import { getStyles } from './styles';
 import { useEffect, useState } from 'react';
 
-import { Notification } from '@/bus/notification';
 import { ClientScreenProps } from '@/navigation/navigators/client';
 import { Routes } from '@/navigation/helpers/Routes';
+import palette from '@/themes/palettes/light.palette';
 
 export const NotificationListScreen = ({
   route,
@@ -49,13 +49,9 @@ export const NotificationListScreen = ({
       <Container gap="small">
         <Header
           rightIcon={
-            <TertiaryButton
-              wrapperStyle={{ width: 112 }}
-              rightIcon={TrashIcon}
-              onPress={() => setIsOpenedWarning(true)}
-              size="small">
-              Clear all
-            </TertiaryButton>
+            <IconButton onPress={() => setIsOpenedWarning(true)}>
+              <TrashIcon color={palette.text.default} />
+            </IconButton>
           }>
           Notifications
         </Header>

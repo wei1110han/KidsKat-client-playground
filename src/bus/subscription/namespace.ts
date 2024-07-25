@@ -5,9 +5,13 @@ export namespace Subscription {
   export type InternalItemTypes = 'TRIAL' | 'ACTIVE';
 
   export type InternalItem = {
-    endOfTrial: string;
-    nextTrialReminder: string;
     status: InternalItemTypes;
+    plan: string;
+    startDate: string;
+    endDate: string;
+    nextTrialReminderDate: string;
+    trialEndDate: string;
+    ownerId: number;
   };
   export type Item = ISubscription;
 

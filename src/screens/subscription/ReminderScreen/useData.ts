@@ -1,13 +1,9 @@
-import { subscriptionActions, subscriptionSelectors } from '@/bus/subscription';
-import { userActions, userSelectors } from '@/bus/user';
-import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
-import { useAppDispatch } from '@/hooks';
+import { familyActions, familySelectors } from '@/bus/family';
+import { subscriptionActions } from '@/bus/subscription';
+import { useAppDispatch, useSubscription } from '@/hooks';
 import moment from 'moment-timezone';
 
-import { useEffect, useMemo, useState } from 'react';
-import { Platform } from 'react-native';
-import { SubscriptionAndroid, SubscriptionIOS } from 'react-native-iap';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 export const useData = () => {
@@ -15,84 +11,42 @@ export const useData = () => {
 
   const [isOpened, setIsOpened] = useState(false);
 
-  const subscriptions = useSelector(subscriptionSelectors.getItems);
-  const user = useSelector(userSelectors.getMe);
-  const isBought = useSelector(subscriptionSelectors.getIsBought);
+  const family = useSelector(familySelectors.getMyDetail);
+
+  const { endTrialDateFormatted, isSubscribed, onSubscribe, subscription } =
+    useSubscription();
 
   useEffect(() => {
-    if (!user) {
+    if (!family) {
       return;
     }
 
     if (
-      moment(
-        new Date(user.family.subscription?.nextTrialReminder),
-      ).isBefore() &&
-      !isBought
+      moment(family?.subscription?.nextTrialReminderDate).isBefore() &&
+      !isSubscribed
     ) {
       dispatch(subscriptionActions.updateTrialAsync());
       setIsOpened(true);
     }
-  }, [user]);
-
-  const subscription = useMemo(() => {
-    if (!subscriptions.length) {
-      return {
-        price: 0,
-        offer: {
-          token: '',
-        },
-      };
-    }
-
-    const [subscription] = subscriptions;
-
-    if (Platform.OS === 'ios') {
-      const _subscription = subscription as SubscriptionIOS;
-
-      return { price: `${_subscription?.price || 0}` };
-    }
-    const { subscriptionOfferDetails } = subscription as SubscriptionAndroid;
-
-    return {
-      price:
-        (subscriptionOfferDetails[1] || subscriptionOfferDetails[0])
-          .pricingPhases.pricingPhaseList[0].formattedPrice || 0,
-      offer: {
-        token: (subscriptionOfferDetails[1] || subscriptionOfferDetails[0])
-          .offerToken,
-      },
-    };
-  }, [subscriptions]);
+  }, [family]);
 
   const onClose = () => {
     setIsOpened(false);
 
-    dispatch(userActions.fetchMeAsync());
+    dispatch(familyActions.fetchDetailAsync({ withoutLoading: true }));
   };
 
-  const onSubscribe = async () => {
-    const response = await dispatch(
-      subscriptionActions.createItemAsync({}),
-    ).unwrap();
-
-    if (isApiError(response)) {
-      return showToast({
-        title: response.error.message,
-        type: 'error',
-        position: 'bottom',
-      });
+  const _onSubscribe = async () => {
+    if (await onSubscribe()) {
+      onClose();
     }
-
-    onClose();
   };
 
   return {
-    user,
     isOpened,
-
     subscription,
-    onSubscribe,
+    onSubscribe: _onSubscribe,
     onClose,
+    endTrialDateFormatted,
   };
 };

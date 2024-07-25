@@ -71,7 +71,7 @@ export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
             <CountCard
               textColor="white"
               color={palette.text.disabled}
-              number={unknown.coming.length}
+              number={unknown.notComing.length}
               title="Unknown"
             />
           )}

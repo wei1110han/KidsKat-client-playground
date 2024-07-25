@@ -26,6 +26,9 @@ export const getStyles = (height: number) =>
     emptySubTitle: {
       textAlign: 'center',
     },
+    emptyIcon: {
+      marginTop: 25,
+    },
     emptyButtons: {
       width: '100%',
 

@@ -26,8 +26,14 @@ export const SubscriptionControlScreen = ({
   const [isOpenedUnsubscribeModal, setIsOpenedUnsubscribeModal] =
     useState(false);
 
-  const { subscription, endDateFormatted, isSubscribed, isTrial, onSubscribe } =
-    useData();
+  const {
+    subscription,
+    endDateFormatted,
+    endTrialDateFormatted,
+    isSubscribed,
+    isTrial,
+    onSubscribe,
+  } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -41,6 +47,25 @@ export const SubscriptionControlScreen = ({
           {route.params.isManaging ? 'Manage subscription' : 'Subscription'}
         </Header>
       </Container>
+
+      {(isSubscribed || isTrial) && (
+        <Container>
+          <Typography style={styles.textCenter} type="bodySemiBold">
+            <Typography type="bodyBold" color="pink">
+              Unlimited
+            </Typography>{' '}
+            {isSubscribed
+              ? 'plan ends on'
+              : isTrial
+              ? 'free trial ends on'
+              : ''}
+            {'\n'}
+            <Typography type="bodySemiBold" style={styles.underline}>
+              {isTrial ? endTrialDateFormatted : endDateFormatted}
+            </Typography>
+          </Typography>
+        </Container>
+      )}
 
       <SubscriptionPlan
         isActive={isSubscribed}

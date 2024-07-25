@@ -10,13 +10,13 @@ export const styles = StyleSheet.create({
     lineHeight: 32,
   },
   chat: {
-    paddingHorizontal: 38,
+    paddingHorizontal: 24,
     marginTop: 46,
-    gap: 30,
+    gap: 24,
   },
   eventCard: {
     alignItems: 'center',
     marginTop: 30,
-    gap: 30,
+    gap: 16,
   },
 });

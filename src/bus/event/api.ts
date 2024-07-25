@@ -66,6 +66,7 @@ export const apiEvent = {
       isReacted: false,
       startDate: new Date().toISOString().split('T')[0],
       endDate,
+      excludeOwnEvents: true,
     };
 
     return axios({

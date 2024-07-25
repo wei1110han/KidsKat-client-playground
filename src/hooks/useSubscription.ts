@@ -1,19 +1,23 @@
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from './useAppDispatch';
 import { useMemo } from 'react';
-import { userSelectors } from '@/bus/user';
 import { subscriptionActions, subscriptionSelectors } from '@/bus/subscription';
 import { Platform } from 'react-native';
 import { SubscriptionAndroid, SubscriptionIOS } from 'react-native-iap';
 import { isApiError, isIAPError } from '@/guards';
 import { showToast } from '@/helpers';
 import moment from 'moment-timezone';
+import { familySelectors } from '@/bus/family';
+import { userSelectors } from '@/bus/user';
 
 export const useSubscription = () => {
   const dispatch = useAppDispatch();
 
   const user = useSelector(userSelectors.getMe);
+  const family = useSelector(familySelectors.getMyDetail);
   const subscriptions = useSelector(subscriptionSelectors.getItems);
+
+  const isBought = useSelector(subscriptionSelectors.getIsBought);
 
   const subscription = useMemo(() => {
     if (!subscriptions.length) {
@@ -31,6 +35,10 @@ export const useSubscription = () => {
       const _subscription = subscription as SubscriptionIOS;
 
       return { price: `${_subscription?.localizedPrice || 0}` };
+    }
+
+    if (!subscription) {
+      return { price: 'unknown', offer: { token: '' } };
     }
 
     const { subscriptionOfferDetails } = subscription as SubscriptionAndroid;
@@ -59,17 +67,36 @@ export const useSubscription = () => {
         position: 'bottom',
       });
 
-      return true;
+      return false;
     }
 
-    if (isIAPError(response)) return false;
+    const isError = [
+      'E_ALREADY_OWNED',
+      'E_USER_CANCELLED',
+      'E_SERVICE_ERROR',
+    ].includes(response.code);
+
+    if (isIAPError(response) || isError) {
+      const isShowError = ['E_SERVICE_ERROR'].includes(response.code);
+
+      if (isShowError) {
+        showToast({
+          title: response.message,
+          type: 'error',
+          position: 'bottom',
+        });
+      }
+      return false;
+    }
+
+    return true;
   };
 
   const endTrialDateFormatted = useMemo(() => {
-    if (!user?.family.subscription) return 'Unknown';
+    if (!family?.subscription) return 'Unknown';
 
-    return moment(user.family.subscription?.endOfTrial).format('MMMM Do YYYY');
-  }, [user]);
+    return moment(family.subscription?.trialEndDate).format('MMMM Do YYYY');
+  }, [family]);
 
   const endDateFormatted = useMemo(() => {
     return moment().format('MMMM Do YYYY');
@@ -77,12 +104,16 @@ export const useSubscription = () => {
 
   const isTrial = useMemo(
     () =>
-      !!user?.family.subscription?.endOfTrial &&
-      moment(user?.family.subscription?.endOfTrial).isAfter(moment()),
-    [user],
+      !!family?.subscription?.trialEndDate &&
+      moment(family.subscription.trialEndDate).isAfter(moment()),
+    [family],
   );
 
   const isSubscribed = true;
+  const isSubscriptionKeeper = useMemo(
+    () => family?.subscription?.ownerId === user?.id,
+    [user, family],
+  );
 
   return {
     onSubscribe,
@@ -91,5 +122,6 @@ export const useSubscription = () => {
     endDateFormatted,
     isTrial,
     isSubscribed,
+    isSubscriptionKeeper,
   };
 };

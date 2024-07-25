@@ -6,8 +6,8 @@ import { useMemo, useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { styles } from './styles';
-import { CountCard, UnknownChildrenModal } from './components';
-import palette from '@/themes/palettes/light.palette';
+import { UnknownChildrenModal } from './components';
+
 import moment from 'moment-timezone';
 import { Typography } from '@/components/base';
 
@@ -30,6 +30,7 @@ export const IncomingChildrenView = ({
     () => detail.guestKids?.filter(item => item.familyId === family?.id) || [],
     [detail, family],
   );
+
   const restChildren = useMemo(
     () => detail.guestKids?.filter(item => item.familyId !== family?.id) || [],
     [detail, family],

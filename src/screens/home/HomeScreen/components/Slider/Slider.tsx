@@ -6,7 +6,7 @@ import {
   Typography,
   CardBadge,
 } from '@/components';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction } from 'react';
 import {
   FlatList,
   TouchableOpacity,
@@ -24,7 +24,6 @@ interface Props {
   events: Event.Item[];
   myFamily: Family.Detail | null;
   setDetailId: Dispatch<SetStateAction<number>>;
-  setPage: Dispatch<SetStateAction<number>>;
   isExpanded: boolean;
   setIsExpanded: Dispatch<SetStateAction<boolean>>;
   isEventsInView: boolean;
@@ -34,7 +33,6 @@ interface Props {
 export const Slider = ({
   events,
   setDetailId,
-  setPage,
   isExpanded,
   setIsExpanded,
   isEventsInView,
@@ -96,9 +94,6 @@ export const Slider = ({
         pagingEnabled
         disableIntervalMomentum
         onEndReachedThreshold={1}
-        onEndReached={() => {
-          setPage(page => (events.length % LIMIT ? page : page + 1));
-        }}
       />
     </View>
   );

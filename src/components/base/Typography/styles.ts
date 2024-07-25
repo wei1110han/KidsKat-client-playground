@@ -70,6 +70,7 @@ export const styles = StyleSheet.create({
   },
   body: { fontSize: 16 },
   bodyBold: { fontSize: 16, fontWeight: '600', fontFamily: Fonts.bold },
+
   bodySemiBold: { fontSize: 16, fontWeight: '500', fontFamily: Fonts.medium },
   bodyLight: { fontSize: 16, fontWeight: '300', fontFamily: Fonts.light },
 

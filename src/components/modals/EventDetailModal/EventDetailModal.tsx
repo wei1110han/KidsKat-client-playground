@@ -78,12 +78,12 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
   return (
     <ActionSheetLayout
-      isLoading={isLoading}
+      isLoading={isLoading || detail?.id !== id}
       title=""
       onClose={onClose}
       visible={visible}>
       <Container style={styles.wrapper}>
-        {detail && (
+        {!isLoading && detail?.id === id && (
           <ScrollView showsVerticalScrollIndicator={false}>
             <EventDetailCard
               event={detail}
@@ -170,7 +170,6 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 )}
                 {(!isEnded || isMine) && (
                   <SecondaryButton
-                    disabled={!isCanEdited}
                     rightIcon={isEnded ? DuplicateIcon : ShareIcon}
                     onPress={() => {
                       if (!isEnded) {
