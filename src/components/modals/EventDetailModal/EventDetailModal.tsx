@@ -109,7 +109,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
             <View style={styles.children}>
               <Typography type="subHeadlineSemiBold">
-                {isMine ? 'Who’s coming:' : 'Select who’s coming:'}
+                {isMine ? 'Who’s coming:' : 'Select who’s going:'}
               </Typography>
               {isMine ? (
                 <FlatList

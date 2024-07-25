@@ -1,4 +1,4 @@
-import { PropsWithChildren } from 'react';
+import { PropsWithChildren, useMemo } from 'react';
 import { View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Typography } from '@/components/base/Typography';
@@ -16,11 +16,22 @@ export const Layout = ({ date, children, withoutTitle }: Props) => {
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
 
+  const title = useMemo(() => {
+    if (
+      dateHandler.format(date, 'YYYY') ===
+      dateHandler.format(new Date(), 'YYYY')
+    ) {
+      return dateHandler.format(date, 'MMMM');
+    }
+
+    return dateHandler.format(date, 'MMMM YYYY');
+  }, [date]);
+
   return (
     <View style={styles.wrapper}>
       {!withoutTitle && (
         <Typography type="headlineMedium" style={styles.header}>
-          {dateHandler.format(date, 'MMMM')}
+          {title}
         </Typography>
       )}
 

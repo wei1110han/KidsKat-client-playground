@@ -30,15 +30,6 @@ export const FriendPickerModal = ({
   const { tags, selectedTag, setSelectedTag, families, family, setFamily } =
     useData();
 
-  const transformFamily = useCallback(
-    (family: Friend.Item): Family.Item => ({
-      ...family,
-      kidsCount: 0,
-      parentsCount: 0,
-    }),
-    [],
-  );
-
   useEffect(() => {
     setChildren(value);
   }, [value]);
@@ -105,7 +96,7 @@ export const FriendPickerModal = ({
               <FamilyCard
                 onPress={() => setFamily(item)}
                 onAdd={() => {}}
-                family={transformFamily(item)}
+                family={item}
               />
             )
           }

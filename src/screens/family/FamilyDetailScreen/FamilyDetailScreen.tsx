@@ -69,8 +69,8 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
             </Header>
           </Container>
 
-          {!id && family?.nickname !== undefined && (
-            <Container gap="small">
+          <ScrollView style={styles.list}>
+            {!id && family?.nickname !== undefined && (
               <TouchableOpacity
                 style={styles.nickname}
                 activeOpacity={0.6}
@@ -82,10 +82,8 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
                 </Typography>
                 <EditIcon color={palette.text.hints} />
               </TouchableOpacity>
-            </Container>
-          )}
+            )}
 
-          <ScrollView style={styles.list}>
             {sections.map(({ data, title, renderComponent }) => (
               <View key={title} style={styles.section}>
                 <Typography type="subHeadlineSemiBold">{title}</Typography>

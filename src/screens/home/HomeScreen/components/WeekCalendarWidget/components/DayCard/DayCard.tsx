@@ -36,7 +36,7 @@ export const DayCard = ({
         {format(new Date(`${timestamp}T00:00:00`), 'iiiii')}
       </Typography>
       <Typography
-        style={{ lineHeight: 15 }}
+        style={{ lineHeight: 15, fontSize: 12 }}
         type={isActive ? 'footnoteMedium' : 'smallCaption'}>
         {!index ? 'Today' : format(new Date(`${timestamp}T00:00:00`), 'dd')}
       </Typography>

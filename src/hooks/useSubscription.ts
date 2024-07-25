@@ -16,6 +16,15 @@ export const useSubscription = () => {
   const subscriptions = useSelector(subscriptionSelectors.getItems);
 
   const subscription = useMemo(() => {
+    if (!subscriptions.length) {
+      return {
+        price: 0,
+        offer: {
+          token: '',
+        },
+      };
+    }
+
     const [subscription] = subscriptions;
 
     if (Platform.OS === 'ios') {
@@ -73,7 +82,7 @@ export const useSubscription = () => {
     [user],
   );
 
-  const isSubscribed = false;
+  const isSubscribed = true;
 
   return {
     onSubscribe,

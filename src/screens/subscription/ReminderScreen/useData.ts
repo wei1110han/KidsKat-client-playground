@@ -36,6 +36,15 @@ export const useData = () => {
   }, [user]);
 
   const subscription = useMemo(() => {
+    if (!subscriptions.length) {
+      return {
+        price: 0,
+        offer: {
+          token: '',
+        },
+      };
+    }
+
     const [subscription] = subscriptions;
 
     if (Platform.OS === 'ios') {
