@@ -62,8 +62,6 @@ export const createItem = createAsyncThunk(
       console.log(purchase);
 
       if (purchase) {
-        await confirmSubscription(purchase);
-
         if (Platform.OS === 'ios') {
           const _purchase = purchase as SubscriptionPurchase;
 
@@ -73,7 +71,15 @@ export const createItem = createAsyncThunk(
           });
 
           console.log(response.data);
+
+          if (response.data) {
+            await confirmSubscription(purchase);
+
+            return true;
+          }
         }
+
+        await confirmSubscription(purchase);
 
         return true;
       }

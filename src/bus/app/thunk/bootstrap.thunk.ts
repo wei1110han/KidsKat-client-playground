@@ -17,13 +17,14 @@ export const bootstrap = createAsyncThunk(
     try {
       const token = getToken(getState() as RootState);
 
+      await dispatch(subscriptionActions.fetchItemsAsync({}));
+
       if (token) {
         await Promise.allSettled([
           dispatch(userActions.fetchMeAsync()),
           dispatch(familyActions.fetchDetailAsync({})),
           dispatch(tagActions.fetchItemsAsync({})),
           dispatch(notificationActions.fetchItemsAsync({})),
-          dispatch(subscriptionActions.fetchItemsAsync({})),
         ]);
       } else {
         reset({ routes: [{ name: Routes.AUTH_NAVIGATOR }] });
