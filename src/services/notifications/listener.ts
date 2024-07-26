@@ -180,11 +180,14 @@ export const notificationListenerService = new (class Listener {
   backgroundListener = async (
     message: FirebaseMessagingTypes.RemoteMessage,
   ) => {
+    console.log('bg', message);
     this.showNotification(message);
 
     notifee.setBadgeCount((await notifee.getBadgeCount()) + 1);
   };
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
+    console.log('front', message);
+
     this.showNotification(message);
     this.handleReceiving(message.data as Notification.Data);
 

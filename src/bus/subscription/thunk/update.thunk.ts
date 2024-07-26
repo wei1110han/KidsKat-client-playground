@@ -1,6 +1,6 @@
 import { uiActions } from '@/bus/ui';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { subscriptionApi } from '../api';
+import { apiSubscription } from '../api';
 
 export const updateTrial = createAsyncThunk(
   'subscription/updateTrial',
@@ -8,7 +8,7 @@ export const updateTrial = createAsyncThunk(
     try {
       dispatch(uiActions.toggleLoader({ name: 'subscription', loading: true }));
 
-      await subscriptionApi.updateTrial();
+      await apiSubscription.updateTrial();
     } catch (e) {
       console.log('error update trial thunk', e);
     } finally {

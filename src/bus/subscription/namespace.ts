@@ -1,5 +1,8 @@
 import { Platform } from 'react-native';
-import { Subscription as ISubscription } from 'react-native-iap';
+import {
+  Subscription as ISubscription,
+  SubscriptionPurchase,
+} from 'react-native-iap';
 
 export namespace Subscription {
   export type InternalItemTypes = 'TRIAL' | 'ACTIVE';
@@ -27,14 +30,9 @@ export namespace Subscription {
     transactionId: string;
     transactionReceipt: string;
   };
-  export type ReqCreatePayload = {
-    info: {
-      productId: string;
-      transactionDate: number;
-      transactionId: string;
-      transactionReceipt: string;
-    };
-    device: typeof Platform.OS;
+  export type ReqCreateIosPayload = {
+    transactionId: string;
+    receiptData: SubscriptionPurchase;
   };
 
   export type ResCreateItem = {};

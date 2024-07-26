@@ -11,6 +11,8 @@ import {
 import { SUBSCRIPTIONS } from '../constants';
 import { isIAPError } from '@/guards';
 import { Platform } from 'react-native';
+import { apiSubscription } from '../api';
+import { familyActions } from '@/bus/family';
 
 const confirmSubscription = async (
   purchase: SubscriptionPurchase | SubscriptionPurchase[],
@@ -59,7 +61,24 @@ export const createItem = createAsyncThunk(
       });
 
       if (purchase) {
+        if (Platform.OS === 'ios') {
+          const _purchase = purchase as SubscriptionPurchase;
+
+          await confirmSubscription(purchase);
+
+          await apiSubscription.createIosItem({
+            transactionId: _purchase.transactionId as string,
+            receiptData: _purchase,
+          });
+
+          await dispatch(familyActions.fetchDetailAsync({}));
+
+          return true;
+        }
+
         await confirmSubscription(purchase);
+
+        await dispatch(familyActions.fetchDetailAsync({}));
 
         return true;
       }

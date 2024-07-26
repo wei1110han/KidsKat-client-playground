@@ -50,7 +50,6 @@ export const ProfileSettingsScreen = ({
                   isManaging: false,
                 })
               }
-              // disabled
             />
             <MenuCard
               title="Contact us"

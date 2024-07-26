@@ -38,5 +38,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
 
     backgroundColor: palette.colors.black,
+    borderRadius: 64,
   },
 });

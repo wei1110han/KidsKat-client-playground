@@ -9,4 +9,7 @@ export const styles = StyleSheet.create({
   title: {
     flex: 1,
   },
+  subTitle: {
+    flex: 1,
+  },
 });
