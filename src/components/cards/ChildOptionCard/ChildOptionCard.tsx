@@ -1,5 +1,5 @@
 import { Child } from '@/bus/child';
-import { Avatar, Typography } from '@/components/base';
+import { Avatar, Container, Typography } from '@/components/base';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 
@@ -14,24 +14,26 @@ interface Props {
 
 export const ChildOptionCard = ({ child, isSelected, onPress }: Props) => {
   return (
-    <TouchableOpacity
-      onPress={onPress}
-      style={styles.wrapper}
-      activeOpacity={0.6}>
-      <Avatar variation={child.avatar} size={40} type={child.type} />
-      <View style={styles.content}>
-        <Typography type="subHeadlineSemiBold">{child.name}</Typography>
-      </View>
-      {isSelected && (
-        <View style={styles.circle}>
-          <CheckMarkIcon height={16} width={16} color={palette.text.white} />
+    <Container gap="small">
+      <TouchableOpacity
+        onPress={onPress}
+        style={styles.wrapper}
+        activeOpacity={0.6}>
+        <Avatar variation={child.avatar} size={40} type={child.type} />
+        <View style={styles.content}>
+          <Typography type="subHeadlineSemiBold">{child.name}</Typography>
         </View>
-      )}
-      {/* {isCanEdit && (
+        {isSelected && (
+          <View style={styles.circle}>
+            <CheckMarkIcon height={16} width={16} color={palette.text.white} />
+          </View>
+        )}
+        {/* {isCanEdit && (
         <IconButton onPress={onPressEdit} padding={4}>
           <EditIcon color={palette.text.hints} />
         </IconButton>
       )} */}
-    </TouchableOpacity>
+      </TouchableOpacity>
+    </Container>
   );
 };

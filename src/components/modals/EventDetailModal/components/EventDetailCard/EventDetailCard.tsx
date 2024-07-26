@@ -11,6 +11,7 @@ import moment from 'moment-timezone';
 import { useMemo } from 'react';
 import { Text, View } from 'react-native';
 import { styles } from './styles';
+import { useEventDate } from '@/hooks';
 
 interface Props {
   event: Event.Detail;
@@ -24,6 +25,8 @@ export const EventDetailCard = ({ event, onExpandHosts, isMine }: Props) => {
   const eventIcon = EVENT_ICONS[event.type];
   const icon = event.type === 'INVITE' ? inviteIcon : eventIcon;
 
+  const { date } = useEventDate({ event });
+
   const isDifferentDays = useMemo(() => {
     const startDate = moment(event.startDate).format('YYYY-MM-DD');
     const endDate = moment(event.endDate).format('YYYY-MM-DD');
@@ -32,13 +35,8 @@ export const EventDetailCard = ({ event, onExpandHosts, isMine }: Props) => {
   }, [event]);
 
   const range = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, false, isDifferentDays),
+    () => getTimeRange(event.startDate, event.endDate, isDifferentDays),
     [isDifferentDays],
-  );
-
-  const date = useMemo(
-    () => moment(event.startDate).format('ddd D/MM'),
-    [event],
   );
 
   const name = useMemo(() => {

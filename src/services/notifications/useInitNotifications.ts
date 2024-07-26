@@ -78,9 +78,10 @@ export const useInitNotifications = () => {
   useEffect(() => {
     setEvents();
 
-    notifee.onForegroundEvent(event => {
+    notifee.onForegroundEvent(async event => {
       if (event.type === EventType.PRESS) {
-        event.detail.notification?.data;
+        notifee.setBadgeCount((await notifee.getBadgeCount()) - 1);
+
         eventListener(
           (event.detail.notification?.data || {}) as Notification.Data,
         );

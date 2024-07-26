@@ -5,11 +5,103 @@ import { Notification, notificationActions } from '@/bus/notification';
 import { inviteActions } from '@/bus/invite';
 import { friendActions } from '@/bus/friend';
 import { refreshActions } from '@/bus/refresh';
+import { Event } from '@/bus/event';
+import moment from 'moment-timezone';
 export const notificationListenerService = new (class Listener {
   private dispatch = store.dispatch;
   constructor() {
     notifee.onBackgroundEvent(async () => {});
   }
+
+  private generateTimeRange = (event: Event.Item) => {
+    const startDate = moment(event.startDate);
+    const endDate = moment(event.endDate);
+
+    if (!startDate.isSame(endDate, 'day')) {
+      return `${startDate.format('ddd D/MM')} - ${endDate.format('ddd D/MM')}`;
+    }
+
+    if (startDate.isSame(moment(), 'day')) {
+      return `Today ${startDate.format('HH:mm A')} - ${endDate.format(
+        'HH:mm A',
+      )}`;
+    }
+
+    if (startDate.isSame(moment().add(1, 'day'), 'day')) {
+      return `Tomorrow ${startDate.format('HH:mm A')} - ${endDate.format(
+        'HH:mm A',
+      )}`;
+    }
+
+    return `${startDate.format('ddd D/MM HH:mm A')} - ${endDate.format(
+      'HH:mm A',
+    )}`;
+  };
+
+  private generateReminderTitle(event: Event.Item): string {
+    const WEEK_IN_HOURS = 7 * 24;
+    const DAY_IN_HOURS = 24;
+    const now = moment();
+    const startDate = moment(event.startDate);
+    const diffInHours = startDate.diff(now, 'hours');
+
+    if (diffInHours >= WEEK_IN_HOURS) {
+      return '1 week Reminder';
+    }
+    if (diffInHours >= DAY_IN_HOURS) {
+      return '1 day Reminder';
+    }
+    return '1 hour Reminder';
+  }
+
+  generateNotificationTexts = (notification: Notification.Item) => {
+    const TITLES = {
+      NEW_EVENT_CREATED: 'New event',
+      EVENT_UPDATED: `${notification.senderFamily?.nickname} changed event`,
+      EVENT_CANCELED: 'Event canceled',
+    };
+
+    switch (notification.type) {
+      case 'FRIENDSHIP_REQUEST_RECEIVED':
+        return {
+          title: 'Friend request',
+          body: `from ${notification.senderFamily?.nickname}'s family`,
+        };
+      case 'FRIENDSHIP_REQUEST_ACCEPTED':
+        return {
+          title: 'You got a new friend!',
+          body: `${notification.senderFamily?.nickname} accepted your request`,
+        };
+      case 'FRIENDSHIP_REQUEST_REJECTED':
+        return {
+          title: 'Request not accepted',
+          body: `by ${notification.senderFamily?.nickname}'s family`,
+        };
+      case 'INVITATION_REPLIED':
+        return {
+          title: `${notification.receiverFamily?.nickname} replied to`,
+          body: `from you \n${this.generateTimeRange(
+            notification.event as Event.Item,
+          )}`,
+        };
+      case 'EVENT_REMINDER':
+        return {
+          title: this.generateReminderTitle(notification.event as Event.Item),
+          body: `from ${
+            notification.senderFamily?.nickname
+          } \n${this.generateTimeRange(notification.event as Event.Item)}`,
+        };
+      case 'EVENT_UPDATED':
+      case 'EVENT_CANCELED':
+      case 'NEW_EVENT_CREATED':
+        return {
+          title: TITLES[notification.type],
+          body: `from ${
+            notification.senderFamily?.nickname
+          } \n${this.generateTimeRange(notification.event as Event.Item)}`,
+        };
+    }
+  };
 
   showNotification = async (data: FirebaseMessagingTypes.RemoteMessage) => {
     await notifee.requestPermission();
@@ -17,10 +109,16 @@ export const notificationListenerService = new (class Listener {
       id: 'kidskat',
       name: 'KidsKat',
     });
+
+    const { body, title } = this.generateNotificationTexts(
+      JSON.parse(
+        (data.data?.notification || '{}') as string,
+      ) as Notification.Item,
+    );
     await notifee.displayNotification({
-      title: data.notification?.title,
-      body: data.notification?.body,
       data: data.data,
+      body,
+      title,
       android: {
         channelId,
         smallIcon: 'notification_icon',
@@ -81,9 +179,15 @@ export const notificationListenerService = new (class Listener {
 
   backgroundListener = async (
     message: FirebaseMessagingTypes.RemoteMessage,
-  ) => {};
+  ) => {
+    this.showNotification(message);
+
+    notifee.setBadgeCount((await notifee.getBadgeCount()) + 1);
+  };
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
     this.showNotification(message);
     this.handleReceiving(message.data as Notification.Data);
+
+    notifee.setBadgeCount((await notifee.getBadgeCount()) + 1);
   };
 })();

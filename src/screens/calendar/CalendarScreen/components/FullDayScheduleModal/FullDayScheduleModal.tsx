@@ -10,7 +10,6 @@ import { styles } from './styles';
 import { ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
-import { dateHandler } from '@/lib';
 import moment from 'moment';
 
 interface Props {
@@ -44,7 +43,7 @@ export const FullDayScheduleModal = ({
   return (
     <>
       <ActionSheetLayout
-        title={date && moment(`${date}T00:00:00`).local().format('MMM, Do')}
+        title={date && moment(`${date}T00:00:00`).local().format('MMM DD')}
         onClose={onClose}
         visible={!detailId && visible}>
         <ScrollView showsVerticalScrollIndicator={false}>

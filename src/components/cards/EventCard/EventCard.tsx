@@ -1,4 +1,4 @@
-import { DISABLED_EVENT_ICONS, EVENT_ICONS, Event } from '@/bus/event';
+import { EVENT_ICONS, Event } from '@/bus/event';
 import {
   Text,
   TouchableOpacity,
@@ -8,12 +8,7 @@ import {
 import { getStyles } from './styles';
 import { Typography, Avatar, CardBadge } from '@/components/base';
 import { useMemo } from 'react';
-import { dateHandler } from '@/lib';
-import {
-  DISABLED_INVITE_EVENT_ICONS,
-  INVITE_EVENT_ICONS,
-} from '@/bus/event/constants';
-import moment from 'moment';
+import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 import { useEventDate } from '@/hooks';
 
 interface Props {
@@ -67,11 +62,7 @@ export const EventCard = ({
             size={56}
             variation={event.hostKids?.[0]?.avatar}
           />
-          <Typography
-            type="footnoteMedium"
-            color="secondary"
-            style={styles.title}
-            numberOfLines={1}>
+          <Typography type="footnoteMedium" color="secondary" numberOfLines={1}>
             {name}
           </Typography>
         </View>

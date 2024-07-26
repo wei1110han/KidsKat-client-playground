@@ -43,12 +43,12 @@ export const Tags = ({
         showsHorizontalScrollIndicator={false}
         horizontal
         contentContainerStyle={styles.list}>
-        {!!tags.length && (
+        {!!tags?.length && (
           <TagCard isActive={!selected} onPress={() => onSelectTag(null)}>
             All
           </TagCard>
         )}
-        {tags.map(tag => (
+        {tags?.map(tag => (
           <TagCard
             isActive={selected?.id === tag.id}
             onPress={() => onSelectTag(tag)}

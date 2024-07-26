@@ -2,12 +2,10 @@ import { getBorderColor } from '@/components/helpers';
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
-interface Args {}
-
 export const getStyles = () => {
   return StyleSheet.create({
     fieldWrapper: {
-      borderRadius: 24,
+      borderRadius: 36,
       borderWidth: 1,
       borderColor: palette.icon.stroke,
       height: 56,
@@ -30,6 +28,8 @@ export const getStyles = () => {
     options: {
       gap: 8,
       marginTop: 8,
+
+      marginHorizontal: -16,
     },
 
     // option: {

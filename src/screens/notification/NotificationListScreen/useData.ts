@@ -1,11 +1,13 @@
+import notifee from '@notifee/react-native';
 import { familyActions } from '@/bus/family';
 import { notificationActions, notificationSelectors } from '@/bus/notification';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useAppDispatch, useQueryRefresh } from '@/hooks';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useSelector } from 'react-redux';
+import { useFocusEffect } from '@react-navigation/native';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -14,6 +16,12 @@ export const useData = () => {
   const isLoading = useSelector(
     uiSelectors.getLoadings(['notification', 'invite_actions']),
   );
+
+  const onResetBadgeCount = useCallback(() => {
+    notifee.setBadgeCount(0);
+  }, []);
+
+  useFocusEffect(onResetBadgeCount);
 
   useQueryRefresh({
     fetcher: familyActions.fetchDetailAsync,

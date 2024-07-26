@@ -37,8 +37,6 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
     return moment().toDate();
   }, [today]);
 
-  console.log(minDate);
-
   const renderAndroid = useMemo(
     () =>
       (pickerState.date || pickerState.time) && (
@@ -54,8 +52,6 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
           minuteInterval={5}
           onChange={(e, date) => {
             if (date) {
-              console.log(date, minDate, moment(date).isBefore(minDate));
-
               if (moment(date).isBefore(minDate)) {
                 showToast({
                   title: 'Date is incorrect',

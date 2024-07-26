@@ -45,7 +45,7 @@ export const PlateEventCard = ({
   const icon = event.type === 'INVITE' ? InviteIcon : eventIcon;
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, false),
+    () => getTimeRange(event.startDate, event.endDate),
     [event],
   );
 
