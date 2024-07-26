@@ -46,17 +46,17 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
             )
           }>
           <Typography type="bodySmall">1 hour before</Typography>
-          {state.eventReminderOneHourBefore ? (
-            <View style={[styles.circleBasis, styles.circle]}>
-              <CheckMarkIcon
-                color={palette.text.white}
-                height={16}
-                width={16}
-              />
-            </View>
-          ) : (
-            <View style={styles.circleBasis} />
-          )}
+          <View style={styles.circleBasis}>
+            {state.eventReminderOneHourBefore && (
+              <View style={[styles.circleBasis, styles.circle]}>
+                <CheckMarkIcon
+                  color={palette.text.white}
+                  height={16}
+                  width={16}
+                />
+              </View>
+            )}
+          </View>
         </TouchableOpacity>
         <View style={[styles.center]}>
           <TouchableOpacity
@@ -68,17 +68,17 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
               )
             }>
             <Typography type="bodySmall">1 day before</Typography>
-            {state.eventReminderOneDayBefore ? (
-              <View style={[styles.circleBasis, styles.circle]}>
-                <CheckMarkIcon
-                  color={palette.text.white}
-                  height={16}
-                  width={16}
-                />
-              </View>
-            ) : (
-              <View style={styles.circleBasis} />
-            )}
+            <View style={styles.circleBasis}>
+              {state.eventReminderOneDayBefore && (
+                <View style={[styles.circleBasis, styles.circle]}>
+                  <CheckMarkIcon
+                    color={palette.text.white}
+                    height={16}
+                    width={16}
+                  />
+                </View>
+              )}
+            </View>
           </TouchableOpacity>
         </View>
         <TouchableOpacity
@@ -90,17 +90,17 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
             )
           }>
           <Typography type="bodySmall">1 week before</Typography>
-          {state.eventReminderOneWeekBefore ? (
-            <View style={[styles.circleBasis, styles.circle]}>
-              <CheckMarkIcon
-                color={palette.text.white}
-                height={16}
-                width={16}
-              />
-            </View>
-          ) : (
-            <View style={styles.circleBasis} />
-          )}
+          <View style={styles.circleBasis}>
+            {state.eventReminderOneWeekBefore && (
+              <View style={[styles.circleBasis, styles.circle]}>
+                <CheckMarkIcon
+                  color={palette.text.white}
+                  height={16}
+                  width={16}
+                />
+              </View>
+            )}
+          </View>
         </TouchableOpacity>
       </View>
     </Animated.View>
