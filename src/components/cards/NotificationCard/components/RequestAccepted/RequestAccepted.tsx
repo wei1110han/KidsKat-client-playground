@@ -21,7 +21,10 @@ export const RequestAccepted = ({ notification, onRemove }: Props) => {
         <Typography numberOfLines={1} style={styles.title} type="headline">
           {notification.senderFamily?.nickname}
         </Typography>
-        <Typography type="smallCaption" color="tertiary">
+        <Typography
+          style={styles.subTitle}
+          type="smallCaption"
+          color="tertiary">
           Request accepted
         </Typography>
 

@@ -59,24 +59,18 @@ export const createItem = createAsyncThunk(
         sku: SUBSCRIPTIONS.YEARLY,
       });
 
-      console.log(purchase);
-
       if (purchase) {
         if (Platform.OS === 'ios') {
           const _purchase = purchase as SubscriptionPurchase;
+
+          console.log(await confirmSubscription(purchase));
 
           const response = await apiSubscription.createIosItem({
             transactionId: _purchase.transactionId as string,
             receiptData: _purchase,
           });
 
-          console.log(response.data);
-
-          if (response.data) {
-            await confirmSubscription(purchase);
-
-            return true;
-          }
+          return true;
         }
 
         await confirmSubscription(purchase);
