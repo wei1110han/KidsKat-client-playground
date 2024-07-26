@@ -35,6 +35,8 @@ export const SubscriptionControlScreen = ({
     onSubscribe,
   } = useData();
 
+  console.log(isTrial);
+
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
@@ -69,7 +71,7 @@ export const SubscriptionControlScreen = ({
 
       <SubscriptionPlan
         isActive={isSubscribed}
-        isTrial={false}
+        isTrial={isTrial}
         isDefaultScreen={!route.params?.isManaging}
         price={`${subscription?.price || '0'} / year`}
         type="FULL"
@@ -80,7 +82,7 @@ export const SubscriptionControlScreen = ({
 
       <SubscriptionPlan
         isActive={!isSubscribed}
-        isTrial={false}
+        isTrial={isTrial}
         isDefaultScreen={!route.params?.isManaging}
         price="free"
         type="BASE"

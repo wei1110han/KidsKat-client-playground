@@ -17,7 +17,7 @@ export const useSubscription = () => {
   const family = useSelector(familySelectors.getMyDetail);
   const subscriptions = useSelector(subscriptionSelectors.getItems);
 
-  const isBought = useSelector(subscriptionSelectors.getIsBought);
+  const isSubscribed = useSelector(subscriptionSelectors.getIsBought);
 
   const subscription = useMemo(() => {
     if (!subscriptions.length) {
@@ -113,8 +113,6 @@ export const useSubscription = () => {
     () => family?.subscription?.ownerId === user?.id,
     [user, family],
   );
-
-  const isSubscribed = true;
 
   return {
     onSubscribe,
