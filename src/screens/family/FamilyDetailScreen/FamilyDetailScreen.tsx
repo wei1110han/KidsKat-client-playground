@@ -96,7 +96,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
                 <Typography type="subHeadlineSemiBold">{title}</Typography>
 
                 <View style={styles.items}>
-                  {data.map(child => renderComponent(child as any, id))}
+                  {data.map(item => renderComponent(item as any, id))}
                 </View>
               </View>
             ))}

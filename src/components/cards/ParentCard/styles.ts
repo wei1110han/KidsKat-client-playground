@@ -18,4 +18,8 @@ export const styles = StyleSheet.create({
     gap: 2,
     flex: 1,
   },
+  labels: {
+    flexDirection: 'row',
+    gap: 4,
+  },
 });

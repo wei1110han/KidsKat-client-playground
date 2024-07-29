@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from './useAppDispatch';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { subscriptionActions, subscriptionSelectors } from '@/bus/subscription';
 import { Platform } from 'react-native';
 import { SubscriptionAndroid, SubscriptionIOS } from 'react-native-iap';
@@ -114,6 +114,11 @@ export const useSubscription = () => {
     [user, family],
   );
 
+  const checkThatUserIsSubscriptionKeeper = useCallback(
+    (id: number) => family?.subscription?.ownerId === id,
+    [family],
+  );
+
   return {
     onSubscribe,
     subscription,
@@ -122,5 +127,6 @@ export const useSubscription = () => {
     isTrial,
     isSubscribed: true,
     isSubscriptionKeeper,
+    checkThatUserIsSubscriptionKeeper,
   };
 };

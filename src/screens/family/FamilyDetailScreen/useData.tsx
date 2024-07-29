@@ -8,7 +8,7 @@ import { isApiError } from '@/guards';
 import { showToast, sortChildren } from '@/helpers';
 
 import { FamilyScreenProps } from '@/navigation/navigators/client/navigators';
-import { useAppDispatch, useQueryRefresh } from '@/hooks';
+import { useAppDispatch, useQueryRefresh, useSubscription } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
 import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -19,6 +19,8 @@ export const useData = (id: number) => {
 
   const [phone, setPhone] = useState('');
   const user = useSelector(userSelectors.getMe);
+
+  const { isSubscriptionKeeper } = useSubscription();
 
   const family = useSelector(familySelectors[id ? 'getDetail' : 'getMyDetail']);
   const isLoading = useSelector(
@@ -52,6 +54,7 @@ export const useData = (id: number) => {
             <ParentCard
               key={parent.id}
               isMe={user?.id === parent.id}
+              isSubscriptionKeeper={isSubscriptionKeeper}
               isCanEdit={!id}
               parent={parent}
               onPressEdit={() =>
@@ -96,7 +99,7 @@ export const useData = (id: number) => {
         },
       },
     ].filter(({ data }) => data.length);
-  }, [family, id]);
+  }, [family, id, isSubscriptionKeeper]);
 
   const onUnfriend = async () => {
     if (id) {
