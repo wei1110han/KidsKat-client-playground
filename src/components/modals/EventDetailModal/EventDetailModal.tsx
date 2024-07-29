@@ -5,7 +5,11 @@ import { ShortChildCard } from '@/components/cards';
 import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useMemo } from 'react';
 import { styles } from './styles';
-import { EventDetailCard, IncomingChildrenView } from './components';
+import {
+  EventDetailCard,
+  IncomingChildrenView,
+  LocationModal,
+} from './components';
 import { PrimaryButton, SecondaryButton } from '@/components/buttons';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
@@ -89,6 +93,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
               event={detail}
               onExpandHosts={() => setModalType('hosts')}
               isMine={isMine}
+              onOpenLocationModal={() => setModalType('location')}
             />
 
             {!!detail.note && (
@@ -188,14 +193,11 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
         )}
       </Container>
 
-      {/* <CancelEventModal
-        visible={modalType === 'cancel'}
+      <LocationModal
         onClose={() => setModalType('')}
-        id={id}
-        date={date}
-        type={detail?.type}
-        onGlobalClose={onClose}
-      /> */}
+        visible={modalType === 'location'}>
+        {detail?.location || ''}
+      </LocationModal>
 
       <EventActionsModal
         isMine={isMine}

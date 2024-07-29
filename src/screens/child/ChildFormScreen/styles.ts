@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
   avatar: {
     alignItems: 'center',
 
-    marginVertical: 16,
+    marginVertical: 32,
   },
   checkboxes: {
     flexDirection: 'row',

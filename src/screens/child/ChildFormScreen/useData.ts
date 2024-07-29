@@ -62,7 +62,7 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   });
 
   useEffect(() => {
-    if (isAuth) {
+    if (isAuth && !family?.kids.length) {
       const type = watch('type');
       if (type.id === 'PET' && !showedAlert.pet) {
         showToast({

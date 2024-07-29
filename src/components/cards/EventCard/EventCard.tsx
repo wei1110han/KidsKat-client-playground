@@ -10,6 +10,7 @@ import { Typography, Avatar, CardBadge } from '@/components/base';
 import { useMemo } from 'react';
 import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 import { useEventDate } from '@/hooks';
+import palette from '@/themes/palettes/light.palette';
 
 interface Props {
   event: Event.Item;
@@ -52,7 +53,10 @@ export const EventCard = ({
   return (
     <TouchableOpacity
       activeOpacity={0.6}
-      style={styles.wrapper}
+      style={[
+        styles.wrapper,
+        !!staticDate && { borderColor: palette.text.hints },
+      ]}
       disabled={!pressable}
       onPress={onPress}>
       <View style={[styles.section]}>

@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
   },
   avatar: {
     marginBottom: 32,
-    marginTop: 28,
+    marginVertical: 32,
     alignItems: 'center',
   },
   labels: {

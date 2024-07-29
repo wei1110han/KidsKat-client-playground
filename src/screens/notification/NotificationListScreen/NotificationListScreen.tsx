@@ -28,6 +28,7 @@ import palette from '@/themes/palettes/light.palette';
 
 export const NotificationListScreen = ({
   route,
+  navigation,
 }: ClientScreenProps<Routes.NOTIFICATION_LIST>) => {
   const [isOpenedWarning, setIsOpenedWarning] = useState(false);
   const [detailId, setDetailId] = useState(route.params?.eventId || 0);
@@ -93,7 +94,10 @@ export const NotificationListScreen = ({
       <EventDetailModal
         visible={!!detailId}
         id={detailId}
-        onClose={() => setDetailId(0)}
+        onClose={() => {
+          setDetailId(0);
+          navigation.setParams({});
+        }}
       />
 
       <ConfirmModal

@@ -5,6 +5,7 @@ import {
   IconButton,
   Loader,
   PrimaryButton,
+  SecondaryButton,
   TertiaryButton,
 } from '@/components';
 import { FlatList, SafeAreaView, View } from 'react-native';
@@ -52,12 +53,12 @@ export const ChildrenListScreen = ({
 
       <Container gap="small" style={styles.footer}>
         <View style={styles.footerContent}>
-          <PrimaryButton
+          <SecondaryButton
             rightIcon={PlusIcon}
             wrapperStyle={styles.button}
             onPress={() => navigation.navigate(Routes.CHILD_FORM, {})}>
             Add another
-          </PrimaryButton>
+          </SecondaryButton>
           <PrimaryButton
             rightIcon={ArrowNextIcon}
             wrapperStyle={styles.button}

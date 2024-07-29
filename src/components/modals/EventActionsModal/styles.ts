@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     backgroundColor: palette.colors.blue,
 
     borderRadius: 10,
-    paddingHorizontal: 5,
+    paddingHorizontal: 3,
     paddingVertical: 1,
   },
 });
