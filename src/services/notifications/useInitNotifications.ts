@@ -54,6 +54,7 @@ export const useInitNotifications = () => {
             notification || '{}',
           );
 
+          if (_notification.event?.status === 'CANCELED') return;
           const payload = _notification?.event
             ? { eventId: _notification.event.id }
             : {};

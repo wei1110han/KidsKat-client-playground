@@ -16,6 +16,9 @@ const slice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
+    clearItems: state => {
+      state.items = [];
+    },
     updateItemStatus: (
       state,
       action: PayloadAction<Family.UpdateItemStatusPayload>,

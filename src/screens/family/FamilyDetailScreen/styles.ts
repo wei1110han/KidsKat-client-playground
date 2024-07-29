@@ -39,4 +39,9 @@ export const styles = StyleSheet.create({
     borderRadius: 30,
     borderColor: palette.icon.stroke,
   },
+  unfriend: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
 });

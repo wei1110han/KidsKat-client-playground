@@ -36,7 +36,6 @@ export const getStyles = ({ bottom, height, top }: Props) =>
       borderTopRightRadius: 30,
 
       paddingBottom: bottom + 16,
-      paddingTop: 16,
 
       // height: 100,
       maxHeight: height - 64,
@@ -48,6 +47,6 @@ export const getStyles = ({ bottom, height, top }: Props) =>
       alignItems: 'center',
       justifyContent: 'space-between',
 
-      marginBottom: 16,
+      paddingVertical: 24,
     },
   });

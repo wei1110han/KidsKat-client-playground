@@ -20,6 +20,7 @@ import {
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import MessageIcon from '@/assets/icons/message.svg';
 import SearchIcon from '@/assets/icons/search.svg';
+import EmptyIcon from '@/layouts/ToastLayout/toasts/NewInfoToast/assets/dog.svg';
 
 import { AuthFriendScreenProps } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
@@ -33,8 +34,6 @@ interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {
 }
 
 export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
-  const [_value, set_value] = useState('');
-
   const {
     onCreate,
     value,
@@ -46,6 +45,8 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
     isLoading,
     setWasSent,
     myFamily,
+    _value,
+    set_value,
   } = useData();
 
   const { height } = useWindowDimensions();
@@ -85,13 +86,14 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           ListEmptyComponent={
             value ? (
               <Container gap="small" style={styles.empty}>
+                <EmptyIcon />
                 <Typography
                   style={styles.emptyTitle}
                   type="footnote"
                   color="tertiary">
                   No results{'\n'}
-                  {'\n'}Search with or without country code. e.g.
-                  {'\n'}9990001111 or +19990001111
+                  {'\n'}Search with or without country code.
+                  {'\n'}e.g. 9990001111 or +19990001111
                 </Typography>
 
                 <SecondaryButton

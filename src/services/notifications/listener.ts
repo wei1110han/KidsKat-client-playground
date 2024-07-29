@@ -7,11 +7,26 @@ import { friendActions } from '@/bus/friend';
 import { refreshActions } from '@/bus/refresh';
 import { Event } from '@/bus/event';
 import moment from 'moment-timezone';
+import { Platform } from 'react-native';
+
+const WEEK_IN_HOURS = 7 * 24;
+const DAY_IN_HOURS = 24;
 export const notificationListenerService = new (class Listener {
   private dispatch = store.dispatch;
   constructor() {
     notifee.onBackgroundEvent(async () => {});
   }
+
+  private isSameAmPm = (startDate: moment.Moment, endDate: moment.Moment) =>
+    startDate.format('A') === endDate.format('A');
+
+  private getTime = (startDate: moment.Moment, endDate: moment.Moment) => {
+    if (this.isSameAmPm(startDate, endDate)) {
+      return `${startDate.format('hh:mm')} - ${endDate.format('hh:mm A')}`;
+    }
+
+    return ` ${startDate.format('hh:mm A')} - ${endDate.format('hh:mm A')}`;
+  };
 
   private generateTimeRange = (event: Event.Item) => {
     const startDate = moment(event.startDate);
@@ -22,33 +37,35 @@ export const notificationListenerService = new (class Listener {
     }
 
     if (startDate.isSame(moment(), 'day')) {
-      return `Today ${startDate.format('HH:mm A')} - ${endDate.format(
-        'HH:mm A',
-      )}`;
+      return `Today ${this.getTime(startDate, endDate)}`;
     }
 
     if (startDate.isSame(moment().add(1, 'day'), 'day')) {
-      return `Tomorrow ${startDate.format('HH:mm A')} - ${endDate.format(
-        'HH:mm A',
+      return `Tomorrow ${this.getTime(startDate, endDate)}`;
+    }
+
+    if (this.isSameAmPm(startDate, endDate)) {
+      return `${startDate.format('ddd D/MM hh:mm')} - ${endDate.format(
+        'hh:mm A',
       )}`;
     }
 
-    return `${startDate.format('ddd D/MM HH:mm A')} - ${endDate.format(
-      'HH:mm A',
+    return `${startDate.format('ddd D/MM hh:mm A')} - ${endDate.format(
+      'hh:mm A',
     )}`;
   };
 
   private generateReminderTitle(event: Event.Item): string {
-    const WEEK_IN_HOURS = 7 * 24;
-    const DAY_IN_HOURS = 24;
     const now = moment();
     const startDate = moment(event.startDate);
     const diffInHours = startDate.diff(now, 'hours');
 
-    if (diffInHours >= WEEK_IN_HOURS) {
+    console.log(diffInHours, WEEK_IN_HOURS);
+
+    if (diffInHours + (Platform.OS === 'ios' ? 1 : 0) >= WEEK_IN_HOURS) {
       return '1 week Reminder';
     }
-    if (diffInHours >= DAY_IN_HOURS) {
+    if (diffInHours + (Platform.OS === 'ios' ? 1 : 0) >= DAY_IN_HOURS) {
       return '1 day Reminder';
     }
     return '1 hour Reminder';
@@ -180,14 +197,11 @@ export const notificationListenerService = new (class Listener {
   backgroundListener = async (
     message: FirebaseMessagingTypes.RemoteMessage,
   ) => {
-    console.log('bg', message);
     this.showNotification(message);
 
     notifee.setBadgeCount((await notifee.getBadgeCount()) + 1);
   };
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
-    console.log('front', message);
-
     this.showNotification(message);
     this.handleReceiving(message.data as Notification.Data);
 

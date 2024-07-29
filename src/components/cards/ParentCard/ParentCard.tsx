@@ -49,14 +49,20 @@ export const ParentCard = ({
     <View style={styles.wrapper}>
       <Avatar variation={1} size={40} type={'PARENT'} />
       <View style={styles.content}>
-        <Typography type="subHeadline" numberOfLines={1}>
+        <Typography
+          style={{ lineHeight: 16 }}
+          type="subHeadline"
+          numberOfLines={1}>
           {parent.name}
         </Typography>
 
         <TouchableOpacity
           onPress={() => onPhoneAction(phone)}
           activeOpacity={0.6}>
-          <Typography color="tertiary" type="footnote">
+          <Typography
+            style={{ lineHeight: 14 }}
+            color="tertiary"
+            type="footnote">
             {phone}
           </Typography>
         </TouchableOpacity>

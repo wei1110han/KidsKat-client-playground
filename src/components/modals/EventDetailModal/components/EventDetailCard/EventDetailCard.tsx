@@ -17,9 +17,15 @@ interface Props {
   event: Event.Detail;
   onExpandHosts: () => void;
   isMine: boolean;
+  onOpenLocationModal: () => void;
 }
 
-export const EventDetailCard = ({ event, onExpandHosts, isMine }: Props) => {
+export const EventDetailCard = ({
+  event,
+  onExpandHosts,
+  onOpenLocationModal,
+  isMine,
+}: Props) => {
   const inviteIcon = INVITE_EVENT_ICONS[event?.eventIcon ?? 1];
 
   const eventIcon = EVENT_ICONS[event.type];
@@ -48,6 +54,19 @@ export const EventDetailCard = ({ event, onExpandHosts, isMine }: Props) => {
     );
   }, [event.hostKids]);
 
+  const location = useMemo(() => {
+    const text = event.location.slice(0, 20);
+
+    return (
+      <Typography type="footnoteMedium" color="tertiary" numberOfLines={1}>
+        {text}
+        {event.location.length > 20 && (
+          <Text onPress={onOpenLocationModal}>...</Text>
+        )}
+      </Typography>
+    );
+  }, [event]);
+
   return (
     <View style={styles.wrapper}>
       <View style={styles.leftSection}>
@@ -75,9 +94,7 @@ export const EventDetailCard = ({ event, onExpandHosts, isMine }: Props) => {
             {date}
           </Typography>
         )}
-        <Typography type="footnoteMedium" color="tertiary" numberOfLines={1}>
-          {event.location}
-        </Typography>
+        {location}
       </View>
 
       {isMine && (

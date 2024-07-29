@@ -57,12 +57,13 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
                     <PlusIcon color={palette.text.default} />
                   </IconButton>
                 ) : (
-                  <TertiaryButton
-                    rightIcon={TrashIcon}
-                    size="small"
+                  <TouchableOpacity
+                    activeOpacity={0.6}
+                    style={styles.unfriend}
                     onPress={() => setModalType('unfriend')}>
-                    Unfriend
-                  </TertiaryButton>
+                    <Typography type="button">Unfriend</Typography>
+                    <TrashIcon color={palette.text.default} />
+                  </TouchableOpacity>
                 )
               }>
               {id ? family?.nickname : 'Profile'}
@@ -87,7 +88,11 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
             {sections.map(({ data, title, renderComponent }, index) => (
               <View
                 key={title}
-                style={[styles.section, !index && !id && { marginTop: 16 }]}>
+                style={[
+                  styles.section,
+                  !index && { marginTop: 36 },
+                  !index && !!id && { marginTop: 0 },
+                ]}>
                 <Typography type="subHeadlineSemiBold">{title}</Typography>
 
                 <View style={styles.items}>

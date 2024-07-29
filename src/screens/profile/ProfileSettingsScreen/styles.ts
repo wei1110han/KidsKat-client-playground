@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   options: {
-    gap: 12,
+    gap: 16,
     marginBottom: 52,
   },
   button: {
