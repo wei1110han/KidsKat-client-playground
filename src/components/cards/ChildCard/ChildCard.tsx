@@ -21,11 +21,14 @@ export const ChildCard = ({ child, onPressEdit, onPressClose }: Props) => {
     <View style={styles.wrapper}>
       <Avatar variation={child.avatar} size={40} type={child.type} />
       <View style={styles.content}>
-        <Typography type="subHeadline" numberOfLines={1}>
+        <Typography
+          type="subHeadline"
+          numberOfLines={1}
+          style={{ lineHeight: 16 }}>
           {child.name}
         </Typography>
 
-        <Typography color="tertiary" type="footnote">
+        <Typography color="tertiary" type="footnote" style={{ lineHeight: 14 }}>
           {getAge(child.birthYear)} y.o
         </Typography>
       </View>

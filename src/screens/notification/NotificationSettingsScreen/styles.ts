@@ -14,5 +14,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
 
     paddingLeft: 16,
+
+    paddingRight: 10,
   },
 });

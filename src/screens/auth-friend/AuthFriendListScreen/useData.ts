@@ -32,6 +32,8 @@ const getPhone = (value: string) => {
 };
 
 export const useData = () => {
+  const [_value, set_value] = useState('');
+
   const dispatch = useAppDispatch();
 
   const [value, setValue] = useState('');
@@ -51,6 +53,8 @@ export const useData = () => {
   };
 
   const bootstrap = useCallback(async () => {
+    dispatch(familyActions.clearItems());
+
     if (value) {
       const data = getPhone(value);
 
@@ -117,5 +121,7 @@ export const useData = () => {
     wasSent,
     setWasSent,
     myFamily,
+    _value,
+    set_value,
   };
 };

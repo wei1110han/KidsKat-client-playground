@@ -29,8 +29,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   circleBasis: {
-    height: 32,
-    width: 32,
+    height: 40,
+    width: 40,
     borderRadius: 64,
   },
   circle: {

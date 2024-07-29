@@ -1,9 +1,10 @@
-import { Container, TertiaryButton } from '@/components';
-import { View, useWindowDimensions } from 'react-native';
+import { Container, TertiaryButton, Typography } from '@/components';
+import { TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { Props as BaseProps } from '../interfaces';
 import ChevronIcon from '@/assets/icons/chevron.svg';
 import { styles } from './styles';
 import { PropsWithChildren } from 'react';
+import palette from '@/themes/palettes/light.palette';
 
 export interface Props extends PropsWithChildren<BaseProps> {
   buttonTitle?: string;
@@ -20,10 +21,11 @@ export const Layout = ({
     <View style={{ width }}>
       <Container style={styles.content}>{children}</Container>
 
-      <Container style={styles.button}>
-        <TertiaryButton onPress={onPressNext} rightIcon={ChevronIcon}>
-          {buttonTitle}
-        </TertiaryButton>
+      <Container style={styles.footer}>
+        <TouchableOpacity style={styles.button} onPress={onPressNext}>
+          <Typography>{buttonTitle}</Typography>
+          <ChevronIcon color={palette.text.default} />
+        </TouchableOpacity>
       </Container>
     </View>
   );

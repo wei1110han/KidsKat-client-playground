@@ -7,7 +7,8 @@ import { useData } from './useData';
 interface Props extends BottomTabBarButtonProps {}
 
 export const BadgeButton = ({ children, ...rest }: Props) => {
-  const { count } = useData();
+  // const { count } = useData();
+  const count = 1;
 
   return (
     <TouchableOpacity
@@ -18,7 +19,7 @@ export const BadgeButton = ({ children, ...rest }: Props) => {
         {children}
         {!!count && (
           <View style={styles.badge}>
-            <Typography type="badge" color="white" style={{ lineHeight: 16 }}>
+            <Typography type="badge" color="white" style={{ lineHeight: 16.5 }}>
               {count}
             </Typography>
           </View>

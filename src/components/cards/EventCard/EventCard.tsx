@@ -68,7 +68,11 @@ export const EventCard = ({
         </View>
       </View>
       <View style={[styles.section, styles.dataContainer]}>
-        <View style={styles.iconWrapper}>
+        <View
+          style={[
+            styles.iconWrapper,
+            !!staticDate && { alignItems: 'flex-end' },
+          ]}>
           {icon}
           {staticDate ? (
             <Typography color="secondary" type="footnoteMedium">

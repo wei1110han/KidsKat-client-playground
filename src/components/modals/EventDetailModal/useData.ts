@@ -77,6 +77,7 @@ export const useData = ({ id, onClose }: Props) => {
 
   useEffect(() => {
     if (!detail) return;
+    console.log(detail?.guestKids, isChildrenSet);
 
     if (!isChildrenSet) {
       setSelectedChildren(accepted);

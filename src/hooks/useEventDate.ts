@@ -29,9 +29,9 @@ export const useEventDate = ({ event }: Args) => {
 
     const startDate = dateHandler.format(
       new Date(event.startDate),
-      'ddd MM/DD',
+      'ddd DD/MM',
     );
-    const endDate = dateHandler.format(new Date(event.endDate), 'ddd MM/DD');
+    const endDate = dateHandler.format(new Date(event.endDate), 'ddd DD/MM');
 
     if (getDate(endDate) === getDate(startDate)) {
       return startDate;

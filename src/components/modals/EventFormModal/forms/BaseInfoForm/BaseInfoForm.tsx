@@ -7,7 +7,7 @@ import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { getNewArr, groupKidsByFamily } from '@/helpers';
 import { ScrollView } from 'react-native-gesture-handler';
-import { FriendPickerModal, InviteIconModal, NoteModal } from './component';
+import { InviteIconModal, NoteModal } from './component';
 import EditIcon from '@/assets/icons/pencil.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
@@ -15,7 +15,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 import palette from '@/themes/palettes/light.palette';
 import { ActionSheetLayout } from '@/components/layouts';
 import { DateTimePicker } from '@/components/DateTimePicker';
-import { Input, MultilineInput } from '@/components/inputs';
+import { Input } from '@/components/inputs';
 import {
   IconButton,
   PrimaryButton,
@@ -26,6 +26,7 @@ import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import moment from 'moment-timezone';
 import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 import { CancelEventModal } from '@/components/modals/CancelEventModal';
+import { PickFriendsModal } from '@/components/modals/PickFriendsModal';
 
 interface ConfirmModalState {
   visible: true;
@@ -229,7 +230,8 @@ export const BaseInfoForm = ({
                   ))}
                 </ScrollView>
 
-                <FriendPickerModal
+                <PickFriendsModal
+                  title="Pick friends"
                   visible={modalType === 'friend-picker'}
                   onClose={() => setModalType('')}
                   onChange={onChange}

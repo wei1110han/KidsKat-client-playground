@@ -31,7 +31,7 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
 
   const height = animation.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 172],
+    outputRange: [0, 228],
   });
 
   return (
