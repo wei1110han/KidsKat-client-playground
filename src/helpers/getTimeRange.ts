@@ -1,5 +1,4 @@
 import { dateHandler } from '@/lib';
-import moment from 'moment-timezone';
 
 export const getTimeRange = (
   startDate: string,
@@ -7,14 +6,14 @@ export const getTimeRange = (
 
   withDate?: boolean,
 ) => {
-  const format = withDate ? 'ddd D/MM' : 'h:mm a';
+  const format = withDate ? 'ddd MM/DD' : 'hh:mm a';
 
   if (
     dateHandler.format(new Date(startDate), 'a') ===
     dateHandler.format(new Date(endDate), 'a')
   ) {
-    const formatStart = withDate ? 'ddd D/MM' : 'h:mm';
-    const formatEnd = withDate ? 'ddd D/MM' : 'h:mm a';
+    const formatStart = withDate ? 'ddd MM/DD' : 'hh:mm';
+    const formatEnd = withDate ? 'ddd MM/DD' : 'hh:mm a';
 
     const startTime = dateHandler.format(new Date(startDate), formatStart);
     const endTime = dateHandler.format(new Date(endDate), formatEnd);
