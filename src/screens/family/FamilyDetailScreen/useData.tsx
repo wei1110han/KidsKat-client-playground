@@ -20,7 +20,7 @@ export const useData = (id: number) => {
   const [phone, setPhone] = useState('');
   const user = useSelector(userSelectors.getMe);
 
-  const { isSubscriptionKeeper } = useSubscription();
+  const { checkThatUserIsSubscriptionKeeper } = useSubscription();
 
   const family = useSelector(familySelectors[id ? 'getDetail' : 'getMyDetail']);
   const isLoading = useSelector(
@@ -54,7 +54,9 @@ export const useData = (id: number) => {
             <ParentCard
               key={parent.id}
               isMe={user?.id === parent.id}
-              isSubscriptionKeeper={isSubscriptionKeeper}
+              isSubscriptionKeeper={checkThatUserIsSubscriptionKeeper(
+                parent.id,
+              )}
               isCanEdit={!id}
               parent={parent}
               onPressEdit={() =>
@@ -99,7 +101,7 @@ export const useData = (id: number) => {
         },
       },
     ].filter(({ data }) => data.length);
-  }, [family, id, isSubscriptionKeeper]);
+  }, [family, id, checkThatUserIsSubscriptionKeeper]);
 
   const onUnfriend = async () => {
     if (id) {
