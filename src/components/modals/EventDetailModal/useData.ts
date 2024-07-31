@@ -91,7 +91,6 @@ export const useData = ({ id, onClose }: Props) => {
     if (!detail) return;
 
     if (!isChildrenSet && accepted) {
-      console.log(accepted, myFamily, isChildrenSet);
       setSelectedChildren(accepted);
       setIsChildrenSet(true);
     }

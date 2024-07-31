@@ -14,7 +14,9 @@ const DAY_IN_HOURS = 24;
 export const notificationListenerService = new (class Listener {
   private dispatch = store.dispatch;
   constructor() {
-    notifee.onBackgroundEvent(async () => {});
+    notifee.onBackgroundEvent(async () => {
+      console.log('here');
+    });
   }
 
   private isSameAmPm = (startDate: moment.Moment, endDate: moment.Moment) =>
@@ -59,8 +61,6 @@ export const notificationListenerService = new (class Listener {
     const now = moment();
     const startDate = moment(event.startDate);
     const diffInHours = startDate.diff(now, 'hours');
-
-    console.log(diffInHours, WEEK_IN_HOURS);
 
     if (diffInHours + (Platform.OS === 'ios' ? 1 : 0) >= WEEK_IN_HOURS) {
       return '1 week Reminder';
@@ -184,6 +184,7 @@ export const notificationListenerService = new (class Listener {
         }
         case 'EVENT_CANCELED': {
           if (!notification.event) return;
+
           return this.dispatch(
             refreshActions.callActionsAsync({ type: 'event' }),
           );

@@ -35,8 +35,6 @@ export const SubscriptionControlScreen = ({
     onSubscribe,
   } = useData();
 
-  console.log(isTrial);
-
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">

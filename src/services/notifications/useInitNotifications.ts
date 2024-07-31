@@ -10,9 +10,10 @@ import { uiActions } from '@/bus/ui';
 
 import { getToken } from '@/bus/auth/selectors';
 import { notificationListenerService } from './listener';
-import { APNS } from '@env';
 import { Platform } from 'react-native';
 import { Notification } from '@/bus/notification';
+import { eventActions } from '@/bus/event';
+import { isApiError } from '@/guards';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
@@ -47,28 +48,56 @@ export const useInitNotifications = () => {
   }, [bootstrapToken]);
 
   const eventListener = useCallback(
-    ({ notification }: Notification.Data) => {
+    async ({ notification }: Notification.Data) => {
+      console.log(notification);
+
       if (logged) {
         try {
           const _notification: Notification.Item = JSON.parse(
             notification || '{}',
           );
 
-          if (_notification.event?.status === 'CANCELED') return;
-          const payload = _notification?.event
-            ? { eventId: _notification.event.id }
-            : {};
+          const payload: { eventId?: number } = {};
+
+          if (_notification?.event) {
+            const response = await dispatch(
+              eventActions.fetchDetailAsync({
+                id: _notification.event.id,
+                withoutLoading: false,
+              }),
+            ).unwrap();
+
+            if (isApiError(response) || response.status === 'CANCELED') {
+              return dispatch(
+                uiActions.updateRoute({
+                  name: Routes.NOTIFICATION_LIST,
+                  payload,
+                }),
+              );
+            }
+
+            payload['eventId'] = response.id;
+          }
 
           dispatch(
             uiActions.updateRoute({ name: Routes.NOTIFICATION_LIST, payload }),
           );
         } catch (e) {
-          console.log('error parse notification');
+          console.log('error parse notification', e);
         }
       }
     },
     [logged],
   );
+
+  useEffect(() => {
+    if (Platform.OS === 'ios') return;
+    notifee.getInitialNotification().then((notification: any) => {
+      if (notification) {
+        eventListener(notification as any);
+      }
+    });
+  }, [eventListener]);
 
   const setEvents = useCallback(() => {
     messaging().onNotificationOpenedApp(({ data }) =>

@@ -50,7 +50,7 @@ export const fetchDetail = createAsyncThunk(
       if (!payload.id) {
         dispatch(
           subscriptionActions.updateIsBought(
-            response.data.subscription.status === 'ACTIVE',
+            response.data.subscription?.status === 'ACTIVE',
           ),
         );
 
