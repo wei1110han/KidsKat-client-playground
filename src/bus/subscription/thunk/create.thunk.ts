@@ -76,6 +76,21 @@ export const createItem = createAsyncThunk(
           return true;
         }
 
+        if (Platform.OS === 'android') {
+          const _purchase = purchase as SubscriptionPurchase[];
+
+          await confirmSubscription(purchase);
+
+          await apiSubscription.createAndroidItem({
+            purchaseToken: _purchase[0].purchaseToken,
+            subscriptionId: SUBSCRIPTIONS.YEARLY,
+          });
+
+          await dispatch(familyActions.fetchDetailAsync({}));
+
+          return true;
+        }
+
         await confirmSubscription(purchase);
 
         await dispatch(familyActions.fetchDetailAsync({}));
