@@ -13,6 +13,7 @@ import {
   DISABLED_INVITE_EVENT_ICONS,
   INVITE_EVENT_ICONS,
 } from '@/bus/event/constants';
+import moment from 'moment-timezone';
 
 interface Props {
   event: Event.Item;
@@ -49,6 +50,21 @@ export const PlateEventCard = ({
     [event],
   );
 
+  const isDifferentDays = useMemo(
+    () =>
+      moment(event.startDate).format('YYYY/MM/DD') !==
+      moment(event.endDate).format('YYYY/MM/DD'),
+    [event],
+  );
+
+  const date = useMemo(
+    () =>
+      `${moment(event.startDate).format('ddd MM/DD')} - ${moment(
+        event.endDate,
+      ).format('ddd MM/DD')}`,
+    [event],
+  );
+
   const name = useMemo(() => {
     return (
       <>
@@ -72,7 +88,7 @@ export const PlateEventCard = ({
           type="subHeadlineSemiBold"
           ellipsizeMode="tail"
           numberOfLines={1}>
-          {timeRange}
+          {isDifferentDays ? date : timeRange}
         </Typography>
 
         <Typography

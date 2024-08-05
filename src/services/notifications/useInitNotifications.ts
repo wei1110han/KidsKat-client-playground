@@ -49,8 +49,6 @@ export const useInitNotifications = () => {
 
   const eventListener = useCallback(
     async ({ notification }: Notification.Data) => {
-      console.log(notification);
-
       if (logged) {
         try {
           const _notification: Notification.Item = JSON.parse(
@@ -91,7 +89,6 @@ export const useInitNotifications = () => {
   );
 
   useEffect(() => {
-    if (Platform.OS === 'ios') return;
     notifee.getInitialNotification().then((notification: any) => {
       if (notification) {
         eventListener(notification as any);

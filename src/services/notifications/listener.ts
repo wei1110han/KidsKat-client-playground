@@ -5,7 +5,7 @@ import { Notification, notificationActions } from '@/bus/notification';
 import { inviteActions } from '@/bus/invite';
 import { friendActions } from '@/bus/friend';
 import { refreshActions } from '@/bus/refresh';
-import { Event } from '@/bus/event';
+import { Event, EVENT_TITLES } from '@/bus/event';
 import moment from 'moment-timezone';
 import { Platform } from 'react-native';
 
@@ -14,9 +14,7 @@ const DAY_IN_HOURS = 24;
 export const notificationListenerService = new (class Listener {
   private dispatch = store.dispatch;
   constructor() {
-    notifee.onBackgroundEvent(async () => {
-      console.log('here');
-    });
+    notifee.onBackgroundEvent(async () => {});
   }
 
   private isSameAmPm = (startDate: moment.Moment, endDate: moment.Moment) =>
@@ -35,7 +33,9 @@ export const notificationListenerService = new (class Listener {
     const endDate = moment(event.endDate);
 
     if (!startDate.isSame(endDate, 'day')) {
-      return `${startDate.format('ddd D/MM')} - ${endDate.format('ddd D/MM')}`;
+      return `${startDate.format('ddd MM/DD')} - ${endDate.format(
+        'ddd MM/DD',
+      )}`;
     }
 
     if (startDate.isSame(moment(), 'day')) {
@@ -47,12 +47,12 @@ export const notificationListenerService = new (class Listener {
     }
 
     if (this.isSameAmPm(startDate, endDate)) {
-      return `${startDate.format('ddd D/MM hh:mm')} - ${endDate.format(
+      return `${startDate.format('ddd MM/DD hh:mm')} - ${endDate.format(
         'hh:mm A',
       )}`;
     }
 
-    return `${startDate.format('ddd D/MM hh:mm A')} - ${endDate.format(
+    return `${startDate.format('ddd MM/DD hh:mm A')} - ${endDate.format(
       'hh:mm A',
     )}`;
   };
@@ -73,10 +73,13 @@ export const notificationListenerService = new (class Listener {
 
   generateNotificationTexts = (notification: Notification.Item) => {
     const TITLES = {
-      NEW_EVENT_CREATED: 'New event',
+      NEW_EVENT_CREATED:
+        EVENT_TITLES?.[notification.event?.type as Event.Types] || '',
       EVENT_UPDATED: `${notification.senderFamily?.nickname} changed event`,
       EVENT_CANCELED: 'Event canceled',
     };
+
+    const hostKid = notification.event?.hostKids?.[0] || '';
 
     switch (notification.type) {
       case 'FRIENDSHIP_REQUEST_RECEIVED':
@@ -104,18 +107,18 @@ export const notificationListenerService = new (class Listener {
       case 'EVENT_REMINDER':
         return {
           title: this.generateReminderTitle(notification.event as Event.Item),
-          body: `from ${
-            notification.senderFamily?.nickname
-          } \n${this.generateTimeRange(notification.event as Event.Item)}`,
+          body: `from ${hostKid} \n${this.generateTimeRange(
+            notification.event as Event.Item,
+          )}`,
         };
       case 'EVENT_UPDATED':
       case 'EVENT_CANCELED':
       case 'NEW_EVENT_CREATED':
         return {
           title: TITLES[notification.type],
-          body: `from ${
-            notification.senderFamily?.nickname
-          } \n${this.generateTimeRange(notification.event as Event.Item)}`,
+          body: `from ${hostKid} \n${this.generateTimeRange(
+            notification.event as Event.Item,
+          )}`,
         };
     }
   };

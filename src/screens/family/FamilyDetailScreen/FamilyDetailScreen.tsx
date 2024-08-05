@@ -86,13 +86,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
             )}
 
             {sections.map(({ data, title, renderComponent }, index) => (
-              <View
-                key={title}
-                style={[
-                  styles.section,
-                  !index && { marginTop: 36 },
-                  !index && !!id && { marginTop: 0 },
-                ]}>
+              <View key={title} style={[styles.section]}>
                 <Typography type="subHeadlineSemiBold">{title}</Typography>
 
                 <View style={styles.items}>

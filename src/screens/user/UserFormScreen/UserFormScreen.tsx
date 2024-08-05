@@ -203,11 +203,11 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
               : onRemove
           }
           buttonTitle="Yes"
-          title="Want to delete?"
+          title="Delete profile?"
         />
 
         <ConfirmModal
-          subTitle="This is the only parent(planner) of this family account. Deleting this parent(planner) will delete the whole family account."
+          subTitle="You need at least one parent(planner) to keep this family account. Are you sure you want to delete this profile and the whole account?"
           visible={isOpenedLastParentConfirmation}
           onClose={() => setIsOpenedLastParentConfirmation(false)}
           onSubmit={onRemove}
