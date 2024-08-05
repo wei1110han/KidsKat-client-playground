@@ -72,15 +72,16 @@ export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
             />
           )}
 
-          {known.notComing.map(child => (
-            <ShortChildCard
-              key={child.id}
-              child={child}
-              isActive={false}
-              onPress={() => setFamilyId(child.familyId || 0)}
-            />
-          ))}
-          {!!unknown.notComing.length && (
+          {type === 'INVITE' &&
+            known.notComing.map(child => (
+              <ShortChildCard
+                key={child.id}
+                child={child}
+                isActive={false}
+                onPress={() => setFamilyId(child.familyId || 0)}
+              />
+            ))}
+          {type === 'INVITE' && !!unknown.notComing.length && (
             <CountCard
               textColor="white"
               color={palette.text.disabled}
