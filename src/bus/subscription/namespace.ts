@@ -34,6 +34,10 @@ export namespace Subscription {
     transactionId: string;
     receiptData: SubscriptionPurchase;
   };
+  export type ReqCreateAndroidPayload = {
+    purchaseToken: string;
+    subscriptionId: string;
+  };
 
   export type ResCreateItem = {};
 

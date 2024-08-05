@@ -61,37 +61,24 @@ export const createItem = createAsyncThunk(
       });
 
       if (purchase) {
+        const _purchase =
+          Platform.OS === 'ios'
+            ? (purchase as SubscriptionPurchase)
+            : (purchase as SubscriptionPurchase[])[0];
+
+        await confirmSubscription(purchase);
+
         if (Platform.OS === 'ios') {
-          const _purchase = purchase as SubscriptionPurchase;
-
-          await confirmSubscription(purchase);
-
           await apiSubscription.createIosItem({
             transactionId: _purchase.transactionId as string,
             receiptData: _purchase,
           });
-
-          await dispatch(familyActions.fetchDetailAsync({}));
-
-          return true;
-        }
-
-        if (Platform.OS === 'android') {
-          const _purchase = purchase as SubscriptionPurchase[];
-
-          await confirmSubscription(purchase);
-
+        } else {
           await apiSubscription.createAndroidItem({
-            purchaseToken: _purchase[0].purchaseToken,
+            purchaseToken: _purchase.purchaseToken || '',
             subscriptionId: SUBSCRIPTIONS.YEARLY,
           });
-
-          await dispatch(familyActions.fetchDetailAsync({}));
-
-          return true;
         }
-
-        await confirmSubscription(purchase);
 
         await dispatch(familyActions.fetchDetailAsync({}));
 
