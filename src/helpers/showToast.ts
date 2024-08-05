@@ -1,3 +1,5 @@
+import { FC } from 'react';
+import { SvgProps } from 'react-native-svg';
 import Toast from 'react-native-toast-message';
 
 interface ToastArgs {
@@ -10,13 +12,20 @@ interface ToastArgs {
   topOffset?: number;
   props?: {
     icon: 'dog' | 'calm_face' | 'excited_face';
+    button?: {
+      onPress: () => void;
+      text: string;
+      rightIcon?: FC<SvgProps>;
+    };
   };
+  autoHide?: boolean;
 }
 
 export const showToast = ({
   title,
   description,
   position = 'bottom',
+  autoHide = true,
   ...rest
 }: ToastArgs) =>
-  Toast.show({ ...rest, position, text1: title, text2: description });
+  Toast.show({ ...rest, position, text1: title, text2: description, autoHide });

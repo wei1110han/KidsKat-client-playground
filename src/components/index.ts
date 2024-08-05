@@ -16,3 +16,4 @@ export * from './Calendar';
 export * from './Poll';
 export * from './onboarding';
 export * from './subscription';
+export * from './FamilyDetail';

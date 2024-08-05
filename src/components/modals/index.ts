@@ -10,3 +10,4 @@ export * from './EventHostsModal';
 export * from './NoteModal';
 export * from './EventActionsModal';
 export * from './GetUnlimitedModal';
+export * from './FamilyDetailModal';

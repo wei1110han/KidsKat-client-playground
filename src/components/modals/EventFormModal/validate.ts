@@ -52,11 +52,7 @@ export const schema = object({
   ),
 
   note: string().max(500, 'Note is too long'),
-  hostKids: array()
-    .required('At least one host is required')
-    .min(1, 'At least one host is required'),
-  guestKids: array()
-    .required('At least one guest is required')
-    .min(1, 'At least one guest is required'),
+  hostKids: array(),
+  guestKids: array(),
   eventIcon: number(),
 }) as ObjectSchema<Event.Form>;

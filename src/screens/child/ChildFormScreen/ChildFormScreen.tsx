@@ -39,7 +39,7 @@ interface Props extends ChildScreenProps<Routes.CHILD_FORM> {
 export const ChildFormScreen = ({
   route,
   navigation,
-  navigateTo = 'CHILDREN_LIST',
+  navigateTo,
   isAuth,
 }: Props) => {
   const { opacity, setIsOpened } = useAnimation();
@@ -65,13 +65,12 @@ export const ChildFormScreen = ({
         <Header
           leftIcon={
             (!isAuth || !!route.params?.id) &&
-            !!family?.kids.length && (
+            (!isAuth || !!family?.kids.length) && (
               <IconButton
                 onPress={() =>
-                  route.params.id
+                  route.params?.id || !navigateTo
                     ? navigation.goBack()
-                    : //TODO: type it
-                      navigation.navigate(Routes[navigateTo] as never)
+                    : navigation.navigate(Routes[navigateTo] as never)
                 }>
                 <ArrowBackIcon color={palette.text.default} />
               </IconButton>

@@ -1,4 +1,4 @@
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, Text, View } from 'react-native';
 import { BaseProps, Styles } from '../types';
 import { SIZES } from '../constants';
 import { getStyles } from './styles';

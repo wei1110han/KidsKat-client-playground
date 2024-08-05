@@ -32,10 +32,15 @@ export const EventDetailCard = ({
 
   const name = useMemo(() => {
     return (
-      <>
+      <Typography
+        onPress={onExpandHosts}
+        numberOfLines={1}
+        disabled={event.hostKids?.length === 1}
+        type="smallTitle"
+        color="secondary">
         {event.hostKids?.[0]?.name}
-        {event.hostKids?.length > 1 && <Text onPress={onExpandHosts}>...</Text>}
-      </>
+        {event.hostKids?.length > 1 && '...'}
+      </Typography>
     );
   }, [event.hostKids]);
 
@@ -43,11 +48,14 @@ export const EventDetailCard = ({
     const text = event.location.slice(0, 20);
 
     return (
-      <Typography type="footnoteMedium" color="tertiary" numberOfLines={1}>
+      <Typography
+        onPress={onOpenLocationModal}
+        disabled={event.location.length < 21}
+        type="footnoteMedium"
+        color="tertiary"
+        numberOfLines={1}>
         {text}
-        {event.location.length > 20 && (
-          <Text onPress={onOpenLocationModal}>...</Text>
-        )}
+        {event.location.length > 20 && '...'}
       </Typography>
     );
   }, [event]);
@@ -66,9 +74,7 @@ export const EventDetailCard = ({
             {EVENT_TITLES[event.type]}
           </Typography>
         </View>
-        <Typography numberOfLines={1} type="smallTitle" color="secondary">
-          {name}
-        </Typography>
+        {name}
       </View>
       <View style={styles.rightSection}>
         <DateView startDate={event.startDate} endDate={event.endDate} />

@@ -25,7 +25,13 @@ export const ChildNavigator = ({ isAuth }: Props) => {
   return (
     <ChildStack.Navigator screenOptions={OPTIONS}>
       <ChildStack.Screen name={Routes.CHILD_FORM}>
-        {props => <ChildFormScreen {...props} isAuth={isAuth} />}
+        {props => (
+          <ChildFormScreen
+            {...props}
+            isAuth={isAuth}
+            navigateTo="CHILDREN_LIST"
+          />
+        )}
       </ChildStack.Screen>
 
       <ChildStack.Screen

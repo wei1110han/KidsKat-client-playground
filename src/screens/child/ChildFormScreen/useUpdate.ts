@@ -11,7 +11,7 @@ import { Routes } from '@/navigation/helpers/Routes';
 
 interface Args {
   id?: number;
-  navigateTo: keyof typeof Routes;
+  navigateTo?: keyof typeof Routes;
 }
 
 export const useUpdate = ({ id, navigateTo }: Args) => {
@@ -61,8 +61,7 @@ export const useUpdate = ({ id, navigateTo }: Args) => {
       });
     }
 
-    //TODO: Type It
-    navigation.navigate(navigateTo as never);
+    navigateTo ? navigation.navigate(navigateTo as never) : navigation.goBack();
   };
 
   const defaultValue = useMemo(

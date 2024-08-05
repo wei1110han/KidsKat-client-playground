@@ -79,7 +79,7 @@ export const notificationListenerService = new (class Listener {
       EVENT_CANCELED: 'Event canceled',
     };
 
-    const hostKid = notification.event?.hostKids?.[0] || '';
+    const hostKid = notification.event?.hostKids?.[0]?.name || '';
 
     switch (notification.type) {
       case 'FRIENDSHIP_REQUEST_RECEIVED':
