@@ -45,4 +45,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 5,
     backgroundColor: palette.colors.yellow,
   },
+  subscriptionKeeperWrapper: {
+    borderRadius: 24,
+    paddingHorizontal: 5,
+    backgroundColor: palette.colors.pink,
+  },
 });

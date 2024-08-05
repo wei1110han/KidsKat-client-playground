@@ -1,7 +1,12 @@
 import { uiActions } from '@/bus/ui';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-import { getSubscriptions, initConnection } from 'react-native-iap';
+import {
+  getSubscriptions,
+  initConnection,
+  getPendingPurchasesIOS,
+  finishTransaction,
+} from 'react-native-iap';
 import { SUBSCRIPTIONS } from '../constants';
 import { getTypedError } from '@/helpers';
 import { Subscription } from '../namespace';
@@ -13,6 +18,14 @@ export const fetchItems = createAsyncThunk(
       dispatch(uiActions.toggleLoader({ name: 'subscription', loading: true }));
 
       await initConnection();
+
+      // console.log(
+      //   await Promise.all(
+      //     await (
+      //       await getPendingPurchasesIOS()
+      //     ).map(purchase => finishTransaction({ purchase })),
+      //   ),
+      // );
 
       const subscriptions = await getSubscriptions({
         skus: [SUBSCRIPTIONS.YEARLY],

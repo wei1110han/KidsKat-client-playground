@@ -16,10 +16,18 @@ export const styles = StyleSheet.create({
   },
   button: {
     marginBottom: 32,
+    gap: 8,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
   },
   signOut: {
     marginLeft: 16,
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+
+    paddingHorizontal: 16,
   },
 });

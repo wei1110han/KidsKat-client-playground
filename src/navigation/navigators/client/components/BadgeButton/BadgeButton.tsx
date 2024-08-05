@@ -7,8 +7,7 @@ import { useData } from './useData';
 interface Props extends BottomTabBarButtonProps {}
 
 export const BadgeButton = ({ children, ...rest }: Props) => {
-  // const { count } = useData();
-  const count = 1;
+  const { count } = useData();
 
   return (
     <TouchableOpacity
