@@ -6,7 +6,11 @@ import { Container, Typography } from '@/components/base';
 import CloseIcon from '@/assets/icons/close.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 
-import { IconButton, SecondaryButton } from '@/components/buttons';
+import {
+  IconButton,
+  PrimaryButton,
+  SecondaryButton,
+} from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 
 interface Props {
@@ -35,19 +39,19 @@ export const InviteCard = ({ invite, onAccept, onDecline }: Props) => {
       </View>
       <Typography type="body">{invite.note}</Typography>
       <View style={styles.footer}>
-        <SecondaryButton
+        <PrimaryButton
           rightIcon={props => (
             <CheckMarkIcon {...props} height={16} width={16} />
           )}
           onPress={onAccept}
           wrapperStyle={styles.button}>
           Accept
-        </SecondaryButton>
+        </PrimaryButton>
         <SecondaryButton
           rightIcon={props => <CloseIcon {...props} height={12} width={12} />}
           onPress={onDecline}
           wrapperStyle={styles.button}>
-          Decline
+          Ignore
         </SecondaryButton>
       </View>
     </Container>

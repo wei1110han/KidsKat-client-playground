@@ -1,4 +1,4 @@
-import { Container, IconButton, Typography } from '@/components';
+import { Container, IconButton, PrimaryButton, Typography } from '@/components';
 import palette from '@/themes/palettes/light.palette';
 import { View } from 'react-native';
 import { styles } from './styles';
@@ -8,6 +8,8 @@ import CloseIcon from '@/assets/icons/close.svg';
 import CalmFaceIcon from './assets/calm-face.svg';
 import ExcitedFaceIcon from './assets/excited-face.svg';
 import DogIcon from './assets/dog.svg';
+import { FC } from 'react';
+import { SvgProps } from 'react-native-svg';
 
 const ICONS = {
   dog: <DogIcon />,
@@ -15,11 +17,20 @@ const ICONS = {
   excited_face: <ExcitedFaceIcon />,
 };
 
+interface Props {
+  icon: 'dog' | 'calm_face' | 'excited_face';
+  button?: {
+    onPress: () => void;
+    text: string;
+    rightIcon?: FC<SvgProps>;
+  };
+}
+
 export const NewInfoToast = ({
   hide,
   text1,
   props,
-}: ToastConfigParams<{ icon: 'dog' | 'calm_face' | 'excited_face' }>) => {
+}: ToastConfigParams<Props>) => {
   return (
     <Container style={styles.wrapper}>
       <View style={styles.content}>
@@ -34,6 +45,20 @@ export const NewInfoToast = ({
           type="bodySmall">
           {text1}
         </Typography>
+
+        {props.button && (
+          <Container>
+            <PrimaryButton
+              wrapperStyle={styles.button}
+              rightIcon={props.button.rightIcon}
+              onPress={() => {
+                props.button?.onPress?.();
+                hide();
+              }}>
+              {props.button.text}
+            </PrimaryButton>
+          </Container>
+        )}
       </View>
     </Container>
   );

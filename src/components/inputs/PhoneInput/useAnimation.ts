@@ -21,7 +21,7 @@ export const useAnimation = () => {
 
   const height = animation.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 280],
+    outputRange: [0, 168],
   });
 
   return { isOpened, setIsOpened, rotate, height };

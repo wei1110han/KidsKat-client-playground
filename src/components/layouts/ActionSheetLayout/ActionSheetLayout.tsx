@@ -58,7 +58,6 @@ export const ActionSheetLayout = ({
           overlayColor={palette.background.overlay}
           blurAmount={2}
         />
-        <ToastLayout />
 
         <Loader visible={isLoading} />
         <Pressable style={styles.overlay} onPress={onClose} />
@@ -91,6 +90,8 @@ export const ActionSheetLayout = ({
           </Container>
 
           {children}
+
+          <ToastLayout />
         </View>
       </KeyboardAvoidingView>
     </Modal>

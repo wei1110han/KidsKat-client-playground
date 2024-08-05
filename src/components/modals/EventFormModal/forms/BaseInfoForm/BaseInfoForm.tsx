@@ -86,7 +86,7 @@ export const BaseInfoForm = ({
 }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
-  const { children } = useData();
+  const { children } = useData({ onClose, visible });
 
   const typedType = type as Event.Types;
 

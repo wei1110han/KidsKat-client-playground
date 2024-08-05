@@ -3,18 +3,18 @@ import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { ShortChildCard } from '@/components/cards';
 import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { styles } from './styles';
 import {
   EventDetailCard,
   IncomingChildrenView,
   LocationModal,
+  NoteField,
 } from './components';
 import { PrimaryButton, SecondaryButton } from '@/components/buttons';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import EditIcon from '@/assets/icons/edit.svg';
-import NoteIcon from '@/assets/icons/note.svg';
 import ShareIcon from '@/assets/icons/share.svg';
 import OffIcon from '@/assets/icons/off.svg';
 import DuplicateIcon from '@/assets/icons/copy-from.svg';
@@ -24,10 +24,10 @@ import { getNewArr, groupKidsByFamily } from '@/helpers';
 import { EventHostsModal } from '../EventHostsModal';
 import moment from 'moment-timezone';
 import palette from '@/themes/palettes/light.palette';
-import { NoteModal } from '../NoteModal';
 import { EventActionsModal } from '../EventActionsModal';
 import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
+import { FamilyDetailModal } from '../FamilyDetailModal';
 
 interface Props {
   visible: boolean;
@@ -37,6 +37,8 @@ interface Props {
 }
 
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
+  const [familyId, setFamilyId] = useState(0);
+
   const {
     isLoading,
     detail,
@@ -96,21 +98,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
               onOpenLocationModal={() => setModalType('location')}
             />
 
-            {!!detail.note && (
-              <TouchableOpacity
-                onPress={() => setModalType('note')}
-                style={styles.noteWrapper}
-                activeOpacity={0.6}>
-                <NoteIcon color={palette.text.hints} />
-                <Typography
-                  style={styles.note}
-                  numberOfLines={1}
-                  ellipsizeMode="tail"
-                  type="bodyLight">
-                  {detail.note}
-                </Typography>
-              </TouchableOpacity>
-            )}
+            <NoteField note={detail?.note || ''} />
 
             <View style={styles.children}>
               <Typography type="subHeadlineSemiBold">
@@ -125,7 +113,11 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={({ id }) => `${id}`}
                   renderItem={({ item }) => (
-                    <ShortChildCard isActive={item.isAccepted} child={item} />
+                    <ShortChildCard
+                      onPress={() => setFamilyId(item.familyId || 0)}
+                      isActive={item.isAccepted}
+                      child={item}
+                    />
                   )}
                 />
               ) : (
@@ -206,6 +198,12 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
         visible={modalType === 'actions'}
       />
 
+      <FamilyDetailModal
+        id={familyId}
+        onClose={() => setFamilyId(0)}
+        visible={!!familyId}
+      />
+
       <EventFormModal
         onGlobalClose={() => {
           onClose();
@@ -226,11 +224,6 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
         visible={modalType === 'hosts'}
         onClose={() => setModalType('')}
         kids={detail?.hostKids || []}
-      />
-      <NoteModal
-        note={detail?.note || ''}
-        onClose={() => setModalType('')}
-        visible={modalType === 'note'}
       />
     </ActionSheetLayout>
   );

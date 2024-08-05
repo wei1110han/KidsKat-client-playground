@@ -13,9 +13,9 @@ export type HomeStackParamList = {
   [Routes.HOME]: undefined;
   [Routes.FRIEND_NAVIGATOR]: undefined;
   [Routes.PROFILE_NAVIGATOR]: {
-    screen: Routes.PROFILE_SETTINGS | Routes.SUBSCRIPTION;
+    screen: Routes.PROFILE_SETTINGS | Routes.SUBSCRIPTION_CONTROL;
   };
-  [Routes.FAMILY_NAVIGATOR]: { id: number };
+  [Routes.FAMILY_NAVIGATOR]: { id: number; isChildFirst?: boolean };
 };
 
 export interface HomeScreenProps<Route extends keyof HomeStackParamList>
