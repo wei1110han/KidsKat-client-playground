@@ -89,9 +89,9 @@ export const useInitNotifications = () => {
   );
 
   useEffect(() => {
-    notifee.getInitialNotification().then((notification: any) => {
+    notifee.getInitialNotification().then(notification => {
       if (notification) {
-        eventListener(notification as any);
+        eventListener(notification.notification.data as Notification.Data);
       }
     });
   }, [eventListener]);
@@ -105,6 +105,15 @@ export const useInitNotifications = () => {
   useEffect(() => {
     setEvents();
 
+    notifee.onBackgroundEvent(async event => {
+      if (event.type === EventType.PRESS) {
+        notifee.setBadgeCount((await notifee.getBadgeCount()) - 1);
+
+        eventListener(
+          (event.detail.notification?.data || {}) as Notification.Data,
+        );
+      }
+    });
     notifee.onForegroundEvent(async event => {
       if (event.type === EventType.PRESS) {
         notifee.setBadgeCount((await notifee.getBadgeCount()) - 1);

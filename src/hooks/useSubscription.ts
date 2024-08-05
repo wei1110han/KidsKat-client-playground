@@ -115,7 +115,9 @@ export const useSubscription = () => {
   );
 
   const checkThatUserIsSubscriptionKeeper = useCallback(
-    (id: number) => family?.subscription?.ownerId === id,
+    (id: number) =>
+      family?.subscription.plan !== 'TRIAL' &&
+      family?.subscription?.ownerId === id,
     [family],
   );
 
@@ -125,7 +127,7 @@ export const useSubscription = () => {
     endTrialDateFormatted,
     endDateFormatted,
     isTrial,
-    isSubscribed: true,
+    isSubscribed,
     isSubscriptionKeeper,
     checkThatUserIsSubscriptionKeeper,
   };
