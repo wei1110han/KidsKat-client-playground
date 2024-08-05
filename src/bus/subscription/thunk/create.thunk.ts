@@ -60,6 +60,8 @@ export const createItem = createAsyncThunk(
         sku: SUBSCRIPTIONS.YEARLY,
       });
 
+      console.log(purchase);
+
       if (purchase) {
         const _purchase =
           Platform.OS === 'ios'
