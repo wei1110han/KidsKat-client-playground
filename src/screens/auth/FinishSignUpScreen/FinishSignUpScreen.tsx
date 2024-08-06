@@ -33,7 +33,7 @@ export const FinishSignUpScreen = ({
               <Typography type="bodyBold" color="pink">
                 Unlimited
               </Typography>{' '}
-              for free trial
+              for free
             </Typography>
 
             <SubscriptionDivider price={subscription?.price} />

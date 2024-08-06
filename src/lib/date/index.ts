@@ -19,6 +19,6 @@ export const dateHandler = new (class DateHandler {
   });
 
   getLocalDate = (date?: DateVariations) => {
-    return moment(date).local().format('YYYY-MM-DD');
+    return moment(date).format('YYYY-MM-DD');
   };
 })();

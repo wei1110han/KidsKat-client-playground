@@ -73,6 +73,8 @@ export const Day = ({
   const isMyEvent = (event: Event.Item) => event.hostFamily === family?.id;
   const isToday = today === day.date;
 
+  console.log(today);
+
   return (
     <TouchableOpacity
       activeOpacity={0.6}

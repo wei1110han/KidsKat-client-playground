@@ -10,6 +10,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     flex: 1,
   },
+  options: {
+    flex: 1,
+  },
   icon: {
     marginTop: 40,
   },

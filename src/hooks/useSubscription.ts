@@ -95,11 +95,11 @@ export const useSubscription = () => {
   const endTrialDateFormatted = useMemo(() => {
     if (!family?.subscription) return 'Unknown';
 
-    return moment(family.subscription?.trialEndDate).format('MMMM Do YYYY');
+    return moment(family.subscription?.trialEndDate).format('MMM DD, YYYY');
   }, [family]);
 
   const endDateFormatted = useMemo(() => {
-    return moment().format('MMMM Do YYYY');
+    return moment().format('MMM DD, YYYY');
   }, []);
 
   const isTrial = useMemo(

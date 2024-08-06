@@ -79,7 +79,11 @@ export const FinishSubscriptionScreen = ({
       </Container>
       <Container gap="small" style={styles.footer}>
         {!isSubscriptionKeeper && (
-          <Typography color="disabled" type="footnoteMedium" numberOfLines={2}>
+          <Typography
+            style={styles.textCenter}
+            color="disabled"
+            type="footnoteMedium"
+            numberOfLines={2}>
             *Only subscription holder can manage the plan
           </Typography>
         )}

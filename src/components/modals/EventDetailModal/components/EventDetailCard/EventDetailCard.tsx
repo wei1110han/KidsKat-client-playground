@@ -35,7 +35,6 @@ export const EventDetailCard = ({
       <Typography
         onPress={onExpandHosts}
         numberOfLines={1}
-        disabled={event.hostKids?.length === 1}
         type="smallTitle"
         color="secondary">
         {event.hostKids?.[0]?.name}

@@ -93,7 +93,13 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
           <ScrollView showsVerticalScrollIndicator={false}>
             <EventDetailCard
               event={detail}
-              onExpandHosts={() => setModalType('hosts')}
+              onExpandHosts={() => {
+                if (detail.hostKids.length > 1) {
+                  setModalType('hosts');
+                } else {
+                  setFamilyId(detail.hostKids?.[0]?.familyId || 0);
+                }
+              }}
               isMine={isMine}
               onOpenLocationModal={() => setModalType('location')}
             />
