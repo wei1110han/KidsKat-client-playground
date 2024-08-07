@@ -1,7 +1,7 @@
 import { TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { getStyles } from './styles';
 import { Typography } from '@/components/base';
-import { format } from 'date-fns';
+import moment from 'moment-timezone';
 
 interface Props {
   isActive: boolean;
@@ -33,12 +33,12 @@ export const DayCard = ({
       <Typography
         style={{ lineHeight: 12 }}
         type={isActive ? 'smallerMediumCaption' : 'smallerCaption'}>
-        {format(new Date(`${timestamp}T00:00:00`), 'iiiii')}
+        {moment(timestamp).format('dd')[0]}
       </Typography>
       <Typography
         style={{ fontSize: !index ? 11 : 12, lineHeight: 15 }}
         type={isActive ? 'footnoteMedium' : 'smallCaption'}>
-        {!index ? 'Today' : format(new Date(`${timestamp}T00:00:00`), 'dd')}
+        {!index ? 'Today' : moment(timestamp).format('DD')}
       </Typography>
       {hasEvents && !isActive && <View style={[styles.dot]} />}
     </TouchableOpacity>

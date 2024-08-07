@@ -95,11 +95,11 @@ export const useSubscription = () => {
   const endTrialDateFormatted = useMemo(() => {
     if (!family?.subscription) return 'Unknown';
 
-    return moment(family.subscription?.trialEndDate).format('MMMM Do YYYY');
+    return moment(family.subscription?.trialEndDate).format('MMM DD, YYYY');
   }, [family]);
 
   const endDateFormatted = useMemo(() => {
-    return moment().format('MMMM Do YYYY');
+    return moment().format('MMM DD, YYYY');
   }, []);
 
   const isTrial = useMemo(
@@ -115,7 +115,9 @@ export const useSubscription = () => {
   );
 
   const checkThatUserIsSubscriptionKeeper = useCallback(
-    (id: number) => family?.subscription?.ownerId === id,
+    (id: number) =>
+      family?.subscription.plan !== 'TRIAL' &&
+      family?.subscription?.ownerId === id,
     [family],
   );
 
@@ -125,7 +127,7 @@ export const useSubscription = () => {
     endTrialDateFormatted,
     endDateFormatted,
     isTrial,
-    isSubscribed: true,
+    isSubscribed,
     isSubscriptionKeeper,
     checkThatUserIsSubscriptionKeeper,
   };

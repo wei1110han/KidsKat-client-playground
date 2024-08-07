@@ -100,11 +100,9 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
                   <View style={styles.labels}>
                     {checkThatUserIsSubscriptionKeeper(id) && (
                       <View style={styles.subscriptionKeeperWrapper}>
-                        {user?.id === id && (
-                          <Typography type="tagLabel" color="white">
-                            Subscription holder
-                          </Typography>
-                        )}
+                        <Typography type="tagLabel" color="white">
+                          Subscription holder
+                        </Typography>
                       </View>
                     )}
                     {user?.id === id && (

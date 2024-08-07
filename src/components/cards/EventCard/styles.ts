@@ -42,7 +42,7 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
       gap: 4,
     },
     dataContainer: {
-      flex: 0.5,
+      flex: 0.6,
       alignItems: 'flex-start',
     },
 

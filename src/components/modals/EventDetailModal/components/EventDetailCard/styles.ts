@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   rightSection: {
-    flex: 0.7,
+    flex: 0.8,
     gap: 8,
   },
 

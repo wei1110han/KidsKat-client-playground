@@ -41,7 +41,14 @@ export const IncomingChildrenView = ({
     [detail],
   );
 
-  const hasUnknown = myChildren.length !== detail.guestKids.length;
+  const hasUnknown = useMemo(
+    () =>
+      detail.guestKids.some(
+        ({ id, status }) =>
+          !myChildren.find(child => child.id === id) && status === 'COMING',
+      ),
+    [],
+  );
 
   return (
     <ScrollView

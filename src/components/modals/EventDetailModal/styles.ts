@@ -28,15 +28,7 @@ export const styles = StyleSheet.create({
   button: {
     flex: 1,
   },
-  note: {
-    flex: 1,
-  },
-  noteWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    marginTop: 28,
-  },
+
 
   endedWrapper: {
     flexDirection: 'row',

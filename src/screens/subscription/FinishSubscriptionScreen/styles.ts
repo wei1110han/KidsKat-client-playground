@@ -24,6 +24,11 @@ export const styles = StyleSheet.create({
   endDate: {
     marginTop: 16,
   },
+  
 
-  footer: { marginTop: 8, gap: 8 },
+  footer: {
+    marginTop: 32,
+    gap: 8,
+    marginBottom: 16,
+  },
 });

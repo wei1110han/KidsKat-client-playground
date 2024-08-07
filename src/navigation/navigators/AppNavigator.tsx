@@ -18,7 +18,7 @@ import { ClientNavigator } from './client';
 
 import { useInitNotifications } from '@/services/notifications';
 import { Routes } from '../helpers/Routes';
-import { FamilyNavigator } from './client/navigators';
+import { FamilyNavigator, ProfileNavigator } from './client/navigators';
 
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;
@@ -26,6 +26,7 @@ export type AppStackParamList = {
   [Routes.ONBOARDING]: undefined;
   [Routes.CLIENT_NAVIGATOR]: undefined;
   [Routes.FAMILY_NAVIGATOR]: { id: number; isChildFirst?: boolean };
+  [Routes.PROFILE_NAVIGATOR]: undefined;
 };
 
 export interface AppScreenProps<Route extends keyof AppStackParamList>
@@ -53,7 +54,7 @@ export const AppNavigator = () => {
       <AppStack.Navigator
         screenOptions={OPTIONS}
         initialRouteName={
-          user ? Routes.CLIENT_NAVIGATOR : Routes.AUTH_NAVIGATOR
+          !user ? Routes.CLIENT_NAVIGATOR : Routes.AUTH_NAVIGATOR
         }>
         <AppStack.Screen
           name={Routes.AUTH_NAVIGATOR}
@@ -75,6 +76,12 @@ export const AppNavigator = () => {
           <AppStack.Screen
             name={Routes.FAMILY_NAVIGATOR}
             component={FamilyNavigator}
+          />
+        )}
+        {!!user && (
+          <AppStack.Screen
+            name={Routes.PROFILE_NAVIGATOR}
+            component={ProfileNavigator}
           />
         )}
       </AppStack.Navigator>

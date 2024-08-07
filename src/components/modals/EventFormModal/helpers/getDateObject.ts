@@ -1,5 +1,4 @@
 import { Event } from '@/bus/event';
-import { removeTimezone } from '@/helpers';
 import moment from 'moment-timezone';
 
 export const getDateObject = (
@@ -19,7 +18,7 @@ export const getDateObject = (
       isDifferent: isDifferentDate,
       date: {
         startDate: newDate.startDate.toISOString(),
-        endDate: newDate.startDate.toISOString(),
+        endDate: newDate.endDate.toISOString(),
       },
     };
   }

@@ -9,16 +9,27 @@ interface Args {
 
   visible: boolean;
   onClose: () => void;
+
+  onPressOnChild?: (id: number) => void;
 }
 
-export const EventHostsModal = ({ kids, ...rest }: Args) => {
+export const EventHostsModal = ({
+  kids,
+  onPressOnChild = () => {},
+  ...rest
+}: Args) => {
   return (
     <ActionSheetLayout {...rest} title="Hosts">
       <FlatList
         style={styles.container}
         contentContainerStyle={styles.content}
         data={kids}
-        renderItem={({ item }) => <ChildCard child={item} />}
+        renderItem={({ item }) => (
+          <ChildCard
+            onPress={() => onPressOnChild(item.familyId || 0)}
+            child={item}
+          />
+        )}
         keyExtractor={({ id }) => `${id}`}
       />
     </ActionSheetLayout>

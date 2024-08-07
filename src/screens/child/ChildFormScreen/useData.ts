@@ -77,7 +77,6 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
         });
       }
 
-      console.log(navigateTo);
 
       navigateTo
         ? navigation.navigate(navigateTo as never)

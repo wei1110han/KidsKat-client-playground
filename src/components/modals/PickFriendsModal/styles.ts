@@ -10,8 +10,9 @@ interface Args {
 export const getStyles = ({ bottom, top, height }: Args) =>
   StyleSheet.create({
     list: {
-      maxHeight: height - 300,
+      maxHeight: height - 370,
       paddingHorizontal: 16,
+      marginTop: 24,
     },
     listContainer: {
       gap: 8,
@@ -19,5 +20,8 @@ export const getStyles = ({ bottom, top, height }: Args) =>
     },
     footer: {
       paddingVertical: 16,
+    },
+    containerRemover: {
+      marginHorizontal: -16,
     },
   });

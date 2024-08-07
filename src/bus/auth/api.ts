@@ -34,7 +34,7 @@ export const apiAuth = {
       data: parentId
         ? {
             ...data,
-            id: parentId,
+            parentId: parentId,
           }
         : data,
     });
