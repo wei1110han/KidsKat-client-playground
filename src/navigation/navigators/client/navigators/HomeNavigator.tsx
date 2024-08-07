@@ -35,10 +35,6 @@ export const HomeNavigator = () => {
         name={Routes.FRIEND_NAVIGATOR}
         component={FriendNavigator}
       />
-      <HomeStack.Screen
-        name={Routes.FAMILY_NAVIGATOR}
-        component={FamilyNavigator}
-      />
     </HomeStack.Navigator>
   );
 };

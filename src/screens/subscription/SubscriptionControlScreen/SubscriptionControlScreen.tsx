@@ -42,11 +42,11 @@ export const SubscriptionControlScreen = ({
   } = useData();
 
   const title = useMemo(() => {
-    if (isTrial) {
-      return 'free trial ends on';
-    }
     if (isSubscribed) {
       return 'plan ends on';
+    }
+    if (isTrial) {
+      return 'free trial ends on';
     }
 
     return '';
@@ -61,7 +61,7 @@ export const SubscriptionControlScreen = ({
               <BackArrowIcon color={palette.text.default} />
             </IconButton>
           }>
-          {route.params.isManaging ? 'Manage subscription' : 'Subscription'}
+          {route.params?.isManaging ? 'Manage subscription' : 'Subscription'}
         </Header>
       </Container>
       <ScrollView style={styles.options}>
@@ -87,7 +87,6 @@ export const SubscriptionControlScreen = ({
           price={`${subscription?.price || '0'} / year`}
           type="FULL"
           onPress={onSubscribe}
-          // onPress={() => navigation.navigate(Routes.FINISH_SUBSCRIPTION)}
           endDate={endDateFormatted}
         />
 

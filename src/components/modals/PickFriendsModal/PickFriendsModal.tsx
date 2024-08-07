@@ -11,6 +11,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEffect, useState } from 'react';
 import { Child } from '@/bus/child';
 import { getNewArr } from '@/helpers';
+import { Tags } from '@/components/Tags';
+import { ChildOptionCard } from '@/components/cards';
+import { View } from 'react-native';
 
 interface Props {
   visible: boolean;
@@ -21,6 +24,8 @@ interface Props {
 
   title: string;
   single?: boolean;
+
+  withTags?: boolean;
 }
 
 export const PickFriendsModal = ({
@@ -30,9 +35,11 @@ export const PickFriendsModal = ({
   value,
   title,
   single,
+  withTags,
 }: Props) => {
   const [children, setChildren] = useState<Child.Item[]>([]);
-  const { items, isLoading } = useData();
+  const { items, isLoading, childItems, setSelectedTag, selectedTag, tags } =
+    useData();
 
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
@@ -61,28 +68,52 @@ export const PickFriendsModal = ({
       visible={visible}
       onClose={onClose}
       title={title}>
+      {withTags && (
+        <Tags onSelectTag={setSelectedTag} selected={selectedTag} tags={tags} />
+      )}
+
       <FlatList
         style={styles.list}
-        data={items}
+        data={selectedTag ? childItems : items}
         contentContainerStyle={styles.listContainer}
         keyExtractor={({ id }) => `${id}`}
-        renderItem={({ item }) => (
-          <FamilySelect
-            selected={children}
-            onPress={child =>
-              single
-                ? onSingleSubmit(child)
-                : setChildren(
-                    getNewArr({
-                      entities: children,
-                      entity: child,
-                      key: 'id',
-                    }),
-                  )
-            }
-            family={item}
-          />
-        )}
+        renderItem={({ item }) =>
+          selectedTag ? (
+            <View style={styles.containerRemover}>
+              <ChildOptionCard
+                isSelected={children.some(({ id }) => id === item.id)}
+                onPress={() =>
+                  single
+                    ? onSingleSubmit(item as unknown as Child.Item)
+                    : setChildren(
+                        getNewArr({
+                          entities: children,
+                          entity: item as unknown as Child.Item,
+                          key: 'id',
+                        }),
+                      )
+                }
+                child={item as unknown as Child.Item}
+              />
+            </View>
+          ) : (
+            <FamilySelect
+              selected={children}
+              onPress={child =>
+                single
+                  ? onSingleSubmit(child)
+                  : setChildren(
+                      getNewArr({
+                        entities: children,
+                        entity: child,
+                        key: 'id',
+                      }),
+                    )
+              }
+              family={item}
+            />
+          )
+        }
       />
 
       {!single && (

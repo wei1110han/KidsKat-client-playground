@@ -73,12 +73,17 @@ export const Day = ({
   const isMyEvent = (event: Event.Item) => event.hostFamily === family?.id;
   const isToday = today === day.date;
 
-  console.log(today);
-
   return (
     <TouchableOpacity
       activeOpacity={0.6}
-      onPress={() => dispatch(dateActions.saveCalendar(day.date))}
+      onPress={() => {
+        dispatch(dateActions.saveCalendar(day.date));
+        if (cutEvents.length) {
+          cutEvents.length > 1
+            ? onOpenFullSchedule()
+            : onPressOnEvent(cutEvents[0].id);
+        }
+      }}
       disabled={dateHandler.isPast(
         `${day.date}T23:59:59Z`,
         `${today}T00:00:00Z`,
@@ -93,14 +98,8 @@ export const Day = ({
 
         <View style={styles.events}>
           {cutEvents.map(event => (
-            <TouchableOpacity
+            <View
               key={event.id}
-              onPress={() =>
-                cutEvents.length > 1
-                  ? onOpenFullSchedule()
-                  : onPressOnEvent(event.id)
-              }
-              activeOpacity={0.6}
               style={[
                 styles.event,
                 {
@@ -115,16 +114,13 @@ export const Day = ({
               {family?.id === event.hostFamily && (
                 <EditIcon height={12} width={12} color={palette.text.white} />
               )}
-            </TouchableOpacity>
+            </View>
           ))}
 
           {events.length > 3 && (
-            <IconButton
-              padding={0}
-              style={styles.dots}
-              onPress={onOpenFullSchedule}>
+            <View style={styles.dots}>
               <DotsIcon />
-            </IconButton>
+            </View>
           )}
         </View>
       </View>

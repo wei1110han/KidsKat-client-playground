@@ -236,6 +236,7 @@ export const BaseInfoForm = ({
                   onClose={() => setModalType('')}
                   onChange={onChange}
                   value={value}
+                  withTags
                 />
               </View>
             )}

@@ -24,6 +24,7 @@ export const styles = StyleSheet.create({
   endDate: {
     marginTop: 16,
   },
+  
 
   footer: {
     marginTop: 32,

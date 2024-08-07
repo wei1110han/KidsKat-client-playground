@@ -1,4 +1,4 @@
-import { SafeAreaView, View } from 'react-native';
+import { SafeAreaView, TouchableOpacity, View } from 'react-native';
 
 import Icon from './assets/icon.svg';
 import ChevronIcon from '@/assets/icons/chevron.svg';
@@ -33,10 +33,28 @@ export const FinishSignUpScreen = ({
               <Typography type="bodyBold" color="pink">
                 Unlimited
               </Typography>{' '}
-              for free
+              for free!
             </Typography>
 
-            <SubscriptionDivider price={subscription?.price} />
+            <TouchableOpacity
+              activeOpacity={0.6}
+              onPress={() =>
+                navigation.reset({
+                  index: 1,
+                  routes: [
+                    { name: Routes.CLIENT_NAVIGATOR },
+
+                    {
+                      name: Routes.PROFILE_NAVIGATOR,
+                      params: {
+                        screen: Routes.SUBSCRIPTION_CONTROL,
+                      },
+                    },
+                  ],
+                })
+              }>
+              <SubscriptionDivider price={subscription?.price} />
+            </TouchableOpacity>
           </View>
         </View>
         <View style={styles.footer}>
