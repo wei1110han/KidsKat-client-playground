@@ -98,8 +98,15 @@ export const notificationListenerService = new (class Listener {
           body: `by ${notification.senderFamily?.nickname}'s family`,
         };
       case 'INVITATION_REPLIED':
+        const guestKids =
+          notification.event?.guestKids?.filter?.(
+            ({ familyId }) => familyId === notification.senderFamily.id,
+          ) || [];
+
+        const title = guestKids?.[0]?.name || '';
+
         return {
-          title: `${notification.receiverFamily?.nickname} replied to`,
+          title: `${title} replied to`,
           body: `from you \n${this.generateTimeRange(
             notification.event as Event.Item,
           )}`,

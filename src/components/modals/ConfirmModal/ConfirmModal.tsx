@@ -14,12 +14,14 @@ interface Props extends Omit<ModalProps, ExcludedProps> {
   subTitle?: string;
   onSubmit?: () => void;
   buttonTitle?: string;
+  withoutCheckmark?: boolean;
 }
 
 export const ConfirmModal = ({
   onSubmit,
   subTitle,
   buttonTitle = 'Yes',
+  withoutCheckmark,
   ...rest
 }: Props) => {
   const onInternalSubmit = () => {
@@ -38,9 +40,11 @@ export const ConfirmModal = ({
 
         <SecondaryButton
           onPress={onInternalSubmit}
-          rightIcon={props => (
-            <CheckMarkIcon {...props} height={16} width={16} />
-          )}>
+          rightIcon={
+            withoutCheckmark
+              ? undefined
+              : props => <CheckMarkIcon {...props} height={16} width={16} />
+          }>
           {buttonTitle}
         </SecondaryButton>
       </Container>
