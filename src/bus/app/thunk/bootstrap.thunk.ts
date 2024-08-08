@@ -22,8 +22,9 @@ export const bootstrap = createAsyncThunk(
         token && dispatch(familyActions.fetchDetailAsync({})),
       ]);
 
-      dispatch(subscriptionActions.fetchItemsAsync({})),
-        token && dispatch(tagActions.fetchItemsAsync({}));
+      dispatch(subscriptionActions.fetchItemsAsync({}));
+
+      token && dispatch(tagActions.fetchItemsAsync({}));
       token && dispatch(notificationActions.fetchItemsAsync({}));
       if (!token) {
         reset({ routes: [{ name: Routes.AUTH_NAVIGATOR }] });

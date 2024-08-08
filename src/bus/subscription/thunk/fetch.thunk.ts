@@ -10,6 +10,7 @@ import {
 import { SUBSCRIPTIONS } from '../constants';
 import { getTypedError } from '@/helpers';
 import { Subscription } from '../namespace';
+import { subscriptionActions } from '../slice';
 
 export const fetchItems = createAsyncThunk(
   'subscription/fetchItems',
@@ -19,13 +20,7 @@ export const fetchItems = createAsyncThunk(
 
       await initConnection();
 
-      // console.log(
-      //   await Promise.all(
-      //     await (
-      //       await getPendingPurchasesIOS()
-      //     ).map(purchase => finishTransaction({ purchase })),
-      //   ),
-      // );
+      dispatch(subscriptionActions.checkStatusAsync());
 
       const subscriptions = await getSubscriptions({
         skus: [SUBSCRIPTIONS.YEARLY],

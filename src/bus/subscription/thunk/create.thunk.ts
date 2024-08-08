@@ -13,6 +13,10 @@ import { isIAPError } from '@/guards';
 import { Platform } from 'react-native';
 import { apiSubscription } from '../api';
 import { familyActions } from '@/bus/family';
+import { subscriptionSelectors } from '..';
+import { RootState } from '@/store/rootReducer';
+
+const IS_SUBSCRIPTION_HOLDER_ERROR_KEY = 'IS_HOLDER_OF_ANOTHER_FAMILY';
 
 const confirmSubscription = async (
   purchase: SubscriptionPurchase | SubscriptionPurchase[],
@@ -38,8 +42,15 @@ const confirmSubscription = async (
 
 export const createItem = createAsyncThunk(
   'subscription/createItem',
-  async (payload: Subscription.ReqCreateItem, { dispatch }) => {
+  async (payload: Subscription.ReqCreateItem, { dispatch, getState }) => {
     try {
+      const isSubscriptionHolder =
+        subscriptionSelectors.getIsSubscriptionHolder(getState() as RootState);
+
+      if (isSubscriptionHolder) {
+        throw new Error(IS_SUBSCRIPTION_HOLDER_ERROR_KEY);
+      }
+
       dispatch(
         uiActions.toggleLoader({ name: 'subscription_actions', loading: true }),
       );
@@ -60,13 +71,15 @@ export const createItem = createAsyncThunk(
         sku: SUBSCRIPTIONS.YEARLY,
       });
 
-      console.log(purchase);
+      // family?.subscription.receipt.
 
       if (purchase) {
         const _purchase =
           Platform.OS === 'ios'
             ? (purchase as SubscriptionPurchase)
             : (purchase as SubscriptionPurchase[])[0];
+
+        console.log(_purchase.transactionReceipt);
 
         await confirmSubscription(purchase);
 
@@ -90,6 +103,15 @@ export const createItem = createAsyncThunk(
       return false;
     } catch (e: any) {
       console.log('error create subscription item', e);
+
+      console.log(e.message);
+      if (e.message === IS_SUBSCRIPTION_HOLDER_ERROR_KEY) {
+        return {
+          error: {
+            message: 'You are subscription holder of another family',
+          },
+        };
+      }
 
       if (isIAPError(e)) return e;
       if (

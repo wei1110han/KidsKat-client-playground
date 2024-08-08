@@ -40,7 +40,8 @@ interface Props extends UserScreenProps<Routes.USER_FORM> {
 }
 
 export const UserFormScreen = ({ id, navigation, route }: Props) => {
-  const { checkThatUserIsSubscriptionKeeper } = useSubscription();
+  const { checkThatUserIsSubscriptionKeeper, checkThatUserCanBeRemoved } =
+    useSubscription();
 
   const [isOpenedLastParentConfirmation, setIsOpenedLastParentConfirmation] =
     useState(false);
@@ -62,7 +63,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
   });
 
   const checkAvailabilityForTheDeletion = () => {
-    if (checkThatUserIsSubscriptionKeeper(id)) {
+    if (checkThatUserCanBeRemoved(id)) {
       return showToast({
         type: 'new_info',
         position: 'bottom',
@@ -202,6 +203,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
           }
           buttonTitle="Yes"
           title="Delete profile?"
+          withoutCheckmark
         />
 
         <ConfirmModal

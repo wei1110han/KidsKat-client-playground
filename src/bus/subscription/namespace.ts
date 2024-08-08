@@ -5,7 +5,13 @@ import {
 } from 'react-native-iap';
 
 export namespace Subscription {
-  export type InternalItemTypes = 'TRIAL' | 'ACTIVE';
+  export type InternalItemTypes = 'TRIAL' | 'ACTIVE' | 'CANCELED';
+
+  export type Receipt = {
+    data: {
+      transactionReceipt: string;
+    };
+  };
 
   export type InternalItem = {
     status: InternalItemTypes;
@@ -15,6 +21,7 @@ export namespace Subscription {
     nextTrialReminderDate: string;
     trialEndDate: string;
     ownerId: number;
+    receipt: Receipt[];
   };
   export type Item = ISubscription;
 
@@ -42,4 +49,11 @@ export namespace Subscription {
   export type ResCreateItem = {};
 
   export type ReqFetchItem = {};
+
+  export type ReqCheckItem = {
+    signedReceipt: string;
+  };
+  export type ResCheckItem = {
+    status: number;
+  };
 }

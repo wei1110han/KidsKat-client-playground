@@ -23,6 +23,8 @@ export namespace Notification {
     friendship: Friend.Item;
     receiverFamily: Family.Item;
     senderFamily: Family.Item;
+
+    reminderType?: 'HOUR' | 'WEEK' | 'DAY';
   };
 
   export type Data = {

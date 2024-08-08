@@ -20,7 +20,7 @@ export const PlusButton = ({ children, ...rest }: Props) => {
   const [isOpened, setIsOpened] = useState(false);
 
   const user = useSelector(userSelectors.getMe);
-  const { isSubscribed } = useSubscription();
+  const { isSubscribed, isTrial } = useSubscription();
 
   return (
     <>
@@ -33,7 +33,7 @@ export const PlusButton = ({ children, ...rest }: Props) => {
           <PlusIcon color={palette.colors.black} />
         </View>
       </TouchableOpacity>
-      {isSubscribed || (user?.eventsCount || 0) < 1 ? (
+      {isSubscribed || isTrial || (user?.eventsCount || 0) < 1 ? (
         <EventFormModal onClose={() => setIsOpened(false)} visible={isOpened} />
       ) : (
         <GetUnlimitedModal

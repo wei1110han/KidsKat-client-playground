@@ -32,7 +32,7 @@ export const ChildCard = ({
           <Typography
             type="subHeadline"
             numberOfLines={1}
-            style={{ lineHeight: 17 }}>
+            style={{ lineHeight: 18 }}>
             {child.name}
           </Typography>
 

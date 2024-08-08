@@ -1,4 +1,4 @@
-import { SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
 
 import Icon from './assets/icon.svg';
 import ChevronIcon from '@/assets/icons/chevron.svg';
@@ -14,6 +14,7 @@ import { AuthScreenProps } from '@/navigation';
 import { useData } from './useData';
 
 import { Routes } from '@/navigation/helpers/Routes';
+import { SUBSCRIPTION_POLICY_URL } from '@env';
 
 export const FinishSignUpScreen = ({
   navigation,
@@ -38,21 +39,7 @@ export const FinishSignUpScreen = ({
 
             <TouchableOpacity
               activeOpacity={0.6}
-              onPress={() =>
-                navigation.reset({
-                  index: 1,
-                  routes: [
-                    { name: Routes.CLIENT_NAVIGATOR },
-
-                    {
-                      name: Routes.PROFILE_NAVIGATOR,
-                      params: {
-                        screen: Routes.SUBSCRIPTION_CONTROL,
-                      },
-                    },
-                  ],
-                })
-              }>
+              onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}>
               <SubscriptionDivider price={subscription?.price} />
             </TouchableOpacity>
           </View>
