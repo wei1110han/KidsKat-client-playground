@@ -5,7 +5,7 @@ import {
 } from 'react-native-iap';
 
 export namespace Subscription {
-  export type InternalItemTypes = 'TRIAL' | 'ACTIVE';
+  export type InternalItemTypes = 'TRIAL' | 'ACTIVE' | 'CANCELED';
 
   export type Receipt = {
     data: {

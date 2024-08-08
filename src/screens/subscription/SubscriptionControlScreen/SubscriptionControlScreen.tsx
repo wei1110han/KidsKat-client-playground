@@ -65,7 +65,7 @@ export const SubscriptionControlScreen = ({
         </Header>
       </Container>
       <ScrollView style={styles.options}>
-        {(isSubscribed || isTrial) && (
+        {!route.params?.isManaging && (isSubscribed || isTrial) && (
           <Container>
             <Typography style={styles.textCenter} type="bodySemiBold">
               <Typography type="bodyBold" color="pink">

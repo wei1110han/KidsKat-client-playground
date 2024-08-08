@@ -7,12 +7,15 @@ import { friendActions } from '@/bus/friend';
 import { refreshActions } from '@/bus/refresh';
 import { Event, EVENT_TITLES } from '@/bus/event';
 import moment from 'moment-timezone';
-import { Platform } from 'react-native';
-
-const WEEK_IN_HOURS = 7 * 24;
-const DAY_IN_HOURS = 24;
 export const notificationListenerService = new (class Listener {
   private dispatch = store.dispatch;
+
+  private REMINDER_TITLES = {
+    HOUR: '1 hour',
+    DAY: '1 day',
+    WEEK: '1 week',
+  };
+
   constructor() {
     notifee.onBackgroundEvent(async () => {});
   }
@@ -57,20 +60,6 @@ export const notificationListenerService = new (class Listener {
     )}`;
   };
 
-  private generateReminderTitle(event: Event.Item): string {
-    const now = moment();
-    const startDate = moment(event.startDate);
-    const diffInHours = startDate.diff(now, 'hours');
-
-    if (diffInHours + (Platform.OS === 'ios' ? 1 : 0) >= WEEK_IN_HOURS) {
-      return '1 week Reminder';
-    }
-    if (diffInHours + (Platform.OS === 'ios' ? 1 : 0) >= DAY_IN_HOURS) {
-      return '1 day Reminder';
-    }
-    return '1 hour Reminder';
-  }
-
   generateNotificationTexts = (notification: Notification.Item) => {
     const TITLES = {
       NEW_EVENT_CREATED:
@@ -113,7 +102,9 @@ export const notificationListenerService = new (class Listener {
         };
       case 'EVENT_REMINDER':
         return {
-          title: this.generateReminderTitle(notification.event as Event.Item),
+          title: notification.reminderType
+            ? this.REMINDER_TITLES[notification.reminderType]
+            : '',
           body: `from ${hostKid} \n${this.generateTimeRange(
             notification.event as Event.Item,
           )}`,

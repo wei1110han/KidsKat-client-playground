@@ -115,16 +115,19 @@ export const useSubscription = () => {
   );
 
   const checkThatUserIsSubscriptionKeeper = useCallback(
-    (id: number) =>
-      (family?.subscription.plan === 'ACTIVE' ||
-        family?.subscription.plan === 'CANCELED') &&
-      family?.subscription?.ownerId === id,
+    (id: number) => {
+      return (
+        (family?.subscription.status === 'ACTIVE' ||
+          family?.subscription.status === 'CANCELED') &&
+        family?.subscription?.ownerId === id
+      );
+    },
     [family],
   );
 
   const checkThatUserCanBeRemoved = useCallback(
     (id: number) =>
-      family?.subscription.plan !== 'ACTIVE' &&
+      family?.subscription.status !== 'ACTIVE' &&
       family?.subscription?.ownerId === id,
     [family],
   );
