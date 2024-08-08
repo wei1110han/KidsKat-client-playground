@@ -201,8 +201,6 @@ export const notificationListenerService = new (class Listener {
   backgroundListener = async (
     message: FirebaseMessagingTypes.RemoteMessage,
   ) => {
-    console.log('here');
-
     this.showNotification(message);
 
     notifee.setBadgeCount((await notifee.getBadgeCount()) + 1);

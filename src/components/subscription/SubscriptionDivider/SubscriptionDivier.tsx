@@ -22,7 +22,7 @@ export const SubscriptionDivider = ({ price }: Props) => {
         <Typography color="pink" type="largeText">
           Unlimited
         </Typography>
-        <Typography type="smallerLightCaption">${price} / year</Typography>
+        <Typography type="smallerLightCaption">{price} / year</Typography>
       </View>
     </View>
   );

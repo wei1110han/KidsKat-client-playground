@@ -40,9 +40,10 @@ export const apiAuth = {
     });
   },
 
-  signOut: (): AxiosPromise =>
+  signOut: (data: Auth.ReqSignOut): AxiosPromise =>
     axios({
       method: 'post',
       url: '/auth/sign-out',
+      data,
     }),
 };

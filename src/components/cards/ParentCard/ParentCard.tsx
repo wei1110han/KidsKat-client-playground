@@ -52,7 +52,7 @@ export const ParentCard = ({
       <Avatar variation={1} size={40} type={'PARENT'} />
       <View style={styles.content}>
         <Typography
-          style={{ lineHeight: 17 }}
+          style={{ lineHeight: 18 }}
           type="subHeadline"
           numberOfLines={1}>
           {parent.name}
