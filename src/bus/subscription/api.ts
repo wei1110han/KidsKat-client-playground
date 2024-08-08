@@ -18,7 +18,7 @@ export const apiSubscription = {
     axios({ url: '/subscriptions/trial-reminder', method: 'patch' }),
 
   checkItem: (
-    data: Subscription.ReqCheckItem,
+    data: Subscription.ReqCheckItem | any,
   ): AxiosPromise<Subscription.ResCheckItem> =>
     axios({
       url: `/subscriptions/check-${MARKET}-subscription`,
