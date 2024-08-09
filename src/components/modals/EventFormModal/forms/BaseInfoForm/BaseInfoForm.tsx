@@ -250,12 +250,13 @@ export const BaseInfoForm = ({
                 </ScrollView>
 
                 <PickFriendsModal
-                  title="Pick friends"
+                  title="Select friends"
                   visible={modalType === 'friend-picker'}
                   onClose={() => setModalType('')}
                   onChange={onChange}
                   value={value}
                   withTags
+                  onGlobalClose={onClose}
                 />
               </View>
             )}

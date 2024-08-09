@@ -55,7 +55,7 @@ export const Component = ({
           color: styles.text.color,
           style: disabled ? { opacity: 0.6 } : {},
         })}
-        <Text style={[styles.text]}>{children}</Text>
+        <Animated.Text style={[styles.text]}>{children}</Animated.Text>
         {rightIcon?.({
           color: styles.text.color,
           style: disabled ? { opacity: 0.6 } : {},

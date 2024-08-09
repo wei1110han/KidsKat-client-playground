@@ -11,7 +11,7 @@ import {
 } from '@react-navigation/stack';
 
 import { AuthNavigator } from './AuthNavigator';
-import { OnboardingScreen } from '@/screens';
+import { AuthFriendListScreen, OnboardingScreen } from '@/screens';
 import { useSelector } from 'react-redux';
 import { userSelectors } from '@/bus/user';
 import { ClientNavigator } from './client';
@@ -32,6 +32,7 @@ export type AppStackParamList = {
   [Routes.FAMILY_NAVIGATOR]: { id: number; isChildFirst?: boolean };
   [Routes.PROFILE_NAVIGATOR]: undefined;
   [Routes.FRIEND_NAVIGATOR]: undefined;
+  [Routes.AUTH_FRIEND_LIST]: undefined;
 };
 
 export interface AppScreenProps<Route extends keyof AppStackParamList>
@@ -94,6 +95,11 @@ export const AppNavigator = () => {
             name={Routes.FRIEND_NAVIGATOR}
             component={FriendNavigator}
           />
+        )}
+        {!!user && (
+          <AppStack.Screen name={Routes.AUTH_FRIEND_LIST}>
+            {props => <AuthFriendListScreen {...props} isClient />}
+          </AppStack.Screen>
         )}
       </AppStack.Navigator>
     </NavigationContainer>
