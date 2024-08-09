@@ -18,10 +18,15 @@ export const getStyles = ({ isActive, disabled }: Partial<Props>) =>
     },
     text: {
       color: isActive || disabled ? palette.text.white : palette.colors.blue,
-      fontFamily: Fonts.regular,
+      fontFamily: Fonts.medium,
       fontWeight: '600',
       fontSize: 13,
 
       marginHorizontal: 16,
+    },
+    smallText: {
+      fontFamily: Fonts.regular,
+      fontWeight: '400',
+      fontSize: 11,
     },
   });

@@ -12,6 +12,7 @@ export interface Props extends TouchableOpacityProps {
   size?: PaddingKeys;
   pressable?: boolean;
   isActive?: boolean;
+  isSmallText?: boolean;
 }
 
 const PADDINGS: Paddings = {
@@ -26,6 +27,7 @@ export const Tag = ({
   pressable = true,
   style,
   disabled,
+  isSmallText,
   ...rest
 }: Props) => {
   const styles = getStyles({ isActive, disabled });
@@ -38,7 +40,9 @@ export const Tag = ({
       disabled={disabled}
       style={[styles.wrapper, { paddingVertical, paddingHorizontal }, style]}
       activeOpacity={pressable ? 0.6 : 1}>
-      <Text style={styles.text}>{children}</Text>
+      <Text style={[styles.text, isSmallText && styles.smallText]}>
+        {children}
+      </Text>
     </TouchableOpacity>
   );
 };

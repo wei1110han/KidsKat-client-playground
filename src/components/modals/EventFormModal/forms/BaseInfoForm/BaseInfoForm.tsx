@@ -1,5 +1,5 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useMemo, useState } from 'react';
 import { Control, Controller, UseFormWatch } from 'react-hook-form';
 import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
@@ -29,7 +29,7 @@ import { CancelEventModal } from '@/components/modals/CancelEventModal';
 import { PickFriendsModal } from '@/components/modals/PickFriendsModal';
 
 interface ConfirmModalState {
-  visible: true;
+  type: ('date' | 'location')[];
   onSubmit: () => Promise<void>;
 }
 
@@ -106,6 +106,25 @@ export const BaseInfoForm = ({
 
       onSubmit();
     };
+
+  const confirmTitle = useMemo(() => {
+    if (!confirmModalState) return '';
+
+    const { type } = confirmModalState;
+
+    if (type.length > 1) {
+      return 'Rescheduling to a different date or changing an event location will cancel this event and create a new one.';
+    }
+    if (type[0] === 'date') {
+      return 'Rescheduling to a different date will cancel this event and create a new one.';
+    }
+
+    if (type[0] === 'location') {
+      return 'Changing an event location will cancel this event and create a new one.';
+    }
+
+    return '';
+  }, [confirmModalState]);
 
   return (
     <ActionSheetLayout
@@ -313,11 +332,11 @@ export const BaseInfoForm = ({
       />
 
       <ConfirmModal
-        visible={confirmModalState?.visible || false}
+        visible={!!confirmModalState?.type.length}
         onClose={() => setConfirmModalState(undefined)}
         onSubmit={confirmModalState?.onSubmit}
         title="Want to update the event?"
-        subTitle="Rescheduling to a different date will cancel this event and create a new one."
+        subTitle={confirmTitle}
       />
 
       <ConfirmModal

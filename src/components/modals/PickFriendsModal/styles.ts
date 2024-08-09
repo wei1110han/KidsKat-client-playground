@@ -12,7 +12,6 @@ export const getStyles = ({ bottom, top, height }: Args) =>
     list: {
       maxHeight: height - 370,
       paddingHorizontal: 16,
-      marginTop: 24,
     },
     listContainer: {
       gap: 8,

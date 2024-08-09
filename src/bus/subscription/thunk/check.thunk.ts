@@ -3,6 +3,8 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import moment from 'moment-timezone';
 import { getAvailablePurchases } from 'react-native-iap';
 import { apiSubscription } from '../api';
+import { Platform } from 'react-native';
+import { SUBSCRIPTIONS } from '../constants';
 
 export const checkStatus = createAsyncThunk(
   'subscription/checkStatus',
@@ -27,9 +29,16 @@ export const checkStatus = createAsyncThunk(
       });
 
       if (latestSubscription) {
-        const response = await apiSubscription.checkItem({
-          signedReceipt: latestSubscription.transactionReceipt,
-        });
+        const response = await apiSubscription.checkItem(
+          Platform.OS === 'ios'
+            ? {
+                signedReceipt: latestSubscription.transactionReceipt,
+              }
+            : {
+                purchaseToken: latestSubscription.purchaseToken,
+                subscriptionId: SUBSCRIPTIONS.YEARLY,
+              },
+        );
 
         return response.data.status === 1;
       }

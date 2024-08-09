@@ -124,7 +124,15 @@ export const FriendListScreen = ({
           renderItem={({ item }) =>
             selectedTag ? (
               <Container gap="small">
-                <ChildCard child={item as unknown as Child.Item} />
+                <ChildCard
+                  onPress={() =>
+                    navigation.navigate(Routes.FAMILY_NAVIGATOR, {
+                      id: (item as unknown as Child.Item)?.familyId || 0,
+                    })
+                  }
+                  child={item as unknown as Child.Item}
+                  isGoNext
+                />
               </Container>
             ) : (
               <FamilyCard
@@ -161,6 +169,15 @@ export const FriendListScreen = ({
             )
           }
         />
+        {!!items.length && (
+          <Container>
+            <Container>
+              <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>
+                Invite friend to KidsKat
+              </SecondaryButton>
+            </Container>
+          </Container>
+        )}
 
         <TagForm
           {...modalState}

@@ -103,7 +103,7 @@ export const notificationListenerService = new (class Listener {
       case 'EVENT_REMINDER':
         return {
           title: notification.reminderType
-            ? this.REMINDER_TITLES[notification.reminderType]
+            ? `${this.REMINDER_TITLES[notification.reminderType]} Reminder`
             : '',
           body: `from ${hostKid} \n${this.generateTimeRange(
             notification.event as Event.Item,

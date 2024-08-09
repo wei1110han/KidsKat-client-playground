@@ -1,3 +1,5 @@
+import { Tag } from '../tag';
+
 export namespace Child {
   export type Type = 'KID' | 'PET';
   export type InvitationStatuses = 'NO_REPLY' | 'COMING';
@@ -17,6 +19,10 @@ export namespace Child {
     status?: InvitationStatuses;
     familyId?: number;
     isFriend?: boolean;
+    family?: {
+      nickname: string;
+    };
+    tags?: Tag.Item[];
   };
   export type Detail = Item;
 

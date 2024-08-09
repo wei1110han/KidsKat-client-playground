@@ -83,15 +83,6 @@ export const COUNTRY_CODES: CountryCode[] = [
       /\d/,
     ],
   },
-  {
-    name: 'France',
-    code: '+38',
-    id: 4,
-    placeholder: '9 99 99 99 99',
-    country: 'FR',
-
-    mask: [/\d/, /\d/, /\d/, /\d/, /\d/, /\d/, /\d/, /\d/, /\d/, /\d/],
-  },
 ];
 
 // export const COUNTRY_CODES = [

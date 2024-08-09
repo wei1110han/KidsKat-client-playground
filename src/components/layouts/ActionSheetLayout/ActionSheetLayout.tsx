@@ -63,7 +63,9 @@ export const ActionSheetLayout = ({
         <Pressable style={styles.overlay} onPress={onClose} />
 
         <View style={styles.content}>
-          <Container gap="small" style={[styles.header]}>
+          <Container
+            gap="small"
+            style={[styles.header, !title && { paddingVertical: 12 }]}>
             <TouchableOpacity
               activeOpacity={0.6}
               onPress={onTitlePress}

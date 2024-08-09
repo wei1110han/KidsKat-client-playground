@@ -127,8 +127,9 @@ export const useSubscription = () => {
 
   const checkThatUserCanBeRemoved = useCallback(
     (id: number) =>
-      family?.subscription.status !== 'ACTIVE' &&
-      family?.subscription?.ownerId === id,
+      (family?.subscription?.ownerId === id &&
+        family?.subscription.status !== 'ACTIVE') ||
+      family?.subscription?.ownerId !== id,
     [family],
   );
 
