@@ -6,7 +6,12 @@ import {
   InviteCard,
   Typography,
 } from '@/components';
-import { FlatList, SafeAreaView, View } from 'react-native';
+import {
+  FlatList,
+  SafeAreaView,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import FaceIcon from '@/layouts/ToastLayout/toasts/NewInfoToast/assets/calm-face.svg';
@@ -19,11 +24,15 @@ import { Invite } from '@/bus/invite';
 import { Family } from '@/bus/family';
 import { styles } from './styles';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export const FriendInviteListScreen = ({
   navigation,
 }: FriendScreenProps<Routes.FRIEND_INVITE_LIST>) => {
   const { incoming, outgoing, onAccept, onDecline } = useData();
+
+  const { height } = useWindowDimensions();
+  const { top, bottom } = useSafeAreaInsets();
 
   const transformObject = useCallback(
     (invite: Invite.Item): Family.Item => ({
@@ -62,7 +71,8 @@ export const FriendInviteListScreen = ({
         )}
         ListEmptyComponent={
           !outgoing.length && !incoming.length ? (
-            <View style={styles.empty}>
+            <View
+              style={[styles.empty, { height: height - top - bottom - 120 }]}>
               <FaceIcon />
               <Typography type="bodySmall" color="secondary">
                 No requests

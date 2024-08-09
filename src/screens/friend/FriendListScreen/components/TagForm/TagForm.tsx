@@ -120,14 +120,14 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
               wrapperStyle={styles.button}
               rightIcon={PlusIcon}
               onPress={() => setModalType('friends')}>
-              Tag friend
+              Tag friends
             </SecondaryButton>
 
             <PrimaryButton
               disabled={!isDirty || !isValid}
               wrapperStyle={styles.button}
               onPress={onSubmit}>
-              Save
+              {id ? 'Save' : 'Create'}
             </PrimaryButton>
           </View>
 

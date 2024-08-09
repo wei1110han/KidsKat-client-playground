@@ -4,6 +4,7 @@ import {
   Text,
   TouchableOpacity,
   TouchableOpacityProps,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { getStyles } from './styles';
@@ -29,10 +30,9 @@ export const PlateEventCard = ({
   onPress = () => {},
   pressable,
   wrapperStyle,
-  viewed = true,
   isMine,
 }: Props) => {
-  const { styles } = getStyles({ isNotReacted: !event.isReacted && !isMine });
+  const { styles } = getStyles({});
 
   const isGrayColor = !event.isReacted && !isMine;
 

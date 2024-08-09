@@ -14,6 +14,7 @@ import { Platform } from 'react-native';
 import { Notification } from '@/bus/notification';
 import { eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
+import { reset } from '@/navigation';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
@@ -56,6 +57,20 @@ export const useInitNotifications = () => {
           );
 
           const payload: { eventId?: number } = {};
+
+          if (_notification.type === 'FRIENDSHIP_REQUEST_RECEIVED') {
+            return reset({
+              routes: [
+                { name: Routes.CLIENT_NAVIGATOR },
+                {
+                  name: Routes.FRIEND_NAVIGATOR,
+                  params: {
+                    screen: Routes.FRIEND_INVITE_LIST,
+                  },
+                },
+              ],
+            });
+          }
 
           if (_notification?.event) {
             const response = await dispatch(

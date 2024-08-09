@@ -50,6 +50,12 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
 
     if (await Linking.canOpenURL(link)) {
       Linking.openURL(link);
+    } else {
+      showToast({
+        title: "Unfortunately we couldn't open WhatsApp",
+        type: 'error',
+        position: 'top',
+      });
     }
   };
 

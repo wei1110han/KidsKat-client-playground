@@ -3,6 +3,7 @@ import { styles } from './styles';
 
 import EditIcon from '@/assets/icons/edit.svg';
 import CloseIcon from '@/assets/icons/close.svg';
+import ChevronIcon from '@/assets/icons/chevron.svg';
 
 import { Avatar, Tag, Typography } from '@/components/base';
 import { IconButton } from '@/components/buttons';
@@ -18,6 +19,8 @@ interface Props {
   onPressClose?: () => void;
 
   withTags?: boolean;
+
+  isGoNext?: boolean;
 }
 
 export const ChildCard = ({
@@ -26,6 +29,7 @@ export const ChildCard = ({
   onPressClose,
   onPress,
   withTags,
+  isGoNext,
 }: Props) => {
   return (
     <View>
@@ -48,7 +52,7 @@ export const ChildCard = ({
               type="footnote"
               style={{ lineHeight: 14 }}>
               {getAge(child.birthYear)} y.o{' '}
-              {child?.family ? `- ${child?.family.nickname}` : ''}
+              {child?.family?.nickname ? `- ${child?.family.nickname}` : ''}
             </Typography>
           </View>
           {(onPressEdit || onPressClose) && (
@@ -60,6 +64,7 @@ export const ChildCard = ({
               )}
             </IconButton>
           )}
+          {isGoNext && <ChevronIcon color={palette.text.hints} />}
         </View>
       </TouchableOpacity>
 
