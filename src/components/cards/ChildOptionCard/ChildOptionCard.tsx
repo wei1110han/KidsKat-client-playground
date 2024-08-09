@@ -21,7 +21,15 @@ export const ChildOptionCard = ({ child, isSelected, onPress }: Props) => {
         activeOpacity={0.6}>
         <Avatar variation={child.avatar} size={40} type={child.type} />
         <View style={styles.content}>
-          <Typography type="subHeadlineSemiBold">{child.name}</Typography>
+          <Typography type="subHeadlineSemiBold" style={{ lineHeight: 18 }}>
+            {child.name}
+          </Typography>
+          <Typography
+            color="tertiary"
+            type="footnote"
+            style={{ lineHeight: 14 }}>
+            {new Date().getFullYear() - child.birthYear} y.o.
+          </Typography>
         </View>
         {isSelected && (
           <View style={styles.circle}>

@@ -23,7 +23,9 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.items = data.data;
+        state.items = data.data.filter(
+          ({ type }) => type !== 'FRIENDSHIP_REQUEST_RECEIVED',
+        );
       }
     });
     builder.addCase(removeItems.fulfilled, (state, action) => {

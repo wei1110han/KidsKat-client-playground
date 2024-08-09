@@ -22,6 +22,12 @@ export const getStyles = () => {
       height: 56,
     },
 
+    arrow: {
+      width: 40,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+
     dropdown: {
       overflow: 'hidden',
     },

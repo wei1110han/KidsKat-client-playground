@@ -227,7 +227,10 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       />
 
       <EventHostsModal
-        onPressOnChild={id => setFamilyId(id)}
+        onPressOnChild={id => {
+          setFamilyId(id);
+          setModalType('');
+        }}
         visible={modalType === 'hosts'}
         onClose={() => setModalType('')}
         kids={detail?.hostKids || []}

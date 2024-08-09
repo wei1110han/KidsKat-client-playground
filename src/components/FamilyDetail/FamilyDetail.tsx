@@ -11,11 +11,18 @@ import { ReactNode } from 'react';
 
 interface Props {
   id: number;
-  renderNickname: ReactNode;
   style?: ViewStyle;
+
+  renderNickname?: ReactNode;
+  renderUnfriend?: ReactNode;
 }
 
-export const FamilyDetail = ({ id, renderNickname, style }: Props) => {
+export const FamilyDetail = ({
+  id,
+  renderNickname,
+  renderUnfriend,
+  style,
+}: Props) => {
   const { sections, phone, setPhone } = useData(id);
 
   return (
@@ -36,6 +43,8 @@ export const FamilyDetail = ({ id, renderNickname, style }: Props) => {
           </View>
         </View>
       ))}
+
+      {renderUnfriend}
       <PhoneActionsModal phone={phone} setPhone={setPhone} />
     </ScrollView>
   );

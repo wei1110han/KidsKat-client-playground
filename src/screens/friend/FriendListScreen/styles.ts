@@ -17,7 +17,8 @@ export const getStyles = (height: number) =>
       gap: 8,
     },
     empty: {
-      height: height - 448,
+      paddingTop: 64,
+
       justifyContent: 'center',
       alignItems: 'center',
 

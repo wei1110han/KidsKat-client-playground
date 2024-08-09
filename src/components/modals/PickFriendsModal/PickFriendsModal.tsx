@@ -68,7 +68,7 @@ export const PickFriendsModal = ({
       visible={visible}
       onClose={onClose}
       title={title}>
-      {withTags && (
+      {withTags && !!tags?.length && (
         <Tags onSelectTag={setSelectedTag} selected={selectedTag} tags={tags} />
       )}
 
