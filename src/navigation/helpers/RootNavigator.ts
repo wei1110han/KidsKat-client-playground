@@ -11,3 +11,7 @@ export const getCurrentRoute = () => {
 export const reset = (options: PartialState<any>) => {
   navigationRef.current?.reset(options);
 };
+
+export const navigate = (route: string) => {
+  navigationRef.current?.navigate(route);
+};

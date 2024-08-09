@@ -23,4 +23,15 @@ export const getStyles = ({ bottom, top, height }: Args) =>
     containerRemover: {
       marginHorizontal: -16,
     },
+    textCenter: {
+      textAlign: 'center',
+    },
+    emptyButtons: {
+      width: '100%',
+
+      paddingHorizontal: 68,
+      marginTop: 16,
+
+      gap: 16,
+    },
   });

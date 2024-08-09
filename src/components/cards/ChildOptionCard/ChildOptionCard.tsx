@@ -27,8 +27,10 @@ export const ChildOptionCard = ({ child, isSelected, onPress }: Props) => {
           <Typography
             color="tertiary"
             type="footnote"
+            numberOfLines={1}
             style={{ lineHeight: 14 }}>
-            {new Date().getFullYear() - child.birthYear} y.o.
+            {new Date().getFullYear() - child.birthYear} y.o.{' '}
+            {child?.family?.nickname ? `- ${child?.family.nickname}` : ''}
           </Typography>
         </View>
         {isSelected && (
