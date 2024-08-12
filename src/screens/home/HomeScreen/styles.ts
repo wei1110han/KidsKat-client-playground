@@ -24,9 +24,7 @@ export const getStyles = ({ width, height }: Args) =>
       marginTop: 20,
       marginBottom: 12,
     },
-    eventByDate: {
-      width: width * 0.5 - 32,
-    },
+
     emptyScheduled: {
       alignItems: 'center',
       justifyContent: 'center',

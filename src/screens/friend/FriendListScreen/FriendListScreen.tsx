@@ -94,7 +94,10 @@ export const FriendListScreen = ({
                     <ClockIcon color={palette.text.hints} />
                     {!!count && (
                       <View style={badgeStyles.badge}>
-                        <Typography type="badge" color="white">
+                        <Typography
+                          type="badge"
+                          color="white"
+                          style={{ lineHeight: 16.5 }}>
                           {count}
                         </Typography>
                       </View>
@@ -170,7 +173,7 @@ export const FriendListScreen = ({
           }
         />
         {!!items.length && (
-          <Container>
+          <Container style={styles.footer}>
             <Container>
               <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>
                 Invite friend to KidsKat

@@ -2,8 +2,7 @@ import { uiActions } from '@/bus/ui';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Auth } from '../namespace';
 import { apiAuth } from '../api';
-import { AxiosError } from 'axios';
-import { ErrorType } from '@/types/base';
+
 import { getTypedError } from '@/helpers';
 
 export const signUp = createAsyncThunk(

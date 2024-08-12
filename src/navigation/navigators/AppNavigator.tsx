@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { DefaultTheme } from '@react-navigation/native';
 
@@ -24,6 +24,8 @@ import {
   ProfileNavigator,
 } from './client/navigators';
 
+import notifee from '@notifee/react-native';
+
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;
   [Routes.AUTH_NAVIGATOR]: undefined;
@@ -45,6 +47,13 @@ export const AppNavigator = () => {
   const user = useSelector(userSelectors.getMe);
 
   useInitNotifications();
+
+  useEffect(() => {
+    if (!user) {
+      notifee.cancelAllNotifications();
+      notifee.setBadgeCount(0);
+    }
+  }, [user]);
 
   return (
     <NavigationContainer

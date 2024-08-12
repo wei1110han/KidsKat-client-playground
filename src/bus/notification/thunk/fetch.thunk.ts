@@ -1,3 +1,4 @@
+import notifee from '@notifee/react-native';
 import { getTypedError } from '@/helpers';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Notification } from '../namespace';
@@ -22,7 +23,15 @@ export const fetchItems = createAsyncThunk(
 
       const response = await apiNotification.fetchItems(rest);
 
-      return response.data;
+      const data = response.data.data.filter(
+        ({ type }) => type !== 'FRIENDSHIP_REQUEST_RECEIVED',
+      );
+      await notifee.setBadgeCount(data.length);
+
+      return {
+        ...response.data,
+        data,
+      };
     } catch (e) {
       console.log('error fetch notification items', e);
 

@@ -1,9 +1,11 @@
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
-interface Args {}
+interface Args {
+  width: number;
+}
 
-export const getStyles = ({}: Args) => {
+export const getStyles = ({ width }: Args) => {
   const styles = StyleSheet.create({
     wrapper: {
       borderWidth: 1,
@@ -12,7 +14,7 @@ export const getStyles = ({}: Args) => {
       paddingVertical: 16,
       paddingHorizontal: 8,
       height: 152,
-      width: '48.8%',
+      width: width * 0.5 - 32,
 
       justifyContent: 'space-between',
     },

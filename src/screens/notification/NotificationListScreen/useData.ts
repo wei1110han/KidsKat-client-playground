@@ -17,9 +17,7 @@ export const useData = () => {
     uiSelectors.getLoadings(['notification', 'invite_actions']),
   );
 
-  const onResetBadgeCount = useCallback(() => {
-    notifee.setBadgeCount(0);
-  }, []);
+  const onResetBadgeCount = useCallback(() => {}, []);
 
   useFocusEffect(onResetBadgeCount);
 

@@ -32,21 +32,18 @@ export const useData = ({ onClose, visible }: Args) => {
     if (!children.length && visible && !wasShown) {
       showToast({
         title: `Please add at least one kid or pet.\nYou can also add yourself as a kid to plan your own events!`,
-        type: 'new_info',
+        type: 'confirm',
         position: 'bottom',
 
         props: {
           icon: 'excited_face',
+          onPressClose: onClose,
           button: {
             onPress: () => {
               navigation.push(Routes.FAMILY_NAVIGATOR, {
                 id: 0,
                 isChildFirst: true,
               });
-
-              // navigation.reset(Routes.FAMILY_NAVIGATOR, {
-              //   screen: Routes.CHILD_FORM,
-              // });
               onClose();
             },
             text: 'Add kid',
