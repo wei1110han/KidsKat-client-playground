@@ -12,7 +12,7 @@ import { useFocusEffect } from '@react-navigation/native';
 export const useData = () => {
   const dispatch = useAppDispatch();
 
-  const items = useSelector(notificationSelectors.getItems);
+  const items = useSelector(notificationSelectors.getGeneralItems);
   const isLoading = useSelector(
     uiSelectors.getLoadings(['notification', 'invite_actions']),
   );

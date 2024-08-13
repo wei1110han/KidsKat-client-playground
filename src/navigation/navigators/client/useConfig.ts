@@ -2,6 +2,7 @@ import { OPTIONS, getCurrentRoute } from '@/navigation/helpers';
 import { Routes } from '@/navigation/helpers/Routes';
 import palette from '@/themes/palettes/light.palette';
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs';
+import { Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const SKIP_TAB_BAR = [
@@ -43,7 +44,7 @@ export const useConfig = (): BottomTabNavigationOptions => {
       paddingBottom: 0,
       marginBottom: bottom + 8,
 
-      shadowColor: palette.system.shadow,
+      shadowColor: Platform.OS === 'ios' ? palette.system.shadow : undefined,
       shadowOpacity: 1,
       shadowRadius: 4,
       shadowOffset: { width: 0, height: 4 },

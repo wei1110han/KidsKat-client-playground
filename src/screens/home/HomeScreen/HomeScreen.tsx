@@ -92,9 +92,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
                 )}
               </View>
             </IconButton>
-          }>
-          {/* {child ? child.name : 'Family'} */}
-        </Header>
+          }></Header>
       </Container>
       <IOScrollView>
         {newEvents.length ? (

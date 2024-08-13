@@ -38,7 +38,7 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
     showToast({
       title: 'Copied!',
       type: 'info',
-      position: 'top',
+      position: 'bottom',
     });
   };
 

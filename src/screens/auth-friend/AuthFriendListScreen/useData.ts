@@ -102,7 +102,6 @@ export const useData = () => {
       }
       showToast({
         title: 'Request sent',
-        bottomOffset: 158,
         type: 'info',
       });
       setWasSent(true);

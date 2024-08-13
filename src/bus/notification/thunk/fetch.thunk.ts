@@ -4,6 +4,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Notification } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiNotification } from '../api';
+import { FRIENDSHIP_TYPES } from '../constants';
 
 export const fetchItems = createAsyncThunk(
   'notification/fetchItems',
@@ -23,15 +24,12 @@ export const fetchItems = createAsyncThunk(
 
       const response = await apiNotification.fetchItems(rest);
 
-      const data = response.data.data.filter(
-        ({ type }) => type !== 'FRIENDSHIP_REQUEST_RECEIVED',
+      const generalNotifications = response.data.data.filter(
+        ({ type }) => !FRIENDSHIP_TYPES.includes(type),
       );
-      await notifee.setBadgeCount(data.length);
+      await notifee.setBadgeCount(generalNotifications.length);
 
-      return {
-        ...response.data,
-        data,
-      };
+      return response.data;
     } catch (e) {
       console.log('error fetch notification items', e);
 

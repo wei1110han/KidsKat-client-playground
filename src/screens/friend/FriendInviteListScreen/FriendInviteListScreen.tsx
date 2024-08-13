@@ -3,7 +3,7 @@ import {
   FamilyCard,
   Header,
   IconButton,
-  InviteCard,
+  NotificationCard,
   Typography,
 } from '@/components';
 import {
@@ -29,7 +29,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 export const FriendInviteListScreen = ({
   navigation,
 }: FriendScreenProps<Routes.FRIEND_INVITE_LIST>) => {
-  const { incoming, outgoing, onAccept, onDecline } = useData();
+  const { notifications, outgoing, onRemove } = useData();
 
   const { height } = useWindowDimensions();
   const { top, bottom } = useSafeAreaInsets();
@@ -60,17 +60,20 @@ export const FriendInviteListScreen = ({
 
       <FlatList
         style={styles.list}
-        data={incoming}
+        contentContainerStyle={styles.container}
+        data={notifications}
         keyExtractor={({ id }) => `${id}`}
         renderItem={({ item }) => (
-          <InviteCard
-            invite={item}
-            onAccept={() => onAccept(item)}
-            onDecline={() => onDecline(item)}
-          />
+          <Container>
+            <NotificationCard
+              notification={item}
+              onPressOnEvent={() => {}}
+              onRemove={() => onRemove(item.id)}
+            />
+          </Container>
         )}
         ListEmptyComponent={
-          !outgoing.length && !incoming.length ? (
+          !outgoing.length && !notifications.length ? (
             <View
               style={[styles.empty, { height: height - top - bottom - 120 }]}>
               <FaceIcon />
@@ -87,7 +90,10 @@ export const FriendInviteListScreen = ({
             <>
               <Container
                 isMargin
-                style={[styles.footer, !!incoming.length && styles.divider]}>
+                style={[
+                  styles.footer,
+                  !!notifications.length && styles.divider,
+                ]}>
                 <Typography type="subHeadlineSemiBold">
                   Your requests
                 </Typography>

@@ -32,6 +32,7 @@ interface Props {
   single?: boolean;
 
   withTags?: boolean;
+  isCalendar?: boolean;
 }
 
 export const PickFriendsModal = ({
@@ -43,6 +44,7 @@ export const PickFriendsModal = ({
   single,
   withTags,
   onGlobalClose = () => {},
+  isCalendar,
 }: Props) => {
   const [children, setChildren] = useState<Child.Item[]>([]);
   const { items, isLoading, childItems, setSelectedTag, selectedTag, tags } =
@@ -102,7 +104,8 @@ export const PickFriendsModal = ({
               type="footnote"
               color="secondary">
               No friends yet.{'\n'}
-              You can also add guests directly using their{'\n'}emails!
+              {isCalendar &&
+                'You can also add guests directly using their\nemails!'}
             </Typography>
 
             <View style={styles.emptyButtons}>

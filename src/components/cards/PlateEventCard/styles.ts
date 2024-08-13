@@ -14,7 +14,7 @@ export const getStyles = ({ width }: Args) => {
       paddingVertical: 16,
       paddingHorizontal: 8,
       height: 152,
-      width: width * 0.5 - 32,
+      width: width * 0.5 - 24,
 
       justifyContent: 'space-between',
     },

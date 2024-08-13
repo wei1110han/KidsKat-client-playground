@@ -272,6 +272,7 @@ export const BaseInfoForm = ({
                     value={value}
                     withTags
                     onGlobalClose={onClose}
+                    isCalendar
                   />
                 </View>
               )}
