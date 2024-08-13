@@ -4,7 +4,7 @@ export const styles = StyleSheet.create({
   restEvents: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 8,
+    gap: 16,
 
     paddingBottom: 12,
   },

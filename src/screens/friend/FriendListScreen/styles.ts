@@ -38,4 +38,7 @@ export const getStyles = (height: number) =>
 
       gap: 16,
     },
+    footer: {
+      marginBottom: 16,
+    },
   });

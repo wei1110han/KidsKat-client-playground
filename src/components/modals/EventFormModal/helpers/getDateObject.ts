@@ -25,7 +25,7 @@ export const getDateObject = (
 
   if (isDifferentEndDate || isDifferentStartDate) {
     return {
-      isDifferent: false,
+      isDifferent: true,
       date: {
         [isDifferentEndDate ? 'endDate' : 'startDate']: (isDifferentEndDate
           ? newDate.endDate

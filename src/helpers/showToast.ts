@@ -6,12 +6,13 @@ interface ToastArgs {
   title: string;
   description?: string;
 
-  type: 'info' | 'error' | 'new_info';
+  type: 'info' | 'error' | 'new_info' | 'confirm';
   position?: 'top' | 'bottom';
   bottomOffset?: number;
   topOffset?: number;
   props?: {
     icon: 'dog' | 'calm_face' | 'excited_face';
+    onPressClose?: () => void;
     button?: {
       onPress: () => void;
       text: string;

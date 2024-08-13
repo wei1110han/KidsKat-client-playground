@@ -122,8 +122,6 @@ export const useInitNotifications = () => {
 
     notifee.onBackgroundEvent(async event => {
       if (event.type === EventType.PRESS) {
-        notifee.setBadgeCount((await notifee.getBadgeCount()) - 1);
-
         eventListener(
           (event.detail.notification?.data || {}) as Notification.Data,
         );
@@ -131,8 +129,6 @@ export const useInitNotifications = () => {
     });
     notifee.onForegroundEvent(async event => {
       if (event.type === EventType.PRESS) {
-        notifee.setBadgeCount((await notifee.getBadgeCount()) - 1);
-
         eventListener(
           (event.detail.notification?.data || {}) as Notification.Data,
         );

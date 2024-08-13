@@ -1,3 +1,4 @@
+import notifee from '@notifee/react-native';
 import messaging from '@react-native-firebase/messaging';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { apiAuth } from '../api';
@@ -14,6 +15,9 @@ export const signOut = createAsyncThunk(
       dispatch(appActions.reset());
 
       reset({ routes: [{ name: Routes.AUTH_NAVIGATOR }] });
+
+      await notifee.setBadgeCount(0);
+      await notifee.cancelAllNotifications();
 
       const deviceToken = await messaging().getToken();
 

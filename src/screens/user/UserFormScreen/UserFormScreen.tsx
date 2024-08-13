@@ -63,7 +63,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
   });
 
   const checkAvailabilityForTheDeletion = () => {
-    if (checkThatUserCanBeRemoved(id)) {
+    if (!checkThatUserCanBeRemoved(id)) {
       return showToast({
         type: 'new_info',
         position: 'bottom',

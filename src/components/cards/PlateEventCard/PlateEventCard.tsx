@@ -32,7 +32,9 @@ export const PlateEventCard = ({
   wrapperStyle,
   isMine,
 }: Props) => {
-  const { styles } = getStyles({});
+  const { width } = useWindowDimensions();
+
+  const { styles } = getStyles({ width });
 
   const isGrayColor = !event.isReacted && !isMine;
 

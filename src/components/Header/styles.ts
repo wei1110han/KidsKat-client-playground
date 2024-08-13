@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
 
-    paddingBottom: 8,
+    paddingBottom: 16,
   },
   title: {
     height: 32,

@@ -9,7 +9,7 @@ import { dateActions } from '@/bus/date';
 import moment from 'moment-timezone';
 import { refreshSelectors } from '@/bus/refresh';
 
-const LIMIT = 100;
+const LIMIT = 5;
 
 export const useData = () => {
   const dispatch = useAppDispatch();
