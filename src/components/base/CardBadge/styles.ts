@@ -18,10 +18,20 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
-  content: {
-    height: Platform.OS === 'ios' ? 12 : 14,
+  shadowAndroid: {
+    width: '90%',
+    backgroundColor: palette.text.default,
 
-    marginTop: Platform.OS === 'android' ? -4 : -1,
+    // shadowColor: palette.system.shadow,
+
+    position: 'absolute',
+    bottom: 4,
+
+    elevation: 5,
+    height: 2,
+  },
+
+  content: {
     zIndex: 1,
 
     alignItems: 'center',
@@ -29,9 +39,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
 
     gap: 4,
-  },
-  moreIcon: {
-    marginTop: 4,
   },
   shadow: {
     shadowColor: palette.system.shadow,

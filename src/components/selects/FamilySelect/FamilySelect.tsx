@@ -39,7 +39,7 @@ export const FamilySelect = ({
             {family.nickname}
           </Typography>
 
-          <Animated.View style={[{ transform: [{ rotate }] }]}>
+          <Animated.View style={[styles.arrow, { transform: [{ rotate }] }]}>
             <ArrowIcon color={palette.text[isOpened ? 'white' : 'default']} />
           </Animated.View>
         </Pressable>

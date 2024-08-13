@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
   list: {
     gap: 8,
     paddingHorizontal: 16,
+    marginTop: 12,
   },
   footer: {
     marginVertical: 8,

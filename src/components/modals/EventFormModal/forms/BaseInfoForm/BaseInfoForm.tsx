@@ -1,5 +1,5 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useMemo, useState } from 'react';
 import { Control, Controller, UseFormWatch } from 'react-hook-form';
 import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
@@ -29,7 +29,7 @@ import { CancelEventModal } from '@/components/modals/CancelEventModal';
 import { PickFriendsModal } from '@/components/modals/PickFriendsModal';
 
 interface ConfirmModalState {
-  visible: true;
+  type: ('date' | 'location')[];
   onSubmit: () => Promise<void>;
 }
 
@@ -86,7 +86,7 @@ export const BaseInfoForm = ({
 }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
-  const { children } = useData();
+  const { children } = useData({ onClose, visible });
 
   const typedType = type as Event.Types;
 
@@ -107,6 +107,25 @@ export const BaseInfoForm = ({
       onSubmit();
     };
 
+  const confirmTitle = useMemo(() => {
+    if (!confirmModalState) return '';
+
+    const { type } = confirmModalState;
+
+    if (type.length > 1) {
+      return 'Rescheduling to a different date or changing an event location will cancel this event and create a new one.';
+    }
+    if (type[0] === 'date') {
+      return 'Rescheduling to a different date will cancel this event and create a new one.';
+    }
+
+    if (type[0] === 'location') {
+      return 'Changing an event location will cancel this event and create a new one.';
+    }
+
+    return '';
+  }, [confirmModalState]);
+
   return (
     <ActionSheetLayout
       isLoading={isLoading}
@@ -121,182 +140,205 @@ export const BaseInfoForm = ({
       rightIcon={typedType === 'INVITE' && <EditIcon />}
       titleColor={EVENT_COLORS[typedType]}
       title={EVENT_TITLES[typedType]}>
-      <ScrollView>
-        <Container gap="small">
-          <Controller
-            control={control}
-            name="date"
-            render={({ field: { value, onChange }, fieldState: { error } }) => (
-              <DateTimePicker
-                error={error?.message || getError(error)?.message}
-                onChange={onChange}
-                value={value}
-              />
-            )}
-          />
-
-          <Controller
-            control={control}
-            name="location"
-            render={({ field: { value, onChange }, fieldState: { error } }) => (
-              <Input
-                value={value}
-                error={error?.message}
-                placeholder={type === 'OPEN_HOUSE' ? 'My place' : 'Location'}
-                onChangeText={onChange}
-                maxChars={70}
-              />
-            )}
-          />
-
-          <Controller
-            control={control}
-            name="hostKids"
-            render={({ field: { onChange, value }, fieldState: { error } }) => (
-              <View style={styles.childrenWrapper}>
-                <View style={styles.header}>
-                  <Typography color={'tertiary'} type="footnote">
-                    From:
-                  </Typography>
-                  {!!error && (
-                    <Typography color="error" type="smallerCaption">
-                      {error.message}
-                    </Typography>
-                  )}
-                </View>
-
-                <ScrollView
-                  contentContainerStyle={styles.children}
-                  horizontal
-                  showsHorizontalScrollIndicator={false}>
-                  {children.map(child => (
-                    <ShortChildCard
-                      key={child.id}
-                      child={child}
-                      isActive={value.includes(child.id)}
-                      onPress={() =>
-                        onChange(
-                          getNewArr({ entities: value, entity: child.id }),
-                        )
-                      }
-                    />
-                  ))}
-                </ScrollView>
-              </View>
-            )}
-          />
-
-          <Controller
-            control={control}
-            name="guestKids"
-            render={({ field: { onChange, value }, fieldState: { error } }) => (
-              <View style={styles.childrenWrapper}>
-                <View style={styles.header}>
-                  <Typography color="tertiary" type="footnote">
-                    Share with:
-                  </Typography>
-
-                  {!!error && (
-                    <Typography color="error" type="smallerCaption">
-                      {error.message}
-                    </Typography>
-                  )}
-                </View>
-                <ScrollView horizontal contentContainerStyle={styles.receivers}>
-                  <IconButton
-                    padding={0}
-                    onPress={() => setModalType('friend-picker')}>
-                    <PlusIcon color={palette.text.tertiary} />
-                  </IconButton>
-
-                  {groupKidsByFamily(value).map(child => (
-                    <View key={child.id} style={styles.receiver}>
-                      <ShortChildCard child={child} isActive />
-                      <IconButton
-                        style={styles.receiverClose}
-                        padding={4}
-                        onPress={() =>
-                          onChange(
-                            getNewArr({
-                              entities: value,
-                              entity: child,
-                              key: 'id',
-                            }),
-                          )
-                        }>
-                        <CloseIcon color={palette.text.hints} />
-                      </IconButton>
-                    </View>
-                  ))}
-                </ScrollView>
-
-                <PickFriendsModal
-                  onClose={() => setModalType('')}
-                  visible={modalType === 'friend-picker'}
+      {!!children.length && (
+        <ScrollView>
+          <Container gap="small">
+            <Controller
+              control={control}
+              name="date"
+              render={({
+                field: { value, onChange },
+                fieldState: { error },
+              }) => (
+                <DateTimePicker
+                  error={error?.message || getError(error)?.message}
                   onChange={onChange}
                   value={value}
                   title="Pick friends"
                 />
-              </View>
-            )}
-          />
-
-          <Controller
-            control={control}
-            name="note"
-            render={({ field: { value, onChange }, fieldState: { error } }) => (
-              <>
-                <TouchableOpacity
-                  style={styles.noteWrapper}
-                  activeOpacity={0.6}
-                  onPress={() => setModalType('note')}>
-                  <Typography
-                    type="bodySmall"
-                    color={value ? 'default' : 'tertiary'}>
-                    {value || 'Note from host'}
-                  </Typography>
-                </TouchableOpacity>
-
-                <NoteModal
-                  onClose={() => setModalType('')}
-                  visible={modalType === 'note'}
-                  note={value}
-                  onChange={onChange}
-                />
-              </>
-            )}
-          />
-
-          <View style={styles.footer}>
-            <Controller
-              name="date"
-              control={control}
-              render={({ field: { value } }) => (
-                <PrimaryButton
-                  wrapperStyle={styles.button}
-                  rightIcon={props => (
-                    <CheckMarkIcon {...props} height={15} width={15} />
-                  )}
-                  disabled={!isValid}
-                  onPress={_onSubmit(value)}>
-                  {id ? 'Save' : 'Create'}
-                </PrimaryButton>
               )}
             />
 
-            {!!id && (
-              <SecondaryButton
-                wrapperStyle={styles.button}
-                onPress={() => setModalType('cancel-event')}
-                rightIcon={props => (
-                  <CloseIcon {...props} width={12} height={12} />
-                )}>
-                Cancel event
-              </SecondaryButton>
-            )}
-          </View>
-        </Container>
-      </ScrollView>
+            <Controller
+              control={control}
+              name="location"
+              render={({
+                field: { value, onChange },
+                fieldState: { error },
+              }) => (
+                <Input
+                  value={value}
+                  error={error?.message}
+                  placeholder={type === 'OPEN_HOUSE' ? 'My place' : 'Location'}
+                  onChangeText={onChange}
+                  maxChars={70}
+                />
+              )}
+            />
+
+            <Controller
+              control={control}
+              name="hostKids"
+              render={({
+                field: { onChange, value },
+                fieldState: { error },
+              }) => (
+                <View style={styles.childrenWrapper}>
+                  <View style={styles.header}>
+                    <Typography color={'tertiary'} type="footnote">
+                      From:
+                    </Typography>
+                    {!!error && (
+                      <Typography color="error" type="smallerCaption">
+                        {error.message}
+                      </Typography>
+                    )}
+                  </View>
+
+                  <ScrollView
+                    contentContainerStyle={styles.children}
+                    horizontal
+                    showsHorizontalScrollIndicator={false}>
+                    {children.map(child => (
+                      <ShortChildCard
+                        key={child.id}
+                        child={child}
+                        isActive={value.includes(child.id)}
+                        onPress={() =>
+                          onChange(
+                            getNewArr({ entities: value, entity: child.id }),
+                          )
+                        }
+                      />
+                    ))}
+                  </ScrollView>
+                </View>
+              )}
+            />
+
+            <Controller
+              control={control}
+              name="guestKids"
+              render={({
+                field: { onChange, value },
+                fieldState: { error },
+              }) => (
+                <View style={styles.childrenWrapper}>
+                  <View style={styles.header}>
+                    <Typography color="tertiary" type="footnote">
+                      Share with:
+                    </Typography>
+
+                    {!!error && (
+                      <Typography color="error" type="smallerCaption">
+                        {error.message}
+                      </Typography>
+                    )}
+                  </View>
+                  <ScrollView
+                    horizontal
+                    contentContainerStyle={styles.receivers}>
+                    <IconButton
+                      padding={0}
+                      onPress={() => setModalType('friend-picker')}>
+                      <PlusIcon color={palette.text.tertiary} />
+                    </IconButton>
+
+                    {groupKidsByFamily(value).map(child => (
+                      <View key={child.id} style={styles.receiver}>
+                        <ShortChildCard child={child} isActive />
+                        <IconButton
+                          style={styles.receiverClose}
+                          padding={4}
+                          onPress={() =>
+                            onChange(
+                              getNewArr({
+                                entities: value,
+                                entity: child,
+                                key: 'id',
+                              }),
+                            )
+                          }>
+                          <CloseIcon color={palette.text.hints} />
+                        </IconButton>
+                      </View>
+                    ))}
+                  </ScrollView>
+
+                  <PickFriendsModal
+                    title="Select friends"
+                    visible={modalType === 'friend-picker'}
+                    onClose={() => setModalType('')}
+                    onChange={onChange}
+                    value={value}
+                    withTags
+                    onGlobalClose={onClose}
+                    isCalendar
+                  />
+                </View>
+              )}
+            />
+
+            <Controller
+              control={control}
+              name="note"
+              render={({
+                field: { value, onChange },
+                fieldState: { error },
+              }) => (
+                <>
+                  <TouchableOpacity
+                    style={styles.noteWrapper}
+                    activeOpacity={0.6}
+                    onPress={() => setModalType('note')}>
+                    <Typography
+                      type="bodySmall"
+                      color={value ? 'default' : 'tertiary'}>
+                      {value || 'Note from host'}
+                    </Typography>
+                  </TouchableOpacity>
+
+                  <NoteModal
+                    onClose={() => setModalType('')}
+                    visible={modalType === 'note'}
+                    note={value}
+                    onChange={onChange}
+                  />
+                </>
+              )}
+            />
+
+            <View style={styles.footer}>
+              <Controller
+                name="date"
+                control={control}
+                render={({ field: { value } }) => (
+                  <PrimaryButton
+                    wrapperStyle={styles.button}
+                    rightIcon={props => (
+                      <CheckMarkIcon {...props} height={15} width={15} />
+                    )}
+                    disabled={!isValid}
+                    onPress={_onSubmit(value)}>
+                    {id ? 'Save' : 'Create'}
+                  </PrimaryButton>
+                )}
+              />
+
+              {!!id && (
+                <SecondaryButton
+                  wrapperStyle={styles.button}
+                  onPress={() => setModalType('cancel-event')}
+                  rightIcon={props => (
+                    <CloseIcon {...props} width={12} height={12} />
+                  )}>
+                  Cancel event
+                </SecondaryButton>
+              )}
+            </View>
+          </Container>
+        </ScrollView>
+      )}
 
       <Controller
         name="eventIcon"
@@ -312,11 +354,11 @@ export const BaseInfoForm = ({
       />
 
       <ConfirmModal
-        visible={confirmModalState?.visible || false}
+        visible={!!confirmModalState?.type.length}
         onClose={() => setConfirmModalState(undefined)}
         onSubmit={confirmModalState?.onSubmit}
         title="Want to update the event?"
-        subTitle="Rescheduling to a different date will cancel this event and create a new one."
+        subTitle={confirmTitle}
       />
 
       <ConfirmModal

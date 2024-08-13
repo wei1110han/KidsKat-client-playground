@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     borderColor: palette.text.disabled,
     borderRadius: 30,
 
-    paddingHorizontal: 22,
+    paddingHorizontal: 16,
     paddingVertical: 14,
 
     flex: 1,

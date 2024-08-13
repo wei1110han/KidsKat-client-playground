@@ -6,47 +6,58 @@ import {
   INVITE_EVENT_ICONS,
 } from '@/bus/event/constants';
 import { CardBadge, Typography } from '@/components/base';
-import { getTimeRange } from '@/helpers';
-import moment from 'moment-timezone';
 import { useMemo } from 'react';
 import { Text, View } from 'react-native';
 import { styles } from './styles';
-import { useEventDate } from '@/hooks';
+
+import { DateView } from './components';
 
 interface Props {
   event: Event.Detail;
   onExpandHosts: () => void;
   isMine: boolean;
+  onOpenLocationModal: () => void;
 }
 
-export const EventDetailCard = ({ event, onExpandHosts, isMine }: Props) => {
+export const EventDetailCard = ({
+  event,
+  onExpandHosts,
+  onOpenLocationModal,
+  isMine,
+}: Props) => {
   const inviteIcon = INVITE_EVENT_ICONS[event?.eventIcon ?? 1];
 
   const eventIcon = EVENT_ICONS[event.type];
   const icon = event.type === 'INVITE' ? inviteIcon : eventIcon;
 
-  const { date } = useEventDate({ event });
-
-  const isDifferentDays = useMemo(() => {
-    const startDate = moment(event.startDate).format('YYYY-MM-DD');
-    const endDate = moment(event.endDate).format('YYYY-MM-DD');
-
-    return startDate !== endDate;
-  }, [event]);
-
-  const range = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, isDifferentDays),
-    [isDifferentDays],
-  );
-
   const name = useMemo(() => {
     return (
-      <>
+      <Typography
+        onPress={onExpandHosts}
+        numberOfLines={1}
+        type="smallTitle"
+        color="secondary">
         {event.hostKids?.[0]?.name}
-        {event.hostKids?.length > 1 && <Text onPress={onExpandHosts}>...</Text>}
-      </>
+        {event.hostKids?.length > 1 && '...'}
+      </Typography>
     );
   }, [event.hostKids]);
+
+  const location = useMemo(() => {
+    const text = event.location.slice(0, 20);
+
+    return (
+      <Typography
+        onPress={onOpenLocationModal}
+        disabled={event.location.length < 21}
+        type="footnoteMedium"
+        color="tertiary"
+        numberOfLines={1}>
+        {text}
+        {event.location.length > 20 && '...'}
+      </Typography>
+    );
+  }, [event]);
 
   return (
     <View style={styles.wrapper}>
@@ -62,22 +73,11 @@ export const EventDetailCard = ({ event, onExpandHosts, isMine }: Props) => {
             {EVENT_TITLES[event.type]}
           </Typography>
         </View>
-        <Typography numberOfLines={1} type="smallTitle" color="secondary">
-          {name}
-        </Typography>
+        {name}
       </View>
       <View style={styles.rightSection}>
-        <Typography type="footnoteMedium" color="secondary">
-          {range}
-        </Typography>
-        {!isDifferentDays && (
-          <Typography type="footnoteMedium" color="tertiary">
-            {date}
-          </Typography>
-        )}
-        <Typography type="footnoteMedium" color="tertiary" numberOfLines={1}>
-          {event.location}
-        </Typography>
+        <DateView startDate={event.startDate} endDate={event.endDate} />
+        {location}
       </View>
 
       {isMine && (

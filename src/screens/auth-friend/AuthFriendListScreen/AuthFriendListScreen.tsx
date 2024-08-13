@@ -35,8 +35,6 @@ interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {
 }
 
 export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
-  const [_value, set_value] = useState('');
-
   const {
     onCreate,
     value,
@@ -48,6 +46,8 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
     isLoading,
     setWasSent,
     myFamily,
+    _value,
+    set_value,
   } = useData();
 
   const { height } = useWindowDimensions();

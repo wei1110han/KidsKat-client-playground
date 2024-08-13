@@ -36,6 +36,7 @@ import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
 import { getStyles } from './styles';
 import { useMemo } from 'react';
+import { Share } from 'react-native';
 
 export const FriendListScreen = ({
   navigation,
@@ -59,6 +60,13 @@ export const FriendListScreen = ({
     () => (invites.incoming.length > 99 ? '99+' : invites.incoming.length),
     [invites],
   );
+
+  const onShare = () => {
+    Share.share({
+      message: 'Join to KidsKat',
+      url: 'https://www.kidskat.net/',
+    });
+  };
 
   return (
     <>
@@ -86,7 +94,10 @@ export const FriendListScreen = ({
                     <ClockIcon color={palette.text.hints} />
                     {!!count && (
                       <View style={badgeStyles.badge}>
-                        <Typography type="badge" color="white">
+                        <Typography
+                          type="badge"
+                          color="white"
+                          style={{ lineHeight: 16.5 }}>
                           {count}
                         </Typography>
                       </View>
@@ -116,7 +127,15 @@ export const FriendListScreen = ({
           renderItem={({ item }) =>
             selectedTag ? (
               <Container gap="small">
-                <ChildCard child={item as unknown as Child.Item} />
+                <ChildCard
+                  onPress={() =>
+                    navigation.navigate(Routes.FAMILY_NAVIGATOR, {
+                      id: (item as unknown as Child.Item)?.familyId || 0,
+                    })
+                  }
+                  child={item as unknown as Child.Item}
+                  isGoNext
+                />
               </Container>
             ) : (
               <FamilyCard
@@ -145,10 +164,7 @@ export const FriendListScreen = ({
                     Search friend
                   </PrimaryButton>
 
-                  <SecondaryButton
-                    disabled
-                    onPress={() => {}}
-                    rightIcon={MessageIcon}>
+                  <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>
                     Invite friend to KidsKat
                   </SecondaryButton>
                 </View>
@@ -156,6 +172,15 @@ export const FriendListScreen = ({
             )
           }
         />
+        {!!items.length && (
+          <Container style={styles.footer}>
+            <Container>
+              <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>
+                Invite friend to KidsKat
+              </SecondaryButton>
+            </Container>
+          </Container>
+        )}
 
         <TagForm
           {...modalState}

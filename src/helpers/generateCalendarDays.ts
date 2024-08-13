@@ -1,4 +1,4 @@
-import { eachDayOfInterval, endOfMonth, format, startOfMonth } from 'date-fns';
+import moment from 'moment-timezone';
 
 export interface Day {
   date: string;
@@ -9,31 +9,35 @@ export interface DateObject {
   date: string;
 }
 
-const generateDaysPerMount = (date: Date): Date[] => {
-  date;
-  const start = startOfMonth(date);
-  const end = endOfMonth(date);
+const generateDaysPerMount = (date: Date) => {
+  const start = moment(date).startOf('month');
+  const end = moment(date).endOf('month');
 
-  const daysInMonth = eachDayOfInterval({
-    start: start,
-    end: end,
-  });
+  const daysInMonth = [];
+  let day = start;
+
+  while (day <= end) {
+    daysInMonth.push(day.toDate());
+    day = day.clone().add(1, 'day');
+  }
 
   return daysInMonth;
 };
 
 export const generateCalendarDays = (date: string): Day[][] => {
-  const _date = new Date(date);
-  const currentMonth = generateDaysPerMount(_date);
+  const _date = moment(date);
+  const currentMonth = generateDaysPerMount(_date.toDate());
 
-  _date.setMonth(_date.getMonth() + 1);
-  const nextMonth = generateDaysPerMount(_date);
+  _date.add(1, 'months');
+  const nextMonth = generateDaysPerMount(_date.toDate());
 
-  _date.setMonth(_date.getMonth() - 2);
-  const prevMonth = generateDaysPerMount(_date);
+  _date.subtract(2, 'months');
+  const prevMonth = generateDaysPerMount(_date.toDate());
 
-  const firstWeekDayInMonth = currentMonth[0].getDay();
-  const lastWeekDayInMonth = currentMonth[currentMonth.length - 1].getDay();
+  const firstWeekDayInMonth = moment(currentMonth[0]).day();
+  const lastWeekDayInMonth = moment(
+    currentMonth[currentMonth.length - 1],
+  ).day();
 
   const startMonthDays = prevMonth.slice(
     prevMonth.length - firstWeekDayInMonth,
@@ -57,13 +61,12 @@ export const generateCalendarDays = (date: string): Day[][] => {
 
     if (date) {
       const _index = index / 7 - (index && !(index % 7) ? 1 : 0);
-
       const weekIndex = Math.floor(_index);
 
       weeks[weekIndex] = weeks[weekIndex] || [];
 
       weeks[weekIndex].push({
-        date: format(date, 'yyyy-MM-dd'),
+        date: moment(date).format('YYYY-MM-DD'),
         isOutFromMonth,
       });
     }

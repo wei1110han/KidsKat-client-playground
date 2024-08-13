@@ -11,6 +11,15 @@ import { NotificationCard } from './NotificationCard';
 // | 'REQUEST_NOT_ACCEPTED'
 // | 'REPLIED_EVENT'
 
+const KID = {
+  id: 0,
+  avatar: 2,
+  type: 'KID',
+  birthYear: 2000,
+  name: 'Kid',
+  familyId: 1,
+};
+
 const NotificationCardMeta = {
   title: 'components/cards/NotificationCard',
   component: NotificationCard,
@@ -18,17 +27,72 @@ const NotificationCardMeta = {
     Story => (
       <View
         style={{
-          flex: 1,
           marginHorizontal: 24,
           gap: 8,
         }}>
-        <NotificationCard notification={{ type: 'CREATED_EVENT' }} />
-        <NotificationCard notification={{ type: 'UPDATED_EVENT' }} />
+        <NotificationCard
+          notification={{
+            type: 'NEW_EVENT_CREATED',
+            senderFamily: {
+              id: 1,
+            },
+            event: {
+              type: 'OPEN_HOUSE',
+              hostKids: [KID],
+              guestKids: [KID],
+              startDate: '2024-08-09T11:10:41.21',
+              endDate: '2024-08-09T13:10:41.21',
+            },
+          }}
+        />
+        <NotificationCard
+          notification={{
+            type: 'EVENT_UPDATED',
+            senderFamily: {
+              id: 1,
+            },
+            event: {
+              type: 'OPEN_HOUSE',
+              hostKids: [KID],
+              guestKids: [KID],
+              startDate: '2024-08-09T11:10:41.21',
+              endDate: '2024-08-08T11:10:41.21',
+            },
+          }}
+        />
+        <NotificationCard
+          notification={{
+            type: 'EVENT_CANCELED',
+            senderFamily: {
+              id: 1,
+            },
+            event: {
+              type: 'OPEN_HOUSE',
+              hostKids: [KID],
+              guestKids: [KID],
+              startDate: '2024-08-09T11:10:41.21',
+              endDate: '2024-08-08T11:10:41.21',
+            },
+          }}
+        />
+        <NotificationCard
+          notification={{
+            type: 'INVITATION_REPLIED',
+            senderFamily: {
+              id: 1,
+            },
+            event: {
+              type: 'OPEN_HOUSE',
+              hostKids: [KID],
+              guestKids: [KID],
+              startDate: '2024-08-09T11:10:41.21',
+              endDate: '2024-08-08T11:10:41.21',
+            },
+          }}
+        />
         <NotificationCard notification={{ type: 'REQUEST_ACCEPTED' }} />
-        <NotificationCard notification={{ type: 'CANCELED_EVENT' }} />
         <NotificationCard notification={{ type: 'NEW_INCOMING_REQUEST' }} />
         <NotificationCard notification={{ type: 'REQUEST_NOT_ACCEPTED' }} />
-        <NotificationCard notification={{ type: 'REPLIED_EVENT' }} />
       </View>
     ),
   ],

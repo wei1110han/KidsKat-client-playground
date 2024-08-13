@@ -1,10 +1,11 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { SubscriptionState } from './types';
-import { createItem, fetchItems, updateTrial } from './thunk';
+import { checkStatus, createItem, fetchItems, updateTrial } from './thunk';
 import { isApiError, isIAPError } from '@/guards';
 
 const initialState: SubscriptionState = {
   isBought: false,
+  isSubscriptionHolder: false,
   items: [],
 };
 
@@ -15,8 +16,18 @@ const slice = createSlice({
     reset: state => {
       state.isBought = false;
     },
+    updateIsBought: (state, action: PayloadAction<boolean>) => {
+      state.isBought = action.payload;
+    },
   },
   extraReducers: builder => {
+    builder.addCase(checkStatus.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        state.isSubscriptionHolder = data;
+      }
+    });
     builder.addCase(fetchItems.fulfilled, (state, action) => {
       const data = action.payload;
 
@@ -28,7 +39,9 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data) && !isIAPError(data) && typeof data === 'boolean') {
-        state.isBought = data;
+        if (data) {
+          state.isSubscriptionHolder = true;
+        }
       }
     });
   },
@@ -41,4 +54,5 @@ export const subscriptionActions = {
   fetchItemsAsync: fetchItems,
   createItemAsync: createItem,
   updateTrialAsync: updateTrial,
+  checkStatusAsync: checkStatus,
 };

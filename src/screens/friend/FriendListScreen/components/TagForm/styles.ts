@@ -14,7 +14,6 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   children: {
-    minHeight: 128,
     marginTop: 8,
   },
   childrenList: {
@@ -22,7 +21,7 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   error: {
-    textAlign: 'center',
-    marginTop: 8,
+    marginBottom: 8,
+    marginHorizontal: 16,
   },
 });

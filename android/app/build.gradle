@@ -80,7 +80,7 @@ android {
         applicationId "com.kidskat"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1018
+        versionCode 1022
         versionName "1.0"
 
 
@@ -90,15 +90,12 @@ android {
     }
     signingConfigs {
         release {
-
             if (project.hasProperty('STORE_FILE')) {
                 storeFile file(STORE_FILE)
                 storePassword STORE_PASSWORD
                 keyAlias KEY_ALIAS
                 keyPassword KEY_PASSWORD
             }
-
-
         }
         debug {
 

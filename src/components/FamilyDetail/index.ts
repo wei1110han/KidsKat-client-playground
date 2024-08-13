@@ -1,0 +1,1 @@
+export { FamilyDetail } from './FamilyDetail';

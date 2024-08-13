@@ -38,8 +38,25 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
     showToast({
       title: 'Copied!',
       type: 'info',
-      position: 'top',
+      position: 'bottom',
     });
+  };
+
+  const onWhatsApp = async () => {
+    const link = `whatsapp://send?phone=${phone.replace(
+      /\D/g,
+      '',
+    )}&text=Hello!`;
+
+    if (await Linking.canOpenURL(link)) {
+      Linking.openURL(link);
+    } else {
+      showToast({
+        title: "Unfortunately we couldn't open WhatsApp",
+        type: 'error',
+        position: 'top',
+      });
+    }
   };
 
   return (
@@ -52,7 +69,10 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
           Phone call
         </SecondaryButton>
         <SecondaryButton onPress={onSms} rightIcon={PhoneSmsIcon}>
-          Phone SMS
+          SMS
+        </SecondaryButton>
+        <SecondaryButton onPress={onWhatsApp} rightIcon={PhoneSmsIcon}>
+          WhatsApp
         </SecondaryButton>
         <SecondaryButton onPress={onCopy} rightIcon={PhoneCopyIcon}>
           Copy

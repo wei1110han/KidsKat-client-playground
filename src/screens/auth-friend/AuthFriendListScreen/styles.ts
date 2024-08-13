@@ -31,10 +31,10 @@ export const getStyles = ({ height }: Args) =>
     },
     emptyTitle: {
       textAlign: 'center',
-      marginTop: 16,
+      marginTop: 24,
       marginBottom: 80,
     },
     inviteButton: {
-      width: 232,
+      width: 220,
     },
   });

@@ -1,4 +1,4 @@
-import { Child, childActions, childSelectors } from '@/bus/child';
+import { Child, childActions } from '@/bus/child';
 import { useForm } from 'react-hook-form';
 import { useCreate } from './useCreate';
 import { useSelector } from 'react-redux';
@@ -18,7 +18,7 @@ import { Routes } from '@/navigation/helpers/Routes';
 
 interface Args {
   id?: number;
-  navigateTo: keyof typeof Routes;
+  navigateTo?: keyof typeof Routes;
   isAuth?: boolean;
 }
 
@@ -44,55 +44,16 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   const navigation =
     useNavigation<ChildScreenProps<Routes.CHILD_FORM>['navigation']>();
 
-  const [showedAlert, setShowedAlert] = useState({
-    kid: false,
-    pet: false,
-  });
-
   const {
     control,
     handleSubmit,
     formState: { isDirty, isValid },
     reset,
-    watch,
   } = useForm<Child.Form>({
     defaultValues: DEFAULT_VALUES,
     mode: 'onChange',
     resolver: yupResolver(schema),
   });
-
-  useEffect(() => {
-    if (isAuth) {
-      const type = watch('type');
-      if (type.id === 'PET' && !showedAlert.pet) {
-        showToast({
-          title: 'Your furry kids also want playdates :)',
-          type: 'new_info',
-          position: 'bottom',
-          bottomOffset: 117,
-          props: {
-            icon: 'dog',
-          },
-        });
-
-        return setShowedAlert(prev => ({ ...prev, pet: true }));
-      }
-
-      if (!showedAlert.kid) {
-        showToast({
-          title:
-            'Grown-ups are big kids! You can add yourself to plan your own events:)',
-          type: 'new_info',
-          position: 'bottom',
-          bottomOffset: 117,
-          props: {
-            icon: 'excited_face',
-          },
-        });
-        setShowedAlert(prev => ({ ...prev, kid: true }));
-      }
-    }
-  }, [isAuth, watch('type'), showedAlert]);
 
   useEffect(() => {
     if (isFocused) {
@@ -116,7 +77,10 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
         });
       }
 
-      navigation.navigate(navigateTo as never);
+
+      navigateTo
+        ? navigation.navigate(navigateTo as never)
+        : navigation.goBack();
     }
   };
 

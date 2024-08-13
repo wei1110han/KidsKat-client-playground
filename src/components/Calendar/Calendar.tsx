@@ -33,11 +33,8 @@ interface Props {
   withoutTitle?: boolean;
 }
 
-const getDate = (date: Moment) => date.format('YYYY-MM');
-
 export const Calendar = ({
   subtrahend,
-
   onOpenFullSchedule,
   events,
   onPressOnEvent,

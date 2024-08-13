@@ -20,13 +20,11 @@ export const getStyles = ({ width, height }: Args) =>
     eventsByDate: {
       flexDirection: 'row',
       flexWrap: 'wrap',
-      gap: 12,
+      gap: 16,
       marginTop: 20,
       marginBottom: 12,
     },
-    eventByDate: {
-      width: width * 0.5 - 22,
-    },
+
     emptyScheduled: {
       alignItems: 'center',
       justifyContent: 'center',

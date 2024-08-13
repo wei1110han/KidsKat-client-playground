@@ -1,0 +1,1 @@
+export { FamilyDetailModal } from './FamilyDetailModal';

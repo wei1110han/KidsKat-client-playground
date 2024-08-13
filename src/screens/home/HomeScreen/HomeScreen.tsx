@@ -82,16 +82,17 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
                 <FriendsIcon />
                 {!!count && (
                   <View style={badgeStyles.badge}>
-                    <Typography type="badge" color="white">
+                    <Typography
+                      type="badge"
+                      color="white"
+                      style={{ lineHeight: 16.5 }}>
                       {count}
                     </Typography>
                   </View>
                 )}
               </View>
             </IconButton>
-          }>
-          {/* {child ? child.name : 'Family'} */}
-        </Header>
+          }></Header>
       </Container>
       <IOScrollView>
         {newEvents.length ? (
@@ -126,7 +127,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
                   key={event.id}
                   event={event}
                   viewed={isMyEvent(event) || event?.viewed}
-                  wrapperStyle={styles.eventByDate}
                   onPress={() => setDetailId(event.id)}
                   pressable
                   isMine={myFamily?.id === event.hostFamily}

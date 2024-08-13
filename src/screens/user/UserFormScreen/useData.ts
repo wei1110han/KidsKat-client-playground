@@ -75,8 +75,10 @@ export const useData = ({ id }: Args) => {
       if (isApiError(response)) {
         return showToast({
           title: response.error.message,
-          bottomOffset: 158,
-          type: 'error',
+          type: 'new_info',
+          props: {
+            icon: 'calm_face',
+          },
         });
       }
 

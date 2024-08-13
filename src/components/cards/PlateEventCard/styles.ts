@@ -2,10 +2,10 @@ import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
 interface Args {
-  isNotReacted: boolean;
+  width: number;
 }
 
-export const getStyles = ({ isNotReacted }: Args) => {
+export const getStyles = ({ width }: Args) => {
   const styles = StyleSheet.create({
     wrapper: {
       borderWidth: 1,
@@ -14,7 +14,8 @@ export const getStyles = ({ isNotReacted }: Args) => {
       paddingVertical: 16,
       paddingHorizontal: 8,
       height: 152,
-      width: '48.8%',
+      width: width * 0.5 - 24,
+
       justifyContent: 'space-between',
     },
     isNotReacted: {
@@ -44,6 +45,8 @@ export const getStyles = ({ isNotReacted }: Args) => {
 
       padding: 12,
       paddingBottom: 0,
+
+      height: 44,
     },
     time: {
       paddingLeft: 12,

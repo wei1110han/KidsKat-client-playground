@@ -5,6 +5,7 @@ import { apiFamily } from '../api';
 import { familyActions } from '../slice';
 import { getTypedError } from '@/helpers';
 import { inviteActions } from '@/bus/invite';
+import { subscriptionActions } from '@/bus/subscription';
 
 export const fetchItems = createAsyncThunk(
   'family/fetchItems',
@@ -49,6 +50,12 @@ export const fetchDetail = createAsyncThunk(
       const response = await apiFamily.fetchDetail(rest);
 
       if (!payload.id) {
+        dispatch(
+          subscriptionActions.updateIsBought(
+            response.data.subscription?.status === 'ACTIVE',
+          ),
+        );
+
         await dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' }));
       }
 

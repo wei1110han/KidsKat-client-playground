@@ -17,7 +17,7 @@ export const init = () => {
   axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
   // axios.defaults.baseURL = `${'http://10.0.2.2:9000'}/api/v1`;
 
-  // axios.defaults.baseURL = `${'http://localhost:9000'}/api/v1`;
+  // axios.defaults.baseURL = `${'http://192.168.1.218:9000'}/api/v1`;
   // axios.defaults.baseURL = `${'http://192.168.0.104:9090'}/api`;
 
   axios.defaults.timeout = 12000;
@@ -60,7 +60,12 @@ export const init = () => {
       }
 
       if (error.response?.status !== 401) {
-        // console.log('url: ', error.config?.url);
+        console.log(
+          'url: ',
+          error.config?.url,
+          '\n',
+          JSON.stringify(error.response?.data || {}),
+        );
       }
 
       return Promise.reject(error);

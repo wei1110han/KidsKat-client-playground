@@ -8,7 +8,6 @@ import {
   Loader,
   PhoneInput,
   PrimaryButton,
-  TagLabel,
   TertiaryButton,
   Typography,
 } from '@/components';
@@ -32,12 +31,21 @@ import { isPhoneError } from '@/guards';
 import { styles } from './styles';
 import { BEHAVIOR } from '@/constants';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useSubscription } from '@/hooks';
+import { showToast } from '@/helpers';
+import { useState } from 'react';
 
 interface Props extends UserScreenProps<Routes.USER_FORM> {
   id: number;
 }
 
 export const UserFormScreen = ({ id, navigation, route }: Props) => {
+  const { checkThatUserIsSubscriptionKeeper, checkThatUserCanBeRemoved } =
+    useSubscription();
+
+  const [isOpenedLastParentConfirmation, setIsOpenedLastParentConfirmation] =
+    useState(false);
+
   const {
     control,
     isOpenedConfirmModal,
@@ -45,14 +53,31 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
     isDirty,
     isValid,
     onSubmit,
-    isLastParent,
     onRemove,
     isLoading,
     resetField,
     user,
+    isLastParent,
   } = useData({
     id,
   });
+
+  const checkAvailabilityForTheDeletion = () => {
+    if (!checkThatUserCanBeRemoved(id)) {
+      return showToast({
+        type: 'new_info',
+        position: 'bottom',
+        title:
+          "You are currently subscribed to the 'Unlimited' plan. Please unsubscribe before deleting your profile.",
+        props: {
+          icon: 'calm_face',
+        },
+      });
+    }
+
+    setIsOpenedConfirmModal(true);
+  };
+
   return (
     <>
       <Loader visible={isLoading} />
@@ -72,15 +97,24 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
             <ScrollView style={styles.content} scrollEnabled>
               <View style={styles.avatar}>
                 <Avatar type={'PARENT'} variation={1} size={76} />
-                {user?.id === id && (
+                {(user?.id === id || checkThatUserIsSubscriptionKeeper(id)) && (
                   <View style={styles.labels}>
-                    <View style={styles.meWrapper}>
-                      {user?.id === id && (
+                    {checkThatUserIsSubscriptionKeeper(id) && (
+                      <View style={styles.subscriptionKeeperWrapper}>
                         <Typography type="tagLabel" color="white">
-                          me
+                          Subscription holder
                         </Typography>
-                      )}
-                    </View>
+                      </View>
+                    )}
+                    {user?.id === id && (
+                      <View style={styles.meWrapper}>
+                        {user?.id === id && (
+                          <Typography type="tagLabel" color="white">
+                            me
+                          </Typography>
+                        )}
+                      </View>
+                    )}
                   </View>
                 )}
               </View>
@@ -141,7 +175,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
                   <TertiaryButton
                     wrapperStyle={styles.button}
                     rightIcon={TrashIcon}
-                    onPress={() => setIsOpenedConfirmModal(true)}>
+                    onPress={checkAvailabilityForTheDeletion}>
                     Delete profile
                   </TertiaryButton>
                 )}
@@ -162,9 +196,23 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
         <ConfirmModal
           visible={isOpenedConfirmModal}
           onClose={() => setIsOpenedConfirmModal(false)}
+          onSubmit={
+            isLastParent
+              ? () => setIsOpenedLastParentConfirmation(true)
+              : onRemove
+          }
+          buttonTitle="Yes"
+          title="Delete profile?"
+          withoutCheckmark
+        />
+
+        <ConfirmModal
+          subTitle="You need at least one parent(planner) to keep this family account. Are you sure you want to delete this profile and the whole account?"
+          visible={isOpenedLastParentConfirmation}
+          onClose={() => setIsOpenedLastParentConfirmation(false)}
           onSubmit={onRemove}
-          buttonTitle="Ok"
-          title="Want to delete?"
+          buttonTitle="Yes"
+          title="Delete account?"
         />
       </SafeAreaView>
     </>

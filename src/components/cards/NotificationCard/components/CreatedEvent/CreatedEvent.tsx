@@ -9,9 +9,7 @@ import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { EVENT_COLORS, Event } from '@/bus/event';
 import { useMemo } from 'react';
-
-import { getTimeRange } from '@/helpers';
-import { dateHandler } from '@/lib';
+import { EventDate } from '../components';
 
 interface Props {
   notification: Notification.Item;
@@ -21,14 +19,10 @@ interface Props {
 }
 
 export const CreatedEvent = ({ notification, onPress, onRemove }: Props) => {
-  const range = useMemo(() => {
-    if (!notification.event) return '';
-
-    return getTimeRange(
-      notification.event.startDate,
-      notification.event.endDate,
-    );
-  }, [notification]);
+  // const { date } = useDateFormatted({
+  //   startDate: notification.event?.startDate,
+  //   endDate: notification.event?.endDate,
+  // });
 
   const name = useMemo(() => {
     if (!notification.event) return;
@@ -65,13 +59,11 @@ export const CreatedEvent = ({ notification, onPress, onRemove }: Props) => {
           <CloseIcon height={16} width={16} color={palette.text.hints} />
         </IconButton>
       </View>
-      <View style={styles.footer}>
-        <Typography color="tertiary" type="footnote">
-          {!!notification.event?.startDate &&
-            dateHandler.format(notification.event.startDate, 'MM/DD')}
-        </Typography>
-        <Typography type="subHeadlineSemiBold">{range}</Typography>
-      </View>
+
+      <EventDate
+        startDate={notification.event?.startDate}
+        endDate={notification.event?.endDate}
+      />
     </Layout>
   );
 };

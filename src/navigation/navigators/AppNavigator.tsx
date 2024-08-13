@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { DefaultTheme } from '@react-navigation/native';
 
@@ -11,19 +11,30 @@ import {
 } from '@react-navigation/stack';
 
 import { AuthNavigator } from './AuthNavigator';
-import { OnboardingScreen } from '@/screens';
+import { AuthFriendListScreen, OnboardingScreen } from '@/screens';
 import { useSelector } from 'react-redux';
 import { userSelectors } from '@/bus/user';
 import { ClientNavigator } from './client';
 
 import { useInitNotifications } from '@/services/notifications';
 import { Routes } from '../helpers/Routes';
+import {
+  FamilyNavigator,
+  FriendNavigator,
+  ProfileNavigator,
+} from './client/navigators';
+
+import notifee from '@notifee/react-native';
 
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;
   [Routes.AUTH_NAVIGATOR]: undefined;
   [Routes.ONBOARDING]: undefined;
   [Routes.CLIENT_NAVIGATOR]: undefined;
+  [Routes.FAMILY_NAVIGATOR]: { id: number; isChildFirst?: boolean };
+  [Routes.PROFILE_NAVIGATOR]: undefined;
+  [Routes.FRIEND_NAVIGATOR]: undefined;
+  [Routes.AUTH_FRIEND_LIST]: undefined;
 };
 
 export interface AppScreenProps<Route extends keyof AppStackParamList>
@@ -36,6 +47,13 @@ export const AppNavigator = () => {
   const user = useSelector(userSelectors.getMe);
 
   useInitNotifications();
+
+  useEffect(() => {
+    if (!user) {
+      notifee.cancelAllNotifications();
+      notifee.setBadgeCount(0);
+    }
+  }, [user]);
 
   return (
     <NavigationContainer
@@ -68,6 +86,29 @@ export const AppNavigator = () => {
             name={Routes.CLIENT_NAVIGATOR}
             component={ClientNavigator}
           />
+        )}
+        {!!user && (
+          <AppStack.Screen
+            name={Routes.FAMILY_NAVIGATOR}
+            component={FamilyNavigator}
+          />
+        )}
+        {!!user && (
+          <AppStack.Screen
+            name={Routes.PROFILE_NAVIGATOR}
+            component={ProfileNavigator}
+          />
+        )}
+        {!!user && (
+          <AppStack.Screen
+            name={Routes.FRIEND_NAVIGATOR}
+            component={FriendNavigator}
+          />
+        )}
+        {!!user && (
+          <AppStack.Screen name={Routes.AUTH_FRIEND_LIST}>
+            {props => <AuthFriendListScreen {...props} isClient />}
+          </AppStack.Screen>
         )}
       </AppStack.Navigator>
     </NavigationContainer>

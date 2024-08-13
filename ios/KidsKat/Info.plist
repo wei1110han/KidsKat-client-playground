@@ -27,6 +27,7 @@
 		<string>tel</string>
 		<string>sms</string>
 		<string>telprompt</string>
+		<string>whatsapp</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

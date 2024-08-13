@@ -7,6 +7,9 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   title: {
+    maxWidth: '40%',
+  },
+  subTitle: {
     flex: 1,
   },
 });

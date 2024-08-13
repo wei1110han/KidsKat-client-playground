@@ -58,7 +58,6 @@ export const ActionSheetLayout = ({
           overlayColor={palette.background.overlay}
           blurAmount={2}
         />
-        <ToastLayout />
 
         <Loader visible={isLoading} />
         <Pressable style={styles.overlay} onPress={onClose} />
@@ -66,7 +65,7 @@ export const ActionSheetLayout = ({
         <View style={styles.content}>
           <Container
             gap="small"
-            style={[styles.header, !title && { marginBottom: 0 }]}>
+            style={[styles.header, !title && { paddingVertical: 12 }]}>
             <TouchableOpacity
               activeOpacity={0.6}
               onPress={onTitlePress}
@@ -93,6 +92,8 @@ export const ActionSheetLayout = ({
           </Container>
 
           {children}
+
+          <ToastLayout />
         </View>
       </KeyboardAvoidingView>
     </Modal>

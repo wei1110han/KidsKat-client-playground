@@ -60,9 +60,9 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const {
     onUpdate,
     defaultValues,
+    detail,
     confirmModalState,
     setConfirmModalState,
-    detail,
   } = useUpdate({ onClose, id });
 
   const DEFAULT_VALUES: Event.Form = {

@@ -132,13 +132,13 @@ export const SignUpScreen = ({
                     color={!!error?.message ? 'error' : 'default'}>
                     I accept{' '}
                     <Text
-                      // style={styles.highlight}
+                      style={styles.highlight}
                       onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}>
                       Privacy Policy
                     </Text>{' '}
                     and{' '}
                     <Text
-                      // style={styles.highlight}
+                      style={styles.highlight}
                       onPress={() => Linking.openURL(TERMS_OF_USAGE_URL)}>
                       Terms
                     </Text>

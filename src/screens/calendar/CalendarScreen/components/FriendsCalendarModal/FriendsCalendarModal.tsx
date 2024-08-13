@@ -30,6 +30,8 @@ export const FriendsCalendarModal = ({ onClose, visible }: Props) => {
         onClose={onClose}
         single
         title="Select a friend"
+        withTags
+        onGlobalClose={onClose}
       />
 
       <CalendarModal visible={step === 2} onClose={onClose} child={child} />

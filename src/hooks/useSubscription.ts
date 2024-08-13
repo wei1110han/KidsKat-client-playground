@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from './useAppDispatch';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { subscriptionActions, subscriptionSelectors } from '@/bus/subscription';
 import { Platform } from 'react-native';
 import { SubscriptionAndroid, SubscriptionIOS } from 'react-native-iap';
@@ -17,7 +17,7 @@ export const useSubscription = () => {
   const family = useSelector(familySelectors.getMyDetail);
   const subscriptions = useSelector(subscriptionSelectors.getItems);
 
-  const isBought = useSelector(subscriptionSelectors.getIsBought);
+  const isSubscribed = useSelector(subscriptionSelectors.getIsBought);
 
   const subscription = useMemo(() => {
     if (!subscriptions.length) {
@@ -95,11 +95,11 @@ export const useSubscription = () => {
   const endTrialDateFormatted = useMemo(() => {
     if (!family?.subscription) return 'Unknown';
 
-    return moment(family.subscription?.trialEndDate).format('MMMM Do YYYY');
+    return moment(family.subscription?.trialEndDate).format('MMM DD, YYYY');
   }, [family]);
 
   const endDateFormatted = useMemo(() => {
-    return moment().format('MMMM Do YYYY');
+    return moment().format('MMM DD, YYYY');
   }, []);
 
   const isTrial = useMemo(
@@ -109,10 +109,30 @@ export const useSubscription = () => {
     [family],
   );
 
-  const isSubscribed = true;
   const isSubscriptionKeeper = useMemo(
     () => family?.subscription?.ownerId === user?.id,
     [user, family],
+  );
+
+  const checkThatUserIsSubscriptionKeeper = useCallback(
+    (id: number) => {
+      return (
+        family?.subscription.status === 'ACTIVE' &&
+        family?.subscription?.ownerId === id
+      );
+    },
+    [family],
+  );
+
+  const checkThatUserCanBeRemoved = useCallback(
+    (id: number) => {
+      return (
+        (family?.subscription?.ownerId === id &&
+          family?.subscription.status !== 'ACTIVE') ||
+        family?.subscription?.ownerId !== id
+      );
+    },
+    [family],
   );
 
   return {
@@ -123,5 +143,7 @@ export const useSubscription = () => {
     isTrial,
     isSubscribed,
     isSubscriptionKeeper,
+    checkThatUserIsSubscriptionKeeper,
+    checkThatUserCanBeRemoved,
   };
 };

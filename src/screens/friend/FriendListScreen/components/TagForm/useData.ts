@@ -68,7 +68,6 @@ export const useData = ({ id, onClose, visible }: Args) => {
         title: 'Tag deleted',
         type: 'info',
         position: 'bottom',
-        bottomOffset: 100,
       });
     }
   };

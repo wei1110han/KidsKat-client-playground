@@ -2,12 +2,13 @@ import { Child } from '@/bus/child';
 import { Container, Typography } from '@/components/base';
 import { ShortChildCard } from '@/components/cards';
 import { ActionSheetLayout } from '@/components/layouts';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { ScrollView } from 'react-native';
 import { CountCard } from '../CountCard';
 import { EVENT_COLORS, Event } from '@/bus/event';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
+import { FamilyDetailModal } from '@/components/modals/FamilyDetailModal';
 
 interface Props {
   visible: boolean;
@@ -23,6 +24,8 @@ interface ChildrenGroup {
 }
 
 export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
+  const [familyId, setFamilyId] = useState(0);
+
   const { known, unknown } = useMemo(() => {
     const unknown: ChildrenGroup = {
       coming: [],
@@ -53,7 +56,12 @@ export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <Container style={styles.content}>
           {known.coming.map(child => (
-            <ShortChildCard key={child.id} child={child} isActive />
+            <ShortChildCard
+              key={child.id}
+              child={child}
+              isActive
+              onPress={() => setFamilyId(child.familyId || 0)}
+            />
           ))}
           {!!unknown.coming.length && (
             <CountCard
@@ -64,10 +72,16 @@ export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
             />
           )}
 
-          {known.notComing.map(child => (
-            <ShortChildCard key={child.id} child={child} isActive={false} />
-          ))}
-          {!!unknown.notComing.length && (
+          {type === 'INVITE' &&
+            known.notComing.map(child => (
+              <ShortChildCard
+                key={child.id}
+                child={child}
+                isActive={false}
+                onPress={() => setFamilyId(child.familyId || 0)}
+              />
+            ))}
+          {type === 'INVITE' && !!unknown.notComing.length && (
             <CountCard
               textColor="white"
               color={palette.text.disabled}
@@ -77,6 +91,12 @@ export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
           )}
         </Container>
       </ScrollView>
+
+      <FamilyDetailModal
+        id={familyId}
+        onClose={() => setFamilyId(0)}
+        visible={!!familyId}
+      />
     </ActionSheetLayout>
   );
 };

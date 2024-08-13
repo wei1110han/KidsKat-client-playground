@@ -13,7 +13,13 @@ interface Props {
   onClose: () => void;
 }
 
-type ModalTypes = 'actions' | 'form' | 'form_duplicate' | 'hosts' | 'note';
+type ModalTypes =
+  | 'actions'
+  | 'form'
+  | 'form_duplicate'
+  | 'hosts'
+  | 'note'
+  | 'location';
 
 export const useData = ({ id, onClose }: Props) => {
   const dispatch = useAppDispatch();
@@ -31,6 +37,10 @@ export const useData = ({ id, onClose }: Props) => {
     () => detail?.hostFamily === myFamily?.id,
     [myFamily, detail],
   );
+
+  useEffect(() => {
+    setIsChildrenSet(false);
+  }, [id]);
 
   useQueryRefresh({
     fetcher: eventActions.fetchDetailAsync,
@@ -63,10 +73,12 @@ export const useData = ({ id, onClose }: Props) => {
 
   const accepted = useMemo(
     () =>
-      detail?.guestKids?.filter(
-        ({ familyId, status }) =>
-          familyId === myFamily?.id && status === 'COMING',
-      ) || [],
+      myFamily
+        ? detail?.guestKids?.filter(
+            ({ familyId, status }) =>
+              familyId === myFamily?.id && status === 'COMING',
+          ) || null
+        : null,
     [detail, myFamily],
   );
 
@@ -78,7 +90,7 @@ export const useData = ({ id, onClose }: Props) => {
   useEffect(() => {
     if (!detail) return;
 
-    if (!isChildrenSet) {
+    if (!isChildrenSet && accepted) {
       setSelectedChildren(accepted);
       setIsChildrenSet(true);
     }
@@ -117,12 +129,14 @@ export const useData = ({ id, onClose }: Props) => {
   };
 
   const isUpdated = useMemo(() => {
-    return !![...accepted, ...selectedChildren].find((item, index, arr) => {
-      const result = arr.findIndex(
-        ({ id }, _index) => _index !== index && id == item.id,
-      );
-      return result === -1;
-    });
+    return !![...(accepted || []), ...selectedChildren].find(
+      (item, index, arr) => {
+        const result = arr.findIndex(
+          ({ id }, _index) => _index !== index && id == item.id,
+        );
+        return result === -1;
+      },
+    );
   }, [selectedChildren, accepted]);
 
   return {

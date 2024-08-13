@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     gap: 8,
 
     borderWidth: 1,
-    borderRadius: 32,
+    borderRadius: 48,
     borderColor: palette.icon.stroke,
 
     padding: 16,

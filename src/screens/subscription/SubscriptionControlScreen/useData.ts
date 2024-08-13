@@ -19,12 +19,8 @@ export const useData = () => {
     >();
 
   const _onSubscribe = async () => {
-    if (isSubscribed) {
-      return navigation.navigate(Routes.FINISH_SUBSCRIPTION);
-    }
-
-    if (await onSubscribe()) {
-      navigation.goBack();
+    if (isSubscribed || (await onSubscribe())) {
+      navigation.navigate(Routes.FINISH_SUBSCRIPTION);
     }
   };
 

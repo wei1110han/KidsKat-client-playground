@@ -31,12 +31,13 @@ export const styles = StyleSheet.create({
   circleBasis: {
     height: 40,
     width: 40,
-    borderRadius: 128,
+    borderRadius: 64,
   },
   circle: {
     justifyContent: 'center',
     alignItems: 'center',
 
     backgroundColor: palette.colors.black,
+    borderRadius: 64,
   },
 });
