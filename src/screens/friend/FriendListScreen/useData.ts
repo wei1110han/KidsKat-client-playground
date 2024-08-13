@@ -27,10 +27,7 @@ export const useData = () => {
 
   useQueryRefresh({
     fetcher: friendActions.fetchItemsAsync,
-    params: useMemo(
-      () => (selectedTag ? { tagId: selectedTag.id } : {}),
-      [selectedTag],
-    ),
+    params: useMemo(() => ({}), []),
   });
 
   useQueryRefresh({
@@ -49,7 +46,7 @@ export const useData = () => {
   });
 
   return {
-    items: !selectedTag ? fullItems : _items,
+    items: !selectedTag ? fullItems : selectedTag.kids,
     isLoading,
     modalState,
     setModalState,

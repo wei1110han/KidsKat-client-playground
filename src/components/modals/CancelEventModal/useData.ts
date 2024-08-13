@@ -1,7 +1,7 @@
 import { Event, eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { useState } from 'react';
 
 interface Args {
@@ -17,7 +17,7 @@ export const useData = ({ onClose, id, date, type, onGlobalClose }: Args) => {
 
   const [note, setNote] = useState('');
 
-  const onSubmit = async () => {
+  const onSubmit = useActionMiddleware(async () => {
     if (id && date && type) {
       const response = await dispatch(
         eventActions.cancelItemAsync({ id, note, date, type }),
@@ -35,7 +35,7 @@ export const useData = ({ onClose, id, date, type, onGlobalClose }: Args) => {
       onGlobalClose();
       setNote('');
     }
-  };
+  });
 
   return { onSubmit, note, setNote };
 };

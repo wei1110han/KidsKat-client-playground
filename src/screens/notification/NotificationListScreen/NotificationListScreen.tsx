@@ -25,6 +25,7 @@ import { useEffect, useState } from 'react';
 import { ClientScreenProps } from '@/navigation/navigators/client';
 import { Routes } from '@/navigation/helpers/Routes';
 import palette from '@/themes/palettes/light.palette';
+import { useActionMiddleware } from '@/hooks';
 
 export const NotificationListScreen = ({
   route,
@@ -50,7 +51,8 @@ export const NotificationListScreen = ({
       <Container gap="small">
         <Header
           rightIcon={
-            <IconButton onPress={() => setIsOpenedWarning(true)}>
+            <IconButton
+              onPress={useActionMiddleware(() => setIsOpenedWarning(true))}>
               <TrashIcon color={palette.text.default} />
             </IconButton>
           }>

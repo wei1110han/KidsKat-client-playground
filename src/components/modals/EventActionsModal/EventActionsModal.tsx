@@ -7,6 +7,7 @@ import ShareIcon from '@/assets/icons/share.svg';
 import { Container, Typography } from '@/components/base';
 import { styles } from './styles';
 import { View } from 'react-native';
+import { useActionMiddleware } from '@/hooks';
 
 interface Props {
   visible: boolean;
@@ -29,7 +30,7 @@ export const EventActionsModal = ({ isMine, onDuplicate, ...rest }: Props) => {
         {isMine && (
           <SecondaryButton
             rightIcon={DuplicateIcon}
-            onPress={handler(onDuplicate)}>
+            onPress={useActionMiddleware(handler(onDuplicate))}>
             Duplicate
           </SecondaryButton>
         )}

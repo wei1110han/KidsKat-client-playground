@@ -15,6 +15,7 @@ import { Routes } from '@/navigation/helpers/Routes';
 import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
 import moment from 'moment';
 import { familySelectors } from '@/bus/family';
+import { useActionMiddleware } from '@/hooks';
 
 const START_TIME = '13:00:00';
 const END_TIME = '15:00:00';
@@ -105,7 +106,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
   return {
     isLoading,
     control,
-    onSubmit: handleSubmit(id ? onUpdate : onCreate),
+    onSubmit: handleSubmit(useActionMiddleware(id ? onUpdate : onCreate)),
     isValid: !Object.keys(errors).length,
     confirmModalState,
     setConfirmModalState,

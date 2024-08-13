@@ -4,7 +4,7 @@ import { familySelectors } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { getEventDate, showToast } from '@/helpers';
-import { useAppDispatch, useQueryRefresh } from '@/hooks';
+import { useActionMiddleware, useAppDispatch, useQueryRefresh } from '@/hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
@@ -96,7 +96,7 @@ export const useData = ({ id, onClose }: Props) => {
     }
   }, [isChildrenSet, accepted, detail]);
 
-  const onAccept = async () => {
+  const onAccept = useActionMiddleware(async () => {
     if (!detail) return;
     const comingKids = selectedChildren.map(({ id }) => id);
     const noReplyKids = (detail?.guestKids || [])
@@ -126,7 +126,7 @@ export const useData = ({ id, onClose }: Props) => {
     }
 
     onClose();
-  };
+  });
 
   const isUpdated = useMemo(() => {
     return !![...(accepted || []), ...selectedChildren].find(

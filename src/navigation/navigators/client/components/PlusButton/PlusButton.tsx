@@ -5,14 +5,12 @@ import { styles } from './styles';
 import PlusIcon from '@/assets/icons/plus.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useState } from 'react';
-import { ConfirmModal, EventFormModal, GetUnlimitedModal } from '@/components';
+import { EventFormModal, GetUnlimitedModal } from '@/components';
 import { useSelector } from 'react-redux';
 import { userSelectors } from '@/bus/user';
-import { useNavigation } from '@react-navigation/native';
-import { Routes } from '@/navigation/helpers/Routes';
-import { HomeScreenProps } from '../../navigators';
-import { subscriptionSelectors } from '@/bus/subscription';
 import { useSubscription } from '@/hooks';
+import { appSelectors } from '@/bus/app';
+import { showToast } from '@/helpers';
 
 interface Props extends BottomTabBarButtonProps {}
 
@@ -21,12 +19,28 @@ export const PlusButton = ({ children, ...rest }: Props) => {
 
   const user = useSelector(userSelectors.getMe);
   const { isSubscribed, isTrial } = useSubscription();
+  const isAPIConnected = useSelector(appSelectors.getIsAPIConnected);
+
+  const onOpen = () => {
+    if (isAPIConnected) {
+      return setIsOpened(true);
+    }
+
+    showToast({
+      type: 'error',
+      title:
+        'We are sorry that something went wrong on our end. Please try again later or contact us for assistance.',
+      props: {
+        icon: 'dog',
+      },
+    });
+  };
 
   return (
     <>
       <TouchableOpacity
         {...rest}
-        onPress={() => setIsOpened(true)}
+        onPress={onOpen}
         activeOpacity={0.6}
         style={[rest.style, styles.wrapper]}>
         <View style={styles.content}>

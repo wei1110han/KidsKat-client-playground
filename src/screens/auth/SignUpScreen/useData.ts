@@ -63,7 +63,6 @@ export const useData = () => {
 
     showToast({
       title: response.error.message,
-      bottomOffset: 112,
       type: 'error',
     });
   };

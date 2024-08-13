@@ -6,7 +6,7 @@ import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 
 import { FamilyScreenProps } from '@/navigation/navigators/client/navigators';
-import { useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
 
 import { useSelector } from 'react-redux';
@@ -23,7 +23,7 @@ export const useData = (id: number) => {
   const navigation =
     useNavigation<FamilyScreenProps<Routes.FAMILY_DETAIL>['navigation']>();
 
-  const onUnfriend = async () => {
+  const onUnfriend = useActionMiddleware(async () => {
     if (id) {
       const response = await dispatch(
         friendActions.removeItemAsync({ id }),
@@ -45,7 +45,7 @@ export const useData = (id: number) => {
 
       navigation.goBack();
     }
-  };
+  });
 
   return { onUnfriend, family, isLoading };
 };

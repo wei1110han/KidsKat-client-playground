@@ -22,6 +22,7 @@ import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
 import { CalendarScreenProps } from '@/navigation/navigators/client/navigators';
 import { dateHandler } from '@/lib';
+import { useActionMiddleware } from '@/hooks';
 
 type ModalTypes = 'friends-calendar';
 
@@ -94,11 +95,11 @@ export const CalendarScreen = ({ navigation }: Props) => {
           titleKey="name"
           selected={selectedChild}
           scrollable
-          onSelect={item => {
+          onSelect={useActionMiddleware(item => {
             if (item.id === -1) return setModalType('friends-calendar');
 
             setSelectedChild(item);
-          }}
+          })}
           idKey="id"
         />
       </Container>

@@ -7,7 +7,7 @@ import {
 } from '@/bus/event/constants';
 import { CardBadge, Typography } from '@/components/base';
 import { useMemo } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 
 import { DateView } from './components';

@@ -2,10 +2,11 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
 import type { AppState } from './types';
-import { bootstrap, reset } from './thunk';
+import { bootstrap, checkAPIConnection, reset } from './thunk';
 
 const initialState: AppState = {
   initialize: false,
+  isAPIConnected: true,
 };
 
 const slice = createSlice({
@@ -20,6 +21,9 @@ const slice = createSlice({
     builder.addCase(bootstrap.fulfilled, state => {
       state.initialize = true;
     });
+    builder.addCase(checkAPIConnection.fulfilled, (state, action) => {
+      state.isAPIConnected = action.payload;
+    });
   },
 });
 
@@ -28,5 +32,6 @@ export default slice.reducer;
 export const appActions = {
   ...slice.actions,
   bootstrapAsync: bootstrap,
+  checkAPIConnectionAsync: checkAPIConnection,
   reset,
 };

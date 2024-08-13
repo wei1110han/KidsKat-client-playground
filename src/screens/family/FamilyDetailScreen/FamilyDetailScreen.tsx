@@ -22,17 +22,24 @@ import { styles } from './styles';
 import { NewMemberTypeModal } from './components';
 import { useState } from 'react';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useActionMiddleware } from '@/hooks';
 
 interface Props extends FamilyScreenProps<Routes.FAMILY_DETAIL> {
   id: number;
 }
 
+type ModalTypes = 'new_member' | 'unfriend' | '';
+
 export const FamilyDetailScreen = ({ id, navigation }: Props) => {
-  const [modalType, setModalType] = useState<'new_member' | 'unfriend' | ''>(
-    '',
-  );
+  const [modalType, setModalType] = useState<ModalTypes>('');
 
   const { family, isLoading, onUnfriend } = useData(id);
+
+  const onOpenModal = useActionMiddleware((modalType: ModalTypes) => {});
+
+  const onOpenNicknameEditForm = useActionMiddleware(() => {
+    navigation.navigate(Routes.FAMILY_NICKNAME_FORM);
+  });
 
   return (
     <>
@@ -51,7 +58,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
                 !id && (
                   <IconButton
                     padding={0}
-                    onPress={() => setModalType('new_member')}>
+                    onPress={() => onOpenModal('new_member')}>
                     <PlusIcon color={palette.text.default} />
                   </IconButton>
                 )
@@ -68,9 +75,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
                 <TouchableOpacity
                   style={styles.nickname}
                   activeOpacity={0.6}
-                  onPress={() =>
-                    navigation.navigate(Routes.FAMILY_NICKNAME_FORM)
-                  }>
+                  onPress={onOpenNicknameEditForm}>
                   <Typography type="subHeadlineSemiBold">
                     {family?.nickname}
                   </Typography>
@@ -84,7 +89,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
                   <TouchableOpacity
                     activeOpacity={0.6}
                     style={styles.unfriend}
-                    onPress={() => setModalType('unfriend')}>
+                    onPress={() => onOpenModal('unfriend')}>
                     <Typography type="button">Unfriend</Typography>
                     <TrashIcon color={palette.text.default} />
                   </TouchableOpacity>

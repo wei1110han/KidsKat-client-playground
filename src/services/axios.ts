@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios';
-import { API_BASE, API_BASE_DEV } from '@env';
+import { API_BASE_DEV } from '@env';
 import { store } from '@/store';
 import { authActions, authSelectors } from '@/bus/auth';
 import { isApiError } from '@/guards';
@@ -15,6 +15,9 @@ const AUTH_ROUTES = [
 export const init = () => {
   // axios.defaults.baseURL = `${API_BASE}/api/v1`;
   axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
+
+  // axios.defaults.baseURL = `${API_BASE_DEV}/api/v2`;
+
   // axios.defaults.baseURL = `${'http://10.0.2.2:9000'}/api/v1`;
 
   // axios.defaults.baseURL = `${'http://192.168.1.218:9000'}/api/v1`;

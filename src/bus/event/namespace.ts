@@ -8,7 +8,7 @@ export namespace Event {
     type: Types;
 
     hostKids: Child.Item[];
-    guestKids?: Child.Item[];
+    guestKids: Child.Item[];
 
     startDate: string;
     endDate: string;
@@ -30,9 +30,7 @@ export namespace Event {
     [key: string]: Item[];
   };
 
-  export type Detail = Item & {
-    guestKids: Child.Item[];
-  };
+  export type Detail = Item;
 
   export type Form = {
     type: Types | '';

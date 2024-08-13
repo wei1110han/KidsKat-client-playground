@@ -7,7 +7,7 @@ import { useCreate } from './useCreate';
 import { useUpdate } from './useUpdate';
 import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
-import { useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
 
 import { useNavigation } from '@react-navigation/native';
@@ -66,7 +66,7 @@ export const useData = ({ id }: Args) => {
 
   const isLastParent = useMemo(() => family?.parents.length === 1, [family]);
 
-  const onRemove = async () => {
+  const onRemove = useActionMiddleware(async () => {
     if (id) {
       const response = await dispatch(
         userActions.removeItemAsync({ id }),
@@ -93,11 +93,11 @@ export const useData = ({ id }: Args) => {
         },
       });
     }
-  };
+  });
 
   return {
     control,
-    onSubmit: handleSubmit(id ? onUpdate : onCreate),
+    onSubmit: handleSubmit(useActionMiddleware(id ? onUpdate : onCreate)),
     isOpenedConfirmModal,
     setIsOpenedConfirmModal,
     isDirty,

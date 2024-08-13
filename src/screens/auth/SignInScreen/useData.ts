@@ -2,7 +2,7 @@ import { Auth, authActions } from '@/bus/auth';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import { schema } from './validate';
-import { useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
 import { COUNTRY_CODES } from '@/constants';
@@ -34,7 +34,7 @@ export const useData = () => {
     mode: 'onChange',
   });
 
-  const onSubmit = async ({ phone }: Auth.SignInForm) => {
+  const onSubmit = useActionMiddleware(async ({ phone }: Auth.SignInForm) => {
     const country = COUNTRY_CODES.find(({ id }) => id === phone.id);
 
     if (!country) return;
@@ -54,7 +54,7 @@ export const useData = () => {
     }
 
     showToast({ title: response.error.message, type: 'error' });
-  };
+  });
 
   return {
     control,

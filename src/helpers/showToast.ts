@@ -29,4 +29,10 @@ export const showToast = ({
   autoHide = true,
   ...rest
 }: ToastArgs) =>
-  Toast.show({ ...rest, position, text1: title, text2: description, autoHide });
+  Toast.show({
+    ...rest,
+    position,
+    text1: title,
+    text2: description,
+    autoHide: rest.type === 'info',
+  });

@@ -20,6 +20,7 @@ import { useState } from 'react';
 
 import { PRIVACY_POLICY_URL, HOW_TO_DELETE_USER_URL } from '@env';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useActionMiddleware } from '@/hooks';
 
 export const ProfileSettingsScreen = ({
   navigation,
@@ -43,19 +44,23 @@ export const ProfileSettingsScreen = ({
           <View style={styles.options}>
             <MenuCard
               title="Notifications"
-              onPress={() => navigation.navigate(Routes.NOTIFICATION_SETTINGS)}
+              onPress={useActionMiddleware(() =>
+                navigation.navigate(Routes.NOTIFICATION_SETTINGS),
+              )}
             />
             <MenuCard
               title="Subscription"
-              onPress={() =>
+              onPress={useActionMiddleware(() =>
                 navigation.navigate(Routes.SUBSCRIPTION_CONTROL, {
                   isManaging: false,
-                })
-              }
+                }),
+              )}
             />
             <MenuCard
               title="Contact us"
-              onPress={() => navigation.navigate(Routes.SUPPORT_FORM)}
+              onPress={useActionMiddleware(() =>
+                navigation.navigate(Routes.SUPPORT_FORM),
+              )}
             />
           </View>
 

@@ -56,7 +56,6 @@ export const useUpdate = ({ id, navigateTo }: Args) => {
     if (isApiError(response)) {
       return showToast({
         title: response.error.message,
-        bottomOffset: 158,
         type: 'error',
       });
     }

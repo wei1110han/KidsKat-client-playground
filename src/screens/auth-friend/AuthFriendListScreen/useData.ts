@@ -96,7 +96,6 @@ export const useData = () => {
       if (isApiError(response)) {
         return showToast({
           title: response.error.message,
-          bottomOffset: 158,
           type: 'error',
         });
       }

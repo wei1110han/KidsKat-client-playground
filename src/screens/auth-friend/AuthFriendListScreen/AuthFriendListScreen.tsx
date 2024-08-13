@@ -20,14 +20,13 @@ import {
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import MessageIcon from '@/assets/icons/message.svg';
 import SearchIcon from '@/assets/icons/search.svg';
-import EmptyIcon from '@/layouts/ToastLayout/toasts/NewInfoToast/assets/dog.svg';
+import EmptyIcon from '@/assets/icons/toast/dog.svg';
 
 import { AuthFriendScreenProps } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
 import { getStyles } from './styles';
 import { useData } from './useData';
 import { Routes } from '@/navigation/helpers/Routes';
-import { useState } from 'react';
 
 interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {
   isClient?: boolean;

@@ -3,7 +3,7 @@ import { notificationActions, notificationSelectors } from '@/bus/notification';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { useAppDispatch, useQueryRefresh } from '@/hooks';
+import { useActionMiddleware, useAppDispatch, useQueryRefresh } from '@/hooks';
 import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
@@ -24,7 +24,7 @@ export const useData = () => {
     params: useMemo(() => ({}), []),
   });
 
-  const onRemove = async (id: number) => {
+  const onRemove = useActionMiddleware(async (id: number) => {
     const response = await dispatch(
       notificationActions.removeItemAsync({ id }),
     ).unwrap();
@@ -36,7 +36,7 @@ export const useData = () => {
         position: 'bottom',
       });
     }
-  };
+  });
 
   return { isLoading, notifications, outgoing, onRemove };
 };

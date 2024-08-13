@@ -1,11 +1,13 @@
 import { uiActions } from '@/bus/ui';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { Event } from '@/bus/event';
+import { Event, eventSelectors } from '@/bus/event';
 import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
 import moment from 'moment-timezone';
 import { refreshActions } from '@/bus/refresh';
 import { eventActions } from '../slice';
+import { RootState } from '@/store/rootReducer';
+import { appSelectors } from '@/bus/app';
 
 const groupEventByStartDate = (events: Event.Item[]) => {
   const _events: Record<string, Event.Item[]> = {};
@@ -37,7 +39,7 @@ const groupEventByStartDate = (events: Event.Item[]) => {
 
 export const fetchDetail = createAsyncThunk(
   'event/fetchDetail',
-  async (payload: Event.ReqFetchDetail, { dispatch }) => {
+  async (payload: Event.ReqFetchDetail, { dispatch, getState }) => {
     const { withoutLoading, ...rest } = payload;
 
     try {
@@ -54,8 +56,25 @@ export const fetchDetail = createAsyncThunk(
         }),
       );
 
-      if (!withoutLoading) {
+      const detail = eventSelectors.getDetailFormList(payload.id)(
+        getState() as RootState,
+      );
+
+      const isAPIConnected = appSelectors.getIsAPIConnected(
+        getState() as RootState,
+      );
+
+      if (detail) {
+        dispatch(eventActions.saveDetail(detail));
+
+        if (!isAPIConnected) {
+          return detail;
+        }
+      } else {
         dispatch(eventActions.clearDetail());
+      }
+
+      if (!withoutLoading) {
         dispatch(
           uiActions.toggleLoader({ name: 'event_detail', loading: true }),
         );

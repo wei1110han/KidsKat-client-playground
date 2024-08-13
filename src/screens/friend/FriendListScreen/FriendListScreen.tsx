@@ -37,6 +37,7 @@ import { Routes } from '@/navigation/helpers/Routes';
 import { getStyles } from './styles';
 import { useMemo } from 'react';
 import { Share } from 'react-native';
+import { useActionMiddleware } from '@/hooks';
 
 export const FriendListScreen = ({
   navigation,
@@ -83,7 +84,9 @@ export const FriendListScreen = ({
               <View style={styles.icons}>
                 <IconButton
                   padding={0}
-                  onPress={() => navigation.navigate(Routes.AUTH_FRIEND_LIST)}>
+                  onPress={useActionMiddleware(() =>
+                    navigation.navigate(Routes.AUTH_FRIEND_LIST),
+                  )}>
                   <PlusIcon color={palette.text.hints} />
                 </IconButton>
                 <IconButton
@@ -122,7 +125,7 @@ export const FriendListScreen = ({
         <FlatList
           contentContainerStyle={styles.listContainer}
           style={styles.list}
-          data={items}
+          data={items as any[]}
           keyExtractor={({ id }, i) => `${id}-${i}`}
           renderItem={({ item }) =>
             selectedTag ? (

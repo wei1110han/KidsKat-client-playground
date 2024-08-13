@@ -23,7 +23,6 @@ export const useCreate = (navigateTo?: keyof typeof Routes) => {
     if (isApiError(response)) {
       return showToast({
         title: response.error.message,
-        bottomOffset: 158,
         type: 'error',
       });
     }
