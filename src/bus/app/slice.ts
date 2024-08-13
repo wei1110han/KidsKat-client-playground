@@ -16,6 +16,9 @@ const slice = createSlice({
     toggleInitialize: (state, action: PayloadAction<boolean>) => {
       state.initialize = action.payload;
     },
+    toggleIsAPIConnected: (state, action: PayloadAction<boolean>) => {
+      action.payload = state.isAPIConnected;
+    },
   },
   extraReducers: builder => {
     builder.addCase(bootstrap.fulfilled, state => {

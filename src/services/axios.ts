@@ -3,6 +3,7 @@ import { API_BASE_DEV } from '@env';
 import { store } from '@/store';
 import { authActions, authSelectors } from '@/bus/auth';
 import { isApiError } from '@/guards';
+import { appActions } from '@/bus/app';
 
 const AUTH_ROUTES = [
   '/auth/sign-out',
@@ -52,6 +53,12 @@ export const init = () => {
       return response;
     },
     function (error: AxiosError) {
+      console.log(error.code);
+
+      if (error.code === 'ERR_NETWORK' || error.response?.status === 502) {
+        store.dispatch(appActions.toggleIsAPIConnected(true));
+      }
+
       if (
         error.response?.status === 401 &&
         !AUTH_ROUTES.includes(error.config?.url as string)

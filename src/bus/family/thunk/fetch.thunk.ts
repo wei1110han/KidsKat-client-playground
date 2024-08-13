@@ -78,7 +78,6 @@ export const fetchDetail = createAsyncThunk(
     try {
       if (!withoutLoading) {
         dispatch(uiActions.toggleLoader({ name: 'family', loading: true }));
-        dispatch(familyActions[payload.id ? 'clearDetail' : 'clearMyDetail']());
       }
 
       const response = await apiFamily.fetchDetail(rest);
