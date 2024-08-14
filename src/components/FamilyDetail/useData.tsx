@@ -81,6 +81,7 @@ export const useData = (id: number) => {
         renderComponent: (child: Child.Item, id: number) => {
           return (
             <ChildCard
+              withTags
               key={child.id}
               child={child}
               onPressEdit={

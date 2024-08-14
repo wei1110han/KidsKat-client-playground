@@ -36,7 +36,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     eventsByDate,
     newEvents,
     myFamily,
-    invites,
+    friendshipNotifications,
     isExpanded,
     setIsExpanded,
     LIMIT,
@@ -45,8 +45,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
   } = useData();
 
   const count = useMemo(
-    () => (invites?.incoming?.length > 99 ? '99+' : invites?.incoming?.length),
-    [invites],
+    () =>
+      friendshipNotifications?.length > 99
+        ? '99+'
+        : friendshipNotifications?.length,
+    [friendshipNotifications],
   );
 
   const isMyEvent = (event: Event.Item) => event.hostFamily === myFamily?.id;

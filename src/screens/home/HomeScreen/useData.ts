@@ -8,6 +8,7 @@ import { Invite, inviteActions, inviteSelectors } from '@/bus/invite';
 import { dateActions } from '@/bus/date';
 import moment from 'moment-timezone';
 import { refreshSelectors } from '@/bus/refresh';
+import { notificationSelectors } from '@/bus/notification';
 
 const LIMIT = 5;
 
@@ -31,7 +32,9 @@ export const useData = () => {
   const [isOpenedMenu, setIsOpenedMenu] = useState(false);
   const [childId, setChildId] = useState<number | null>(null);
 
-  const invites = useSelector(inviteSelectors.getItems);
+  const friendshipNotifications = useSelector(
+    notificationSelectors.getFriendshipItems,
+  );
   const family = useSelector(familySelectors.getMyDetail);
 
   useEffect(() => {
@@ -110,7 +113,7 @@ export const useData = () => {
     isLoading,
     myFamily,
     child,
-    invites,
+    friendshipNotifications,
     isExpanded,
     setIsExpanded,
     LIMIT,

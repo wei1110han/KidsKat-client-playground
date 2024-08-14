@@ -50,7 +50,7 @@ export const FriendListScreen = ({
     tags,
     selectedTag,
     setSelectedTag,
-    invites,
+    friendshipNotifications,
     fullItems,
   } = useData();
 
@@ -58,8 +58,11 @@ export const FriendListScreen = ({
   const styles = getStyles(height);
 
   const count = useMemo(
-    () => (invites.incoming.length > 99 ? '99+' : invites.incoming.length),
-    [invites],
+    () =>
+      friendshipNotifications.length > 99
+        ? '99+'
+        : friendshipNotifications.length,
+    [friendshipNotifications],
   );
 
   const onShare = () => {

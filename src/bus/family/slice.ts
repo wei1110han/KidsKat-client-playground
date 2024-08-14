@@ -32,12 +32,6 @@ const slice = createSlice({
         item.id === familyId ? { ...item, friendshipStatus: status } : item,
       );
     },
-    clearDetail: state => {
-      state.detail = null;
-    },
-    clearMyDetail: state => {
-      // state.myDetail = null;
-    },
   },
   extraReducers: builder => {
     builder.addCase(fetchItems.fulfilled, (state, action) => {

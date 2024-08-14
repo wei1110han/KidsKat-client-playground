@@ -40,7 +40,7 @@ export const getEventDate = (event: Event.Item | null) => {
 const getNewUniqueArray = (events: Event.Item[], newEvents: Event.Item[]) => {
   const filteredArray: Event.Item[] = [];
 
-  [...events, ...newEvents].forEach(item => {
+  [...newEvents, ...events].forEach(item => {
     if (!filteredArray.some(({ id }) => id === item.id)) {
       filteredArray.push(item);
     }

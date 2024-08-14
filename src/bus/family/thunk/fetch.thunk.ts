@@ -72,8 +72,12 @@ export const fetchDetail = createAsyncThunk(
       };
 
       dispatch(familyActions.saveDetail(detail));
+
       if (!isAPIConnected) {
-        return detail;
+        return {
+          data: detail,
+          id: payload.id,
+        };
       }
     }
 
