@@ -5,13 +5,9 @@ import { styles } from './styles';
 import PlusIcon from '@/assets/icons/plus.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useState } from 'react';
-import { ConfirmModal, EventFormModal, GetUnlimitedModal } from '@/components';
+import { EventFormModal, GetUnlimitedModal } from '@/components';
 import { useSelector } from 'react-redux';
 import { userSelectors } from '@/bus/user';
-import { useNavigation } from '@react-navigation/native';
-import { Routes } from '@/navigation/helpers/Routes';
-import { HomeScreenProps } from '../../navigators';
-import { subscriptionSelectors } from '@/bus/subscription';
 import { useSubscription } from '@/hooks';
 
 interface Props extends BottomTabBarButtonProps {}

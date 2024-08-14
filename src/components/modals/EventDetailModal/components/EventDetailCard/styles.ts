@@ -13,6 +13,8 @@ export const styles = StyleSheet.create({
     borderColor: palette.text.hints,
 
     paddingHorizontal: 24,
+    paddingRight: 8,
+
     paddingVertical: 20,
   },
 
@@ -21,7 +23,7 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   rightSection: {
-    flex: 0.8,
+    flex: 0.55,
     gap: 8,
   },
 
