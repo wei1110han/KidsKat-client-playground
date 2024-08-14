@@ -17,6 +17,7 @@ import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useState } from 'react';
 import { User } from '@/bus/user';
+import { useActionMiddleware } from '@/hooks';
 
 const calculateIsOpenedReminders = (settings: User.UpdateSettingsForm) => {
   const keys: (keyof User.UpdateSettingsForm)[] = [
@@ -53,7 +54,9 @@ export const NotificationSettingsScreen = ({
               Event invitations
             </Typography>
             <Switch
-              onChange={onChange('eventInvitationReceived')}
+              onChange={useActionMiddleware(
+                onChange('eventInvitationReceived'),
+              )}
               value={form.eventInvitationReceived}
             />
           </View>
@@ -61,7 +64,7 @@ export const NotificationSettingsScreen = ({
           <View style={styles.field}>
             <Typography type="subHeadlineSemiBold">Event replies</Typography>
             <Switch
-              onChange={onChange('eventReplyReceived')}
+              onChange={useActionMiddleware(onChange('eventReplyReceived'))}
               value={form.eventReplyReceived}
             />
           </View>
@@ -69,7 +72,7 @@ export const NotificationSettingsScreen = ({
           <View style={styles.field}>
             <Typography type="subHeadlineSemiBold">Event reminders</Typography>
             <Switch
-              onChange={() => {
+              onChange={useActionMiddleware(() => {
                 setIsOpened(!isOpened);
 
                 if (isOpened) {
@@ -77,13 +80,17 @@ export const NotificationSettingsScreen = ({
                   onChange('eventReminderOneDayBefore')(false);
                   onChange('eventReminderOneHourBefore')(false);
                 }
-              }}
+              })}
               value={isOpened}
             />
           </View>
         </View>
 
-        <Options state={form} onToggle={onChange} isActive={isOpened} />
+        <Options
+          state={form}
+          onToggle={useActionMiddleware(onChange)}
+          isActive={isOpened}
+        />
       </Container>
     </SafeAreaView>
   );

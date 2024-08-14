@@ -2,7 +2,7 @@ import { inviteActions } from '@/bus/invite';
 import { Notification } from '@/bus/notification';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 
 interface Args {
   notification: Notification.Item;
@@ -11,7 +11,7 @@ interface Args {
 export const useData = ({ notification }: Args) => {
   const dispatch = useAppDispatch();
 
-  const onAccept = async () => {
+  const onAccept = useActionMiddleware(async () => {
     const response = await dispatch(
       inviteActions.acceptItemAsync({
         id: notification.friendship.id,
@@ -25,9 +25,9 @@ export const useData = ({ notification }: Args) => {
         position: 'bottom',
       });
     }
-  };
+  });
 
-  const onDecline = async () => {
+  const onDecline = useActionMiddleware(async () => {
     const response = await dispatch(
       inviteActions.declineItemAsync({
         id: notification.friendship.id,
@@ -41,7 +41,7 @@ export const useData = ({ notification }: Args) => {
         position: 'bottom',
       });
     }
-  };
+  });
 
   return { onDecline, onAccept };
 };

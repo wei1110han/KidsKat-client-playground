@@ -2,7 +2,7 @@ import { Family, familyActions, familySelectors } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useEffect, useRef } from 'react';
@@ -49,21 +49,23 @@ export const useData = () => {
     }
   }, [isFocused]);
 
-  const onSubmit = async (data: Family.ReqUpdateMyDetail) => {
-    const response = await dispatch(
-      familyActions.updateMyDetailAsync(data),
-    ).unwrap();
+  const onSubmit = useActionMiddleware(
+    async (data: Family.ReqUpdateMyDetail) => {
+      const response = await dispatch(
+        familyActions.updateMyDetailAsync(data),
+      ).unwrap();
 
-    if (isApiError(response)) {
-      return showToast({
-        title: response.error.message,
-        type: 'error',
-        position: 'bottom',
-      });
-    }
+      if (isApiError(response)) {
+        return showToast({
+          title: 'Nickname should be unique',
+          type: 'error',
+          position: 'bottom',
+        });
+      }
 
-    navigation.goBack();
-  };
+      navigation.goBack();
+    },
+  );
 
   return { onSubmit: handleSubmit(onSubmit), control, isDirty, isLoading };
 };

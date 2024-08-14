@@ -62,8 +62,7 @@ export const useData = () => {
     }
 
     showToast({
-      title: response.error.message,
-      bottomOffset: 112,
+      title: 'Your data is not valid. Try to change phone or nickname',
       type: 'error',
     });
   };

@@ -16,6 +16,10 @@ const slice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
+
+    saveDetail: (state, action: PayloadAction<Family.Detail>) => {
+      state.detail = action.payload;
+    },
     clearItems: state => {
       state.items = [];
     },
@@ -27,12 +31,6 @@ const slice = createSlice({
       state.items = state.items.map(item =>
         item.id === familyId ? { ...item, friendshipStatus: status } : item,
       );
-    },
-    clearDetail: state => {
-      state.detail = null;
-    },
-    clearMyDetail: state => {
-      state.myDetail = null;
     },
   },
   extraReducers: builder => {

@@ -1,13 +1,11 @@
-import notifee from '@notifee/react-native';
 import { familyActions } from '@/bus/family';
 import { notificationActions, notificationSelectors } from '@/bus/notification';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { useAppDispatch, useQueryRefresh } from '@/hooks';
-import { useCallback, useMemo } from 'react';
+import { useActionMiddleware, useAppDispatch, useQueryRefresh } from '@/hooks';
+import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
-import { useFocusEffect } from '@react-navigation/native';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -17,16 +15,12 @@ export const useData = () => {
     uiSelectors.getLoadings(['notification', 'invite_actions']),
   );
 
-  const onResetBadgeCount = useCallback(() => {}, []);
-
-  useFocusEffect(onResetBadgeCount);
-
   useQueryRefresh({
     fetcher: familyActions.fetchDetailAsync,
     params: useMemo(() => ({}), []),
   });
 
-  const onClearAll = async () => {
+  const onClearAll = useActionMiddleware(async () => {
     const response = await dispatch(
       notificationActions.removeItemsAsync({}),
     ).unwrap();
@@ -38,9 +32,9 @@ export const useData = () => {
         position: 'bottom',
       });
     }
-  };
+  });
 
-  const onRemove = async (id: number) => {
+  const onRemove = useActionMiddleware(async (id: number) => {
     const response = await dispatch(
       notificationActions.removeItemAsync({ id }),
     ).unwrap();
@@ -52,7 +46,7 @@ export const useData = () => {
         position: 'bottom',
       });
     }
-  };
+  });
 
   return { items, isLoading, onClearAll, onRemove };
 };

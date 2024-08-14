@@ -37,6 +37,18 @@ export const getEventDate = (event: Event.Item | null) => {
   return date;
 };
 
+const getNewUniqueArray = (events: Event.Item[], newEvents: Event.Item[]) => {
+  const filteredArray: Event.Item[] = [];
+
+  [...newEvents, ...events].forEach(item => {
+    if (!filteredArray.some(({ id }) => id === item.id)) {
+      filteredArray.push(item);
+    }
+  });
+
+  return filteredArray;
+};
+
 const initialState: EventState = {
   mainItems: {},
   newItems: [],
@@ -48,6 +60,7 @@ const initialState: EventState = {
   },
   friendsItems: {},
   detail: null,
+  list: [],
 };
 
 const slice = createSlice({
@@ -58,11 +71,16 @@ const slice = createSlice({
     clearDetail: state => {
       state.detail = null;
     },
+
+    saveDetail: (state, action: PayloadAction<Event.Detail>) => {
+      state.detail = action.payload;
+    },
     createItem: (state, action: PayloadAction<Event.Item>) => {
       const data = action.payload;
 
       const date = getEventDate(data);
 
+      state.list = getNewUniqueArray(state.list, [data]);
       state.mainItems[date] = [...(state.mainItems[date] || []), data];
       state.subItems[date] = [...(state.subItems[date] || []), data];
       state.lastItems[data.type] = [
@@ -75,6 +93,7 @@ const slice = createSlice({
       const { type, id } = action.payload;
       const date = getEventDate(action.payload);
 
+      state.list = state.list.filter(excludeEvent(id));
       state.mainItems[date] = state.mainItems[date]?.filter(excludeEvent(id));
       state.subItems[date] = state.subItems[date]?.filter(excludeEvent(id));
       state.friendsItems[date] = state.friendsItems[date]?.filter(
@@ -85,13 +104,13 @@ const slice = createSlice({
     },
   },
   extraReducers: builder => {
-    builder.addCase(createItem.fulfilled, (state, action) => {});
     builder.addCase(cancelItem.fulfilled, (state, action) => {
       const data = action.payload;
 
       if (!isApiError(data)) {
         const { id, date, type } = data;
 
+        state.list = state.list.filter(excludeEvent(id));
         state.mainItems[date] = state.mainItems[date]?.filter(excludeEvent(id));
         state.subItems[date] = state.subItems[date]?.filter(excludeEvent(id));
         state.friendsItems[date] = state.friendsItems[date]?.filter(
@@ -107,6 +126,8 @@ const slice = createSlice({
 
       if (!isApiError(data)) {
         const { date, id, type } = data;
+
+        state.list = changeIsReactedEvent(id, state.list);
 
         state.mainItems[date] = changeIsReactedEvent(
           id,
@@ -140,6 +161,8 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, [data]);
+
         state.detail = data;
       }
     });
@@ -148,6 +171,8 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, data.data);
+
         state.subItems = data.events;
       }
     });
@@ -156,6 +181,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, data.data);
         state.mainItems = data.events;
       }
     });
@@ -163,6 +189,7 @@ const slice = createSlice({
     builder.addCase(fetchNewItems.fulfilled, (state, action) => {
       const data = action.payload;
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, data.data);
         state.newItems = data.offset
           ? [...state.newItems, ...data.data]
           : data.data;
@@ -172,6 +199,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, data.data);
         state.friendsItems = data.events;
       }
     });
@@ -180,6 +208,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, data.events);
         state.lastItems[data.type] = data.events;
       }
     });

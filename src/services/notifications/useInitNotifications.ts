@@ -15,6 +15,7 @@ import { Notification } from '@/bus/notification';
 import { eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
 import { reset } from '@/navigation';
+import { FRIENDSHIP_TYPES } from '@/bus/notification/constants';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
@@ -58,7 +59,7 @@ export const useInitNotifications = () => {
 
           const payload: { eventId?: number } = {};
 
-          if (_notification.type === 'FRIENDSHIP_REQUEST_RECEIVED') {
+          if (FRIENDSHIP_TYPES.includes(_notification.type)) {
             return reset({
               routes: [
                 { name: Routes.CLIENT_NAVIGATOR },

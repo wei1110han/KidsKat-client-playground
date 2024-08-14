@@ -9,6 +9,7 @@ import { showToast } from '@/helpers';
 import moment from 'moment-timezone';
 import { familySelectors } from '@/bus/family';
 import { userSelectors } from '@/bus/user';
+import { useActionMiddleware } from './useActionMiddleware';
 
 export const useSubscription = () => {
   const dispatch = useAppDispatch();
@@ -53,7 +54,7 @@ export const useSubscription = () => {
     };
   }, [subscriptions]);
 
-  const onSubscribe = async () => {
+  const onSubscribe = useActionMiddleware(async () => {
     const response = await dispatch(
       subscriptionActions.createItemAsync({
         offer: subscription?.offer,
@@ -90,7 +91,7 @@ export const useSubscription = () => {
     }
 
     return true;
-  };
+  });
 
   const endTrialDateFormatted = useMemo(() => {
     if (!family?.subscription) return 'Unknown';

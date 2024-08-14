@@ -37,6 +37,7 @@ import { Routes } from '@/navigation/helpers/Routes';
 import { getStyles } from './styles';
 import { useMemo } from 'react';
 import { Share } from 'react-native';
+import { useActionMiddleware } from '@/hooks';
 
 export const FriendListScreen = ({
   navigation,
@@ -49,7 +50,7 @@ export const FriendListScreen = ({
     tags,
     selectedTag,
     setSelectedTag,
-    invites,
+    friendshipNotifications,
     fullItems,
   } = useData();
 
@@ -57,8 +58,11 @@ export const FriendListScreen = ({
   const styles = getStyles(height);
 
   const count = useMemo(
-    () => (invites.incoming.length > 99 ? '99+' : invites.incoming.length),
-    [invites],
+    () =>
+      friendshipNotifications.length > 99
+        ? '99+'
+        : friendshipNotifications.length,
+    [friendshipNotifications],
   );
 
   const onShare = () => {
@@ -83,7 +87,9 @@ export const FriendListScreen = ({
               <View style={styles.icons}>
                 <IconButton
                   padding={0}
-                  onPress={() => navigation.navigate(Routes.AUTH_FRIEND_LIST)}>
+                  onPress={useActionMiddleware(() =>
+                    navigation.navigate(Routes.AUTH_FRIEND_LIST),
+                  )}>
                   <PlusIcon color={palette.text.hints} />
                 </IconButton>
                 <IconButton
@@ -122,7 +128,7 @@ export const FriendListScreen = ({
         <FlatList
           contentContainerStyle={styles.listContainer}
           style={styles.list}
-          data={items}
+          data={items as any[]}
           keyExtractor={({ id }, i) => `${id}-${i}`}
           renderItem={({ item }) =>
             selectedTag ? (
@@ -172,7 +178,7 @@ export const FriendListScreen = ({
             )
           }
         />
-        {!!items.length && (
+        {!!items?.length && (
           <Container style={styles.footer}>
             <Container>
               <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>

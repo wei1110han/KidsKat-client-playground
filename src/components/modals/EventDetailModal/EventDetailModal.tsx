@@ -28,6 +28,7 @@ import { EventActionsModal } from '../EventActionsModal';
 import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
 import { FamilyDetailModal } from '../FamilyDetailModal';
+import { useActionMiddleware } from '@/hooks';
 
 interface Props {
   visible: boolean;
@@ -53,6 +54,14 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   } = useData({ id, onClose });
 
   const today = useSelector(refreshSelectors.getDate);
+
+  const onDuplicate = useActionMiddleware(() => {
+    if (!isEnded) {
+      return setModalType('actions');
+    }
+
+    setModalType('form_duplicate');
+  });
 
   const kids = useMemo(() => {
     if (!detail || !detail?.hostKids) return [];
@@ -174,13 +183,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 {(!isEnded || isMine) && (
                   <SecondaryButton
                     rightIcon={isEnded ? DuplicateIcon : ShareIcon}
-                    onPress={() => {
-                      if (!isEnded) {
-                        return setModalType('actions');
-                      }
-
-                      setModalType('form_duplicate');
-                    }}
+                    onPress={onDuplicate}
                     wrapperStyle={styles.button}>
                     {isEnded ? 'Duplicate' : ''}
                   </SecondaryButton>

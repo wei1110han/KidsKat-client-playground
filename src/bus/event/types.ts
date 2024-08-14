@@ -1,6 +1,8 @@
 import { Event } from './namespace';
 
 export type EventState = {
+  list: Event.Item[];
+
   mainItems: Event.ItemsObject; //Calendar
   lastItems: {
     [key in Event.Types]: Event.Item[]; // Copy from

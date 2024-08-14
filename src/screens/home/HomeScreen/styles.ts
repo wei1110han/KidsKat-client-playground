@@ -40,4 +40,8 @@ export const getStyles = ({ width, height }: Args) =>
       bottom: 10,
       width: '100%',
     },
+    showLessStatic: {
+      marginBottom: 8,
+      height: 30,
+    },
   });

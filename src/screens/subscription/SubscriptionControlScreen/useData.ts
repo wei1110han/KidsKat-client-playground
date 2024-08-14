@@ -1,4 +1,4 @@
-import { useSubscription } from '@/hooks';
+import { useActionMiddleware, useSubscription } from '@/hooks';
 import { Routes } from '@/navigation/helpers/Routes';
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 import { useNavigation } from '@react-navigation/native';
@@ -18,11 +18,11 @@ export const useData = () => {
       ProfileScreenProps<Routes.SUBSCRIPTION_CONTROL>['navigation']
     >();
 
-  const _onSubscribe = async () => {
+  const _onSubscribe = useActionMiddleware(async () => {
     if (isSubscribed || (await onSubscribe())) {
       navigation.navigate(Routes.FINISH_SUBSCRIPTION);
     }
-  };
+  });
 
   return {
     endDateFormatted,

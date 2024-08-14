@@ -5,9 +5,10 @@ import { styles } from './styles';
 import { ToastConfigParams } from 'react-native-toast-message';
 import CloseIcon from '@/assets/icons/close.svg';
 
-import CalmFaceIcon from './assets/calm-face.svg';
-import ExcitedFaceIcon from './assets/excited-face.svg';
-import DogIcon from './assets/dog.svg';
+import CalmFaceIcon from '@/assets/icons/toast/calm-face.svg';
+import ExcitedFaceIcon from '@/assets/icons/toast/excited-face.svg';
+import DogIcon from '@/assets/icons/toast/dog.svg';
+
 import { FC } from 'react';
 import { SvgProps } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

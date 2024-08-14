@@ -1,5 +1,6 @@
 import { friendActions, friendSelectors } from '@/bus/friend';
 import { Invite, inviteActions, inviteSelectors } from '@/bus/invite';
+import { notificationSelectors } from '@/bus/notification';
 import { Tag, tagActions, tagSelectors } from '@/bus/tag';
 import { uiSelectors } from '@/bus/ui';
 import { useAppDispatch, useQueryRefresh } from '@/hooks';
@@ -20,17 +21,15 @@ export const useData = () => {
 
   const isLoading = useSelector(uiSelectors.getLoadings(['friend', 'tag']));
 
-  const _items = useSelector(friendSelectors.getItems);
   const fullItems = useSelector(friendSelectors.getFullItems);
-  const invites = useSelector(inviteSelectors.getItems);
+  const friendshipNotifications = useSelector(
+    notificationSelectors.getFriendshipItems,
+  );
   const tags = useSelector(tagSelectors.getItems);
 
   useQueryRefresh({
     fetcher: friendActions.fetchItemsAsync,
-    params: useMemo(
-      () => (selectedTag ? { tagId: selectedTag.id } : {}),
-      [selectedTag],
-    ),
+    params: useMemo(() => ({}), []),
   });
 
   useQueryRefresh({
@@ -48,15 +47,23 @@ export const useData = () => {
     ),
   });
 
+  const items = useMemo(() => {
+    if (!selectedTag) {
+      return fullItems;
+    }
+
+    return tags.find(({ id }) => id === selectedTag.id)?.kids || [];
+  }, [selectedTag, fullItems, tags]);
+
   return {
-    items: !selectedTag ? fullItems : _items,
+    items,
     isLoading,
     modalState,
     setModalState,
     tags,
     selectedTag,
     setSelectedTag,
-    invites,
+    friendshipNotifications,
     fullItems,
   };
 };

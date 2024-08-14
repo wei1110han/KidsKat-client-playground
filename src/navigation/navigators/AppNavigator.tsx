@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 
 import { DefaultTheme } from '@react-navigation/native';
 
 import { NavigationContainer } from '@react-navigation/native';
-import { useTheme } from '@/hooks';
+import { useQueryRefresh, useTheme } from '@/hooks';
 import { OPTIONS, navigationRef } from '../helpers';
 import {
   createStackNavigator,
@@ -25,6 +25,8 @@ import {
 } from './client/navigators';
 
 import notifee from '@notifee/react-native';
+import palette from '@/themes/palettes/light.palette';
+import { appActions } from '@/bus/app';
 
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;
@@ -42,8 +44,7 @@ export interface AppScreenProps<Route extends keyof AppStackParamList>
 
 const AppStack = createStackNavigator<AppStackParamList>();
 
-export const AppNavigator = () => {
-  const { palette } = useTheme();
+const Navigator = () => {
   const user = useSelector(userSelectors.getMe);
 
   useInitNotifications();
@@ -55,6 +56,54 @@ export const AppNavigator = () => {
     }
   }, [user]);
 
+  useQueryRefresh({
+    fetcher: appActions.checkAPIConnectionAsync,
+    params: useMemo(() => ({}), []),
+    shouldBeLogged: false,
+  });
+
+  return (
+    <AppStack.Navigator
+      screenOptions={OPTIONS}
+      initialRouteName={user ? Routes.CLIENT_NAVIGATOR : Routes.AUTH_NAVIGATOR}>
+      <AppStack.Screen name={Routes.AUTH_NAVIGATOR} component={AuthNavigator} />
+
+      <AppStack.Screen name={Routes.ONBOARDING} component={OnboardingScreen} />
+
+      {!!user && (
+        <AppStack.Screen
+          name={Routes.CLIENT_NAVIGATOR}
+          component={ClientNavigator}
+        />
+      )}
+      {!!user && (
+        <AppStack.Screen
+          name={Routes.FAMILY_NAVIGATOR}
+          component={FamilyNavigator}
+        />
+      )}
+      {!!user && (
+        <AppStack.Screen
+          name={Routes.PROFILE_NAVIGATOR}
+          component={ProfileNavigator}
+        />
+      )}
+      {!!user && (
+        <AppStack.Screen
+          name={Routes.FRIEND_NAVIGATOR}
+          component={FriendNavigator}
+        />
+      )}
+      {!!user && (
+        <AppStack.Screen name={Routes.AUTH_FRIEND_LIST}>
+          {props => <AuthFriendListScreen {...props} isClient />}
+        </AppStack.Screen>
+      )}
+    </AppStack.Navigator>
+  );
+};
+
+export const AppNavigator = () => {
   return (
     <NavigationContainer
       ref={navigationRef}
@@ -66,51 +115,7 @@ export const AppNavigator = () => {
           text: palette.text.default,
         },
       }}>
-      <AppStack.Navigator
-        screenOptions={OPTIONS}
-        initialRouteName={
-          user ? Routes.CLIENT_NAVIGATOR : Routes.AUTH_NAVIGATOR
-        }>
-        <AppStack.Screen
-          name={Routes.AUTH_NAVIGATOR}
-          component={AuthNavigator}
-        />
-
-        <AppStack.Screen
-          name={Routes.ONBOARDING}
-          component={OnboardingScreen}
-        />
-
-        {!!user && (
-          <AppStack.Screen
-            name={Routes.CLIENT_NAVIGATOR}
-            component={ClientNavigator}
-          />
-        )}
-        {!!user && (
-          <AppStack.Screen
-            name={Routes.FAMILY_NAVIGATOR}
-            component={FamilyNavigator}
-          />
-        )}
-        {!!user && (
-          <AppStack.Screen
-            name={Routes.PROFILE_NAVIGATOR}
-            component={ProfileNavigator}
-          />
-        )}
-        {!!user && (
-          <AppStack.Screen
-            name={Routes.FRIEND_NAVIGATOR}
-            component={FriendNavigator}
-          />
-        )}
-        {!!user && (
-          <AppStack.Screen name={Routes.AUTH_FRIEND_LIST}>
-            {props => <AuthFriendListScreen {...props} isClient />}
-          </AppStack.Screen>
-        )}
-      </AppStack.Navigator>
+      <Navigator />
     </NavigationContainer>
   );
 };

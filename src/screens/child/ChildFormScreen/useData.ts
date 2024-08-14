@@ -12,7 +12,7 @@ import { useEffect, useState } from 'react';
 import { ChildScreenProps } from '@/navigation';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { familySelectors } from '@/bus/family';
 import { Routes } from '@/navigation/helpers/Routes';
 
@@ -61,9 +61,11 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
     }
   }, [defaultValue, isFocused, id]);
 
-  const onSubmit = async (data: Child.Form) => (id ? onUpdate : onCreate)(data);
+  const onSubmit = useActionMiddleware(async (data: Child.Form) =>
+    (id ? onUpdate : onCreate)(data),
+  );
 
-  const onRemove = async () => {
+  const onRemove = useActionMiddleware(async () => {
     if (id) {
       const response = await dispatch(
         childActions.removeItemAsync({ id }),
@@ -72,17 +74,15 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
       if (isApiError(response)) {
         return showToast({
           title: response.error.message,
-          bottomOffset: 158,
           type: 'error',
         });
       }
-
 
       navigateTo
         ? navigation.navigate(navigateTo as never)
         : navigation.goBack();
     }
-  };
+  });
 
   return {
     control,

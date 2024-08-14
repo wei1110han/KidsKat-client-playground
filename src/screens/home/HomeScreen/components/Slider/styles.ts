@@ -31,10 +31,7 @@ export const getStyles = ({ width }: Args) =>
       alignItems: 'center',
       gap: 12,
     },
-    showLess: {
-      marginTop: 24,
-      marginHorizontal: 16,
-    },
+
     expandButton: {
       position: 'absolute',
       alignSelf: 'center',

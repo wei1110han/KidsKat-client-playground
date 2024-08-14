@@ -19,11 +19,16 @@ import PlusIcon from '@/assets/icons/plus.svg';
 import { styles } from './styles';
 import { useData } from './useData';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useActionMiddleware } from '@/hooks';
 
 export const ChildrenListScreen = ({
   navigation,
 }: ChildScreenProps<Routes.CHILDREN_LIST>) => {
   const { isLoading, items } = useData();
+
+  const onNavigate = useActionMiddleware((id: number) => {
+    navigation.push(Routes.CHILD_FORM, { id });
+  });
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -42,12 +47,7 @@ export const ChildrenListScreen = ({
         data={items}
         contentContainerStyle={styles.list}
         renderItem={({ item }) => (
-          <ChildCard
-            child={item}
-            onPressEdit={() =>
-              navigation.push(Routes.CHILD_FORM, { id: item.id })
-            }
-          />
+          <ChildCard child={item} onPressEdit={onNavigate} />
         )}
       />
 
@@ -56,7 +56,9 @@ export const ChildrenListScreen = ({
           <SecondaryButton
             rightIcon={PlusIcon}
             wrapperStyle={styles.button}
-            onPress={() => navigation.navigate(Routes.CHILD_FORM, {})}>
+            onPress={useActionMiddleware(() =>
+              navigation.navigate(Routes.CHILD_FORM, {}),
+            )}>
             Add another
           </SecondaryButton>
           <PrimaryButton
