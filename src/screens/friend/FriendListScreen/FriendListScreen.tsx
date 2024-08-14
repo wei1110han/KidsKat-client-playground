@@ -178,7 +178,7 @@ export const FriendListScreen = ({
             )
           }
         />
-        {!!items.length && (
+        {!!items?.length && (
           <Container style={styles.footer}>
             <Container>
               <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>

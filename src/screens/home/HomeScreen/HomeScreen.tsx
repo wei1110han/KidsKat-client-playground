@@ -95,7 +95,8 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
                 )}
               </View>
             </IconButton>
-          }></Header>
+          }
+        />
       </Container>
       <IOScrollView>
         {newEvents.length ? (
@@ -105,7 +106,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             myFamily={myFamily}
             isExpanded={isExpanded}
             setIsExpanded={setIsExpanded}
-            isEventsInView={isEventsInView}
             setIsEventsInView={setIsEventsInView}
           />
         ) : (
@@ -116,42 +116,54 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             </Typography>
           </Container>
         )}
-
-        <Container gap="small">
-          <WeekCalendarWidget
-            events={eventsByDate}
-            active={active}
-            setActive={setActive}
-          />
-          <View style={styles.eventsByDate}>
-            {scheduledEvents.length ? (
-              scheduledEvents.map(event => (
-                <PlateEventCard
-                  key={event.id}
-                  event={event}
-                  viewed={isMyEvent(event) || event?.viewed}
-                  onPress={() => setDetailId(event.id)}
-                  pressable
-                  isMine={myFamily?.id === event.hostFamily}
-                />
-              ))
-            ) : (
-              <View style={styles.emptyScheduled}>
-                <EmptyScheduledIcon />
-
-                <Typography type="footnote" color="tertiary">
-                  Nothing planned yet
-                </Typography>
-              </View>
+        {isExpanded && (
+          <Container gap="small" style={styles.showLessStatic}>
+            {(isEventsInView || newEvents.length < LIMIT) && (
+              <ShrinkButton
+                wrapperStyle={{ height: 30 }}
+                onPress={() => setIsExpanded(false)}>
+                Show less
+              </ShrinkButton>
             )}
-          </View>
-        </Container>
+          </Container>
+        )}
+        <InView onChange={(inView: boolean) => setIsEventsInView(inView)}>
+          <Container gap="small">
+            <WeekCalendarWidget
+              events={eventsByDate}
+              active={active}
+              setActive={setActive}
+            />
+            <View style={styles.eventsByDate}>
+              {scheduledEvents.length ? (
+                scheduledEvents.map(event => (
+                  <PlateEventCard
+                    key={event.id}
+                    event={event}
+                    viewed={isMyEvent(event) || event?.viewed}
+                    onPress={() => setDetailId(event.id)}
+                    pressable
+                    isMine={myFamily?.id === event.hostFamily}
+                  />
+                ))
+              ) : (
+                <View style={styles.emptyScheduled}>
+                  <EmptyScheduledIcon />
+
+                  <Typography type="footnote" color="tertiary">
+                    Nothing planned yet
+                  </Typography>
+                </View>
+              )}
+            </View>
+          </Container>
+        </InView>
       </IOScrollView>
       <Container gap="small">
         {isExpanded && !isEventsInView && newEvents.length >= LIMIT && (
           <ShrinkButton
             onPress={() => setIsExpanded(false)}
-            style={styles.showLess}>
+            wrapperStyle={styles.showLess}>
             Show less
           </ShrinkButton>
         )}

@@ -50,13 +50,15 @@ export const init = () => {
 
   axios.interceptors.response.use(
     function (response) {
+      store.dispatch(appActions.toggleIsAPIConnected(true));
+
       return response;
     },
     function (error: AxiosError) {
       console.log(error.code);
 
       if (error.code === 'ERR_NETWORK' || error.response?.status === 502) {
-        store.dispatch(appActions.toggleIsAPIConnected(true));
+        store.dispatch(appActions.toggleIsAPIConnected(false));
       }
 
       if (

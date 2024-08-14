@@ -35,7 +35,9 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
 
   const { family, isLoading, onUnfriend } = useData(id);
 
-  const onOpenModal = useActionMiddleware((modalType: ModalTypes) => {});
+  const onOpenModal = useActionMiddleware((modalType: ModalTypes) => {
+    setModalType(modalType);
+  });
 
   const onOpenNicknameEditForm = useActionMiddleware(() => {
     navigation.navigate(Routes.FAMILY_NICKNAME_FORM);

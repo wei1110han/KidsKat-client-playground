@@ -47,8 +47,16 @@ export const useData = () => {
     ),
   });
 
+  const items = useMemo(() => {
+    if (!selectedTag) {
+      return fullItems;
+    }
+
+    return tags.find(({ id }) => id === selectedTag.id)?.kids || [];
+  }, [selectedTag, fullItems, tags]);
+
   return {
-    items: !selectedTag ? fullItems : selectedTag.kids,
+    items,
     isLoading,
     modalState,
     setModalState,

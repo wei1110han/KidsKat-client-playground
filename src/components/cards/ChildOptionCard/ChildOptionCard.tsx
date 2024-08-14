@@ -28,7 +28,7 @@ export const ChildOptionCard = ({ child, isSelected, onPress }: Props) => {
             color="tertiary"
             type="footnote"
             numberOfLines={1}
-            style={{ lineHeight: 14 }}>
+            style={{ lineHeight: 18 }}>
             {new Date().getFullYear() - child.birthYear} y.o.{' '}
             {child?.family?.nickname ? `- ${child?.family.nickname}` : ''}
           </Typography>

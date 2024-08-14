@@ -1,6 +1,6 @@
 import { eventActions, eventSelectors } from '@/bus/event';
 import { uiSelectors } from '@/bus/ui';
-import { useAppDispatch, useQueryRefresh } from '@/hooks';
+import { useAppDispatch, useDebounce, useQueryRefresh } from '@/hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { familyActions, familySelectors } from '@/bus/family';
@@ -57,8 +57,8 @@ export const useData = () => {
     fetcher: eventActions.fetchSubItemsAsync,
     params: useMemo(
       () => ({
-        startDate: moment().utc().format('YYYY-MM-DD'),
-        endDate: moment().utc().add(7, 'day').format('YYYY-MM-DD'),
+        startDate: moment().utc().add(-1, 'day').format('YYYY-MM-DD'),
+        endDate: moment().utc().add(8, 'day').format('YYYY-MM-DD'),
         myKidId: childId || undefined,
       }),
       [childId, today],

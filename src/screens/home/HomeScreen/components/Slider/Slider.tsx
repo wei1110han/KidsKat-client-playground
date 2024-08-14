@@ -16,9 +16,6 @@ import {
 import { getStyles } from './styles';
 import { Family } from '@/bus/family';
 import EmptyIcon from '@/assets/icons/waiting-for-new.svg';
-import { InView } from 'react-native-intersection-observer';
-
-const LIMIT = 5;
 
 interface Props {
   events: Event.Item[];
@@ -26,7 +23,6 @@ interface Props {
   setDetailId: Dispatch<SetStateAction<number>>;
   isExpanded: boolean;
   setIsExpanded: Dispatch<SetStateAction<boolean>>;
-  isEventsInView: boolean;
   setIsEventsInView: Dispatch<SetStateAction<boolean>>;
 }
 
@@ -35,7 +31,6 @@ export const Slider = ({
   setDetailId,
   isExpanded,
   setIsExpanded,
-  isEventsInView,
   setIsEventsInView,
 }: Props) => {
   const { width } = useWindowDimensions();
@@ -56,15 +51,7 @@ export const Slider = ({
             </Typography>
           </View>
         }
-        ListFooterComponent={
-          isExpanded && (isEventsInView || events.length < LIMIT) ? (
-            <ShrinkButton onPress={() => setIsExpanded(false)}>
-              Show less
-            </ShrinkButton>
-          ) : null
-        }
-        ListFooterComponentStyle={styles.showLess}
-        renderItem={({ item, index }) => (
+        renderItem={({ item }) => (
           <Container gap="small" style={styles.slide}>
             <EventCard
               onExpandHosts={() => {}}
@@ -76,18 +63,12 @@ export const Slider = ({
             {events.length > 1 && !isExpanded && (
               <TouchableOpacity
                 style={styles.expandButton}
-                onPress={() => setIsExpanded(!isExpanded)}>
+                onPress={() => {
+                  setIsExpanded(!isExpanded);
+                  setIsEventsInView(false);
+                }}>
                 <CardBadge isMore text="more" />
               </TouchableOpacity>
-            )}
-
-            {index === events.length - 1 && (
-              <View style={styles.indicator}>
-                <InView
-                  onChange={(inView: boolean) => setIsEventsInView(inView)}>
-                  <View style={styles.indicatorContent} />
-                </InView>
-              </View>
             )}
           </Container>
         )}
