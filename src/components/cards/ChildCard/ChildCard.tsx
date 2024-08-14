@@ -51,7 +51,7 @@ export const ChildCard = ({
               color="tertiary"
               type="footnote"
               numberOfLines={1}
-              style={{ lineHeight: 14 }}>
+              style={{ lineHeight: 15 }}>
               {getAge(child.birthYear)} y.o{' '}
               {child?.family?.nickname ? `- ${child?.family.nickname}` : ''}
             </Typography>

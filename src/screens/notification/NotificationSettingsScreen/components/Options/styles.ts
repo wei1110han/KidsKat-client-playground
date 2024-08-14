@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   button: {
     paddingHorizontal: 16,
     paddingRight: 12,
-    paddingVertical: 12,
+    paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

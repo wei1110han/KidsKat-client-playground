@@ -154,6 +154,7 @@ export const BaseInfoForm = ({
                   error={error?.message || getError(error)?.message}
                   onChange={onChange}
                   value={value}
+                  title="Pick friends"
                 />
               )}
             />

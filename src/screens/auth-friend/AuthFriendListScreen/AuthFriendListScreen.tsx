@@ -27,6 +27,7 @@ import palette from '@/themes/palettes/light.palette';
 import { getStyles } from './styles';
 import { useData } from './useData';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useDebounce } from '@/hooks';
 
 interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {
   isClient?: boolean;
@@ -108,7 +109,11 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           }
           style={styles.list}
           contentContainerStyle={styles.listContainer}
-          data={_value === value && value.replace(/\D/g, '') ? items : []}
+          data={
+            useDebounce(_value === value && value.replace(/\D/g, ''), 100)
+              ? items
+              : []
+          }
           keyExtractor={({ id }) => `${id}`}
           renderItem={({ item }) => (
             <FamilyCard
