@@ -21,6 +21,7 @@ export const useCreate = (navigateTo?: keyof typeof Routes) => {
     ).unwrap();
 
     if (isApiError(response)) {
+      //TODO: add validation that kid name is unique
       return showToast({
         title: response.error.message,
         type: 'error',

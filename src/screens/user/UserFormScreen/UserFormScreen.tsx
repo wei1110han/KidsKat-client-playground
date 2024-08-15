@@ -65,13 +65,10 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
   const checkAvailabilityForTheDeletion = () => {
     if (!checkThatUserCanBeRemoved(id)) {
       return showToast({
-        type: 'new_info',
+        type: 'error',
         position: 'bottom',
         title:
           "You are currently subscribed to the 'Unlimited' plan. Please unsubscribe before deleting your profile.",
-        props: {
-          icon: 'calm_face',
-        },
       });
     }
 

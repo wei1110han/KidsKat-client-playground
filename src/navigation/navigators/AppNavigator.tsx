@@ -59,7 +59,6 @@ const Navigator = () => {
   useQueryRefresh({
     fetcher: appActions.checkAPIConnectionAsync,
     params: useMemo(() => ({}), []),
-    shouldBeLogged: false,
   });
 
   return (

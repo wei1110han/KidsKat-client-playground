@@ -56,7 +56,7 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
                 showToast({
                   title: 'Date is incorrect',
                   type: 'error',
-                  position: 'top',
+                  position: 'bottom',
                 });
               } else {
                 setTimeout(() => setSelectedDate(date), 50);

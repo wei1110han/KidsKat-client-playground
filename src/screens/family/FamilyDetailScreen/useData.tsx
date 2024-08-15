@@ -38,7 +38,7 @@ export const useData = (id: number) => {
       }
 
       showToast({
-        title: 'Family removed',
+        title: 'Friend removed',
         type: 'info',
         position: 'bottom',
       });

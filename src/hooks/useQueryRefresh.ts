@@ -14,7 +14,6 @@ interface Args<Params> {
   prefetch?: () => void;
   isSkipQueryChecker?: () => boolean;
   isStopFetch?: () => boolean;
-  shouldBeLogged?: boolean;
 }
 
 const MOCK_CALLBACK = () => false;
@@ -24,7 +23,6 @@ export const useQueryRefresh = <Params>({
   params,
   prefetch,
   isSkipQueryChecker = () => false,
-  shouldBeLogged = true,
 }: Args<Params>) => {
   const dispatch = useAppDispatch();
 
@@ -62,14 +60,12 @@ export const useQueryRefresh = <Params>({
           fetcher({ ...params, withoutLoading: true }),
         ).unwrap();
 
-        if (
-          !isApiError(response) && shouldBeLogged ? loggedRef.current : true
-        ) {
+        if (!isApiError(response) && loggedRef.current) {
           timerRef.current = query();
         }
       }, 5000);
 
-    if (isFocused && shouldBeLogged ? loggedRef.current : true) {
+    if (isFocused && loggedRef.current) {
       timerRef.current = query();
     }
 
@@ -82,7 +78,7 @@ export const useQueryRefresh = <Params>({
   }, [params, isFocused]);
 
   useEffect(() => {
-    if (shouldBeLogged ? !loggedRef.current : false && timerRef.current) {
+    if (!loggedRef.current && timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = undefined;
     }

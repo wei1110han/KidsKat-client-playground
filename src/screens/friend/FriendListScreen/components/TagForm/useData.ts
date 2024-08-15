@@ -64,11 +64,6 @@ export const useData = ({ id, onClose, visible }: Args) => {
       }
 
       onClose();
-      return showToast({
-        title: 'Tag deleted',
-        type: 'info',
-        position: 'bottom',
-      });
     }
   });
 

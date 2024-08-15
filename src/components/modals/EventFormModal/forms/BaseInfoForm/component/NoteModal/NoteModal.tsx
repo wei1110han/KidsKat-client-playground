@@ -1,11 +1,12 @@
 import { Container } from '@/components/base';
 import { MultilineInput } from '@/components/inputs';
 import { ActionSheetLayout } from '@/components/layouts';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import CheckMark from '@/assets/icons/check-mark.svg';
 import { PrimaryButton } from '@/components/buttons';
 import { styles } from './styles';
+import { TextInput } from 'react-native';
 
 interface Props {
   visible: boolean;
@@ -16,16 +17,25 @@ interface Props {
 }
 
 export const NoteModal = ({ note, onChange, ...rest }: Props) => {
+  const ref = useRef<TextInput>(null);
+
   const [value, setValue] = useState(note);
 
   useEffect(() => {
     setValue(note);
   }, [note]);
 
+  useEffect(() => {
+    if (rest.visible) {
+      ref.current?.focus();
+    }
+  }, [rest.visible]);
+
   return (
     <ActionSheetLayout {...rest} title="Note from host">
       <Container>
         <MultilineInput
+          inputRef={ref}
           containerStyle={styles.inputContainer}
           style={styles.input}
           wrapperStyle={styles.inputWrapper}

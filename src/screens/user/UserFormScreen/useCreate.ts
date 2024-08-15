@@ -31,6 +31,7 @@ export const useCreate = () => {
       return navigation.navigate(Routes.CONFIRM_PHONE, { phone: phoneNumber });
     }
 
+    //TODO: Add technical error and when user passed an non-unique nickname
     showToast({ title: response.error.message, type: 'error' });
   };
 

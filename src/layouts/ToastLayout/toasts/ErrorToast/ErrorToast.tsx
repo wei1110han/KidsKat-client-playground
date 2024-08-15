@@ -45,9 +45,7 @@ export const ErrorToast = ({
         style={styles.close}>
         <CloseIcon color={palette.text.tertiary} height={15} width={15} />
       </IconButton>
-      {!!ICONS?.[props.icon] && (
-        <View style={styles.icon}>{ICONS?.[props.icon]}</View>
-      )}
+      <View style={styles.icon}>{ICONS.dog}</View>
       <Typography
         color="secondary"
         numberOfLines={3}

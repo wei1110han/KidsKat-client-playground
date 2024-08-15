@@ -20,7 +20,7 @@ export const useData = ({ onClose, id, date, type, onGlobalClose }: Args) => {
   const onSubmit = useActionMiddleware(async () => {
     if (id && date && type) {
       const response = await dispatch(
-        eventActions.cancelItemAsync({ id, note, date, type }),
+        eventActions.cancelItemAsync({ id, cancelNote: note, date, type }),
       ).unwrap();
 
       if (isApiError(response)) {

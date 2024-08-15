@@ -92,7 +92,7 @@ export const SubscriptionControlScreen = ({
 
         <SubscriptionPlan
           isActive={!isSubscribed}
-          isTrial={isTrial}
+          isTrial={isTrial && !isSubscribed}
           isDefaultScreen={!route.params?.isManaging}
           price="free"
           type="BASE"

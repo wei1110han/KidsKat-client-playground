@@ -3,6 +3,7 @@ import { NotificationState } from './types';
 import { fetchItems, removeItem, removeItems } from './thunk';
 import { isApiError } from '@/guards';
 import { Notification } from './namespace';
+import { FRIENDSHIP_TYPES } from './constants';
 
 const initialState: NotificationState = {
   items: [],
@@ -30,7 +31,9 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        state.items = [];
+        state.items = state.items.filter(({ type }) =>
+          FRIENDSHIP_TYPES.includes(type),
+        );
       }
     });
 

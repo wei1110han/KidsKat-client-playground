@@ -40,5 +40,6 @@ export const getStyles = (height: number) =>
     },
     footer: {
       marginBottom: 16,
+      marginTop: 16,
     },
   });

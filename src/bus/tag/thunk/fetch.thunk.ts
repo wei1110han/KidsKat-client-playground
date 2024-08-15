@@ -3,6 +3,9 @@ import { Tag } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiTag } from '../api';
 import { getTypedError } from '@/helpers';
+import { tagActions, tagSelectors } from '..';
+import { RootState } from '@/store/rootReducer';
+import { appSelectors } from '@/bus/app';
 
 export const fetchItems = createAsyncThunk(
   'tag/fetchItems',
@@ -31,9 +34,26 @@ export const fetchItems = createAsyncThunk(
 
 export const fetchDetail = createAsyncThunk(
   'tag/fetchDetail',
-  async (payload: Tag.ReqFetchDetail, { dispatch }) => {
+  async (payload: Tag.ReqFetchDetail, { dispatch, getState }) => {
     try {
       dispatch(uiActions.toggleLoader({ name: 'tag', loading: true }));
+
+      const tags = tagSelectors.getItems(getState() as RootState);
+      const isAPIConnected = appSelectors.getIsAPIConnected(
+        getState() as RootState,
+      );
+
+      const tag = tags.find(({ id }) => id === payload.id);
+
+      console.log(tag);
+
+      if (tag) {
+        dispatch(tagActions.saveDetail(tag));
+
+        if (!isAPIConnected) {
+          return tag;
+        }
+      }
 
       const response = await apiTag.fetchDetail(payload);
 

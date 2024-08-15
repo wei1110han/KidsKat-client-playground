@@ -53,7 +53,7 @@ export const useData = () => {
       });
     }
 
-    showToast({ title: response.error.message, type: 'error' });
+    showToast({ title: 'User not found.', type: 'error' });
   });
 
   return {
