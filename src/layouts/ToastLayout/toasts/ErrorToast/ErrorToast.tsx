@@ -1,6 +1,6 @@
 import { Container, IconButton, PrimaryButton, Typography } from '@/components';
 import palette from '@/themes/palettes/light.palette';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 import { styles } from './styles';
 import { ToastConfigParams } from 'react-native-toast-message';
 
@@ -30,43 +30,46 @@ export const ErrorToast = ({
   props,
 }: ToastConfigParams<Props>) => {
   const { bottom } = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
 
   return (
-    <View
-      style={[
-        styles.content,
-        { marginBottom: -bottom, paddingBottom: bottom + 8 },
-      ]}>
-      <IconButton
-        onPress={() => {
-          props?.onPressClose?.();
-          hide();
-        }}
-        style={styles.close}>
-        <CloseIcon color={palette.text.tertiary} height={15} width={15} />
-      </IconButton>
-      <View style={styles.icon}>{ICONS.dog}</View>
-      <Typography
-        color="secondary"
-        numberOfLines={3}
-        style={styles.text}
-        type="bodySmall">
-        {text1}
-      </Typography>
-
-      <Container>
-        <PrimaryButton
-          wrapperStyle={styles.button}
-          rightIcon={props => (
-            <CheckMarkIcon {...props} height={12} width={12} />
-          )}
+    <View style={[styles.wrapper, { height }]}>
+      <View
+        style={[
+          styles.content,
+          { marginBottom: -bottom, paddingBottom: bottom + 8 },
+        ]}>
+        <IconButton
           onPress={() => {
             props?.onPressClose?.();
             hide();
-          }}>
-          Got it
-        </PrimaryButton>
-      </Container>
+          }}
+          style={styles.close}>
+          <CloseIcon color={palette.text.tertiary} height={15} width={15} />
+        </IconButton>
+        <View style={styles.icon}>{ICONS.dog}</View>
+        <Typography
+          color="secondary"
+          numberOfLines={3}
+          style={styles.text}
+          type="bodySmall">
+          {text1}
+        </Typography>
+
+        <Container>
+          <PrimaryButton
+            wrapperStyle={styles.button}
+            rightIcon={props => (
+              <CheckMarkIcon {...props} height={12} width={12} />
+            )}
+            onPress={() => {
+              props?.onPressClose?.();
+              hide();
+            }}>
+            Got it
+          </PrimaryButton>
+        </Container>
+      </View>
     </View>
   );
 };

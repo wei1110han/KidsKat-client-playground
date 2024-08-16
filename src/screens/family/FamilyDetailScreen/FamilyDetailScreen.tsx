@@ -113,7 +113,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
             onClose={() => setModalType('')}
             visible={modalType === 'unfriend'}
             onSubmit={onUnfriend}
-            title="Want to unfriend?"
+            title="Unfriend?"
           />
         </View>
       </SafeAreaView>

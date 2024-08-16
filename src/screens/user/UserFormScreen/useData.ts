@@ -81,14 +81,16 @@ export const useData = ({ id }: Args) => {
 
       navigation.goBack();
 
-      showToast({
-        title: 'Profile deleted',
-        type: 'new_info',
-        position: 'bottom',
-        props: {
-          icon: 'calm_face',
-        },
-      });
+      if (isLastParent) {
+        showToast({
+          title: 'Profile deleted',
+          type: 'info',
+          position: 'bottom',
+          props: {
+            icon: 'calm_face',
+          },
+        });
+      }
     }
   });
 

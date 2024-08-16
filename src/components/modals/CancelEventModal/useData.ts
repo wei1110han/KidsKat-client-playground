@@ -34,6 +34,17 @@ export const useData = ({ onClose, id, date, type, onGlobalClose }: Args) => {
       onClose();
       onGlobalClose();
       setNote('');
+
+      setTimeout(() => {
+        showToast({
+          title: 'Cancelation sent to your friends',
+          type: 'info',
+          props: {
+            icon: 'dog',
+            hasAdditionalMargin: true,
+          },
+        });
+      }, 100);
     }
   });
 

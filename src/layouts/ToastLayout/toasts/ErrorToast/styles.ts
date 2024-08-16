@@ -2,6 +2,11 @@ import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
+  wrapper: {
+    justifyContent: 'flex-end',
+    width: '100%',
+    backgroundColor: palette.background.overlay,
+  },
   content: {
     backgroundColor: palette.background.default,
 

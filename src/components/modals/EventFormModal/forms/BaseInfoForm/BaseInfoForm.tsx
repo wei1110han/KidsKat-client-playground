@@ -359,8 +359,10 @@ export const BaseInfoForm = ({
         visible={!!confirmModalState?.type.length}
         onClose={() => setConfirmModalState(undefined)}
         onSubmit={confirmModalState?.onSubmit}
-        title="Want to update the event?"
-        subTitle={confirmTitle}
+        title="Update event?"
+        subTitle={
+          'Change date/time/location will cancel this event and create a new one.'
+        }
       />
 
       <ConfirmModal

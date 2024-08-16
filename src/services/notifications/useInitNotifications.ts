@@ -73,6 +73,17 @@ export const useInitNotifications = () => {
             });
           }
 
+          if (
+            ['EVENT_UPDATED', 'EVENT_CANCELED'].includes(_notification?.type)
+          ) {
+            dispatch(
+              uiActions.updateRoute({
+                name: Routes.NOTIFICATION_LIST,
+                payload: {},
+              }),
+            );
+          }
+
           if (_notification?.event) {
             const response = await dispatch(
               eventActions.fetchDetailAsync({

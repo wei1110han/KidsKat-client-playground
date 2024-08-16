@@ -60,6 +60,27 @@ export const notificationListenerService = new (class Listener {
     )}`;
   };
 
+  getHostKidTitle = (notification: Notification.Item) =>
+    `${notification.event?.hostKids?.[0]?.name || ''}${
+      (notification.event?.hostKids?.length || 0) > 1 ? '(and others)' : ''
+    }`;
+
+  generateReminderBody = (notification: Notification.Item) => {
+    const isMine =
+      notification.receiverFamily.id === notification.event?.hostFamily;
+    const eventType = EVENT_TITLES[notification.event?.type as Event.Types];
+
+    if (isMine) {
+      return `${eventType} from you \n${this.generateTimeRange(
+        notification.event as Event.Item,
+      )}`;
+    }
+
+    return `${eventType} from ${this.getHostKidTitle(
+      notification,
+    )} \n${this.generateTimeRange(notification.event as Event.Item)}`;
+  };
+
   generateNotificationTexts = (notification: Notification.Item) => {
     const TITLES = {
       NEW_EVENT_CREATED:
@@ -68,7 +89,7 @@ export const notificationListenerService = new (class Listener {
       EVENT_CANCELED: 'Event canceled',
     };
 
-    const hostKid = notification.event?.hostKids?.[0]?.name || '';
+    const hostKid = this.getHostKidTitle(notification);
 
     switch (notification.type) {
       case 'FRIENDSHIP_REQUEST_RECEIVED':
@@ -84,7 +105,7 @@ export const notificationListenerService = new (class Listener {
       case 'FRIENDSHIP_REQUEST_REJECTED':
         return {
           title: 'Request not accepted',
-          body: `by ${notification.senderFamily?.nickname}'s family`,
+          body: `${notification.senderFamily?.nickname}'s family`,
         };
       case 'INVITATION_REPLIED':
         const guestKids =
@@ -105,9 +126,7 @@ export const notificationListenerService = new (class Listener {
           title: notification.reminderType
             ? `${this.REMINDER_TITLES[notification.reminderType]} Reminder`
             : '',
-          body: `from ${hostKid} \n${this.generateTimeRange(
-            notification.event as Event.Item,
-          )}`,
+          body: this.generateReminderBody(notification),
         };
       case 'EVENT_UPDATED':
       case 'EVENT_CANCELED':

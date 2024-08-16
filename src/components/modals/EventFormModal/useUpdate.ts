@@ -69,6 +69,15 @@ export const useUpdate = ({ onClose, id }: Args) => {
     }
 
     onClose(response.event.id);
+    setTimeout(() => {
+      showToast({
+        title: 'Update sent to your friends',
+        type: 'info',
+        props: {
+          icon: 'funny_face',
+        },
+      });
+    }, 100);
   };
 
   const onUpdate = async ({

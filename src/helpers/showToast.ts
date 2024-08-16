@@ -6,12 +6,13 @@ interface ToastArgs {
   title: string;
   description?: string;
 
-  type: 'info' | 'error' | 'new_info' | 'confirm';
+  type: 'info' | 'error' | 'confirm';
   position?: 'top' | 'bottom';
   bottomOffset?: number;
   topOffset?: number;
   props?: {
-    icon: 'dog' | 'calm_face' | 'excited_face';
+    hasAdditionalMargin?: boolean;
+    icon: 'dog' | 'calm_face' | 'excited_face' | 'funny_face';
     onPressClose?: () => void;
     button?: {
       onPress: () => void;
@@ -31,7 +32,8 @@ export const showToast = ({
 }: ToastArgs) =>
   Toast.show({
     ...rest,
-    position,
+    bottomOffset: undefined,
+    position: 'bottom',
     text1: title,
     text2: description,
     autoHide: rest.type === 'info',

@@ -5,9 +5,9 @@ import { ChildCard, ParentCard } from '@/components';
 import { sortChildren } from '@/helpers';
 
 import { FamilyScreenProps } from '@/navigation/navigators/client/navigators';
-import { useQueryRefresh, useSubscription } from '@/hooks';
+import { useActionMiddleware, useQueryRefresh, useSubscription } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Routes } from '@/navigation/helpers/Routes';
 
@@ -26,6 +26,13 @@ export const useData = (id: number) => {
     fetcher: familyActions.fetchDetailAsync,
     params: useMemo(() => (id ? { id } : {}), [id]),
   });
+
+  const onOpenChildForm = useActionMiddleware((id: number) =>
+    navigation.navigate(Routes.CHILD_FORM, { id }),
+  );
+  const onOpenUserForm = useActionMiddleware((id: number) =>
+    navigation.navigate(Routes.USER_NAVIGATOR, { id }),
+  );
 
   const sections = useMemo(() => {
     if (!family) return [];
@@ -51,9 +58,7 @@ export const useData = (id: number) => {
               )}
               isCanEdit={!id}
               parent={parent}
-              onPressEdit={() =>
-                navigation.navigate(Routes.USER_NAVIGATOR, { id: parent.id })
-              }
+              onPressEdit={() => onOpenUserForm(parent.id)}
               onPhoneAction={setPhone}
             />
           );
@@ -67,11 +72,7 @@ export const useData = (id: number) => {
             withTags
             key={child.id}
             child={child}
-            onPressEdit={
-              id
-                ? undefined
-                : () => navigation.navigate(Routes.CHILD_FORM, { id: child.id })
-            }
+            onPressEdit={id ? undefined : () => onOpenChildForm(child.id)}
           />
         ),
       },

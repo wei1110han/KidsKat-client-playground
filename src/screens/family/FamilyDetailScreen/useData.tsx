@@ -39,8 +39,12 @@ export const useData = (id: number) => {
 
       showToast({
         title: 'Friend removed',
-        type: 'info',
         position: 'bottom',
+        type: 'info',
+        props: {
+          icon: 'calm_face',
+          hasAdditionalMargin: true,
+        },
       });
 
       navigation.goBack();

@@ -195,7 +195,7 @@ export const ChildFormScreen = ({
         visible={isOpenedConfirmModal}
         onClose={() => setIsOpenedConfirmModal(false)}
         onSubmit={onRemove}
-        title="Want to delete?"
+        title="Delete profile?"
       />
     </SafeAreaView>
   );

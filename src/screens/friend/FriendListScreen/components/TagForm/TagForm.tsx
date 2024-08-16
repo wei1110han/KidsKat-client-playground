@@ -144,7 +144,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
       <ConfirmModal
         visible={modalType === 'confirm'}
         onClose={() => setModalType('')}
-        title="Want to delete tag?"
+        title="Delete tag?"
         onSubmit={onRemove}
       />
     </ActionSheetLayout>

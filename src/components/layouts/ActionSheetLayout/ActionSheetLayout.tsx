@@ -3,6 +3,7 @@ import {
   Modal,
   ModalProps,
   Pressable,
+  StyleSheet,
   TouchableOpacity,
   View,
   useWindowDimensions,
@@ -18,6 +19,7 @@ import { BEHAVIOR } from '@/constants';
 import { ReactNode } from 'react';
 import { ToastLayout } from '@/layouts';
 import { SafeAreaView } from 'react-native';
+import { TouchableWithoutFeedback } from 'react-native';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
@@ -92,9 +94,8 @@ export const ActionSheetLayout = ({
           </Container>
 
           {children}
-
-          <ToastLayout />
         </View>
+        <ToastLayout />
       </KeyboardAvoidingView>
     </Modal>
   );
