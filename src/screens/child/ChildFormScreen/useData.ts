@@ -75,6 +75,7 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
         return showToast({
           title: response.error.message,
           type: 'error',
+          position: 'bottom',
         });
       }
 

@@ -56,6 +56,11 @@ export const CanceledEvent = ({ notification, onRemove }: Props) => {
         startDate={notification.event?.startDate}
         endDate={notification.event?.endDate}
       />
+      {!!notification?.event?.cancelNote && (
+        <Typography type="bodySmall">
+          {notification?.event?.cancelNote}
+        </Typography>
+      )}
     </Layout>
   );
 };

@@ -95,7 +95,7 @@ export const ProfileSettingsScreen = ({
       </Container>
 
       <ConfirmModal
-        title="Want to sign out?"
+        title="Sign out?"
         onClose={() => setIsOpened(false)}
         onSubmit={onLogout}
         visible={isOpened}

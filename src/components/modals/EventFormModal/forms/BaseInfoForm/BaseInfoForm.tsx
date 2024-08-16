@@ -5,7 +5,7 @@ import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { getNewArr, groupKidsByFamily } from '@/helpers';
+import { getNewArr, groupKidsByFamily, showToast } from '@/helpers';
 import { ScrollView } from 'react-native-gesture-handler';
 import { InviteIconModal, NoteModal } from './component';
 import EditIcon from '@/assets/icons/pencil.svg';
@@ -101,7 +101,10 @@ export const BaseInfoForm = ({
       const isInThePast = (date: Date) => moment(date).diff(moment()) < 0;
 
       if (isInThePast(endDate) || isInThePast(startDate)) {
-        return setModalType('date-warning');
+        return showToast({
+          type: 'error',
+          title: 'Please choose a future time.',
+        });
       }
 
       onSubmit();
@@ -154,7 +157,6 @@ export const BaseInfoForm = ({
                   error={error?.message || getError(error)?.message}
                   onChange={onChange}
                   value={value}
-                  title="Pick friends"
                 />
               )}
             />
@@ -357,17 +359,10 @@ export const BaseInfoForm = ({
         visible={!!confirmModalState?.type.length}
         onClose={() => setConfirmModalState(undefined)}
         onSubmit={confirmModalState?.onSubmit}
-        title="Want to update the event?"
-        subTitle={confirmTitle}
-      />
-
-      <ConfirmModal
-        visible={modalType === 'date-warning'}
-        onClose={() => setModalType('')}
-        onSubmit={() => {}}
-        buttonTitle="Ok"
-        title="Date is in the past"
-        subTitle="Please pick a future date to schedule your event."
+        title="Update event?"
+        subTitle={
+          'Change date/time/location will cancel this event and create a new one.'
+        }
       />
 
       <ConfirmModal

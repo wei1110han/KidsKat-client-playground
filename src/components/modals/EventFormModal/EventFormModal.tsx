@@ -5,7 +5,8 @@ import { Controller } from 'react-hook-form';
 import { Event } from '@/bus/event';
 import { useEffect } from 'react';
 import { getFormDate } from './helpers';
-import { getEventDate } from '@/helpers';
+import { getEventDate, showToast } from '@/helpers';
+import moment from 'moment-timezone';
 
 interface Props {
   visible: boolean;
@@ -58,6 +59,15 @@ export const EventFormModal = ({
         guestKids: copyFrom.guestKids || [],
         eventIcon: copyFrom.eventIcon,
       };
+
+      if (moment(copyFrom.startDate).isBefore(moment())) {
+        setTimeout(() => {
+          showToast({
+            type: 'error',
+            title: 'Please choose a future time.',
+          });
+        }, 100);
+      }
 
       reset(form);
 

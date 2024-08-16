@@ -1,12 +1,10 @@
 import Toast from 'react-native-toast-message';
-import { ConfirmToast, ErrorToast, InfoToast, NewInfoToast } from './toasts';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ConfirmToast, ErrorToast, InfoToast } from './toasts';
 import { View } from 'react-native';
 
 const config = {
   info: InfoToast,
   error: ErrorToast,
-  new_info: NewInfoToast,
   confirm: ConfirmToast,
   success: () => <></>,
 };

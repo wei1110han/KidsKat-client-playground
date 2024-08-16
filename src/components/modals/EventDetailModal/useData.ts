@@ -126,6 +126,16 @@ export const useData = ({ id, onClose }: Props) => {
     }
 
     onClose();
+    setTimeout(() => {
+      showToast({
+        title: 'Your reply is sent to the host',
+        type: 'info',
+        props: {
+          icon: 'funny_face',
+          hasAdditionalMargin: true,
+        },
+      });
+    }, 100);
   });
 
   const isUpdated = useMemo(() => {

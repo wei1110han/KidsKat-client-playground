@@ -24,6 +24,7 @@ export namespace Event {
 
     isReacted?: boolean;
     viewed: boolean;
+    cancelNote?: string;
   };
 
   export type ItemsObject = {
@@ -70,7 +71,7 @@ export namespace Event {
 
   export type ReqCancelItem = {
     id: number;
-    note: string;
+    cancelNote: string;
 
     date: string;
     type: Types;

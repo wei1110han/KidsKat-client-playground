@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
-import FaceIcon from '@/layouts/ToastLayout/toasts/NewInfoToast/assets/calm-face.svg';
+import FaceIcon from '@/assets/icons/toast/calm-face.svg';
 import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
 
 import palette from '@/themes/palettes/light.palette';

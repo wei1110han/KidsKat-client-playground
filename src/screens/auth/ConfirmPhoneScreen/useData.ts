@@ -84,7 +84,10 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     ).unwrap();
 
     if (isApiError(response)) {
-      return setError(response.error.message);
+      return showToast({
+        title: response.error.message,
+        type: 'error',
+      });
     }
 
     if (isFromUser) {

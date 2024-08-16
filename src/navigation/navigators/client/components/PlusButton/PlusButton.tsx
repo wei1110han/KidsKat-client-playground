@@ -29,7 +29,7 @@ export const PlusButton = ({ children, ...rest }: Props) => {
     showToast({
       type: 'error',
       title:
-        'We are sorry that something went wrong on our end. Please try again later or contact us for assistance.',
+        "Oops! Something went wrong, probably because you're offline. Please try again later or contact us for assistance.",
       props: {
         icon: 'dog',
       },

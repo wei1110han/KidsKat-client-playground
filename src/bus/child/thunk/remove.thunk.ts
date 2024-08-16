@@ -4,10 +4,14 @@ import { uiActions } from '@/bus/ui';
 import { apiChild } from '../api';
 import { getTypedError } from '@/helpers';
 import { familyActions } from '@/bus/family';
+import { childSelectors } from '..';
+import { RootState } from '@/store/rootReducer';
 
 export const removeItem = createAsyncThunk(
   'child/removeItem',
-  async (payload: Child.ReqRemoveItem, { dispatch }) => {
+  async (payload: Child.ReqRemoveItem, { dispatch, getState }) => {
+    const detail = childSelectors.getDetail(getState() as RootState);
+
     try {
       dispatch(
         uiActions.toggleLoader({ name: 'child_actions', loading: true }),
@@ -21,7 +25,14 @@ export const removeItem = createAsyncThunk(
     } catch (e) {
       console.log('error remove child item thunk', e);
 
-      return getTypedError(e);
+      const childName = `${detail?.name[0].toUpperCase()}${detail?.name.slice(
+        1,
+      )}`;
+
+      return getTypedError(
+        e,
+        `${childName} is hosting or participating in some future events. Please cancel those events or participation before you delete the profile.`,
+      );
     } finally {
       dispatch(
         uiActions.toggleLoader({ name: 'child_actions', loading: false }),

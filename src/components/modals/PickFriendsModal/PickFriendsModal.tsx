@@ -73,7 +73,8 @@ export const PickFriendsModal = ({
 
   const onShare = () => {
     Share.share({
-      message: 'Join to KidsKat',
+      message:
+        'Hi, I found this app called KidsKat to plan playdates! It works really well! Do you want to give it a try? You can connect with me using my phone number.',
       url: 'https://www.kidskat.net/',
     });
   };

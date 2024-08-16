@@ -57,7 +57,7 @@ export const useData = () => {
 
       if (isApiError(response)) {
         return showToast({
-          title: 'Nickname should be unique',
+          title: response.error.message,
           type: 'error',
           position: 'bottom',
         });

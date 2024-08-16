@@ -47,7 +47,8 @@ export const useData = () => {
 
   const onShare = () => {
     Share.share({
-      message: 'Join to KidsKat',
+      message:
+        'Hi, I found this app called KidsKat to plan playdates! It works really well! Do you want to give it a try? You can connect with me using my phone number.',
       url: 'https://www.kidskat.net/',
     });
   };
@@ -102,6 +103,10 @@ export const useData = () => {
       showToast({
         title: 'Request sent',
         type: 'info',
+        props: {
+          icon: 'dog',
+          hasAdditionalMargin: true,
+        },
       });
       setWasSent(true);
     }

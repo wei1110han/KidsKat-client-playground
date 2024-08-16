@@ -65,13 +65,10 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
   const checkAvailabilityForTheDeletion = () => {
     if (!checkThatUserCanBeRemoved(id)) {
       return showToast({
-        type: 'new_info',
+        type: 'error',
         position: 'bottom',
         title:
           "You are currently subscribed to the 'Unlimited' plan. Please unsubscribe before deleting your profile.",
-        props: {
-          icon: 'calm_face',
-        },
       });
     }
 
@@ -203,11 +200,10 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
           }
           buttonTitle="Yes"
           title="Delete profile?"
-          withoutCheckmark
         />
 
         <ConfirmModal
-          subTitle="You need at least one parent(planner) to keep this family account. Are you sure you want to delete this profile and the whole account?"
+          subTitle="This is the only parent(planner) of this family account. Deleting this parent(planner) will delete the whole family account."
           visible={isOpenedLastParentConfirmation}
           onClose={() => setIsOpenedLastParentConfirmation(false)}
           onSubmit={onRemove}

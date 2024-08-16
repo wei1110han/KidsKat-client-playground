@@ -75,23 +75,22 @@ export const useData = ({ id }: Args) => {
       if (isApiError(response)) {
         return showToast({
           title: response.error.message,
-          type: 'new_info',
-          props: {
-            icon: 'calm_face',
-          },
+          type: 'error',
         });
       }
 
       navigation.goBack();
 
-      showToast({
-        title: 'Profile deleted',
-        type: 'new_info',
-        position: 'bottom',
-        props: {
-          icon: 'calm_face',
-        },
-      });
+      if (isLastParent) {
+        showToast({
+          title: 'Profile deleted',
+          type: 'info',
+          position: 'bottom',
+          props: {
+            icon: 'calm_face',
+          },
+        });
+      }
     }
   });
 

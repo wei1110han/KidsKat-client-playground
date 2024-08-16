@@ -1,4 +1,4 @@
-import { Event, eventActions } from '@/bus/event';
+import { Event, EVENT_TITLES, eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
@@ -35,6 +35,18 @@ export const useCreate = (onClose: (id: number) => void) => {
     }
 
     onClose(0);
+    setTimeout(() => {
+      showToast({
+        title: `“${
+          EVENT_TITLES[newData.type as Event.Types]
+        }” shared with your friends`,
+        type: 'info',
+        props: {
+          icon: 'funny_face',
+          hasAdditionalMargin: true,
+        },
+      });
+    }, 100);
   };
 
   return { onCreate };
