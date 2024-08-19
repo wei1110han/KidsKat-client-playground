@@ -2,7 +2,7 @@ import { Family, familyActions, familySelectors } from '@/bus/family';
 import { inviteActions } from '@/bus/invite';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
+import { share, showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useState } from 'react';
 import { Share } from 'react-native';
@@ -45,13 +45,7 @@ export const useData = () => {
 
   const myFamily = useSelector(familySelectors.getMyDetail);
 
-  const onShare = () => {
-    Share.share({
-      message:
-        'Hi, I found this app called KidsKat to plan playdates! It works really well! Do you want to give it a try? You can connect with me using my phone number.',
-      url: 'https://www.kidskat.net/',
-    });
-  };
+  const onShare = share;
 
   const bootstrap = useCallback(async () => {
     dispatch(familyActions.clearItems());

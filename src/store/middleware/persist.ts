@@ -11,7 +11,7 @@ export const createPersistReducer = (
   persistReducer(
     {
       ...config,
-      key,
+      key: `${key}_v2`,
       storage: AsyncStorage,
     },
     reducer,

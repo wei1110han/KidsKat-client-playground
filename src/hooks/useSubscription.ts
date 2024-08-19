@@ -54,6 +54,11 @@ export const useSubscription = () => {
     };
   }, [subscriptions]);
 
+  const isCanceled = useMemo(
+    () => family?.subscription?.status === 'CANCELED',
+    [family],
+  );
+
   const onSubscribe = useActionMiddleware(async () => {
     const response = await dispatch(
       subscriptionActions.createItemAsync({
@@ -146,5 +151,6 @@ export const useSubscription = () => {
     isSubscriptionKeeper,
     checkThatUserIsSubscriptionKeeper,
     checkThatUserCanBeRemoved,
+    isCanceled,
   };
 };

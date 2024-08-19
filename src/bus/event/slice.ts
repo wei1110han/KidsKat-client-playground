@@ -50,15 +50,15 @@ const getNewUniqueArray = (events: Event.Item[], newEvents: Event.Item[]) => {
 };
 
 const initialState: EventState = {
-  mainItems: {},
+  mainItems: [],
   newItems: [],
-  subItems: {},
+  subItems: [],
   lastItems: {
     HEADING_TO: [],
     INVITE: [],
     OPEN_HOUSE: [],
   },
-  friendsItems: {},
+  friendsItems: [],
   detail: null,
   list: [],
 };
@@ -78,11 +78,9 @@ const slice = createSlice({
     createItem: (state, action: PayloadAction<Event.Item>) => {
       const data = action.payload;
 
-      const date = getEventDate(data);
-
       state.list = getNewUniqueArray(state.list, [data]);
-      state.mainItems[date] = [...(state.mainItems[date] || []), data];
-      state.subItems[date] = [...(state.subItems[date] || []), data];
+      state.mainItems = [...state.mainItems, data];
+      state.subItems = [...state.subItems, data];
       state.lastItems[data.type] = [
         ...(state.lastItems[data.type] || []),
         data,
@@ -91,14 +89,11 @@ const slice = createSlice({
 
     removeItem: (state, action: PayloadAction<Event.Item>) => {
       const { type, id } = action.payload;
-      const date = getEventDate(action.payload);
 
       state.list = state.list.filter(excludeEvent(id));
-      state.mainItems[date] = state.mainItems[date]?.filter(excludeEvent(id));
-      state.subItems[date] = state.subItems[date]?.filter(excludeEvent(id));
-      state.friendsItems[date] = state.friendsItems[date]?.filter(
-        excludeEvent(id),
-      );
+      state.mainItems = state.mainItems.filter(excludeEvent(id));
+      state.subItems = state.subItems.filter(excludeEvent(id));
+      state.friendsItems = state.friendsItems.filter(excludeEvent(id));
       state.lastItems[type] = state.lastItems[type]?.filter(excludeEvent(id));
       state.newItems = state.newItems.filter(excludeEvent(id));
     },
@@ -111,11 +106,9 @@ const slice = createSlice({
         const { id, date, type } = data;
 
         state.list = state.list.filter(excludeEvent(id));
-        state.mainItems[date] = state.mainItems[date]?.filter(excludeEvent(id));
-        state.subItems[date] = state.subItems[date]?.filter(excludeEvent(id));
-        state.friendsItems[date] = state.friendsItems[date]?.filter(
-          excludeEvent(id),
-        );
+        state.mainItems = state.mainItems.filter(excludeEvent(id));
+        state.subItems = state.subItems.filter(excludeEvent(id));
+        state.friendsItems = state.friendsItems.filter(excludeEvent(id));
         state.lastItems[type] = state.lastItems[type]?.filter(excludeEvent(id));
         state.newItems = state.newItems.filter(excludeEvent(id));
       }
@@ -125,22 +118,13 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        const { date, id, type } = data;
+        const { id, type } = data;
 
         state.list = changeIsReactedEvent(id, state.list);
 
-        state.mainItems[date] = changeIsReactedEvent(
-          id,
-          state.mainItems[date] || [],
-        );
-        state.subItems[date] = changeIsReactedEvent(
-          id,
-          state.subItems[date] || [],
-        );
-        state.friendsItems[date] = changeIsReactedEvent(
-          id,
-          state.friendsItems[date] || [],
-        );
+        state.mainItems = changeIsReactedEvent(id, state.mainItems || []);
+        state.subItems = changeIsReactedEvent(id, state.subItems || []);
+        state.friendsItems = changeIsReactedEvent(id, state.friendsItems || []);
         state.lastItems[type] = changeIsReactedEvent(
           id,
           state.lastItems[type] || [],

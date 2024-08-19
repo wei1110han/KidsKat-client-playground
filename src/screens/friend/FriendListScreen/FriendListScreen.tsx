@@ -38,6 +38,7 @@ import { getStyles } from './styles';
 import { useMemo } from 'react';
 import { Share } from 'react-native';
 import { useActionMiddleware } from '@/hooks';
+import { share } from '@/helpers';
 
 export const FriendListScreen = ({
   navigation,
@@ -65,13 +66,7 @@ export const FriendListScreen = ({
     [friendshipNotifications],
   );
 
-  const onShare = () => {
-    Share.share({
-      message:
-        'Hi, I found this app called KidsKat to plan playdates! It works really well! Do you want to give it a try? You can connect with me using my phone number.',
-      url: 'https://www.kidskat.net/',
-    });
-  };
+  const onShare = share;
 
   return (
     <>

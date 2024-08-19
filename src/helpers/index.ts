@@ -9,3 +9,5 @@ export { getTimeRange } from './getTimeRange';
 export { getDateRange } from './getDateRange';
 export { sortChildren } from './sortChildren';
 export { groupKidsByFamily } from './groupKidsByFamily';
+export { share } from './share';
+export { groupEventsByDate } from './groupEventsByDate';

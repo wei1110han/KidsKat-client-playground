@@ -13,7 +13,7 @@ import { getStyles } from './styles';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEffect, useState } from 'react';
 import { Child } from '@/bus/child';
-import { getNewArr } from '@/helpers';
+import { getNewArr, share } from '@/helpers';
 import { Tags } from '@/components/Tags';
 import { ChildOptionCard } from '@/components/cards';
 import { View } from 'react-native';
@@ -71,13 +71,7 @@ export const PickFriendsModal = ({
     // onClose();
   };
 
-  const onShare = () => {
-    Share.share({
-      message:
-        'Hi, I found this app called KidsKat to plan playdates! It works really well! Do you want to give it a try? You can connect with me using my phone number.',
-      url: 'https://www.kidskat.net/',
-    });
-  };
+  const onShare = share;
 
   const data = selectedTag ? childItems : items;
 
