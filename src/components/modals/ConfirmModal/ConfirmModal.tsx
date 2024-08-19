@@ -2,7 +2,7 @@ import { ModalProps } from 'react-native';
 import { styles } from './styles';
 import { ActionSheetLayout } from '@/components/layouts';
 import { Container, Typography } from '@/components/base';
-import { SecondaryButton } from '@/components/buttons';
+import { PrimaryButton } from '@/components/buttons';
 
 type ExcludedProps = 'transparent' | 'animationType' | 'onRequestClose';
 
@@ -34,9 +34,7 @@ export const ConfirmModal = ({
           </Typography>
         )}
 
-        <SecondaryButton onPress={onInternalSubmit}>
-          {buttonTitle}
-        </SecondaryButton>
+        <PrimaryButton onPress={onInternalSubmit}>{buttonTitle}</PrimaryButton>
       </Container>
     </ActionSheetLayout>
   );

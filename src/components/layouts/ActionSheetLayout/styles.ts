@@ -47,6 +47,7 @@ export const getStyles = ({ bottom, height, top }: Props) =>
       alignItems: 'center',
       justifyContent: 'space-between',
 
-      paddingVertical: 24,
+      paddingVertical: 8,
+      paddingTop: 16,
     },
   });

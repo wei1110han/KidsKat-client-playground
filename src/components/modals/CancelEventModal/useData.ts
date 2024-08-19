@@ -40,7 +40,7 @@ export const useData = ({ onClose, id, date, type, onGlobalClose }: Args) => {
           title: 'Cancelation sent to your friends',
           type: 'info',
           props: {
-            icon: 'dog',
+            icon: 'funny_face',
             hasAdditionalMargin: true,
           },
         });

@@ -18,7 +18,7 @@ export const useCreate = (onClose: (id: number) => void) => {
       guestKids: guestKids.map(({ id }) => id),
       startDate: date.startDate.toISOString(),
       endDate: date.endDate.toISOString(),
-      // emails: emails.map(({ value }) => value),
+      invitationEmails: emails.map(({ value }) => value),
     };
 
     const response = await dispatch(

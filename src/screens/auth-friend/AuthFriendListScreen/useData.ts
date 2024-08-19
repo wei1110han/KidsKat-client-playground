@@ -98,7 +98,7 @@ export const useData = () => {
         title: 'Request sent',
         type: 'info',
         props: {
-          icon: 'dog',
+          icon: 'funny_face',
           hasAdditionalMargin: true,
         },
       });

@@ -6,6 +6,7 @@ import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useMemo, useState } from 'react';
 import { styles } from './styles';
 import {
+  EmailCard,
   EventDetailCard,
   IncomingChildrenView,
   LocationModal,
@@ -29,6 +30,7 @@ import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
 import { FamilyDetailModal } from '../FamilyDetailModal';
 import { useActionMiddleware } from '@/hooks';
+import { EmailField } from '../EventFormModal/forms/BaseInfoForm/component';
 
 interface Props {
   visible: boolean;
@@ -149,6 +151,18 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                   }
                   selectedChildren={selectedChildren}
                 />
+              )}
+
+              {!!detail.eventEmailInvitations.length && (
+                <View style={styles.emails}>
+                  {detail.eventEmailInvitations.map(email => (
+                    <EmailCard
+                      key={email.id}
+                      email={email}
+                      type={detail.type}
+                    />
+                  ))}
+                </View>
               )}
             </View>
 

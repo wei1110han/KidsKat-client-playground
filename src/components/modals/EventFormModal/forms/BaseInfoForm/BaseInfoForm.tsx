@@ -154,91 +154,6 @@ export const BaseInfoForm = ({
             />
 
             <Controller
-              name="type"
-              control={control}
-              render={({ field: { value } }) => (
-                <TouchableOpacity
-                  onPress={() => append({ value: '' })}
-                  activeOpacity={0.6}
-                  style={styles.emailAddButton}>
-                  <Typography
-                    type="footnote"
-                    style={{
-                      color: EVENT_COLORS[value as keyof typeof EVENT_COLORS],
-                    }}>
-                    Add guest with email
-                  </Typography>
-                </TouchableOpacity>
-              )}
-            />
-
-            <View>
-              {fields.map(({ id }, index) => (
-                <Controller
-                  key={id}
-                  name={`emails.${index}.value`}
-                  control={control}
-                  render={({
-                    field: { onChange, value },
-                    fieldState: { error },
-                  }) => (
-                    <EmailField
-                      onRemove={() => remove(index)}
-                      value={value}
-                      onChange={onChange}
-                      error={error?.message}
-                    />
-                  )}
-                />
-              ))}
-            </View>
-
-            <Controller
-              control={control}
-              name="note"
-              render={({
-                field: { value, onChange },
-                fieldState: { error },
-              }) => (
-                <>
-                  <TouchableOpacity
-                    style={styles.noteWrapper}
-                    activeOpacity={0.6}
-                    onPress={() => setModalType('note')}>
-                    <Typography
-                      type="bodySmall"
-                      color={value ? 'default' : 'tertiary'}>
-                      {value || 'Note from host'}
-                    </Typography>
-                  </TouchableOpacity>
-
-                  <NoteModal
-                    onClose={() => setModalType('')}
-                    visible={modalType === 'note'}
-                    note={value}
-                    onChange={onChange}
-                  />
-                </>
-              )}
-            />
-
-            <Controller
-              name="date"
-              control={control}
-              render={({ field: { value } }) => (
-                <PrimaryButton
-                  wrapperStyle={styles.button}
-                  rightIcon={props => (
-                    <CheckMarkIcon {...props} height={15} width={15} />
-                  )}
-                  disabled={!isValid}
-                  onPress={_onSubmit(value)}>
-                  Save
-                </PrimaryButton>
-              )}
-            />
-
-            <Controller
               control={control}
               name="location"
               render={({
@@ -359,12 +274,47 @@ export const BaseInfoForm = ({
             />
 
             <Controller
+              name="type"
+              control={control}
+              render={({ field: { value } }) => (
+                <TouchableOpacity
+                  onPress={() => append({ value: '' })}
+                  activeOpacity={0.6}
+                  style={styles.emailAddButton}>
+                  <Typography
+                    type="footnote"
+                    style={{
+                      color: EVENT_COLORS[value as keyof typeof EVENT_COLORS],
+                    }}>
+                    Add guest with email
+                  </Typography>
+                </TouchableOpacity>
+              )}
+            />
+
+            {fields.map(({ id }, index) => (
+              <Controller
+                key={id}
+                name={`emails.${index}.value`}
+                control={control}
+                render={({
+                  field: { onChange, value },
+                  fieldState: { error },
+                }) => (
+                  <EmailField
+                    onRemove={() => remove(index)}
+                    value={value}
+                    onChange={onChange}
+                    error={error?.message}
+                  />
+                )}
+              />
+            ))}
+
+            <Controller
               control={control}
               name="note"
-              render={({
-                field: { value, onChange },
-                fieldState: { error },
-              }) => (
+              render={({ field: { value, onChange } }) => (
                 <>
                   <TouchableOpacity
                     style={styles.noteWrapper}
