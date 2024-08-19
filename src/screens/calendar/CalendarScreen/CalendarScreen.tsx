@@ -95,11 +95,11 @@ export const CalendarScreen = ({ navigation }: Props) => {
           titleKey="name"
           selected={selectedChild}
           scrollable
-          onSelect={useActionMiddleware(item => {
+          onSelect={item => {
             if (item.id === -1) return setModalType('friends-calendar');
 
             setSelectedChild(item);
-          })}
+          }}
           idKey="id"
         />
       </Container>

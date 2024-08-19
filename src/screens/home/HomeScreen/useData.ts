@@ -9,6 +9,7 @@ import { dateActions } from '@/bus/date';
 import moment from 'moment-timezone';
 import { refreshSelectors } from '@/bus/refresh';
 import { notificationSelectors } from '@/bus/notification';
+import { groupEventsByDate } from '@/helpers';
 
 const LIMIT = 5;
 
@@ -23,8 +24,8 @@ export const useData = () => {
   );
 
   const today = useSelector(refreshSelectors.getDate);
+  const subItems = useSelector(eventSelectors.getSubItems);
 
-  const eventsByDate = useSelector(eventSelectors.getSubItems);
   const newEvents = useSelector(eventSelectors.getNewItems);
   const myFamily = useSelector(familySelectors.getMyDetail);
 
@@ -36,6 +37,8 @@ export const useData = () => {
     notificationSelectors.getFriendshipItems,
   );
   const family = useSelector(familySelectors.getMyDetail);
+
+  const eventsByDate = useMemo(() => groupEventsByDate(subItems), [subItems]);
 
   useEffect(() => {
     setActive(today);

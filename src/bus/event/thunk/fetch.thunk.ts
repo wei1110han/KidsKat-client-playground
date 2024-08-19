@@ -9,34 +9,6 @@ import { eventActions } from '../slice';
 import { RootState } from '@/store/rootReducer';
 import { appSelectors } from '@/bus/app';
 
-const groupEventByStartDate = (events: Event.Item[]) => {
-  const _events: Record<string, Event.Item[]> = {};
-
-  events.forEach(event => {
-    const startDate = moment(event.startDate).format('YYYY-MM-DD');
-    const endDate = moment(event.endDate).format('YYYY-MM-DD');
-    if (startDate !== endDate) {
-      const additionalDays = moment(endDate).diff(startDate, 'days');
-
-      _events[startDate] = [...(_events[startDate] ?? []), event];
-
-      for (let index = 1; index <= additionalDays; index++) {
-        const key = moment(event.startDate)
-          .add(index, 'day')
-          .format('YYYY-MM-DD');
-
-        _events[key] = [...(_events[key] ?? []), event];
-      }
-
-      return;
-    }
-
-    _events[startDate] = [...(_events[startDate] ?? []), event];
-  });
-
-  return _events;
-};
-
 export const fetchDetail = createAsyncThunk(
   'event/fetchDetail',
   async (payload: Event.ReqFetchDetail, { dispatch, getState }) => {
@@ -195,7 +167,7 @@ export const fetchMainItems = createAsyncThunk(
 
       return {
         ...response.data,
-        events: groupEventByStartDate(response.data.data),
+        events: response.data.data,
       };
     } catch (e) {
       console.log('error fetch event main items', e);
@@ -247,7 +219,7 @@ export const fetchSubItems = createAsyncThunk(
 
       return {
         ...response.data,
-        events: groupEventByStartDate(response.data.data),
+        events: response.data.data,
       };
     } catch (e) {
       console.log('error fetch event sub items', e);
@@ -318,7 +290,7 @@ export const fetchFriendsItems = createAsyncThunk(
 
       return {
         ...response.data,
-        events: groupEventByStartDate(response.data.data),
+        events: response.data.data,
       };
     } catch (e) {
       console.log('error fetch event friends items', e);

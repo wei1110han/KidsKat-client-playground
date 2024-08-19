@@ -20,11 +20,13 @@ import { useState } from 'react';
 
 import { PRIVACY_POLICY_URL, HOW_TO_DELETE_USER_URL } from '@env';
 import { Routes } from '@/navigation/helpers/Routes';
-import { useActionMiddleware } from '@/hooks';
+import { useActionMiddleware, useSubscription } from '@/hooks';
 
 export const ProfileSettingsScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.PROFILE_SETTINGS>) => {
+  const { isSubscribed, isCanceled } = useSubscription();
+
   const { onLogout } = useData();
   const [isOpened, setIsOpened] = useState(false);
 
@@ -50,11 +52,15 @@ export const ProfileSettingsScreen = ({
             />
             <MenuCard
               title="Subscription"
-              onPress={useActionMiddleware(() =>
+              onPress={useActionMiddleware(() => {
+                if (isSubscribed && !isCanceled) {
+                  return navigation.navigate(Routes.FINISH_SUBSCRIPTION);
+                }
+
                 navigation.navigate(Routes.SUBSCRIPTION_CONTROL, {
                   isManaging: false,
-                }),
-              )}
+                });
+              })}
             />
             <MenuCard
               title="Contact us"
