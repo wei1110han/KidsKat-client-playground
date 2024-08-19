@@ -20,40 +20,46 @@ export const getStyles = ({ isNotReacted, type }: Args) => {
       padding: 38,
     },
     section: {
-      flex: 0.5,
+      flex: 0.6,
       justifyContent: 'center',
       alignItems: 'center',
+    },
+    title: {
+      textAlign: 'center',
+      minWidth: 72,
     },
     eventTypeTitle: {
       fontSize: 10,
       lineHeight: 12,
     },
-    title: {
-      marginTop: 4,
-    },
     avatarContainer: {
       marginTop: 8,
-      alignSelf: 'flex-start',
       alignItems: 'center',
+      alignSelf: 'flex-start',
+
+      width: 76,
+
+      gap: 4,
     },
     dataContainer: {
-      marginRight: 14,
+      flex: 0.6,
+      alignItems: 'flex-start',
     },
+
     iconWrapper: {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,
     },
     dateWrapper: {
-      flexDirection: 'column',
-      alignItems: 'center',
       marginBottom: 4,
+
+      flex: 1,
     },
-    date: { alignSelf: 'flex-end', marginBottom: 3 },
     icon: {
       position: 'absolute',
       alignItems: 'center',
-      bottom: -12,
+      bottom: -14,
       left: 0,
       right: 0,
     },

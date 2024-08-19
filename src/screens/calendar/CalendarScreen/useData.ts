@@ -5,7 +5,11 @@ import { inviteSelectors } from '@/bus/invite';
 import { refreshSelectors } from '@/bus/refresh';
 import { uiSelectors } from '@/bus/ui';
 
-import { generateCalendarDays, getDateRange } from '@/helpers';
+import {
+  generateCalendarDays,
+  getDateRange,
+  groupEventsByDate,
+} from '@/helpers';
 import { useAppDispatch, useQueryRefresh } from '@/hooks';
 import moment from 'moment';
 
@@ -32,6 +36,23 @@ export const useData = () => {
     [family],
   );
 
+  const filteredEvents = useMemo(
+    () =>
+      !selectedChild.id
+        ? events
+        : events.filter(
+            ({ hostKids, guestKids }) =>
+              guestKids.some(({ id }) => id === selectedChild.id) ||
+              hostKids.some(({ id }) => id === selectedChild.id),
+          ),
+    [events, selectedChild],
+  );
+
+  const eventsObject = useMemo(
+    () => groupEventsByDate(filteredEvents),
+    [filteredEvents],
+  );
+
   const range = useMemo(
     () => getDateRange(currentDate.toISOString()),
     [currentDate],
@@ -46,7 +67,6 @@ export const useData = () => {
     params: useMemo(
       () => ({
         ...range,
-        myKidId: selectedChild.id || undefined,
       }),
       [range, selectedChild],
     ),
@@ -64,7 +84,7 @@ export const useData = () => {
     selectedChild,
     setSelectedChild,
     isLoading,
-    events,
+    events: eventsObject,
     setCurrentDate,
     currentDate,
     month,

@@ -13,20 +13,23 @@ import { Initializer } from './initializer';
 import { init } from '@/services/axios';
 
 import { withIAPContext } from 'react-native-iap';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 init();
 
 export const App = withIAPContext(() => {
   return (
-    <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <Initializer>
-          <StatusBarProvider>
-            <AppNavigator />
-            <ToastLayout />
-          </StatusBarProvider>
-        </Initializer>
-      </PersistGate>
-    </Provider>
+    <SafeAreaProvider>
+      <Provider store={store}>
+        <PersistGate loading={null} persistor={persistor}>
+          <Initializer>
+            <StatusBarProvider>
+              <AppNavigator />
+              <ToastLayout />
+            </StatusBarProvider>
+          </Initializer>
+        </PersistGate>
+      </Provider>
+    </SafeAreaProvider>
   );
 });

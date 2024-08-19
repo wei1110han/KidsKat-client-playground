@@ -3,6 +3,7 @@ import {
   Container,
   EventDetailModal,
   Header,
+  IconButton,
   NotificationCard,
   TertiaryButton,
   Typography,
@@ -21,12 +22,14 @@ import { useData } from './useData';
 import { getStyles } from './styles';
 import { useEffect, useState } from 'react';
 
-import { Notification } from '@/bus/notification';
 import { ClientScreenProps } from '@/navigation/navigators/client';
 import { Routes } from '@/navigation/helpers/Routes';
+import palette from '@/themes/palettes/light.palette';
+import { useActionMiddleware } from '@/hooks';
 
 export const NotificationListScreen = ({
   route,
+  navigation,
 }: ClientScreenProps<Routes.NOTIFICATION_LIST>) => {
   const [isOpenedWarning, setIsOpenedWarning] = useState(false);
   const [detailId, setDetailId] = useState(route.params?.eventId || 0);
@@ -43,26 +46,15 @@ export const NotificationListScreen = ({
   const { height } = useWindowDimensions();
   const styles = getStyles(height);
 
-  const onPressOnEvent = (item: Notification.Item) => {
-    if (item.event) {
-      if (item.event.status === 'CANCELED') {
-        return setIsOpenedWarning(true);
-      }
-      setDetailId(item.event.id);
-    }
-  };
-
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
         <Header
           rightIcon={
-            <TertiaryButton
-              rightIcon={TrashIcon}
-              onPress={() => setIsOpenedWarning(true)}
-              size="small">
-              Clear all
-            </TertiaryButton>
+            <IconButton
+              onPress={useActionMiddleware(() => setIsOpenedWarning(true))}>
+              <TrashIcon color={palette.text.default} />
+            </IconButton>
           }>
           Notifications
         </Header>
@@ -104,7 +96,10 @@ export const NotificationListScreen = ({
       <EventDetailModal
         visible={!!detailId}
         id={detailId}
-        onClose={() => setDetailId(0)}
+        onClose={() => {
+          setDetailId(0);
+          navigation.setParams({});
+        }}
       />
 
       <ConfirmModal

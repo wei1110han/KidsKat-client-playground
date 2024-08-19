@@ -24,30 +24,28 @@ export const TypePickerForm = ({ onNext, onOpenCopy, ...rest }: Props) => {
 
   return (
     <ActionSheetLayout {...rest} title="Create new">
-      <Container gap="small" style={styles.content}>
-        <View style={styles.row}>
-          <EventTypeButton
-            onPress={() => onNext('OPEN_HOUSE')}
-            type="OPEN_HOUSE"
-            flex={1}
-          />
-          <EventTypeButton
-            onPress={() => onNext('HEADING_TO')}
-            type="HEADING_TO"
-            flex={1}
-          />
-        </View>
-        <EventTypeButton onPress={() => onNext('INVITE')} type="INVITE" />
+      <Container>
+        <Container gap="small" style={styles.content}>
+          <View style={styles.row}>
+            <EventTypeButton
+              onPress={() => onNext('OPEN_HOUSE')}
+              type="OPEN_HOUSE"
+              flex={1}
+            />
+            <EventTypeButton
+              onPress={() => onNext('HEADING_TO')}
+              type="HEADING_TO"
+              flex={1}
+            />
+          </View>
+          <EventTypeButton onPress={() => onNext('INVITE')} type="INVITE" />
 
-        <TertiaryButton
-          onPress={() => setIsOpenedHints(true)}
-          rightIcon={props => <InfoIcon {...props} width={20} height={20} />}>
-          Which one to use?
-        </TertiaryButton>
-        {/* 
-        <SecondaryButton rightIcon={CopyFromIcon} onPress={onOpenCopy}>
-          Copy existing
-        </SecondaryButton> */}
+          <TertiaryButton
+            onPress={() => setIsOpenedHints(true)}
+            rightIcon={props => <InfoIcon {...props} width={20} height={20} />}>
+            Which one to use?
+          </TertiaryButton>
+        </Container>
       </Container>
 
       <HintModal

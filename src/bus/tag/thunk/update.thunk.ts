@@ -3,7 +3,6 @@ import { Tag } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiTag } from '../api';
 import { getTypedError } from '@/helpers';
-import { friendActions } from '@/bus/friend';
 
 export const updateItem = createAsyncThunk(
   'tag/updateItem',
@@ -12,8 +11,6 @@ export const updateItem = createAsyncThunk(
       dispatch(uiActions.toggleLoader({ name: 'tag_actions', loading: true }));
 
       const response = await apiTag.updateItem(payload);
-
-      dispatch(friendActions.fetchItemsAsync({ tagId: payload.id }));
 
       return {
         tag: response.data,

@@ -1,12 +1,6 @@
-import { EventCard, Typography } from '@/components';
-
-import { styles } from './styles';
-
-import ArrowIcon from '../assets/arrow.svg';
-
-import { EventTypePlate, GuestMessage, HostMessage } from '../components';
+import { Typography } from '@/components';
 import { EVENT_COLORS, Event } from '@/bus/event';
-import { View } from 'react-native';
+import { EventTypeLayout } from '../layouts';
 
 const EVENT: Event.Item = {
   capacity: 0,
@@ -27,19 +21,13 @@ const EVENT: Event.Item = {
 
 export const InviteSlideOnboarding = () => {
   return (
-    <>
-      <View style={styles.title}>
-        <Typography style={styles.titleText} type="subTitle">
-          Max’s
-        </Typography>
-        <EventTypePlate withoutStaticSizes type="INVITE" />
-        <Typography style={styles.titleText} type="subTitle">
-          example
-        </Typography>
-      </View>
-      <View style={styles.chat}>
-        <HostMessage avatar={6}>I’m having a birthday party, YAY!</HostMessage>
-        <GuestMessage>
+    <EventTypeLayout
+      event={EVENT}
+      hostMessage="I’m having a birthday party, YAY!"
+      name="Max"
+      staticDate="2-4pm, 6/22"
+      guestMessage={
+        <>
           I’m sending an “
           <Typography
             type="footnoteBold"
@@ -47,13 +35,8 @@ export const InviteSlideOnboarding = () => {
             Invite
           </Typography>
           ” to my friends.
-        </GuestMessage>
-      </View>
-      <View style={styles.eventCard}>
-        <ArrowIcon />
-
-        <EventCard staticDate="2-4pm, 6/22" event={EVENT} />
-      </View>
-    </>
+        </>
+      }
+    />
   );
 };

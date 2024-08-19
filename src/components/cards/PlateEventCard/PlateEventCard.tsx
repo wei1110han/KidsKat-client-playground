@@ -4,6 +4,7 @@ import {
   Text,
   TouchableOpacity,
   TouchableOpacityProps,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { getStyles } from './styles';
@@ -13,6 +14,7 @@ import {
   DISABLED_INVITE_EVENT_ICONS,
   INVITE_EVENT_ICONS,
 } from '@/bus/event/constants';
+import moment from 'moment-timezone';
 
 interface Props {
   event: Event.Item;
@@ -28,24 +30,40 @@ export const PlateEventCard = ({
   onPress = () => {},
   pressable,
   wrapperStyle,
-  viewed = true,
   isMine,
 }: Props) => {
-  const { styles } = getStyles({ isNotReacted: !event.isReacted && !isMine });
+  const { width } = useWindowDimensions();
+
+  const { styles } = getStyles({ width });
+
+  const isGrayColor = !event.isReacted && !isMine;
 
   const InviteIcon = (
-    !event.isReacted && !isMine
-      ? DISABLED_INVITE_EVENT_ICONS
-      : INVITE_EVENT_ICONS
+    isGrayColor ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
   )[event?.eventIcon ?? 1];
 
-  const eventIcon = (
-    !event.isReacted && !isMine ? DISABLED_EVENT_ICONS : EVENT_ICONS
-  )[event.type];
+  const eventIcon = (isGrayColor ? DISABLED_EVENT_ICONS : EVENT_ICONS)[
+    event.type
+  ];
   const icon = event.type === 'INVITE' ? InviteIcon : eventIcon;
 
   const timeRange = useMemo(
-    () => getTimeRange(event.startDate, event.endDate, false),
+    () => getTimeRange(event.startDate, event.endDate),
+    [event],
+  );
+
+  const isDifferentDays = useMemo(
+    () =>
+      moment(event.startDate).format('YYYY/MM/DD') !==
+      moment(event.endDate).format('YYYY/MM/DD'),
+    [event],
+  );
+
+  const date = useMemo(
+    () =>
+      `${moment(event.startDate).format('ddd MM/DD')} - ${moment(
+        event.endDate,
+      ).format('ddd MM/DD')}`,
     [event],
   );
 
@@ -60,7 +78,7 @@ export const PlateEventCard = ({
 
   return (
     <TouchableOpacity
-      style={[styles.wrapper, !viewed && styles.new, wrapperStyle]}
+      style={[styles.wrapper, isGrayColor && styles.isNotReacted, wrapperStyle]}
       disabled={!pressable}
       activeOpacity={0.6}
       onPress={onPress}>
@@ -72,7 +90,7 @@ export const PlateEventCard = ({
           type="subHeadlineSemiBold"
           ellipsizeMode="tail"
           numberOfLines={1}>
-          {timeRange}
+          {isDifferentDays ? date : timeRange}
         </Typography>
 
         <Typography

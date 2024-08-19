@@ -9,6 +9,8 @@ import {
 import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
+import TrashIcon from '@/assets/icons/trash.svg';
+
 import palette from '@/themes/palettes/light.palette';
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 
@@ -16,13 +18,16 @@ import { useData } from './useData';
 import { styles } from './styles';
 import { useState } from 'react';
 
-import { PRIVACY_POLICY_URL } from '@env';
+import { PRIVACY_POLICY_URL, HOW_TO_DELETE_USER_URL } from '@env';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useActionMiddleware, useSubscription } from '@/hooks';
 
 export const ProfileSettingsScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.PROFILE_SETTINGS>) => {
-  const { onLogout, isBought } = useData();
+  const { isSubscribed, isCanceled } = useSubscription();
+
+  const { onLogout } = useData();
   const [isOpened, setIsOpened] = useState(false);
 
   return (
@@ -41,38 +46,62 @@ export const ProfileSettingsScreen = ({
           <View style={styles.options}>
             <MenuCard
               title="Notifications"
-              onPress={() => navigation.navigate(Routes.NOTIFICATION_SETTINGS)}
+              onPress={useActionMiddleware(() =>
+                navigation.navigate(Routes.NOTIFICATION_SETTINGS),
+              )}
             />
             <MenuCard
               title="Subscription"
-              onPress={() => navigation.navigate(Routes.SUBSCRIPTION)}
-              successful={!!isBought}
+              onPress={useActionMiddleware(() => {
+                if (isSubscribed && !isCanceled) {
+                  return navigation.navigate(Routes.FINISH_SUBSCRIPTION);
+                }
+
+                navigation.navigate(Routes.SUBSCRIPTION_CONTROL, {
+                  isManaging: false,
+                });
+              })}
             />
             <MenuCard
               title="Contact us"
-              onPress={() => navigation.navigate(Routes.SUPPORT_FORM)}
+              onPress={useActionMiddleware(() =>
+                navigation.navigate(Routes.SUPPORT_FORM),
+              )}
             />
           </View>
 
           <TouchableOpacity
+            style={styles.signOut}
             activeOpacity={0.6}
             onPress={() => setIsOpened(true)}>
             <Typography type="footnoteMedium">Sign out</Typography>
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity
-          activeOpacity={0.6}
-          onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
-          style={styles.button}>
-          <Typography color="tertiary" type="footnoteMedium">
-            Privacy and Terms
-          </Typography>
-        </TouchableOpacity>
+        <View style={styles.footer}>
+          <TouchableOpacity
+            activeOpacity={0.6}
+            onPress={() => Linking.openURL(HOW_TO_DELETE_USER_URL)}
+            style={styles.button}>
+            <TrashIcon color={palette.text.tertiary} />
+            <Typography color="tertiary" type="footnoteMedium">
+              Delete account
+            </Typography>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            activeOpacity={0.6}
+            onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
+            style={styles.button}>
+            <Typography color="tertiary" type="footnoteMedium">
+              Privacy and Terms
+            </Typography>
+          </TouchableOpacity>
+        </View>
       </Container>
 
       <ConfirmModal
-        title="Want to sign out?"
+        title="Sign out?"
         onClose={() => setIsOpened(false)}
         onSubmit={onLogout}
         visible={isOpened}

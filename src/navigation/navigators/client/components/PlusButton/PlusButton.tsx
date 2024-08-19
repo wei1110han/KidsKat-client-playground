@@ -5,49 +5,53 @@ import { styles } from './styles';
 import PlusIcon from '@/assets/icons/plus.svg';
 import palette from '@/themes/palettes/light.palette';
 import { useState } from 'react';
-import { ConfirmModal, EventFormModal } from '@/components';
+import { EventFormModal, GetUnlimitedModal } from '@/components';
 import { useSelector } from 'react-redux';
 import { userSelectors } from '@/bus/user';
-import { useNavigation } from '@react-navigation/native';
-import { Routes } from '@/navigation/helpers/Routes';
-import { HomeScreenProps } from '../../navigators';
-import { subscriptionSelectors } from '@/bus/subscription';
+import { useSubscription } from '@/hooks';
+import { appSelectors } from '@/bus/app';
+import { showToast } from '@/helpers';
 
 interface Props extends BottomTabBarButtonProps {}
 
 export const PlusButton = ({ children, ...rest }: Props) => {
   const [isOpened, setIsOpened] = useState(false);
 
-  const user = useSelector(userSelectors.getDetail);
+  const user = useSelector(userSelectors.getMe);
+  const { isSubscribed, isTrial } = useSubscription();
+  const isAPIConnected = useSelector(appSelectors.getIsAPIConnected);
 
-  const isSubscribed = useSelector(subscriptionSelectors.getIsBought);
+  const onOpen = () => {
+    if (isAPIConnected) {
+      return setIsOpened(true);
+    }
 
-  const navigation =
-    useNavigation<HomeScreenProps<Routes.HOME>['navigation']>();
+    showToast({
+      type: 'error',
+      title:
+        "Oops! Something went wrong, probably because you're offline. Please try again later or contact us for assistance.",
+      props: {
+        icon: 'dog',
+      },
+    });
+  };
 
   return (
     <>
       <TouchableOpacity
         {...rest}
-        onPress={() => setIsOpened(true)}
+        onPress={onOpen}
         activeOpacity={0.6}
         style={[rest.style, styles.wrapper]}>
         <View style={styles.content}>
           <PlusIcon color={palette.colors.black} />
         </View>
       </TouchableOpacity>
-      {isSubscribed || (user?.eventsCount || 0) < 1 ? (
+      {isSubscribed || isTrial || (user?.eventsCount || 0) < 1 ? (
         <EventFormModal onClose={() => setIsOpened(false)} visible={isOpened} />
       ) : (
-        <ConfirmModal
+        <GetUnlimitedModal
           visible={isOpened}
-          onSubmit={() =>
-            navigation.navigate(Routes.PROFILE_NAVIGATOR, {
-              screen: Routes.SUBSCRIPTION,
-            })
-          }
-          buttonTitle="Subscribe"
-          title={`You can't create 2 or more events to not be subscribed`}
           onClose={() => setIsOpened(false)}
         />
       )}

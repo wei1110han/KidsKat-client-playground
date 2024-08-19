@@ -2,7 +2,7 @@ import { Family, familyActions, familySelectors } from '@/bus/family';
 import { inviteActions } from '@/bus/invite';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
+import { share, showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
 import { useCallback, useEffect, useState } from 'react';
 import { Share } from 'react-native';
@@ -32,6 +32,8 @@ const getPhone = (value: string) => {
 };
 
 export const useData = () => {
+  const [_value, set_value] = useState('');
+
   const dispatch = useAppDispatch();
 
   const [value, setValue] = useState('');
@@ -43,14 +45,11 @@ export const useData = () => {
 
   const myFamily = useSelector(familySelectors.getMyDetail);
 
-  const onShare = () => {
-    Share.share({
-      message: 'Join to KidsKat',
-      url: '',
-    });
-  };
+  const onShare = share;
 
   const bootstrap = useCallback(async () => {
+    dispatch(familyActions.clearItems());
+
     if (value) {
       const data = getPhone(value);
 
@@ -92,14 +91,16 @@ export const useData = () => {
       if (isApiError(response)) {
         return showToast({
           title: response.error.message,
-          bottomOffset: 158,
           type: 'error',
         });
       }
       showToast({
         title: 'Request sent',
-        bottomOffset: 158,
         type: 'info',
+        props: {
+          icon: 'dog',
+          hasAdditionalMargin: true,
+        },
       });
       setWasSent(true);
     }
@@ -117,5 +118,7 @@ export const useData = () => {
     wasSent,
     setWasSent,
     myFamily,
+    _value,
+    set_value,
   };
 };

@@ -1,12 +1,7 @@
-import { EventCard, Typography } from '@/components';
-
-import { styles } from './styles';
-
-import ArrowIcon from '../assets/arrow.svg';
-
-import { EventTypePlate, GuestMessage, HostMessage } from '../components';
+import { Typography } from '@/components';
 import { EVENT_COLORS, Event } from '@/bus/event';
-import { View } from 'react-native';
+
+import { EventTypeLayout } from '../layouts';
 
 const EVENT: Event.Item = {
   capacity: 0,
@@ -27,21 +22,13 @@ const EVENT: Event.Item = {
 
 export const HeadingToSlideOnboarding = () => {
   return (
-    <>
-      <View style={styles.title}>
-        <Typography style={styles.titleText} type="subTitle">
-          Emilie’s
-        </Typography>
-        <EventTypePlate withoutStaticSizes type="HEADING_TO" />
-        <Typography style={styles.titleText} type="subTitle">
-          example
-        </Typography>
-      </View>
-      <View style={styles.chat}>
-        <HostMessage avatar={0}>
-          I’m heading to the basketball court.
-        </HostMessage>
-        <GuestMessage>
+    <EventTypeLayout
+      event={EVENT}
+      hostMessage="I’m heading to the basketball court."
+      name="Emilie"
+      staticDate="10-11 am"
+      guestMessage={
+        <>
           Sent a “
           <Typography
             type="footnoteBold"
@@ -50,13 +37,8 @@ export const HeadingToSlideOnboarding = () => {
           </Typography>
           ” to let my friends know I’ll be there. No need to coordinate, just
           come if they can.
-        </GuestMessage>
-      </View>
-      <View style={styles.eventCard}>
-        <ArrowIcon />
-
-        <EventCard staticDate="10-11 am" event={EVENT} />
-      </View>
-    </>
+        </>
+      }
+    />
   );
 };

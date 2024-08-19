@@ -8,7 +8,7 @@ export namespace Event {
     type: Types;
 
     hostKids: Child.Item[];
-    guestKids?: Child.Item[];
+    guestKids: Child.Item[];
 
     startDate: string;
     endDate: string;
@@ -24,15 +24,14 @@ export namespace Event {
 
     isReacted?: boolean;
     viewed: boolean;
+    cancelNote?: string;
   };
 
   export type ItemsObject = {
     [key: string]: Item[];
   };
 
-  export type Detail = Item & {
-    guestKids: Child.Item[];
-  };
+  export type Detail = Item;
 
   export type Email = {
     value: string;
@@ -77,7 +76,7 @@ export namespace Event {
 
   export type ReqCancelItem = {
     id: number;
-    note: string;
+    cancelNote: string;
 
     date: string;
     type: Types;

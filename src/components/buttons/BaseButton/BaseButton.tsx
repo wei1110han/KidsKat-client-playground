@@ -1,4 +1,4 @@
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, Text, View } from 'react-native';
 import { BaseProps, Styles } from '../types';
 import { SIZES } from '../constants';
 import { getStyles } from './styles';
@@ -9,6 +9,8 @@ export interface Props extends BaseProps {
   getStyles: (props: Partial<BaseProps>) => Styles;
   pressedBackground: string;
   defaultBackground: string;
+
+  isTouchableOpacity?: boolean;
 }
 
 export const Component = ({
@@ -22,9 +24,10 @@ export const Component = ({
   defaultBackground,
   pressedBackground,
   getStyles: _getStyles,
+  isTouchableOpacity,
   ...rest
 }: Props) => {
-  const { backgroundColor } = useAnimation({
+  const { backgroundColor, opacity } = useAnimation({
     defaultBackground,
     pressed,
     pressedBackground,
@@ -40,14 +43,19 @@ export const Component = ({
 
   return (
     <Animated.View
-      style={[styles.container, { backgroundColor }, style]}
+      style={[
+        styles.container,
+        { backgroundColor },
+        isTouchableOpacity && { opacity },
+        style,
+      ]}
       {...rest}>
       <View style={styles.content}>
         {leftIcon?.({
           color: styles.text.color,
           style: disabled ? { opacity: 0.6 } : {},
         })}
-        <Text style={[styles.text]}>{children}</Text>
+        <Animated.Text style={[styles.text]}>{children}</Animated.Text>
         {rightIcon?.({
           color: styles.text.color,
           style: disabled ? { opacity: 0.6 } : {},

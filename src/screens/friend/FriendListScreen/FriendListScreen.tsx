@@ -24,18 +24,21 @@ import ClockIcon from '@/assets/icons/clock.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 import SearchIcon from '@/assets/icons/search.svg';
 import MessageIcon from '@/assets/icons/message.svg';
+import SadDogIcon from '@/assets/icons/sad-dog.svg';
 
 import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
 
 import palette from '@/themes/palettes/light.palette';
-import { getStyles } from './styles';
-import { useCallback, useMemo } from 'react';
-import { Friend } from '@/bus/friend';
-import { Family } from '@/bus/family';
+
 import { TagForm } from './components';
 import { Child } from '@/bus/child';
 import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
+import { getStyles } from './styles';
+import { useMemo } from 'react';
+import { Share } from 'react-native';
+import { useActionMiddleware } from '@/hooks';
+import { share } from '@/helpers';
 
 export const FriendListScreen = ({
   navigation,
@@ -48,7 +51,7 @@ export const FriendListScreen = ({
     tags,
     selectedTag,
     setSelectedTag,
-    invites,
+    friendshipNotifications,
     fullItems,
   } = useData();
 
@@ -56,9 +59,14 @@ export const FriendListScreen = ({
   const styles = getStyles(height);
 
   const count = useMemo(
-    () => (invites.incoming.length > 99 ? '99+' : invites.incoming.length),
-    [invites],
+    () =>
+      friendshipNotifications.length > 99
+        ? '99+'
+        : friendshipNotifications.length,
+    [friendshipNotifications],
   );
+
+  const onShare = share;
 
   return (
     <>
@@ -75,7 +83,9 @@ export const FriendListScreen = ({
               <View style={styles.icons}>
                 <IconButton
                   padding={0}
-                  onPress={() => navigation.navigate(Routes.AUTH_FRIEND_LIST)}>
+                  onPress={useActionMiddleware(() =>
+                    navigation.navigate(Routes.AUTH_FRIEND_LIST),
+                  )}>
                   <PlusIcon color={palette.text.hints} />
                 </IconButton>
                 <IconButton
@@ -86,7 +96,10 @@ export const FriendListScreen = ({
                     <ClockIcon color={palette.text.hints} />
                     {!!count && (
                       <View style={badgeStyles.badge}>
-                        <Typography type="badge" color="white">
+                        <Typography
+                          type="badge"
+                          color="white"
+                          style={{ lineHeight: 16.5 }}>
                           {count}
                         </Typography>
                       </View>
@@ -111,12 +124,20 @@ export const FriendListScreen = ({
         <FlatList
           contentContainerStyle={styles.listContainer}
           style={styles.list}
-          data={items}
+          data={items as any[]}
           keyExtractor={({ id }, i) => `${id}-${i}`}
           renderItem={({ item }) =>
             selectedTag ? (
               <Container gap="small">
-                <ChildCard child={item as unknown as Child.Item} />
+                <ChildCard
+                  onPress={() =>
+                    navigation.navigate(Routes.FAMILY_NAVIGATOR, {
+                      id: (item as unknown as Child.Item)?.familyId || 0,
+                    })
+                  }
+                  child={item as unknown as Child.Item}
+                  isGoNext
+                />
               </Container>
             ) : (
               <FamilyCard
@@ -131,7 +152,10 @@ export const FriendListScreen = ({
           ListEmptyComponent={
             isLoading ? null : (
               <View style={styles.empty}>
-                <Typography type="bodySmall">No friends yet!</Typography>
+                <SadDogIcon style={styles.emptyIcon} />
+                <Typography type="bodySmall" color="secondary">
+                  No friends yet!
+                </Typography>
 
                 <View style={styles.emptyButtons}>
                   <PrimaryButton
@@ -142,10 +166,7 @@ export const FriendListScreen = ({
                     Search friend
                   </PrimaryButton>
 
-                  <SecondaryButton
-                    disabled
-                    onPress={() => {}}
-                    rightIcon={MessageIcon}>
+                  <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>
                     Invite friend to KidsKat
                   </SecondaryButton>
                 </View>
@@ -153,6 +174,15 @@ export const FriendListScreen = ({
             )
           }
         />
+        {!!items?.length && (
+          <Container style={styles.footer}>
+            <Container>
+              <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>
+                Invite friend to KidsKat
+              </SecondaryButton>
+            </Container>
+          </Container>
+        )}
 
         <TagForm
           {...modalState}

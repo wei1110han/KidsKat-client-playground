@@ -17,7 +17,8 @@ export const getStyles = (height: number) =>
       gap: 8,
     },
     empty: {
-      height: height - 322,
+      paddingTop: 64,
+
       justifyContent: 'center',
       alignItems: 'center',
 
@@ -26,6 +27,9 @@ export const getStyles = (height: number) =>
     emptySubTitle: {
       textAlign: 'center',
     },
+    emptyIcon: {
+      marginTop: 25,
+    },
     emptyButtons: {
       width: '100%',
 
@@ -33,5 +37,9 @@ export const getStyles = (height: number) =>
       marginTop: 90,
 
       gap: 16,
+    },
+    footer: {
+      marginBottom: 16,
+      marginTop: 16,
     },
   });

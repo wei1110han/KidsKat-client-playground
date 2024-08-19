@@ -6,11 +6,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
-  footer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
-  },
   title: {
     maxWidth: 100,
   },

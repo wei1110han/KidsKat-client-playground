@@ -13,7 +13,7 @@ interface Args {
 }
 
 interface ConfirmModalState {
-  visible: true;
+  type: ('location' | 'date')[];
   onSubmit: () => Promise<void>;
 }
 
@@ -70,6 +70,15 @@ export const useUpdate = ({ onClose, id }: Args) => {
     }
 
     onClose(response.event.id);
+    setTimeout(() => {
+      showToast({
+        title: 'Update sent to your friends',
+        type: 'info',
+        props: {
+          icon: 'funny_face',
+        },
+      });
+    }, 100);
   };
 
   const onUpdate = async ({
@@ -95,18 +104,29 @@ export const useUpdate = ({ onClose, id }: Args) => {
 
     const _data = capacity ? { ...newData, capacity: +capacity } : newData;
 
-    if (!isDifferent) {
+    if (!isDifferent && defaultValues.location === newData.location) {
       return update(_data);
     }
 
-    setConfirmModalState({ onSubmit: () => update(_data), visible: true });
+    setConfirmModalState({
+      onSubmit: () => update(_data),
+      type: ['location', 'date'].filter(key => {
+        if (key === 'location') {
+          return defaultValues.location !== newData.location;
+        }
+
+        if (key === 'date') {
+          return isDifferent;
+        }
+      }) as ConfirmModalState['type'],
+    });
   };
 
   return {
     onUpdate,
     defaultValues,
-    confirmModalState,
     setConfirmModalState,
+    confirmModalState,
     detail,
   };
 };

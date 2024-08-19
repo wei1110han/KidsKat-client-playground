@@ -1,14 +1,7 @@
-import { Event, eventActions } from '@/bus/event';
+import { Event, EVENT_TITLES, eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
-import { removeTimezone, showToast } from '@/helpers';
+import { showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
-import moment from 'moment-timezone';
-
-const getDate = (date: Date, time: string) => {
-  return moment(`${moment(date).utc().format('YYYY-MM-DD')}T${time}Z`)
-    .add(new Date().getTimezoneOffset(), 'minutes')
-    .toISOString();
-};
 
 export const useCreate = (onClose: (id: number) => void) => {
   const dispatch = useAppDispatch();
@@ -43,6 +36,18 @@ export const useCreate = (onClose: (id: number) => void) => {
     }
 
     onClose(0);
+    setTimeout(() => {
+      showToast({
+        title: `“${
+          EVENT_TITLES[newData.type as Event.Types]
+        }” shared with your friends`,
+        type: 'info',
+        props: {
+          icon: 'funny_face',
+          hasAdditionalMargin: true,
+        },
+      });
+    }, 100);
   };
 
   return { onCreate };

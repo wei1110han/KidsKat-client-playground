@@ -22,12 +22,14 @@ export const useData = () => {
       return { price: `${_subscription?.localizedPrice || 0}` };
     }
 
-    return {
-      price: `$9.99`,
-      offer: {
-        token: '',
-      },
-    };
+    if (!subscriptions.length) {
+      return {
+        price: 0,
+        offer: {
+          token: '',
+        },
+      };
+    }
 
     const { subscriptionOfferDetails } = subscription as SubscriptionAndroid;
 

@@ -1,7 +1,7 @@
 import { Event, eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { useState } from 'react';
 
 interface Args {
@@ -17,10 +17,10 @@ export const useData = ({ onClose, id, date, type, onGlobalClose }: Args) => {
 
   const [note, setNote] = useState('');
 
-  const onSubmit = async () => {
+  const onSubmit = useActionMiddleware(async () => {
     if (id && date && type) {
       const response = await dispatch(
-        eventActions.cancelItemAsync({ id, note, date, type }),
+        eventActions.cancelItemAsync({ id, cancelNote: note, date, type }),
       ).unwrap();
 
       if (isApiError(response)) {
@@ -34,8 +34,19 @@ export const useData = ({ onClose, id, date, type, onGlobalClose }: Args) => {
       onClose();
       onGlobalClose();
       setNote('');
+
+      setTimeout(() => {
+        showToast({
+          title: 'Cancelation sent to your friends',
+          type: 'info',
+          props: {
+            icon: 'dog',
+            hasAdditionalMargin: true,
+          },
+        });
+      }, 100);
     }
-  };
+  });
 
   return { onSubmit, note, setNote };
 };

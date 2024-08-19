@@ -10,7 +10,6 @@ export const createItem = createAsyncThunk(
   async (payload: User.ReqCreateItem, { dispatch }) => {
     try {
       dispatch(uiActions.toggleLoader({ name: 'user_actions', loading: true }));
-      console.log(payload);
 
       await apiUser.createItem(payload);
 

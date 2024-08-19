@@ -6,7 +6,7 @@ import {
   Typography,
   CardBadge,
 } from '@/components';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction } from 'react';
 import {
   FlatList,
   TouchableOpacity,
@@ -17,25 +17,21 @@ import { getStyles } from './styles';
 import { Family } from '@/bus/family';
 import EmptyIcon from '@/assets/icons/waiting-for-new.svg';
 
-const LIMIT = 5;
-
 interface Props {
   events: Event.Item[];
   myFamily: Family.Detail | null;
   setDetailId: Dispatch<SetStateAction<number>>;
-  setPage: Dispatch<SetStateAction<number>>;
   isExpanded: boolean;
   setIsExpanded: Dispatch<SetStateAction<boolean>>;
-  isEventsInView: boolean;
+  setIsEventsInView: Dispatch<SetStateAction<boolean>>;
 }
 
 export const Slider = ({
   events,
   setDetailId,
-  setPage,
   isExpanded,
   setIsExpanded,
-  isEventsInView,
+  setIsEventsInView,
 }: Props) => {
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
@@ -55,12 +51,6 @@ export const Slider = ({
             </Typography>
           </View>
         }
-        ListFooterComponent={
-          isExpanded && (isEventsInView || events.length < LIMIT) ? (
-            <ShrinkButton onPress={() => setIsExpanded(false)} />
-          ) : null
-        }
-        ListFooterComponentStyle={styles.showLess}
         renderItem={({ item }) => (
           <Container gap="small" style={styles.slide}>
             <EventCard
@@ -73,7 +63,10 @@ export const Slider = ({
             {events.length > 1 && !isExpanded && (
               <TouchableOpacity
                 style={styles.expandButton}
-                onPress={() => setIsExpanded(!isExpanded)}>
+                onPress={() => {
+                  setIsExpanded(!isExpanded);
+                  setIsEventsInView(false);
+                }}>
                 <CardBadge isMore text="more" />
               </TouchableOpacity>
             )}
@@ -82,9 +75,6 @@ export const Slider = ({
         pagingEnabled
         disableIntervalMomentum
         onEndReachedThreshold={1}
-        onEndReached={() => {
-          setPage(page => (events.length % LIMIT ? page : page + 1));
-        }}
       />
     </View>
   );

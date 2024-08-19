@@ -1,5 +1,10 @@
 import { eventActions, eventSelectors } from '@/bus/event';
-import { DateObject, generateCalendarDays, getDateRange } from '@/helpers';
+import {
+  DateObject,
+  generateCalendarDays,
+  getDateRange,
+  groupEventsByDate,
+} from '@/helpers';
 
 import { useAppDispatch } from '@/hooks';
 import moment from 'moment';
@@ -17,6 +22,8 @@ export const useData = ({ id }: Args) => {
   const dispatch = useAppDispatch();
 
   const events = useSelector(eventSelectors.getFriendsItems);
+
+  const eventsObject = useMemo(() => groupEventsByDate(events), [events]);
 
   const range = useMemo(
     () => getDateRange(currentDate.toISOString()),
@@ -42,5 +49,5 @@ export const useData = ({ id }: Args) => {
     };
   }, [currentDate]);
 
-  return { events, setCurrentDate, month };
+  return { events: eventsObject, setCurrentDate, month };
 };

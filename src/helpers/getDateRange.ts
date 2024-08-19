@@ -8,6 +8,7 @@ export const getDateRange = (date: string) => {
 
   const startDate = startMonth
     .add(-startMonth.day(), 'days')
+    .add(-2, 'days')
     .format('YYYY-MM-DD');
 
   const endMonth = currentMonth.add(2, 'months');
@@ -17,6 +18,7 @@ export const getDateRange = (date: string) => {
 
   const endDate = endOfEndMonth
     .add(6 - endOfEndMonth.day(), 'days')
+    .add(2, 'days')
     .format('YYYY-MM-DD');
 
   return {

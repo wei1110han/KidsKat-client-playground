@@ -3,7 +3,7 @@ import { authActions } from '@/bus/auth';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { AuthScreenProps, AuthStackParamList } from '@/navigation';
-import { useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -56,7 +56,7 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     }
   }, [isFocused, counter]);
 
-  const onResend = async () => {
+  const onResend = useActionMiddleware(async () => {
     if (counter > 2) {
       showToast({
         title: "You've reached the 3-attempt limit.\nPlease retry in 1 hour.",
@@ -69,8 +69,8 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     setCanResend(false);
     dispatch(authActions.resendCodeAsync({ phoneNumber: phone }));
     setCounter(prev => prev + 1);
-  };
-  const onConfirm = async (verificationCode: string) => {
+  });
+  const onConfirm = useActionMiddleware(async (verificationCode: string) => {
     const [code, ...phoneNumberArr] = phone.split(' ');
     const phoneNumber = phoneNumberArr.join('');
 
@@ -84,7 +84,10 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     ).unwrap();
 
     if (isApiError(response)) {
-      return setError(response.error.message);
+      return showToast({
+        title: response.error.message,
+        type: 'error',
+      });
     }
 
     if (isFromUser) {
@@ -106,7 +109,7 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     navigation.reset({
       routes: [{ name: Routes.CLIENT_NAVIGATOR }],
     });
-  };
+  });
 
   return {
     canResend,

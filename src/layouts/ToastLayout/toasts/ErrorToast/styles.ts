@@ -3,23 +3,32 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   wrapper: {
+    justifyContent: 'flex-end',
     width: '100%',
+    backgroundColor: palette.background.overlay,
   },
   content: {
-    padding: 16,
-
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: palette.system.error,
-
     backgroundColor: palette.background.default,
 
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    padding: 16,
+
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+
+    width: '100%',
+  },
+  close: {
+    alignSelf: 'flex-end',
   },
   text: {
-    flex: 1,
-    fontSize: 12,
+    textAlign: 'center',
+  },
+  icon: {
+    alignSelf: 'center',
+    marginBottom: 27,
+    marginTop: 24,
+  },
+  button: {
+    marginTop: 18,
   },
 });

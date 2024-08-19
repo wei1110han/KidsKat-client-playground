@@ -22,6 +22,7 @@ import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
 import { CalendarScreenProps } from '@/navigation/navigators/client/navigators';
 import { dateHandler } from '@/lib';
+import { useActionMiddleware } from '@/hooks';
 
 type ModalTypes = 'friends-calendar';
 
@@ -53,6 +54,17 @@ export const CalendarScreen = ({ navigation }: Props) => {
     [invites],
   );
 
+  const title = useMemo(() => {
+    if (
+      dateHandler.format(currentDate, 'YYYY') ===
+      dateHandler.format(new Date(), 'YYYY')
+    ) {
+      return dateHandler.format(currentDate, 'MMMM');
+    }
+
+    return dateHandler.format(currentDate, 'MMMM YYYY');
+  }, [currentDate]);
+
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
@@ -74,7 +86,7 @@ export const CalendarScreen = ({ navigation }: Props) => {
               </View>
             </IconButton>
           }>
-          {currentDate.format('MMMM')}
+          {title}
         </Header>
       </Container>
       <Container gap="small">

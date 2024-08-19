@@ -4,8 +4,6 @@ import { ActionSheetLayout } from '@/components/layouts';
 import { Container, Typography } from '@/components/base';
 import { SecondaryButton } from '@/components/buttons';
 
-import CheckMarkIcon from '@/assets/icons/check-mark.svg';
-
 type ExcludedProps = 'transparent' | 'animationType' | 'onRequestClose';
 
 interface Props extends Omit<ModalProps, ExcludedProps> {
@@ -36,11 +34,7 @@ export const ConfirmModal = ({
           </Typography>
         )}
 
-        <SecondaryButton
-          onPress={onInternalSubmit}
-          rightIcon={props => (
-            <CheckMarkIcon {...props} height={16} width={16} />
-          )}>
+        <SecondaryButton onPress={onInternalSubmit}>
           {buttonTitle}
         </SecondaryButton>
       </Container>

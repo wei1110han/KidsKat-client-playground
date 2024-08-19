@@ -9,14 +9,22 @@ export const styles = StyleSheet.create({
     backgroundColor: palette.text.disabled,
 
     padding: 16,
+    paddingBottom: 27,
 
-    borderRadius: 24,
-
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    borderRadius: 60,
+  },
+  close: {
+    alignSelf: 'flex-end',
   },
   text: {
-    flex: 1,
+    textAlign: 'center',
+  },
+  icon: {
+    alignSelf: 'center',
+    marginBottom: 27,
+    marginTop: 24,
+  },
+  button: {
+    marginTop: 18,
   },
 });

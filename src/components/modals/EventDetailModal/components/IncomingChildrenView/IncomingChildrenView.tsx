@@ -1,14 +1,15 @@
 import { Child } from '@/bus/child';
-import { Event } from '@/bus/event';
+import { EVENT_COLORS, Event } from '@/bus/event';
 import { familySelectors } from '@/bus/family';
 import { ShortChildCard } from '@/components/cards';
-import { useMemo } from 'react';
-import { ScrollView, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { styles } from './styles';
-import { CountCard } from './components';
-import palette from '@/themes/palettes/light.palette';
+import { UnknownChildrenModal } from './components';
+
 import moment from 'moment-timezone';
+import { Typography } from '@/components/base';
 
 interface Props {
   detail: Event.Detail;
@@ -23,35 +24,30 @@ export const IncomingChildrenView = ({
   selectedChildren,
 }: Props) => {
   const family = useSelector(familySelectors.getMyDetail);
-  const { my, known, unknown } = useMemo(() => {
-    const my: Child.Item[] = [];
-    const unknown: Child.Item[] = [];
-    const known: Child.Item[] = [];
+  const [isOpenedUnknownModal, setIsOpenedUnknownModal] = useState(false);
 
-    detail.guestKids?.forEach(item => {
-      if (item.familyId === family?.id) {
-        return my.push(item);
-      }
+  const myChildren = useMemo(
+    () => detail.guestKids?.filter(item => item.familyId === family?.id) || [],
+    [detail, family],
+  );
 
-      if (item.status === 'COMING' && item.isFriend) {
-        return known.push(item);
-      }
-
-      if (item.status === 'COMING') {
-        unknown.push(item);
-      }
-    });
-
-    return {
-      my,
-      unknown,
-      known,
-    };
-  }, [detail, family]);
+  const restChildren = useMemo(
+    () => detail.guestKids?.filter(item => item.familyId !== family?.id) || [],
+    [detail, family],
+  );
 
   const isInPast = useMemo(
     () => moment(new Date(detail.startDate)).isBefore(),
     [detail],
+  );
+
+  const hasUnknown = useMemo(
+    () =>
+      detail.guestKids.some(
+        ({ id, status }) =>
+          !myChildren.find(child => child.id === id) && status === 'COMING',
+      ),
+    [],
   );
 
   return (
@@ -60,7 +56,7 @@ export const IncomingChildrenView = ({
       horizontal
       contentContainerStyle={styles.container}
       style={styles.wrapper}>
-      {my.map(child => (
+      {myChildren.map(child => (
         <ShortChildCard
           key={child.id}
           child={child}
@@ -68,8 +64,34 @@ export const IncomingChildrenView = ({
           onPress={isInPast ? undefined : () => onSelectChild(child)}
         />
       ))}
-      {(!!known.length || !!unknown.length) && <View style={styles.divider} />}
+      {hasUnknown && <View style={styles.divider} />}
 
+      {hasUnknown && (
+        <TouchableOpacity
+          onPress={() => setIsOpenedUnknownModal(true)}
+          activeOpacity={0.6}
+          style={styles.others}>
+          <View
+            style={[
+              styles.circle,
+              { backgroundColor: EVENT_COLORS[detail.type] },
+            ]}>
+            <Typography type="headlineMedium" color="white">
+              ?
+            </Typography>
+          </View>
+          <Typography type="smallCaption">Others</Typography>
+        </TouchableOpacity>
+      )}
+
+      <UnknownChildrenModal
+        visible={isOpenedUnknownModal}
+        onClose={() => setIsOpenedUnknownModal(false)}
+        children={restChildren}
+        type={detail.type}
+      />
+
+      {/* 
       {known.map(child => (
         <ShortChildCard key={child.id} child={child} isActive />
       ))}
@@ -79,7 +101,7 @@ export const IncomingChildrenView = ({
           number={unknown.length}
           title="Unknown"
         />
-      )}
+      )} */}
     </ScrollView>
   );
 };

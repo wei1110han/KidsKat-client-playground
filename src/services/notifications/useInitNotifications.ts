@@ -10,9 +10,12 @@ import { uiActions } from '@/bus/ui';
 
 import { getToken } from '@/bus/auth/selectors';
 import { notificationListenerService } from './listener';
-import { APNS } from '@env';
 import { Platform } from 'react-native';
 import { Notification } from '@/bus/notification';
+import { eventActions } from '@/bus/event';
+import { isApiError } from '@/guards';
+import { reset } from '@/navigation';
+import { FRIENDSHIP_TYPES } from '@/bus/notification/constants';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
@@ -47,27 +50,83 @@ export const useInitNotifications = () => {
   }, [bootstrapToken]);
 
   const eventListener = useCallback(
-    ({ notification }: Notification.Data) => {
+    async ({ notification }: Notification.Data) => {
       if (logged) {
         try {
           const _notification: Notification.Item = JSON.parse(
             notification || '{}',
           );
 
-          const payload = _notification?.event
-            ? { eventId: _notification.event.id }
-            : {};
+          const payload: { eventId?: number } = {};
 
-          dispatch(
-            uiActions.updateRoute({ name: Routes.NOTIFICATION_LIST, payload }),
-          );
+          if (FRIENDSHIP_TYPES.includes(_notification.type)) {
+            return reset({
+              routes: [
+                { name: Routes.CLIENT_NAVIGATOR },
+                {
+                  name: Routes.FRIEND_NAVIGATOR,
+                  params: {
+                    screen: Routes.FRIEND_INVITE_LIST,
+                  },
+                },
+              ],
+            });
+          }
+
+          if (
+            ['EVENT_UPDATED', 'EVENT_CANCELED'].includes(_notification?.type)
+          ) {
+            dispatch(
+              uiActions.updateRoute({
+                name: Routes.NOTIFICATION_LIST,
+                payload: {},
+              }),
+            );
+          }
+
+          if (_notification?.event) {
+            const response = await dispatch(
+              eventActions.fetchDetailAsync({
+                id: _notification.event.id,
+                withoutLoading: false,
+              }),
+            ).unwrap();
+
+            if (isApiError(response) || response.status === 'CANCELED') {
+              return dispatch(
+                uiActions.updateRoute({
+                  name: Routes.NOTIFICATION_LIST,
+                  payload,
+                }),
+              );
+            }
+
+            payload['eventId'] = response.id;
+          }
+
+          if (_notification.event?.status !== 'CANCELED') {
+            dispatch(
+              uiActions.updateRoute({
+                name: Routes.NOTIFICATION_LIST,
+                payload,
+              }),
+            );
+          }
         } catch (e) {
-          console.log('error parse notification');
+          console.log('error parse notification', e);
         }
       }
     },
     [logged],
   );
+
+  useEffect(() => {
+    notifee.getInitialNotification().then(notification => {
+      if (notification) {
+        eventListener(notification.notification.data as Notification.Data);
+      }
+    });
+  }, [eventListener]);
 
   const setEvents = useCallback(() => {
     messaging().onNotificationOpenedApp(({ data }) =>
@@ -78,9 +137,15 @@ export const useInitNotifications = () => {
   useEffect(() => {
     setEvents();
 
-    notifee.onForegroundEvent(event => {
+    notifee.onBackgroundEvent(async event => {
       if (event.type === EventType.PRESS) {
-        event.detail.notification?.data;
+        eventListener(
+          (event.detail.notification?.data || {}) as Notification.Data,
+        );
+      }
+    });
+    notifee.onForegroundEvent(async event => {
+      if (event.type === EventType.PRESS) {
         eventListener(
           (event.detail.notification?.data || {}) as Notification.Data,
         );

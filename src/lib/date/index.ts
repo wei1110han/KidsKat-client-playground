@@ -1,6 +1,6 @@
 import moment from 'moment';
 
-type DateVariations = string | Date | undefined;
+type DateVariations = string | Date | undefined | moment.Moment;
 
 export const dateHandler = new (class DateHandler {
   createDate = (value: DateVariations) => moment(value);
@@ -19,6 +19,6 @@ export const dateHandler = new (class DateHandler {
   });
 
   getLocalDate = (date?: DateVariations) => {
-    return moment(date).local().format('YYYY-MM-DD');
+    return moment(date).format('YYYY-MM-DD');
   };
 })();

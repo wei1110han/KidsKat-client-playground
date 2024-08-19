@@ -16,7 +16,7 @@ export const getStyles = (height: number) =>
       justifyContent: 'center',
       gap: 8,
 
-      height: height * 0.8,
+      height: height * 0.7,
       minHeight: 200,
     },
   });

@@ -9,17 +9,29 @@ export const styles = StyleSheet.create({
   background: {
     position: 'absolute',
     left: 0,
-    top: 0,
+    top: -4,
     right: 0,
-    bottom: 0,
+    bottom: 4,
     zIndex: 0,
 
     alignItems: 'center',
     justifyContent: 'center',
   },
 
+  shadowAndroid: {
+    width: '90%',
+    backgroundColor: palette.text.default,
+
+    // shadowColor: palette.system.shadow,
+
+    position: 'absolute',
+    bottom: 4,
+
+    elevation: 5,
+    height: 2,
+  },
+
   content: {
-    marginTop: 1,
     zIndex: 1,
 
     alignItems: 'center',
@@ -27,5 +39,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
 
     gap: 4,
+  },
+  shadow: {
+    shadowColor: palette.system.shadow,
+    shadowOpacity: 1,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 3,
   },
 });

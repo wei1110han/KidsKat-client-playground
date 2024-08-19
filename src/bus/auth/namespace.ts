@@ -35,4 +35,8 @@ export namespace Auth {
     token: string;
     user: User.Detail;
   };
+
+  export type ReqSignOut = {
+    deviceToken: string;
+  };
 }

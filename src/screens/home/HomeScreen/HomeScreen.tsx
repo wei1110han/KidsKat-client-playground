@@ -36,8 +36,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     eventsByDate,
     newEvents,
     myFamily,
-    setPage,
-    invites,
+    friendshipNotifications,
     isExpanded,
     setIsExpanded,
     LIMIT,
@@ -46,8 +45,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
   } = useData();
 
   const count = useMemo(
-    () => (invites?.incoming?.length > 99 ? '99+' : invites?.incoming?.length),
-    [invites],
+    () =>
+      friendshipNotifications?.length > 99
+        ? '99+'
+        : friendshipNotifications?.length,
+    [friendshipNotifications],
   );
 
   const isMyEvent = (event: Event.Item) => event.hostFamily === myFamily?.id;
@@ -83,27 +85,28 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
                 <FriendsIcon />
                 {!!count && (
                   <View style={badgeStyles.badge}>
-                    <Typography type="badge" color="white">
+                    <Typography
+                      type="badge"
+                      color="white"
+                      style={{ lineHeight: 16.5 }}>
                       {count}
                     </Typography>
                   </View>
                 )}
               </View>
             </IconButton>
-          }>
-          {/* {child ? child.name : 'Family'} */}
-        </Header>
+          }
+        />
       </Container>
       <IOScrollView>
         {newEvents.length ? (
           <Slider
-            setPage={setPage}
             setDetailId={setDetailId}
             events={newEvents}
             myFamily={myFamily}
             isExpanded={isExpanded}
             setIsExpanded={setIsExpanded}
-            isEventsInView={isEventsInView}
+            setIsEventsInView={setIsEventsInView}
           />
         ) : (
           <Container gap="small" style={styles.emptyAnnouncement}>
@@ -111,6 +114,17 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
             <Typography type="footnote" color="tertiary">
               Waiting for new announces
             </Typography>
+          </Container>
+        )}
+        {isExpanded && (
+          <Container gap="small" style={styles.showLessStatic}>
+            {(isEventsInView || newEvents.length < LIMIT) && (
+              <ShrinkButton
+                wrapperStyle={{ height: 30 }}
+                onPress={() => setIsExpanded(false)}>
+                Show less
+              </ShrinkButton>
+            )}
           </Container>
         )}
         <InView onChange={(inView: boolean) => setIsEventsInView(inView)}>
@@ -127,7 +141,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
                     key={event.id}
                     event={event}
                     viewed={isMyEvent(event) || event?.viewed}
-                    wrapperStyle={styles.eventByDate}
                     onPress={() => setDetailId(event.id)}
                     pressable
                     isMine={myFamily?.id === event.hostFamily}
@@ -150,8 +163,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         {isExpanded && !isEventsInView && newEvents.length >= LIMIT && (
           <ShrinkButton
             onPress={() => setIsExpanded(false)}
-            style={styles.showLess}
-          />
+            wrapperStyle={styles.showLess}>
+            Show less
+          </ShrinkButton>
         )}
       </Container>
       <ProfileMenuModal

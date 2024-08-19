@@ -8,12 +8,18 @@ export const styles = StyleSheet.create({
 
     paddingBottom: 128,
   },
-  button: {
+  footer: {
     position: 'absolute',
 
     right: 0,
     left: 0,
 
-    bottom: 128,
+    bottom: 90,
+  },
+  button: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
   },
 });

@@ -1,10 +1,12 @@
 import Toast from 'react-native-toast-message';
-import { ErrorToast, InfoToast, NewInfoToast } from './toasts';
+import { ConfirmToast, ErrorToast, InfoToast } from './toasts';
+import { View } from 'react-native';
 
 const config = {
   info: InfoToast,
   error: ErrorToast,
-  new_info: NewInfoToast,
+  confirm: ConfirmToast,
+  success: () => <></>,
 };
 
 export const ToastLayout = () => {

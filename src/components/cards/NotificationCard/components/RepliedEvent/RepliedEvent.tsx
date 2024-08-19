@@ -11,6 +11,7 @@ import { EVENT_COLORS, Event } from '@/bus/event';
 import { useMemo } from 'react';
 import { getTimeRange } from '@/helpers';
 import { dateHandler } from '@/lib';
+import { EventDate } from '../components';
 
 interface Props {
   notification: Notification.Item;
@@ -64,12 +65,10 @@ export const RepliedEvent = ({ notification, onRemove, onPress }: Props) => {
           <CloseIcon height={16} width={16} color={palette.text.hints} />
         </IconButton>
       </View>
-      <View style={styles.footer}>
-        <Typography color="tertiary" type="footnote">
-          {dateHandler.format(notification.event?.startDate as string, 'MM/DD')}
-        </Typography>
-        <Typography type="subHeadlineSemiBold">{range}</Typography>
-      </View>
+      <EventDate
+        startDate={notification.event?.startDate}
+        endDate={notification.event?.endDate}
+      />
     </Layout>
   );
 };

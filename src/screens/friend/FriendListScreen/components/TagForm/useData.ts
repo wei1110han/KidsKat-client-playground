@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useCreate } from './useCreate';
 import { useUpdate } from './useUpdate';
-import { useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { schema } from './validate';
 import { useSelector } from 'react-redux';
@@ -49,7 +49,7 @@ export const useData = ({ id, onClose, visible }: Args) => {
     }
   }, [visible, defaultValues, id]);
 
-  const onRemove = async () => {
+  const onRemove = useActionMiddleware(async () => {
     if (id) {
       const response = await dispatch(
         tagActions.removeItemAsync({ id }),
@@ -64,18 +64,12 @@ export const useData = ({ id, onClose, visible }: Args) => {
       }
 
       onClose();
-      return showToast({
-        title: 'Tag deleted',
-        type: 'info',
-        position: 'bottom',
-        bottomOffset: 100,
-      });
     }
-  };
+  });
 
   return {
     control,
-    onSubmit: handleSubmit(id ? onUpdate : onCreate),
+    onSubmit: handleSubmit(useActionMiddleware(id ? onUpdate : onCreate)),
 
     onRemove,
     isDirty,

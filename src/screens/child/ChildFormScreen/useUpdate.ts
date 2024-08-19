@@ -11,7 +11,7 @@ import { Routes } from '@/navigation/helpers/Routes';
 
 interface Args {
   id?: number;
-  navigateTo: keyof typeof Routes;
+  navigateTo?: keyof typeof Routes;
 }
 
 export const useUpdate = ({ id, navigateTo }: Args) => {
@@ -55,14 +55,13 @@ export const useUpdate = ({ id, navigateTo }: Args) => {
 
     if (isApiError(response)) {
       return showToast({
+        //TODO: check that kid name is unique
         title: response.error.message,
-        bottomOffset: 158,
         type: 'error',
       });
     }
 
-    //TODO: Type It
-    navigation.navigate(navigateTo as never);
+    navigateTo ? navigation.navigate(navigateTo as never) : navigation.goBack();
   };
 
   const defaultValue = useMemo(

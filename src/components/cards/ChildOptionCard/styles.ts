@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   wrapper: {
-    borderRadius: 30,
+    borderRadius: 36,
     borderColor: palette.icon.stroke,
     borderWidth: 1,
 

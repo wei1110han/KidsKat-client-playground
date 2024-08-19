@@ -1,10 +1,8 @@
 import { Child } from '../child';
 
 export namespace Tag {
-  export type Item = { id: number; title: string };
-  export type Detail = Item & {
-    kids: Child.Item[];
-  };
+  export type Item = { id: number; title: string; kids: Child.Item[] };
+  export type Detail = Item & {};
 
   export type ReqFetchItems = {
     withoutLoading?: boolean;

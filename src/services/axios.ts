@@ -1,8 +1,9 @@
 import axios, { AxiosError } from 'axios';
-import { API_BASE, API_BASE_DEV } from '@env';
+import { API_BASE_DEV } from '@env';
 import { store } from '@/store';
 import { authActions, authSelectors } from '@/bus/auth';
 import { isApiError } from '@/guards';
+import { appActions } from '@/bus/app';
 
 const AUTH_ROUTES = [
   '/auth/sign-out',
@@ -15,17 +16,21 @@ const AUTH_ROUTES = [
 export const init = () => {
   // axios.defaults.baseURL = `${API_BASE}/api/v1`;
   axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
+
+  // axios.defaults.baseURL = `${API_BASE_DEV}/api/v2`;
+
   // axios.defaults.baseURL = `${'http://10.0.2.2:9000'}/api/v1`;
 
   // axios.defaults.baseURL = `${'http://localhost:9000'}/api/v1`;
   // axios.defaults.baseURL = `${'http://192.168.0.104:9090'}/api`;
 
-  axios.defaults.timeout = 8000;
+  axios.defaults.timeout = 12000;
 
   axios.interceptors.request.use(
     async config => {
       if (config.headers) {
         const token = authSelectors.getToken(store.getState());
+
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
 
@@ -45,9 +50,17 @@ export const init = () => {
 
   axios.interceptors.response.use(
     function (response) {
+      store.dispatch(appActions.toggleIsAPIConnected(true));
+
       return response;
     },
     function (error: AxiosError) {
+      console.log(error.code);
+
+      if (error.code === 'ERR_NETWORK' || error.response?.status === 502) {
+        store.dispatch(appActions.toggleIsAPIConnected(false));
+      }
+
       if (
         error.response?.status === 401 &&
         !AUTH_ROUTES.includes(error.config?.url as string)
@@ -59,7 +72,12 @@ export const init = () => {
       }
 
       if (error.response?.status !== 401) {
-        console.log('url: ', error.config?.url);
+        console.log(
+          'url: ',
+          error.config?.url,
+          '\n',
+          JSON.stringify(error.response?.data || {}),
+        );
       }
 
       return Promise.reject(error);

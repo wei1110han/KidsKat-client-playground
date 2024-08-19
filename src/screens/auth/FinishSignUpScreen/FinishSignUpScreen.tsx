@@ -1,15 +1,20 @@
 import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
 
 import Icon from './assets/icon.svg';
-import CheckMarkIcon from '@/assets/icons/check-mark.svg';
+import ChevronIcon from '@/assets/icons/chevron.svg';
 
-import { Container, PrimaryButton, Typography } from '@/components';
+import {
+  Container,
+  PrimaryButton,
+  SubscriptionDivider,
+  Typography,
+} from '@/components';
 import { styles } from './styles';
 import { AuthScreenProps } from '@/navigation';
 import { useData } from './useData';
 
-import { SUBSCRIPTION_POLICY_URL } from '@env';
 import { Routes } from '@/navigation/helpers/Routes';
+import { SUBSCRIPTION_POLICY_URL } from '@env';
 
 export const FinishSignUpScreen = ({
   navigation,
@@ -24,25 +29,21 @@ export const FinishSignUpScreen = ({
           <Icon style={styles.icon} />
 
           <View style={styles.subscription}>
-            <Typography type="body">6-month free trial</Typography>
-            <Typography
-              type="smallCaption"
-              color="tertiary"
-              style={styles.centerText}>
-              then continue with Unlimited for{' '}
-              <Typography type="smallCaption" color="default">
-                {subscription?.price}/year,
+            <Typography type="bodySemiBold">
+              6-month{' '}
+              <Typography type="bodyBold" color="pink">
+                Unlimited
               </Typography>{' '}
-              or stay on Basic for free
+              for free!
             </Typography>
+
+            <TouchableOpacity
+              activeOpacity={0.6}
+              onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}>
+              <SubscriptionDivider price={subscription?.price} />
+            </TouchableOpacity>
           </View>
         </View>
-        <TouchableOpacity
-          activeOpacity={0.6}
-          onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}
-          style={styles.select}>
-          <Typography type="button">Subscription Policy</Typography>
-        </TouchableOpacity>
         <View style={styles.footer}>
           <PrimaryButton
             onPress={() => {
@@ -56,9 +57,9 @@ export const FinishSignUpScreen = ({
               });
             }}
             rightIcon={props => (
-              <CheckMarkIcon {...props} height={16} width={16} />
+              <ChevronIcon {...props} height={16} width={16} />
             )}>
-            Got it
+            Start
           </PrimaryButton>
         </View>
       </Container>

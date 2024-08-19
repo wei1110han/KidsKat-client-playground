@@ -6,11 +6,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
 
-    paddingVertical: 8,
+    paddingBottom: 16,
   },
   title: {
     height: 32,
-    lineHeight: 28,
+    lineHeight: 32,
   },
   titleWrapper: {
     flex: 1,

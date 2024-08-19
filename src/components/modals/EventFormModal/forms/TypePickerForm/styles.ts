@@ -4,7 +4,7 @@ export const styles = StyleSheet.create({
   content: {
     gap: 25,
 
-    // flex: 1,
+    paddingHorizontal: 8,
   },
   row: {
     flexDirection: 'row',

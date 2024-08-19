@@ -6,7 +6,7 @@ import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
 import { Routes } from '@/navigation/helpers/Routes';
 
-export const useCreate = (navigateTo: keyof typeof Routes) => {
+export const useCreate = (navigateTo?: keyof typeof Routes) => {
   const dispatch = useAppDispatch();
   const navigation =
     useNavigation<ChildScreenProps<Routes.CHILD_FORM>['navigation']>();
@@ -21,15 +21,14 @@ export const useCreate = (navigateTo: keyof typeof Routes) => {
     ).unwrap();
 
     if (isApiError(response)) {
+      //TODO: add validation that kid name is unique
       return showToast({
         title: response.error.message,
-        bottomOffset: 158,
         type: 'error',
       });
     }
 
-    //TODO: Type It
-    navigation.navigate(navigateTo as never);
+    navigateTo ? navigation.navigate(navigateTo as never) : navigation.goBack();
   };
 
   return { onCreate };

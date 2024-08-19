@@ -1,2 +1,3 @@
-export * from './SubscriptionScreen';
+export * from './SubscriptionControlScreen';
+export * from './FinishSubscriptionScreen';
 export * from './ReminderScreen';

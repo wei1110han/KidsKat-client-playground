@@ -4,7 +4,7 @@ import { familySelectors } from '@/bus/family';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { getEventDate, showToast } from '@/helpers';
-import { useAppDispatch, useQueryRefresh } from '@/hooks';
+import { useActionMiddleware, useAppDispatch, useQueryRefresh } from '@/hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
@@ -13,7 +13,13 @@ interface Props {
   onClose: () => void;
 }
 
-type ModalTypes = 'actions' | 'form' | 'form_duplicate' | 'hosts' | 'note';
+type ModalTypes =
+  | 'actions'
+  | 'form'
+  | 'form_duplicate'
+  | 'hosts'
+  | 'note'
+  | 'location';
 
 export const useData = ({ id, onClose }: Props) => {
   const dispatch = useAppDispatch();
@@ -32,6 +38,10 @@ export const useData = ({ id, onClose }: Props) => {
     [myFamily, detail],
   );
 
+  useEffect(() => {
+    setIsChildrenSet(false);
+  }, [id]);
+
   useQueryRefresh({
     fetcher: eventActions.fetchDetailAsync,
     params: useMemo(() => ({ id: _id }), [_id]),
@@ -45,6 +55,7 @@ export const useData = ({ id, onClose }: Props) => {
 
   useEffect(() => {
     _setId(id);
+    setIsChildrenSet(false);
   }, [id]);
 
   useEffect(() => {
@@ -62,30 +73,30 @@ export const useData = ({ id, onClose }: Props) => {
 
   const accepted = useMemo(
     () =>
-      detail?.guestKids?.filter(
-        ({ familyId, status }) =>
-          familyId === myFamily?.id && status === 'COMING',
-      ) || [],
+      myFamily
+        ? detail?.guestKids?.filter(
+            ({ familyId, status }) =>
+              familyId === myFamily?.id && status === 'COMING',
+          ) || null
+        : null,
     [detail, myFamily],
   );
 
   useEffect(() => {
-    if (!id) {
-      dispatch(eventActions.clearDetail());
-      setIsChildrenSet(false);
-    }
+    dispatch(eventActions.clearDetail());
+    setIsChildrenSet(false);
   }, [id]);
 
   useEffect(() => {
     if (!detail) return;
 
-    if (!isChildrenSet) {
+    if (!isChildrenSet && accepted) {
       setSelectedChildren(accepted);
       setIsChildrenSet(true);
     }
   }, [isChildrenSet, accepted, detail]);
 
-  const onAccept = async () => {
+  const onAccept = useActionMiddleware(async () => {
     if (!detail) return;
     const comingKids = selectedChildren.map(({ id }) => id);
     const noReplyKids = (detail?.guestKids || [])
@@ -115,15 +126,27 @@ export const useData = ({ id, onClose }: Props) => {
     }
 
     onClose();
-  };
+    setTimeout(() => {
+      showToast({
+        title: 'Your reply is sent to the host',
+        type: 'info',
+        props: {
+          icon: 'funny_face',
+          hasAdditionalMargin: true,
+        },
+      });
+    }, 100);
+  });
 
   const isUpdated = useMemo(() => {
-    return !![...accepted, ...selectedChildren].find((item, index, arr) => {
-      const result = arr.findIndex(
-        ({ id }, _index) => _index !== index && id == item.id,
-      );
-      return result === -1;
-    });
+    return !![...(accepted || []), ...selectedChildren].find(
+      (item, index, arr) => {
+        const result = arr.findIndex(
+          ({ id }, _index) => _index !== index && id == item.id,
+        );
+        return result === -1;
+      },
+    );
   }, [selectedChildren, accepted]);
 
   return {

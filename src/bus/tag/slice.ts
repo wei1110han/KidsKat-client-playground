@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { TagState } from './types';
 import {
   createItem,
@@ -8,6 +8,7 @@ import {
   updateItem,
 } from './thunk';
 import { isApiError } from '@/guards';
+import { Tag } from './namespace';
 
 const initialState: TagState = {
   items: [],
@@ -19,6 +20,9 @@ const slice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
+    saveDetail: (state, action: PayloadAction<Tag.Detail>) => {
+      state.detail = action.payload;
+    },
   },
   extraReducers: builder => {
     builder.addCase(createItem.fulfilled, (state, action) => {

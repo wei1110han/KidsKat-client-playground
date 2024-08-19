@@ -94,7 +94,10 @@ export const useUpdate = (id: number) => {
       return navigation.goBack();
     }
 
-    showToast({ title: response.error.message, type: 'error' });
+    showToast({
+      title: response.error.message,
+      type: 'error',
+    });
   };
 
   return { defaultValues, onUpdate };

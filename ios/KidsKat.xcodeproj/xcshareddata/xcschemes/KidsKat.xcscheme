@@ -79,7 +79,7 @@
          <EnvironmentVariable
             key = "TZ"
             value = "America/New_York"
-            isEnabled = "YES">
+            isEnabled = "NO">
          </EnvironmentVariable>
          <EnvironmentVariable
             key = "TZ"

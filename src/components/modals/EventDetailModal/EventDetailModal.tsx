@@ -3,14 +3,18 @@ import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { ShortChildCard } from '@/components/cards';
 import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { styles } from './styles';
-import { EventDetailCard, IncomingChildrenView } from './components';
+import {
+  EventDetailCard,
+  IncomingChildrenView,
+  LocationModal,
+  NoteField,
+} from './components';
 import { PrimaryButton, SecondaryButton } from '@/components/buttons';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import EditIcon from '@/assets/icons/edit.svg';
-import NoteIcon from '@/assets/icons/note.svg';
 import ShareIcon from '@/assets/icons/share.svg';
 import OffIcon from '@/assets/icons/off.svg';
 import DuplicateIcon from '@/assets/icons/copy-from.svg';
@@ -20,10 +24,11 @@ import { getNewArr, groupKidsByFamily } from '@/helpers';
 import { EventHostsModal } from '../EventHostsModal';
 import moment from 'moment-timezone';
 import palette from '@/themes/palettes/light.palette';
-import { NoteModal } from '../NoteModal';
 import { EventActionsModal } from '../EventActionsModal';
 import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
+import { FamilyDetailModal } from '../FamilyDetailModal';
+import { useActionMiddleware } from '@/hooks';
 
 interface Props {
   visible: boolean;
@@ -33,6 +38,8 @@ interface Props {
 }
 
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
+  const [familyId, setFamilyId] = useState(0);
+
   const {
     isLoading,
     detail,
@@ -47,6 +54,14 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   } = useData({ id, onClose });
 
   const today = useSelector(refreshSelectors.getDate);
+
+  const onDuplicate = useActionMiddleware(() => {
+    if (!isEnded) {
+      return setModalType('actions');
+    }
+
+    setModalType('form_duplicate');
+  });
 
   const kids = useMemo(() => {
     if (!detail || !detail?.hostKids) return [];
@@ -78,38 +93,31 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
   return (
     <ActionSheetLayout
-      isLoading={isLoading}
+      isLoading={isLoading || detail?.id !== id}
       title=""
       onClose={onClose}
       visible={visible}>
       <Container style={styles.wrapper}>
-        {detail && (
+        {!isLoading && detail?.id === id && (
           <ScrollView showsVerticalScrollIndicator={false}>
             <EventDetailCard
               event={detail}
-              onExpandHosts={() => setModalType('hosts')}
+              onExpandHosts={() => {
+                if (detail.hostKids.length > 1) {
+                  setModalType('hosts');
+                } else {
+                  setFamilyId(detail.hostKids?.[0]?.familyId || 0);
+                }
+              }}
               isMine={isMine}
+              onOpenLocationModal={() => setModalType('location')}
             />
 
-            {!!detail.note && (
-              <TouchableOpacity
-                onPress={() => setModalType('note')}
-                style={styles.noteWrapper}
-                activeOpacity={0.6}>
-                <NoteIcon color={palette.text.hints} />
-                <Typography
-                  style={styles.note}
-                  numberOfLines={1}
-                  ellipsizeMode="tail"
-                  type="bodyLight">
-                  {detail.note}
-                </Typography>
-              </TouchableOpacity>
-            )}
+            <NoteField note={detail?.note || ''} />
 
             <View style={styles.children}>
               <Typography type="subHeadlineSemiBold">
-                {isMine ? 'Who’s coming:' : 'Select who’s coming:'}
+                {isMine ? 'Who’s coming:' : 'Select who’s going:'}
               </Typography>
               {isMine ? (
                 <FlatList
@@ -120,7 +128,11 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                   showsHorizontalScrollIndicator={false}
                   keyExtractor={({ id }) => `${id}`}
                   renderItem={({ item }) => (
-                    <ShortChildCard isActive={item.isAccepted} child={item} />
+                    <ShortChildCard
+                      onPress={() => setFamilyId(item.familyId || 0)}
+                      isActive={item.isAccepted}
+                      child={item}
+                    />
                   )}
                 />
               ) : (
@@ -170,15 +182,8 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 )}
                 {(!isEnded || isMine) && (
                   <SecondaryButton
-                    disabled={!isCanEdited}
                     rightIcon={isEnded ? DuplicateIcon : ShareIcon}
-                    onPress={() => {
-                      if (!isEnded) {
-                        return setModalType('actions');
-                      }
-
-                      setModalType('form_duplicate');
-                    }}
+                    onPress={onDuplicate}
                     wrapperStyle={styles.button}>
                     {isEnded ? 'Duplicate' : ''}
                   </SecondaryButton>
@@ -189,20 +194,23 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
         )}
       </Container>
 
-      {/* <CancelEventModal
-        visible={modalType === 'cancel'}
+      <LocationModal
         onClose={() => setModalType('')}
-        id={id}
-        date={date}
-        type={detail?.type}
-        onGlobalClose={onClose}
-      /> */}
+        visible={modalType === 'location'}>
+        {detail?.location || ''}
+      </LocationModal>
 
       <EventActionsModal
         isMine={isMine}
         onClose={() => setModalType('')}
         onDuplicate={() => setModalType('form_duplicate')}
         visible={modalType === 'actions'}
+      />
+
+      <FamilyDetailModal
+        id={familyId}
+        onClose={() => setFamilyId(0)}
+        visible={!!familyId}
       />
 
       <EventFormModal
@@ -222,14 +230,13 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       />
 
       <EventHostsModal
+        onPressOnChild={id => {
+          setFamilyId(id);
+          setModalType('');
+        }}
         visible={modalType === 'hosts'}
         onClose={() => setModalType('')}
         kids={detail?.hostKids || []}
-      />
-      <NoteModal
-        note={detail?.note || ''}
-        onClose={() => setModalType('')}
-        visible={modalType === 'note'}
       />
     </ActionSheetLayout>
   );

@@ -18,7 +18,11 @@ import { Loader } from '@/components';
 import { Routes } from '@/navigation/helpers/Routes';
 import { notificationActions } from '@/bus/notification';
 
+import { FamilyNavigator } from './navigators';
+import { ReminderScreen } from '@/screens';
+
 export type ClientTabParamList = {
+  [Routes.FAMILY_NAVIGATOR]: { id: number; isChildFirst?: boolean };
   [Routes.HOME_NAVIGATOR]: { screen?: Routes.HOME };
   [Routes.CALENDAR_NAVIGATOR]: {};
   [Routes.EVENT_CREATE_NAVIGATOR]: {};
@@ -91,7 +95,7 @@ export const ClientNavigator = () => {
           />
         ))}
       </ClientTab.Navigator>
-      {/* <ReminderScreen /> */}
+      <ReminderScreen />
     </>
   );
 };

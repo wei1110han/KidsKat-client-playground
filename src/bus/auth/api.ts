@@ -34,15 +34,16 @@ export const apiAuth = {
       data: parentId
         ? {
             ...data,
-            id: parentId,
+            parentId: parentId,
           }
         : data,
     });
   },
 
-  signOut: (): AxiosPromise =>
+  signOut: (data: Auth.ReqSignOut): AxiosPromise =>
     axios({
       method: 'post',
       url: '/auth/sign-out',
+      data,
     }),
 };

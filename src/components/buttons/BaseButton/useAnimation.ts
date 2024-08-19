@@ -1,3 +1,4 @@
+import palette from '@/themes/palettes/light.palette';
 import { useEffect } from 'react';
 import { Animated, useAnimatedValue } from 'react-native';
 
@@ -18,7 +19,7 @@ export const useAnimation = ({
     Animated.timing(animation, {
       toValue: pressed ? 1 : 0,
       useNativeDriver: true,
-      duration: 150,
+      duration: 0,
     }).start();
   }, [pressed]);
 
@@ -27,5 +28,10 @@ export const useAnimation = ({
     outputRange: [defaultBackground, pressedBackground],
   });
 
-  return { backgroundColor };
+  const opacity = animation.interpolate({
+    inputRange: [0, 1],
+    outputRange: [1, 0.6],
+  });
+
+  return { backgroundColor, opacity };
 };

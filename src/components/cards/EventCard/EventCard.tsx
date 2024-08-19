@@ -1,4 +1,4 @@
-import { DISABLED_EVENT_ICONS, EVENT_ICONS, Event } from '@/bus/event';
+import { EVENT_ICONS, Event } from '@/bus/event';
 import {
   Text,
   TouchableOpacity,
@@ -8,13 +8,9 @@ import {
 import { getStyles } from './styles';
 import { Typography, Avatar, CardBadge } from '@/components/base';
 import { useMemo } from 'react';
-import { dateHandler } from '@/lib';
-import {
-  DISABLED_INVITE_EVENT_ICONS,
-  INVITE_EVENT_ICONS,
-} from '@/bus/event/constants';
-import moment from 'moment';
+import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 import { useEventDate } from '@/hooks';
+import palette from '@/themes/palettes/light.palette';
 
 interface Props {
   event: Event.Item;
@@ -57,59 +53,56 @@ export const EventCard = ({
   return (
     <TouchableOpacity
       activeOpacity={0.6}
-      style={styles.wrapper}
+      style={[
+        styles.wrapper,
+        !!staticDate && { borderColor: palette.text.hints },
+      ]}
       disabled={!pressable}
       onPress={onPress}>
-      <View style={styles.section}>
+      <View style={[styles.section]}>
         <View style={styles.avatarContainer}>
           <Avatar
             type={event.hostKids?.[0]?.type}
             size={56}
             variation={event.hostKids?.[0]?.avatar}
           />
-          <Typography
-            type="footnoteMedium"
-            color="secondary"
-            style={styles.title}
-            numberOfLines={1}>
+          <Typography type="footnoteMedium" color="secondary" numberOfLines={1}>
             {name}
           </Typography>
         </View>
       </View>
-      <View style={[styles.section, { flex: 0.6 }]}>
-        <View style={styles.dataContainer}>
-          <View style={styles.iconWrapper}>
-            {icon}
-            {staticDate ? (
-              <Typography color="secondary" type="footnoteMedium">
-                {staticDate}
+      <View style={[styles.section, styles.dataContainer]}>
+        <View
+          style={[
+            styles.iconWrapper,
+            !!staticDate && { alignItems: 'flex-end' },
+          ]}>
+          {icon}
+          {staticDate ? (
+            <Typography color="secondary" type="footnoteMedium">
+              {staticDate}
+            </Typography>
+          ) : (
+            <View style={styles.dateWrapper}>
+              <Typography color="secondary" type="boldText">
+                {isToday(event?.startDate) ? 'Today' : ''}
               </Typography>
-            ) : isToday(event?.startDate) ? (
-              <View style={styles.dateWrapper}>
-                <Typography color="secondary" type="boldText">
-                  Today
-                </Typography>
-                <Typography color="secondary" type="footnoteMedium">
-                  {startTime}
-                </Typography>
-              </View>
-            ) : (
               <Typography
-                style={styles.date}
-                type="footnoteMedium"
-                color="tertiary">
-                {date}
+                numberOfLines={1}
+                color="secondary"
+                type="footnoteMedium">
+                {isToday(event.startDate) ? `${startTime}...` : date}
               </Typography>
-            )}
-          </View>
-          <Typography
-            style={styles.location}
-            type="footnoteMedium"
-            color="tertiary"
-            numberOfLines={2}>
-            {event.location}
-          </Typography>
+            </View>
+          )}
         </View>
+        <Typography
+          style={styles.location}
+          type="footnoteMedium"
+          color="tertiary"
+          numberOfLines={1}>
+          {event.location}
+        </Typography>
       </View>
       {!event.viewed && (
         <View style={styles.icon}>

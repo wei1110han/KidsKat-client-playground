@@ -18,6 +18,7 @@ interface Props {
   parent: User.Detail;
   isCanEdit: boolean;
   isMe: boolean;
+  isSubscriptionKeeper?: boolean;
 }
 
 export const ParentCard = ({
@@ -26,6 +27,7 @@ export const ParentCard = ({
   isCanEdit,
   onPhoneAction,
   isMe,
+  isSubscriptionKeeper,
 }: Props) => {
   const phone = useMemo(() => {
     const parsed = parse(parent.phoneNumber);
@@ -49,23 +51,38 @@ export const ParentCard = ({
     <View style={styles.wrapper}>
       <Avatar variation={1} size={40} type={'PARENT'} />
       <View style={styles.content}>
-        <Typography type="subHeadline" numberOfLines={1}>
+        <Typography
+          style={{ lineHeight: 18 }}
+          type="subHeadline"
+          numberOfLines={1}>
           {parent.name}
         </Typography>
 
         <TouchableOpacity
           onPress={() => onPhoneAction(phone)}
           activeOpacity={0.6}>
-          <Typography color="tertiary" type="footnote">
+          <Typography
+            style={{ lineHeight: 14 }}
+            color="tertiary"
+            type="footnote">
             {phone}
           </Typography>
         </TouchableOpacity>
       </View>
-      {isMe && (
-        <TagLabel backgroundColor={palette.colors.yellow} textColor={'white'}>
-          me
-        </TagLabel>
-      )}
+      <View style={styles.labels}>
+        {isSubscriptionKeeper && (
+          <TagLabel backgroundColor={palette.colors.pink} textColor={'white'}>
+            S
+          </TagLabel>
+        )}
+
+        {isMe && (
+          <TagLabel backgroundColor={palette.colors.yellow} textColor={'white'}>
+            me
+          </TagLabel>
+        )}
+      </View>
+
       {isCanEdit && (
         <IconButton onPress={onPressEdit} padding={4}>
           <EditIcon color={palette.text.hints} />

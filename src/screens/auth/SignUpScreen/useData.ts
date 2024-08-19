@@ -14,6 +14,7 @@ import { AuthScreenProps } from '@/navigation';
 
 import { showToast } from '@/helpers';
 import { Routes } from '@/navigation/helpers/Routes';
+import { isApiError } from '@/guards';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -61,11 +62,12 @@ export const useData = () => {
       });
     }
 
-    showToast({
-      title: response.error.message,
-      bottomOffset: 112,
-      type: 'error',
-    });
+    if (isApiError(response)) {
+      showToast({
+        title: response.error.message,
+        type: 'error',
+      });
+    }
   };
 
   return {

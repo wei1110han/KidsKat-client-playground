@@ -37,17 +37,30 @@ export const getEventDate = (event: Event.Item | null) => {
   return date;
 };
 
+const getNewUniqueArray = (events: Event.Item[], newEvents: Event.Item[]) => {
+  const filteredArray: Event.Item[] = [];
+
+  [...newEvents, ...events].forEach(item => {
+    if (!filteredArray.some(({ id }) => id === item.id)) {
+      filteredArray.push(item);
+    }
+  });
+
+  return filteredArray;
+};
+
 const initialState: EventState = {
-  mainItems: {},
+  mainItems: [],
   newItems: [],
-  subItems: {},
+  subItems: [],
   lastItems: {
     HEADING_TO: [],
     INVITE: [],
     OPEN_HOUSE: [],
   },
-  friendsItems: {},
+  friendsItems: [],
   detail: null,
+  list: [],
 };
 
 const slice = createSlice({
@@ -58,46 +71,44 @@ const slice = createSlice({
     clearDetail: state => {
       state.detail = null;
     },
+
+    saveDetail: (state, action: PayloadAction<Event.Detail>) => {
+      state.detail = action.payload;
+    },
     createItem: (state, action: PayloadAction<Event.Item>) => {
       const data = action.payload;
 
-      const date = getEventDate(data);
-
-      state.mainItems[date] = [...(state.mainItems[date] || []), data];
-      state.subItems[date] = [...(state.subItems[date] || []), data];
+      state.list = getNewUniqueArray(state.list, [data]);
+      state.mainItems = [...state.mainItems, data];
+      state.subItems = [...state.subItems, data];
       state.lastItems[data.type] = [
         ...(state.lastItems[data.type] || []),
         data,
       ].slice(0, 5);
-      state.newItems = [...state.newItems, data];
     },
 
     removeItem: (state, action: PayloadAction<Event.Item>) => {
       const { type, id } = action.payload;
-      const date = getEventDate(action.payload);
 
-      state.mainItems[date] = state.mainItems[date]?.filter(excludeEvent(id));
-      state.subItems[date] = state.subItems[date]?.filter(excludeEvent(id));
-      state.friendsItems[date] = state.friendsItems[date]?.filter(
-        excludeEvent(id),
-      );
+      state.list = state.list.filter(excludeEvent(id));
+      state.mainItems = state.mainItems.filter(excludeEvent(id));
+      state.subItems = state.subItems.filter(excludeEvent(id));
+      state.friendsItems = state.friendsItems.filter(excludeEvent(id));
       state.lastItems[type] = state.lastItems[type]?.filter(excludeEvent(id));
       state.newItems = state.newItems.filter(excludeEvent(id));
     },
   },
   extraReducers: builder => {
-    builder.addCase(createItem.fulfilled, (state, action) => {});
     builder.addCase(cancelItem.fulfilled, (state, action) => {
       const data = action.payload;
 
       if (!isApiError(data)) {
         const { id, date, type } = data;
 
-        state.mainItems[date] = state.mainItems[date]?.filter(excludeEvent(id));
-        state.subItems[date] = state.subItems[date]?.filter(excludeEvent(id));
-        state.friendsItems[date] = state.friendsItems[date]?.filter(
-          excludeEvent(id),
-        );
+        state.list = state.list.filter(excludeEvent(id));
+        state.mainItems = state.mainItems.filter(excludeEvent(id));
+        state.subItems = state.subItems.filter(excludeEvent(id));
+        state.friendsItems = state.friendsItems.filter(excludeEvent(id));
         state.lastItems[type] = state.lastItems[type]?.filter(excludeEvent(id));
         state.newItems = state.newItems.filter(excludeEvent(id));
       }
@@ -107,20 +118,13 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        const { date, id, type } = data;
+        const { id, type } = data;
 
-        state.mainItems[date] = changeIsReactedEvent(
-          id,
-          state.mainItems[date] || [],
-        );
-        state.subItems[date] = changeIsReactedEvent(
-          id,
-          state.subItems[date] || [],
-        );
-        state.friendsItems[date] = changeIsReactedEvent(
-          id,
-          state.friendsItems[date] || [],
-        );
+        state.list = changeIsReactedEvent(id, state.list);
+
+        state.mainItems = changeIsReactedEvent(id, state.mainItems || []);
+        state.subItems = changeIsReactedEvent(id, state.subItems || []);
+        state.friendsItems = changeIsReactedEvent(id, state.friendsItems || []);
         state.lastItems[type] = changeIsReactedEvent(
           id,
           state.lastItems[type] || [],
@@ -141,6 +145,8 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, [data]);
+
         state.detail = data;
       }
     });
@@ -149,6 +155,8 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, data.data);
+
         state.subItems = data.events;
       }
     });
@@ -157,6 +165,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, data.data);
         state.mainItems = data.events;
       }
     });
@@ -164,6 +173,7 @@ const slice = createSlice({
     builder.addCase(fetchNewItems.fulfilled, (state, action) => {
       const data = action.payload;
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, data.data);
         state.newItems = data.offset
           ? [...state.newItems, ...data.data]
           : data.data;
@@ -173,6 +183,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, data.data);
         state.friendsItems = data.events;
       }
     });
@@ -181,6 +192,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        state.list = getNewUniqueArray(state.list, data.events);
         state.lastItems[data.type] = data.events;
       }
     });

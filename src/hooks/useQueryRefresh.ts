@@ -39,6 +39,7 @@ export const useQueryRefresh = <Params>({
 
   const bootstrap = useCallback(() => {
     if (isSkipQueryCheckerRef.current()) return;
+
     prefetch?.();
     dispatch(fetcher({ ...params, withoutLoading: false }));
   }, [params]);
@@ -77,7 +78,7 @@ export const useQueryRefresh = <Params>({
   }, [params, isFocused]);
 
   useEffect(() => {
-    if (!logged && timerRef.current) {
+    if (!loggedRef.current && timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = undefined;
     }

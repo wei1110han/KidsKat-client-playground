@@ -18,13 +18,6 @@ export const styles = StyleSheet.create({
   sectionHeader: {
     backgroundColor: palette.background.default,
   },
-  section: {
-    marginTop: 36,
-    gap: 8,
-  },
-  items: {
-    gap: 8,
-  },
   nickname: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -38,5 +31,17 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 30,
     borderColor: palette.icon.stroke,
+  },
+  unfriend: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  footer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    marginTop: 48,
+    marginBottom: 32,
   },
 });

@@ -1,8 +1,8 @@
 import React from 'react';
-import { View, ImageBackground } from 'react-native';
+import { Platform, View } from 'react-native';
 import { styles } from './styles';
 import { Typography } from '@/components/base';
-import BadgeIcon from './assets/badge.png';
+
 import MoreIcon from './assets/more.svg';
 
 import BackgroundIcon from './assets/background.svg';
@@ -17,12 +17,16 @@ export const CardBadge = ({ text, isMore = false }: Props) => {
     <View style={styles.wrapper}>
       <View style={styles.content}>
         {isMore && <MoreIcon />}
-        <Typography color="white" type="smallerCaption">
+        <Typography
+          color="white"
+          type="smallerCaption"
+          style={{ lineHeight: 13 }}>
           {text}
         </Typography>
       </View>
       <View style={styles.background}>
-        <BackgroundIcon />
+        <BackgroundIcon style={styles.shadow} />
+        {Platform.OS === 'android' && <View style={styles.shadowAndroid} />}
       </View>
     </View>
   );

@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode, RefObject } from 'react';
 import { View, TextInput, TextInputProps, Text, ViewStyle } from 'react-native';
 
 import { getStyles } from './styles';
@@ -11,6 +11,7 @@ export interface Props extends TextInputProps {
   containerStyle?: ViewStyle;
   rightIcon?: ReactNode;
   maxChars?: number;
+  inputRef?: RefObject<TextInput>;
 }
 
 export const MultilineInput = ({
@@ -22,6 +23,7 @@ export const MultilineInput = ({
   rightIcon,
   containerStyle,
   maxChars,
+  inputRef,
   ...rest
 }: Props) => {
   const styles = getStyles({ error, editable, value: rest.value });
@@ -36,6 +38,7 @@ export const MultilineInput = ({
       <View style={[styles.inputContainer, containerStyle]}>
         <TextInput
           {...rest}
+          ref={inputRef}
           placeholderTextColor={palette.text.hints}
           multiline
           style={[styles.input, style]}

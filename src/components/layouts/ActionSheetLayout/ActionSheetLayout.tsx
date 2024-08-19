@@ -3,6 +3,8 @@ import {
   Modal,
   ModalProps,
   Pressable,
+  StyleSheet,
+  TouchableOpacity,
   View,
   useWindowDimensions,
 } from 'react-native';
@@ -17,6 +19,7 @@ import { BEHAVIOR } from '@/constants';
 import { ReactNode } from 'react';
 import { ToastLayout } from '@/layouts';
 import { SafeAreaView } from 'react-native';
+import { TouchableWithoutFeedback } from 'react-native';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
@@ -27,6 +30,8 @@ interface Props extends Omit<ModalProps, Excluded> {
   titleColor?: string;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
+
+  onTitlePress?: () => void;
 
   isLoading?: boolean;
 }
@@ -39,6 +44,7 @@ export const ActionSheetLayout = ({
   leftIcon,
   isLoading = false,
   rightIcon,
+  onTitlePress,
   ...rest
 }: Props) => {
   const { bottom, top } = useSafeAreaInsets();
@@ -54,7 +60,6 @@ export const ActionSheetLayout = ({
           overlayColor={palette.background.overlay}
           blurAmount={2}
         />
-        <ToastLayout />
 
         <Loader visible={isLoading} />
         <Pressable style={styles.overlay} onPress={onClose} />
@@ -62,18 +67,27 @@ export const ActionSheetLayout = ({
         <View style={styles.content}>
           <Container
             gap="small"
-            style={[styles.header, !title && { marginBottom: 0 }]}>
-            <View style={styles.titleWrapper}>
-              {leftIcon}
-              {!!title && (
-                <Typography
-                  type="smallTitle"
-                  style={[styles.title, !!titleColor && { color: titleColor }]}>
-                  {title}
-                </Typography>
-              )}
-              {rightIcon}
-            </View>
+            style={[styles.header, !title && { paddingVertical: 12 }]}>
+            <TouchableOpacity
+              activeOpacity={0.6}
+              onPress={onTitlePress}
+              disabled={!onTitlePress}>
+              <View style={styles.titleWrapper}>
+                {leftIcon}
+                {!!title && (
+                  <Typography
+                    type="smallTitle"
+                    style={[
+                      styles.title,
+                      !!titleColor && { color: titleColor },
+                    ]}>
+                    {title}
+                  </Typography>
+                )}
+                {rightIcon}
+              </View>
+            </TouchableOpacity>
+
             <IconButton onPress={onClose}>
               <CloseIcon width={14} height={14} color={palette.text.hints} />
             </IconButton>
@@ -81,6 +95,7 @@ export const ActionSheetLayout = ({
 
           {children}
         </View>
+        <ToastLayout />
       </KeyboardAvoidingView>
     </Modal>
   );

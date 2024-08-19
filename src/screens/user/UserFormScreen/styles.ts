@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
   },
   avatar: {
     marginBottom: 32,
-    marginTop: 28,
+    marginVertical: 32,
     alignItems: 'center',
   },
   labels: {
@@ -44,5 +44,10 @@ export const styles = StyleSheet.create({
     borderRadius: 24,
     paddingHorizontal: 5,
     backgroundColor: palette.colors.yellow,
+  },
+  subscriptionKeeperWrapper: {
+    borderRadius: 24,
+    paddingHorizontal: 5,
+    backgroundColor: palette.colors.pink,
   },
 });

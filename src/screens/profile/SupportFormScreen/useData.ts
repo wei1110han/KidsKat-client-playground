@@ -45,7 +45,6 @@ export const useData = () => {
         title: response.error.message,
         type: 'error',
         position: 'bottom',
-        bottomOffset: 100,
       });
     }
 

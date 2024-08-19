@@ -11,6 +11,12 @@ import {
 import { SUBSCRIPTIONS } from '../constants';
 import { isIAPError } from '@/guards';
 import { Platform } from 'react-native';
+import { apiSubscription } from '../api';
+import { familyActions } from '@/bus/family';
+import { subscriptionSelectors } from '..';
+import { RootState } from '@/store/rootReducer';
+
+const IS_SUBSCRIPTION_HOLDER_ERROR_KEY = 'IS_HOLDER_OF_ANOTHER_FAMILY';
 
 const confirmSubscription = async (
   purchase: SubscriptionPurchase | SubscriptionPurchase[],
@@ -19,7 +25,10 @@ const confirmSubscription = async (
     const purchases = purchase as SubscriptionPurchase[];
 
     if (purchases[0].purchaseToken) {
-      acknowledgePurchaseAndroid({ token: purchases[0].purchaseToken });
+      await acknowledgePurchaseAndroid({
+        token: purchases[0].purchaseToken,
+        developerPayload: '',
+      });
 
       return purchases[0];
     }
@@ -33,8 +42,15 @@ const confirmSubscription = async (
 
 export const createItem = createAsyncThunk(
   'subscription/createItem',
-  async (payload: Subscription.ReqCreateItem, { dispatch }) => {
+  async (payload: Subscription.ReqCreateItem, { dispatch, getState }) => {
     try {
+      const isSubscriptionHolder =
+        subscriptionSelectors.getIsSubscriptionHolder(getState() as RootState);
+
+      if (isSubscriptionHolder) {
+        throw new Error(IS_SUBSCRIPTION_HOLDER_ERROR_KEY);
+      }
+
       dispatch(
         uiActions.toggleLoader({ name: 'subscription_actions', loading: true }),
       );
@@ -42,8 +58,6 @@ export const createItem = createAsyncThunk(
       if (Platform.OS === 'android' && !payload?.offer) {
         throw new Error('Payload is missing on android');
       }
-
-      // await deepLinkToSubscriptions({ sku: SUBSCRIPTIONS.YEARLY });
 
       const purchase = await requestSubscription({
         ...(Platform.OS === 'android' && {
@@ -57,24 +71,55 @@ export const createItem = createAsyncThunk(
         sku: SUBSCRIPTIONS.YEARLY,
       });
 
-      if (purchase) {
-        const result = await confirmSubscription(purchase);
+      // family?.subscription.receipt.
 
-        // await subscriptionApi.createItem({
-        //   info: purchase,
-        //   device: Platform.OS,
-        // });
+      if (purchase) {
+        const _purchase =
+          Platform.OS === 'ios'
+            ? (purchase as SubscriptionPurchase)
+            : (purchase as SubscriptionPurchase[])[0];
+
+        console.log(_purchase.transactionReceipt);
+
+        await confirmSubscription(purchase);
+
+        if (Platform.OS === 'ios') {
+          await apiSubscription.createIosItem({
+            transactionId: _purchase.transactionId as string,
+            receiptData: _purchase,
+          });
+        } else {
+          await apiSubscription.createAndroidItem({
+            purchaseToken: _purchase.purchaseToken || '',
+            subscriptionId: SUBSCRIPTIONS.YEARLY,
+          });
+        }
+
+        await dispatch(familyActions.fetchDetailAsync({}));
 
         return true;
       }
 
       return false;
-    } catch (e) {
+    } catch (e: any) {
       console.log('error create subscription item', e);
 
-      if (isIAPError(e)) return e;
+      console.log(e.message);
+      if (e.message === IS_SUBSCRIPTION_HOLDER_ERROR_KEY) {
+        return {
+          error: {
+            message: 'You are subscription holder of another family',
+          },
+        };
+      }
 
-      // deepLinkToSubscriptions({ sku: SUBSCRIPTIONS.YEARLY });
+      if (isIAPError(e)) return e;
+      if (
+        ['E_ALREADY_OWNED', 'E_USER_CANCELLED', 'E_SERVICE_ERROR'].includes(
+          e.code,
+        )
+      )
+        return e;
 
       return getTypedError(e);
     } finally {

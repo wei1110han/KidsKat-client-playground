@@ -56,7 +56,7 @@ export const getStyles = (props: Partial<Args>) => {
       overflow: 'hidden',
     },
     options: {
-      height: 280,
+      height: 168,
 
       justifyContent: 'space-between',
 
@@ -68,7 +68,7 @@ export const getStyles = (props: Partial<Args>) => {
       borderBottomWidth: 1,
       borderColor: palette.text.hints,
 
-      flex: 0.2,
+      flex: 1 / 3,
 
       paddingLeft: 16,
       paddingRight: 8,

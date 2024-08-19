@@ -20,21 +20,20 @@ import {
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import MessageIcon from '@/assets/icons/message.svg';
 import SearchIcon from '@/assets/icons/search.svg';
+import EmptyIcon from '@/assets/icons/toast/dog.svg';
 
 import { AuthFriendScreenProps } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
 import { getStyles } from './styles';
 import { useData } from './useData';
 import { Routes } from '@/navigation/helpers/Routes';
-import { useState } from 'react';
+import { useDebounce } from '@/hooks';
 
 interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {
   isClient?: boolean;
 }
 
 export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
-  const [_value, set_value] = useState('');
-
   const {
     onCreate,
     value,
@@ -46,6 +45,8 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
     isLoading,
     setWasSent,
     myFamily,
+    _value,
+    set_value,
   } = useData();
 
   const { height } = useWindowDimensions();
@@ -83,27 +84,36 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
 
         <FlatList
           ListEmptyComponent={
-            <Container gap="small" style={styles.empty}>
-              <Typography
-                style={styles.emptyTitle}
-                type="footnote"
-                color="tertiary">
-                No results{'\n'}Search with or without country code. e.g.
-                9990001111 or +19990001111
-              </Typography>
+            value ? (
+              <Container gap="small" style={styles.empty}>
+                <EmptyIcon />
+                <Typography
+                  style={styles.emptyTitle}
+                  type="footnote"
+                  color="tertiary">
+                  No results{'\n'}
+                  {'\n'}Search with or without country code.
+                  {'\n'}e.g. 9990001111 or +19990001111
+                </Typography>
 
-              <SecondaryButton
-                wrapperStyle={styles.inviteButton}
-                disabled
-                rightIcon={MessageIcon}
-                onPress={onShare}>
-                Invite friend to KidsKat
-              </SecondaryButton>
-            </Container>
+                <SecondaryButton
+                  wrapperStyle={styles.inviteButton}
+                  rightIcon={MessageIcon}
+                  onPress={onShare}>
+                  Invite friend to KidsKat
+                </SecondaryButton>
+              </Container>
+            ) : (
+              <></>
+            )
           }
           style={styles.list}
           contentContainerStyle={styles.listContainer}
-          data={_value === value && value.replace(/\D/g, '') ? items : []}
+          data={
+            useDebounce(_value === value && value.replace(/\D/g, ''), 100)
+              ? items
+              : []
+          }
           keyExtractor={({ id }) => `${id}`}
           renderItem={({ item }) => (
             <FamilyCard
@@ -116,8 +126,8 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
       </View>
 
       <Container gap="small" style={styles.footer}>
-        {isClient && (
-          <PrimaryButton disabled rightIcon={MessageIcon} onPress={onShare}>
+        {!isClient && (
+          <PrimaryButton rightIcon={MessageIcon} onPress={onShare}>
             Invite friend to KidsKat
           </PrimaryButton>
         )}

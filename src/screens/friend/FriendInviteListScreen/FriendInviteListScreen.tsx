@@ -3,12 +3,18 @@ import {
   FamilyCard,
   Header,
   IconButton,
-  InviteCard,
+  NotificationCard,
   Typography,
 } from '@/components';
-import { FlatList, SafeAreaView, View } from 'react-native';
+import {
+  FlatList,
+  SafeAreaView,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
+import FaceIcon from '@/assets/icons/toast/calm-face.svg';
 import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
 
 import palette from '@/themes/palettes/light.palette';
@@ -18,17 +24,23 @@ import { Invite } from '@/bus/invite';
 import { Family } from '@/bus/family';
 import { styles } from './styles';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export const FriendInviteListScreen = ({
   navigation,
 }: FriendScreenProps<Routes.FRIEND_INVITE_LIST>) => {
-  const { incoming, outgoing, onAccept, onDecline } = useData();
+  const { notifications, outgoing, onRemove } = useData();
+
+  const { height } = useWindowDimensions();
+  const { top, bottom } = useSafeAreaInsets();
 
   const transformObject = useCallback(
     (invite: Invite.Item): Family.Item => ({
       friendshipStatus: invite.status,
       nickname: invite.familyNickname,
       id: invite.id,
+      kids: [],
+      parents: [],
     }),
     [],
   );
@@ -48,21 +60,40 @@ export const FriendInviteListScreen = ({
 
       <FlatList
         style={styles.list}
-        data={incoming}
+        contentContainerStyle={styles.container}
+        data={notifications}
         keyExtractor={({ id }) => `${id}`}
         renderItem={({ item }) => (
-          <InviteCard
-            invite={item}
-            onAccept={() => onAccept(item)}
-            onDecline={() => onDecline(item)}
-          />
+          <Container>
+            <NotificationCard
+              notification={item}
+              onPressOnEvent={() => {}}
+              onRemove={() => onRemove(item.id)}
+            />
+          </Container>
         )}
+        ListEmptyComponent={
+          !outgoing.length && !notifications.length ? (
+            <View
+              style={[styles.empty, { height: height - top - bottom - 120 }]}>
+              <FaceIcon />
+              <Typography type="bodySmall" color="secondary">
+                No requests
+              </Typography>
+            </View>
+          ) : (
+            <></>
+          )
+        }
         ListFooterComponent={
           outgoing.length ? (
             <>
               <Container
                 isMargin
-                style={[styles.footer, !!incoming.length && styles.divider]}>
+                style={[
+                  styles.footer,
+                  !!notifications.length && styles.divider,
+                ]}>
                 <Typography type="subHeadlineSemiBold">
                   Your requests
                 </Typography>

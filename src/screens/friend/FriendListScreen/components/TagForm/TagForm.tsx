@@ -48,7 +48,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
       isLoading={isLoading}
       visible={visible}
       onClose={onClose}
-      title={id ? 'Edit tag' : 'Create tag'}>
+      title={''}>
       <ScrollView>
         <Container gap="small">
           <Controller
@@ -59,7 +59,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
                 onChangeText={onChange}
                 value={value}
                 error={error?.message}
-                placeholder="Example: Playground"
+                placeholder="Tag name"
                 maxChars={20}
               />
             )}
@@ -74,11 +74,6 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
                 fieldState: { error },
               }) => (
                 <>
-                  {/* {!!value.length && (
-                    <Typography type="subHeadline">
-                      Friends with this tag
-                    </Typography>
-                  )} */}
                   <View style={!!value.length && styles.childrenList}>
                     {groupKidsByFamily(value).map(child => (
                       <ChildCard
@@ -97,23 +92,9 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
                     onChange={onChange}
                     onClose={() => setModalType('')}
                     visible={modalType === 'friends'}
+                    withTags
+                    onGlobalClose={onClose}
                   />
-
-                  {!value.length && (
-                    <SecondaryButton
-                      rightIcon={PlusIcon}
-                      onPress={() => setModalType('friends')}>
-                      Tag friend
-                    </SecondaryButton>
-                  )}
-                  {!!error?.message && (
-                    <Typography
-                      style={styles.error}
-                      type="footnote"
-                      color="error">
-                      {error.message}
-                    </Typography>
-                  )}
                 </>
               )}
             />
@@ -122,28 +103,32 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
       </ScrollView>
       <Container gap="small">
         <View style={styles.footer}>
+          <Controller
+            control={control}
+            name="kids"
+            render={({ fieldState: { error } }) =>
+              !!error?.message ? (
+                <Typography style={styles.error} type="footnote" color="error">
+                  {error.message}
+                </Typography>
+              ) : (
+                <></>
+              )
+            }
+          />
           <View style={styles.buttons}>
-            <Controller
-              control={control}
-              name="kids"
-              render={({ field: { value } }) => (
-                <>
-                  {!!value.length && (
-                    <SecondaryButton
-                      wrapperStyle={styles.button}
-                      rightIcon={PlusIcon}
-                      onPress={() => setModalType('friends')}>
-                      Tag friend
-                    </SecondaryButton>
-                  )}
-                </>
-              )}
-            />
+            <SecondaryButton
+              wrapperStyle={styles.button}
+              rightIcon={PlusIcon}
+              onPress={() => setModalType('friends')}>
+              Tag friends
+            </SecondaryButton>
+
             <PrimaryButton
               disabled={!isDirty || !isValid}
               wrapperStyle={styles.button}
               onPress={onSubmit}>
-              Save
+              {id ? 'Save' : 'Create'}
             </PrimaryButton>
           </View>
 
@@ -159,7 +144,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
       <ConfirmModal
         visible={modalType === 'confirm'}
         onClose={() => setModalType('')}
-        title="Want to delete tag?"
+        title="Delete tag?"
         onSubmit={onRemove}
       />
     </ActionSheetLayout>

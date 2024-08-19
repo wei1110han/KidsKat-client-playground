@@ -5,7 +5,9 @@ export const styles = StyleSheet.create({
   wrapper: {
     flex: 1,
   },
-
+  container: {
+    gap: 8,
+  },
   section: {
     gap: 8,
     paddingBottom: 12,
@@ -21,5 +23,10 @@ export const styles = StyleSheet.create({
     borderTopWidth: 1,
     marginTop: 24,
     paddingTop: 24,
+  },
+  empty: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 25,
   },
 });

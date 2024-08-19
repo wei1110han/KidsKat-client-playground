@@ -1,10 +1,16 @@
+import { Child } from '../child';
 import { Family } from '../family';
 import { Invite } from '../invite';
+import { User } from '../user';
 
 export namespace Friend {
   export type Item = Family.Detail & {
+    id: 151;
+    kids: Child.Item[];
+    nickname: 'Qweweweewe';
+    parents: User.Detail[];
+
     friendshipStatus: Invite.Statuses;
-    note?: string;
   };
 
   export type ReqFetchItems = {
