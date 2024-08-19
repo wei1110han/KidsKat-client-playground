@@ -29,7 +29,10 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
 
-
+  emails: {
+    marginTop: 12,
+    gap: 10,
+  },
   endedWrapper: {
     flexDirection: 'row',
     alignItems: 'center',

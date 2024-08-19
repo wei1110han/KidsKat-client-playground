@@ -59,4 +59,10 @@ export const schema = object({
     .required('At least one guest is required')
     .min(1, 'At least one guest is required'),
   eventIcon: number(),
+  emails: array().of(
+    object({
+      id: string(),
+      value: string().email('Email is invalid'),
+    }),
+  ),
 }) as ObjectSchema<Event.Form>;

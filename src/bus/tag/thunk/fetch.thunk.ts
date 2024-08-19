@@ -45,8 +45,6 @@ export const fetchDetail = createAsyncThunk(
 
       const tag = tags.find(({ id }) => id === payload.id);
 
-      console.log(tag);
-
       if (tag) {
         dispatch(tagActions.saveDetail(tag));
 

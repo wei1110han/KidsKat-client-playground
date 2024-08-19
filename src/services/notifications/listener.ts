@@ -85,8 +85,10 @@ export const notificationListenerService = new (class Listener {
     const TITLES = {
       NEW_EVENT_CREATED:
         EVENT_TITLES?.[notification.event?.type as Event.Types] || '',
-      EVENT_UPDATED: `${notification.senderFamily?.nickname} changed event`,
-      EVENT_CANCELED: 'Event canceled',
+      EVENT_UPDATED: `${notification.event?.type as Event.Types} updated`,
+      EVENT_CANCELED: `${
+        EVENT_TITLES[notification.event?.type as Event.Types]
+      } canceled`,
     };
 
     const hostKid = this.getHostKidTitle(notification);
@@ -116,7 +118,9 @@ export const notificationListenerService = new (class Listener {
         const title = guestKids?.[0]?.name || '';
 
         return {
-          title: `${title} replied to`,
+          title: `${title} replied to ${
+            EVENT_TITLES[notification.event?.type as Event.Types]
+          }`,
           body: `from you \n${this.generateTimeRange(
             notification.event as Event.Item,
           )}`,

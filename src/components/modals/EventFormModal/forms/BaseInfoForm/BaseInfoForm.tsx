@@ -1,17 +1,24 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
 import { Dispatch, SetStateAction, useMemo, useState } from 'react';
-import { Control, Controller, UseFormWatch } from 'react-hook-form';
+import {
+  Control,
+  Controller,
+  UseFormWatch,
+  useFieldArray,
+} from 'react-hook-form';
+
 import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { getNewArr, groupKidsByFamily, showToast } from '@/helpers';
 import { ScrollView } from 'react-native-gesture-handler';
-import { InviteIconModal, NoteModal } from './component';
-import EditIcon from '@/assets/icons/pencil.svg';
+import { EmailField, InviteIconModal, NoteModal } from './component';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
-import PlusIcon from '@/assets/icons/plus.svg';
 import CloseIcon from '@/assets/icons/close.svg';
+import EditIcon from '@/assets/icons/pencil.svg';
+import PlusIcon from '@/assets/icons/plus.svg';
+
 import palette from '@/themes/palettes/light.palette';
 import { ActionSheetLayout } from '@/components/layouts';
 import { DateTimePicker } from '@/components/DateTimePicker';
@@ -25,8 +32,7 @@ import { ShortChildCard } from '@/components/cards';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import moment from 'moment-timezone';
 import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
-import { CancelEventModal } from '@/components/modals/CancelEventModal';
-import { PickFriendsModal } from '@/components/modals/PickFriendsModal';
+import { PickFriendsModal, CancelEventModal } from '@/components/modals';
 
 interface ConfirmModalState {
   type: ('date' | 'location')[];
@@ -110,24 +116,10 @@ export const BaseInfoForm = ({
       onSubmit();
     };
 
-  const confirmTitle = useMemo(() => {
-    if (!confirmModalState) return '';
-
-    const { type } = confirmModalState;
-
-    if (type.length > 1) {
-      return 'Rescheduling to a different date or changing an event location will cancel this event and create a new one.';
-    }
-    if (type[0] === 'date') {
-      return 'Rescheduling to a different date will cancel this event and create a new one.';
-    }
-
-    if (type[0] === 'location') {
-      return 'Changing an event location will cancel this event and create a new one.';
-    }
-
-    return '';
-  }, [confirmModalState]);
+  const { append, fields, remove } = useFieldArray({
+    control,
+    name: 'emails',
+  });
 
   return (
     <ActionSheetLayout
@@ -282,12 +274,47 @@ export const BaseInfoForm = ({
             />
 
             <Controller
+              name="type"
+              control={control}
+              render={({ field: { value } }) => (
+                <TouchableOpacity
+                  onPress={() => append({ value: '' })}
+                  activeOpacity={0.6}
+                  style={styles.emailAddButton}>
+                  <Typography
+                    type="footnote"
+                    style={{
+                      color: EVENT_COLORS[value as keyof typeof EVENT_COLORS],
+                    }}>
+                    Add guest with email
+                  </Typography>
+                </TouchableOpacity>
+              )}
+            />
+
+            {fields.map(({ id }, index) => (
+              <Controller
+                key={id}
+                name={`emails.${index}.value`}
+                control={control}
+                render={({
+                  field: { onChange, value },
+                  fieldState: { error },
+                }) => (
+                  <EmailField
+                    onRemove={() => remove(index)}
+                    value={value}
+                    onChange={onChange}
+                    error={error?.message}
+                  />
+                )}
+              />
+            ))}
+
+            <Controller
               control={control}
               name="note"
-              render={({
-                field: { value, onChange },
-                fieldState: { error },
-              }) => (
+              render={({ field: { value, onChange } }) => (
                 <>
                   <TouchableOpacity
                     style={styles.noteWrapper}

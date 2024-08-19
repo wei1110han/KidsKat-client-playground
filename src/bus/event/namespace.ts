@@ -3,6 +3,13 @@ import { Child } from '../child';
 export namespace Event {
   export type Types = 'OPEN_HOUSE' | 'HEADING_TO' | 'INVITE';
   export type Statuses = 'CREATED' | 'CANCELED';
+
+  export type ItemEmail = {
+    id: number;
+    email: string;
+    status: 'PENDING' | 'ACCEPTED' | 'REJECTED';
+  };
+
   export type Item = {
     id: number;
     type: Types;
@@ -25,6 +32,8 @@ export namespace Event {
     isReacted?: boolean;
     viewed: boolean;
     cancelNote?: string;
+
+    eventEmailInvitations: ItemEmail[];
   };
 
   export type ItemsObject = {
@@ -32,6 +41,10 @@ export namespace Event {
   };
 
   export type Detail = Item;
+
+  export type Email = {
+    value: string;
+  };
 
   export type Form = {
     type: Types | '';
@@ -45,25 +58,28 @@ export namespace Event {
     hostKids: number[];
     guestKids: Child.Item[];
     eventIcon: number;
+    emails: Email[];
   };
 
-  export type ReqCreateItem = Omit<Form, 'guestKids' | 'date'> & {
+  export type ReqCreateItem = Omit<Form, 'guestKids' | 'date' | 'emails'> & {
     guestKids: number[];
     startDate: string;
     endDate: string;
     eventIcon: number;
+    invitationEmails: string[];
   };
   export type ResCreateItem = Item;
 
   export type ReqUpdateItem = {
     id: number;
     data: Partial<
-      Omit<Form, 'guestKids' | 'date'> & {
+      Omit<Form, 'guestKids' | 'date' | 'emails'> & {
         guestKids: number[];
         startDate: string;
         endDate: string;
         eventIcon: number;
         viewed: boolean;
+        invitationEmails: string[];
       }
     >;
   };

@@ -37,11 +37,11 @@ export const CancelEventModal = ({
     <ActionSheetLayout
       visible={visible}
       onClose={onClose}
-      title="Want to cancel?">
+      title="Cancel event?">
       <Container gap="small">
         <Input
           onChangeText={setNote}
-          placeholder="Short note: winter storm:-("
+          placeholder="Short note to guests"
           value={note}
         />
 
