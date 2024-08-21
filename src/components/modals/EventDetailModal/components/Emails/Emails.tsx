@@ -1,5 +1,5 @@
 import { Event, EVENT_COLORS } from '@/bus/event';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
 import { TouchableOpacity } from 'react-native';
@@ -15,7 +15,15 @@ interface Props {
 export const Emails = ({ emails, isMine, eventType }: Props) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  if (!isMine) {
+  const sorted = useMemo(
+    () =>
+      [...emails].sort((prev, current) =>
+        prev.status === 'ACCEPTED' && current.status !== 'ACCEPTED' ? -1 : 1,
+      ),
+    [emails],
+  );
+
+  if (!isMine || !emails.length) {
     return <></>;
   }
 
@@ -35,7 +43,7 @@ export const Emails = ({ emails, isMine, eventType }: Props) => {
 
       {isExpanded && (
         <View style={styles.content}>
-          {emails.map(email => (
+          {sorted.map(email => (
             <EmailCard key={email.id} email={email} type={eventType} />
           ))}
         </View>

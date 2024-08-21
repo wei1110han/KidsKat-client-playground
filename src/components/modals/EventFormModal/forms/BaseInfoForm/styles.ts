@@ -9,6 +9,9 @@ export const styles = StyleSheet.create({
 
     paddingHorizontal: 8,
   },
+  content: {
+    marginTop: 12,
+  },
   capacityTitle: {
     marginBottom: 10,
 

@@ -216,6 +216,12 @@ export const notificationListenerService = new (class Listener {
             refreshActions.callActionsAsync({ type: 'event' }),
           );
         }
+        case 'EVENT_NOTE_UPDATED': {
+          if (!notification.event) return;
+          return this.dispatch(
+            refreshActions.callActionsAsync({ type: 'event' }),
+          );
+        }
         case 'EVENT_CANCELED': {
           if (!notification.event) return;
 

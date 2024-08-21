@@ -31,8 +31,6 @@ interface Props {
 }
 
 export const InfoToast = ({ hide, text1, props }: ToastConfigParams<Props>) => {
-  console.log(props.icon);
-
   return (
     <Container
       style={[

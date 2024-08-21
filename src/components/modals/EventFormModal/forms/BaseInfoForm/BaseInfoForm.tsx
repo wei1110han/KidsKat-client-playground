@@ -146,7 +146,7 @@ export const BaseInfoForm = ({
       titleColor={EVENT_COLORS[typedType]}
       title={EVENT_TITLES[typedType]}>
       {!!children.length && (
-        <ScrollView>
+        <ScrollView style={styles.content}>
           <Container gap="small">
             <Controller
               control={control}
