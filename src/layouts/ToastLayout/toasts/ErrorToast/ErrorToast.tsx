@@ -34,11 +34,7 @@ export const ErrorToast = ({
 
   return (
     <View style={[styles.wrapper, { height }]}>
-      <View
-        style={[
-          styles.content,
-          { marginBottom: -bottom, paddingBottom: bottom + 8 },
-        ]}>
+      <View style={[styles.content, { paddingBottom: bottom + 8 }]}>
         <IconButton
           onPress={() => {
             props?.onPressClose?.();
@@ -47,7 +43,7 @@ export const ErrorToast = ({
           style={styles.close}>
           <CloseIcon color={palette.text.tertiary} height={15} width={15} />
         </IconButton>
-        <View style={styles.icon}>{ICONS.dog}</View>
+        <View style={styles.icon}>{ICONS[props.icon || 'dog']}</View>
         <Typography
           color="secondary"
           numberOfLines={3}

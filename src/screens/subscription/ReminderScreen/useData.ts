@@ -4,7 +4,7 @@ import { subscriptionActions } from '@/bus/subscription';
 import { useAppDispatch, useSubscription } from '@/hooks';
 import moment from 'moment-timezone';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 export const useData = () => {
@@ -19,7 +19,6 @@ export const useData = () => {
     useSubscription();
 
   const trialDateRef = useRef(family?.subscription?.nextTrialReminderDate);
-
   trialDateRef.current = family?.subscription?.nextTrialReminderDate;
 
   useEffect(() => {
@@ -27,25 +26,22 @@ export const useData = () => {
       return;
     }
 
-    if (moment(family?.subscription.trialEndDate).isBefore()) {
-      return;
-    }
+    const open = (stop: () => void = () => {}) => {
+      if (!trialDateRef.current) {
+        return stop();
+      }
 
-    if (moment(trialDateRef.current).isBefore() && !isSubscribed) {
-      dispatch(subscriptionActions.updateTrialAsync());
-      setIsOpened(true);
-    }
+      if (moment(trialDateRef.current).isBefore() && !isSubscribed) {
+        dispatch(subscriptionActions.updateTrialAsync());
+        setIsOpened(true);
+      }
+    };
+
+    open();
 
     if (!moment(trialDateRef.current).isBefore() && !isSubscribed) {
       const interval = setInterval(() => {
-        if (moment(family?.subscription.trialEndDate).isBefore()) {
-          return clearInterval(interval);
-        }
-
-        if (moment(trialDateRef.current).isBefore() && !isSubscribed) {
-          dispatch(subscriptionActions.updateTrialAsync());
-          setIsOpened(true);
-        }
+        open(() => clearInterval(interval));
       }, 1000);
 
       return () => {
@@ -66,11 +62,20 @@ export const useData = () => {
     }
   };
 
+  const isTrialEnded = useMemo(
+    () =>
+      !!family &&
+      family.subscription.nextTrialReminderDate ===
+        family.subscription.trialEndDate,
+    [family],
+  );
+
   return {
     isOpened,
     subscription,
     onSubscribe: _onSubscribe,
     onClose,
     endTrialDateFormatted,
+    isTrialEnded,
   };
 };

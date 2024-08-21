@@ -32,7 +32,7 @@ export const showToast = ({
 }: ToastArgs) =>
   Toast.show({
     ...rest,
-    bottomOffset: undefined,
+    bottomOffset: rest.type !== 'info' ? 0 : undefined,
     position: 'bottom',
     text1: title,
     text2: description,

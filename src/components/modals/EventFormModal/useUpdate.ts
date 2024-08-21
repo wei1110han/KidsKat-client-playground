@@ -68,7 +68,9 @@ export const useUpdate = ({ onClose, id }: Args) => {
       return showToast({
         title: response.error.message,
         type: 'error',
-        position: 'top',
+        props: {
+          icon: response.error.isInternalError ? 'dog' : 'excited_face',
+        },
       });
     }
 
@@ -102,7 +104,11 @@ export const useUpdate = ({ onClose, id }: Args) => {
       ...data,
       ..._date,
       guestKids: guestKids.map(({ id }) => id),
-      invitationEmails: emails.map(({ value }) => value),
+      invitationEmails: [
+        ...new Set(
+          emails.filter(({ value }) => value).map(({ value }) => value),
+        ),
+      ],
     };
 
     const _data = capacity ? { ...newData, capacity: +capacity } : newData;

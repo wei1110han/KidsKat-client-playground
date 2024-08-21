@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux';
 import { useAppDispatch } from './useAppDispatch';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { subscriptionActions, subscriptionSelectors } from '@/bus/subscription';
 import { Platform } from 'react-native';
 import { SubscriptionAndroid, SubscriptionIOS } from 'react-native-iap';
@@ -10,6 +10,7 @@ import moment from 'moment-timezone';
 import { familySelectors } from '@/bus/family';
 import { userSelectors } from '@/bus/user';
 import { useActionMiddleware } from './useActionMiddleware';
+import { useIsFocused } from '@react-navigation/native';
 
 export const useSubscription = () => {
   const dispatch = useAppDispatch();
@@ -19,6 +20,22 @@ export const useSubscription = () => {
   const subscriptions = useSelector(subscriptionSelectors.getItems);
 
   const isSubscribed = useSelector(subscriptionSelectors.getIsBought);
+
+  const [timer, setTimer] = useState(0);
+
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    if (isFocused) {
+      const interval = setInterval(() => {
+        setTimer(timer => timer + 1);
+      }, 1000);
+
+      return () => {
+        clearInterval(interval);
+      };
+    }
+  }, [isFocused]);
 
   const subscription = useMemo(() => {
     if (!subscriptions.length) {
@@ -71,6 +88,10 @@ export const useSubscription = () => {
         title: response.error.message,
         type: 'error',
         position: 'bottom',
+
+        props: {
+          icon: response.error.isInternalError ? 'dog' : 'excited_face',
+        },
       });
 
       return false;
@@ -112,7 +133,7 @@ export const useSubscription = () => {
     () =>
       !!family?.subscription?.trialEndDate &&
       moment(family.subscription.trialEndDate).isAfter(moment()),
-    [family],
+    [family, timer],
   );
 
   const isSubscriptionKeeper = useMemo(

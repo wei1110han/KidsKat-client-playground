@@ -104,11 +104,11 @@ export const createItem = createAsyncThunk(
     } catch (e: any) {
       console.log('error create subscription item', e);
 
-      console.log(e.message);
       if (e.message === IS_SUBSCRIPTION_HOLDER_ERROR_KEY) {
         return {
           error: {
-            message: 'You are subscription holder of another family',
+            message:
+              'This Apple/Google ID is already subscribed. Please use a different one.',
           },
         };
       }

@@ -22,6 +22,8 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
     if (await Linking.canOpenURL(url)) {
       await Linking.openURL(url);
     }
+
+    setPhone('');
   };
 
   const onSms = async () => {
@@ -30,16 +32,14 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
     if (await Linking.canOpenURL(url)) {
       await Linking.openURL(url);
     }
+
+    setPhone('');
   };
 
   const onCopy = () => {
     Clipboard.setString(`+${phone.replace(/\D/g, '')}`);
 
-    showToast({
-      title: 'Copied!',
-      type: 'info',
-      position: 'bottom',
-    });
+    setPhone('');
   };
 
   const onWhatsApp = async () => {
@@ -49,7 +49,7 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
     )}&text=Hello!`;
 
     if (await Linking.canOpenURL(link)) {
-      Linking.openURL(link);
+      await Linking.openURL(link);
     } else {
       showToast({
         title: "Unfortunately we couldn't open WhatsApp",
@@ -57,6 +57,8 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
         position: 'top',
       });
     }
+
+    setPhone('');
   };
 
   return (

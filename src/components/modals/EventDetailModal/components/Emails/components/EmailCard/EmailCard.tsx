@@ -10,8 +10,12 @@ interface Props {
 
 export const EmailCard = ({ email, type }: Props) => {
   return (
-    <View style={styles.wrapper}>
-      <Typography type="bodySmall" style={styles.text} numberOfLines={1}>
+    <View style={[styles.wrapper]}>
+      <Typography
+        type="bodySmall"
+        color={email.status !== 'ACCEPTED' ? 'hints' : 'default'}
+        style={styles.text}
+        numberOfLines={1}>
         {email.email}
       </Typography>
 

@@ -6,7 +6,7 @@ import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
 import { useMemo, useState } from 'react';
 import { styles } from './styles';
 import {
-  EmailCard,
+  Emails,
   EventDetailCard,
   IncomingChildrenView,
   LocationModal,
@@ -31,6 +31,7 @@ import { refreshSelectors } from '@/bus/refresh';
 import { FamilyDetailModal } from '../FamilyDetailModal';
 import { useActionMiddleware } from '@/hooks';
 import { EmailField } from '../EventFormModal/forms/BaseInfoForm/component';
+import { EVENT_COLORS } from '@/bus/event';
 
 interface Props {
   visible: boolean;
@@ -41,6 +42,7 @@ interface Props {
 
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   const [familyId, setFamilyId] = useState(0);
+  const [isExpandedEmailList, setIsExpandedEmailList] = useState(false);
 
   const {
     isLoading,
@@ -117,26 +119,36 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
             <NoteField note={detail?.note || ''} />
 
-            <View style={styles.children}>
-              <Typography type="subHeadlineSemiBold">
-                {isMine ? 'Who’s coming:' : 'Select who’s going:'}
-              </Typography>
+            <View
+              style={[
+                styles.children,
+                isMine && !kids.length && { minHeight: undefined },
+              ]}>
+              {isMine && !kids.length ? (
+                <></>
+              ) : (
+                <Typography type="subHeadlineSemiBold">
+                  {isMine ? 'Who’s coming:' : 'Select who’s going:'}
+                </Typography>
+              )}
               {isMine ? (
-                <FlatList
-                  style={styles.list}
-                  contentContainerStyle={styles.listContainer}
-                  data={kids}
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  keyExtractor={({ id }) => `${id}`}
-                  renderItem={({ item }) => (
-                    <ShortChildCard
-                      onPress={() => setFamilyId(item.familyId || 0)}
-                      isActive={item.isAccepted}
-                      child={item}
-                    />
-                  )}
-                />
+                !!kids.length && (
+                  <FlatList
+                    style={styles.list}
+                    contentContainerStyle={styles.listContainer}
+                    data={kids}
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    keyExtractor={({ id }) => `${id}`}
+                    renderItem={({ item }) => (
+                      <ShortChildCard
+                        onPress={() => setFamilyId(item.familyId || 0)}
+                        isActive={item.isAccepted}
+                        child={item}
+                      />
+                    )}
+                  />
+                )
               ) : (
                 <IncomingChildrenView
                   detail={detail}
@@ -152,18 +164,11 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                   selectedChildren={selectedChildren}
                 />
               )}
-
-              {!!detail.eventEmailInvitations.length && (
-                <View style={styles.emails}>
-                  {detail.eventEmailInvitations.map(email => (
-                    <EmailCard
-                      key={email.id}
-                      email={email}
-                      type={detail.type}
-                    />
-                  ))}
-                </View>
-              )}
+              <Emails
+                emails={detail.eventEmailInvitations}
+                eventType={detail.type}
+                isMine={isMine}
+              />
             </View>
 
             <View style={styles.footer}>

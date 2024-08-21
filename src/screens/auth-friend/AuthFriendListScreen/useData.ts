@@ -99,7 +99,6 @@ export const useData = () => {
         type: 'info',
         props: {
           icon: 'funny_face',
-          hasAdditionalMargin: true,
         },
       });
       setWasSent(true);

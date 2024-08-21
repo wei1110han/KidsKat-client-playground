@@ -85,9 +85,11 @@ export const notificationListenerService = new (class Listener {
     const TITLES = {
       NEW_EVENT_CREATED:
         EVENT_TITLES?.[notification.event?.type as Event.Types] || '',
-      EVENT_UPDATED: `${notification.event?.type as Event.Types} updated`,
+      EVENT_UPDATED: `${
+        EVENT_TITLES?.[notification.event?.type as Event.Types] || ''
+      } updated`,
       EVENT_CANCELED: `${
-        EVENT_TITLES[notification.event?.type as Event.Types]
+        EVENT_TITLES?.[notification.event?.type as Event.Types] || ''
       } canceled`,
     };
 
@@ -132,6 +134,14 @@ export const notificationListenerService = new (class Listener {
             : '',
           body: this.generateReminderBody(notification),
         };
+      case 'EVENT_NOTE_UPDATED': {
+        return {
+          title: `Host note from ${hostKid}`,
+          body: `"${(notification.event?.note || '').slice(0, 20)}${
+            (notification.event?.note.length || 0) > 20 ? '...' : ''
+          }"`,
+        };
+      }
       case 'EVENT_UPDATED':
       case 'EVENT_CANCELED':
       case 'NEW_EVENT_CREATED':

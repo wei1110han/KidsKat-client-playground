@@ -7,7 +7,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 
 import CalmFaceIcon from '@/assets/icons/toast/calm-face.svg';
 import ExcitedFaceIcon from '@/assets/icons/toast/excited-face.svg';
-import FunnyFaceIcon from '@/assets/icons/toast/dog.svg';
+import FunnyFaceIcon from '@/assets/icons/toast/funny-face.svg';
 import DogIcon from '@/assets/icons/toast/dog.svg';
 
 import { FC } from 'react';
@@ -31,6 +31,8 @@ interface Props {
 }
 
 export const InfoToast = ({ hide, text1, props }: ToastConfigParams<Props>) => {
+  console.log(props.icon);
+
   return (
     <Container
       style={[

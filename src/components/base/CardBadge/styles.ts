@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
     // shadowColor: palette.system.shadow,
 
     position: 'absolute',
-    bottom: 4,
+    bottom: 6,
 
     elevation: 5,
     height: 2,

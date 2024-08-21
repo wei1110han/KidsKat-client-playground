@@ -33,7 +33,7 @@ export const BasicFooter: React.FC<Props> = ({
     return '';
   }, [isTrial, isActive]);
 
-  if (!isActive && !isDefaultScreen) {
+  if (!isDefaultScreen) {
     return <PrimaryButton onPress={onPress}>Change to Basic</PrimaryButton>;
   }
 

@@ -67,6 +67,9 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
       return showToast({
         type: 'error',
         position: 'bottom',
+        props: {
+          icon: 'excited_face',
+        },
         title:
           "You are currently subscribed to the 'Unlimited' plan. Please unsubscribe before deleting your profile.",
       });

@@ -43,6 +43,9 @@ export const IncomingChildrenView = ({
 
   const hasUnknown = useMemo(
     () =>
+      !!detail.eventEmailInvitations.filter(
+        ({ status }) => status === 'ACCEPTED',
+      ).length ||
       detail.guestKids.some(
         ({ id, status }) =>
           !myChildren.find(child => child.id === id) && status === 'COMING',
@@ -88,6 +91,7 @@ export const IncomingChildrenView = ({
         visible={isOpenedUnknownModal}
         onClose={() => setIsOpenedUnknownModal(false)}
         children={restChildren}
+        emails={detail.eventEmailInvitations}
         type={detail.type}
       />
 

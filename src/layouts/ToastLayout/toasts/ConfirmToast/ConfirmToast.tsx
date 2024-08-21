@@ -37,11 +37,7 @@ export const ConfirmToast = ({
   const { bottom } = useSafeAreaInsets();
 
   return (
-    <View
-      style={[
-        styles.content,
-        { marginBottom: -bottom, paddingBottom: bottom + 8 },
-      ]}>
+    <View style={[styles.content, { paddingBottom: bottom + 8 }]}>
       <IconButton
         onPress={() => {
           props?.onPressClose?.();

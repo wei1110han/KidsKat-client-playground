@@ -22,15 +22,16 @@ import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 import { SUBSCRIPTION_POLICY_URL } from '@env';
 import { Routes } from '@/navigation/helpers/Routes';
 
-import { UnsubscribeModal } from './components';
-import { View } from 'react-native';
+import { ConfirmBuyingSubscriptionModal, UnsubscribeModal } from './components';
+import { useActionMiddleware } from '@/hooks';
+
+type ModalTypes = 'unsubscribe' | 'confirm-buying' | '';
 
 export const SubscriptionControlScreen = ({
   navigation,
   route,
 }: ProfileScreenProps<Routes.SUBSCRIPTION_CONTROL>) => {
-  const [isOpenedUnsubscribeModal, setIsOpenedUnsubscribeModal] =
-    useState(false);
+  const [modalType, setModalType] = useState<ModalTypes>('');
 
   const {
     subscription,
@@ -51,6 +52,10 @@ export const SubscriptionControlScreen = ({
 
     return '';
   }, [isSubscribed, isTrial]);
+
+  const onOpenModal = useActionMiddleware((modalType: ModalTypes) => {
+    setModalType(modalType);
+  });
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -86,17 +91,22 @@ export const SubscriptionControlScreen = ({
           isDefaultScreen={!route.params?.isManaging}
           price={`${subscription?.price || '0'} / year`}
           type="FULL"
-          onPress={onSubscribe}
+          onPress={() => {
+            if (isTrial) {
+              return onOpenModal('confirm-buying');
+            }
+            onSubscribe();
+          }}
           endDate={endDateFormatted}
         />
 
         <SubscriptionPlan
-          isActive={!isSubscribed}
-          isTrial={isTrial && !isSubscribed}
+          isActive={isSubscribed}
+          isTrial={isTrial}
           isDefaultScreen={!route.params?.isManaging}
           price="free"
           type="BASE"
-          onPress={() => setIsOpenedUnsubscribeModal(true)}
+          onPress={() => onOpenModal('unsubscribe')}
         />
       </ScrollView>
 
@@ -113,12 +123,17 @@ export const SubscriptionControlScreen = ({
 
       <UnsubscribeModal
         endDate={new Date().toISOString()}
-        visible={isOpenedUnsubscribeModal}
-        onClose={() => setIsOpenedUnsubscribeModal(false)}
+        visible={modalType === 'unsubscribe'}
+        onClose={() => setModalType('')}
         onBack={() => {
-          setIsOpenedUnsubscribeModal(false);
+          setModalType('');
           navigation.goBack();
         }}
+      />
+      <ConfirmBuyingSubscriptionModal
+        onClose={() => setModalType('')}
+        visible={modalType === 'confirm-buying'}
+        onSuccess={() => navigation.navigate(Routes.FINISH_SUBSCRIPTION)}
       />
     </SafeAreaView>
   );

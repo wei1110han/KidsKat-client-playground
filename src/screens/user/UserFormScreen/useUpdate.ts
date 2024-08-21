@@ -9,6 +9,7 @@ import { showToast } from '@/helpers';
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useNavigation } from '@react-navigation/native';
+import { isApiError } from '@/guards';
 
 export const useUpdate = (id: number) => {
   const dispatch = useAppDispatch();
@@ -94,10 +95,15 @@ export const useUpdate = (id: number) => {
       return navigation.goBack();
     }
 
-    showToast({
-      title: response.error.message,
-      type: 'error',
-    });
+    if (isApiError(response)) {
+      showToast({
+        title: response.error.message,
+        type: 'error',
+        props: {
+          icon: response.error.isInternalError ? 'dog' : 'excited_face',
+        },
+      });
+    }
   };
 
   return { defaultValues, onUpdate };

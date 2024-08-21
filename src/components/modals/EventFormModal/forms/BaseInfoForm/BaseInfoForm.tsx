@@ -113,6 +113,16 @@ export const BaseInfoForm = ({
         });
       }
 
+      if (
+        !watch('emails').filter(({ value }) => value).length &&
+        !watch('guestKids').length
+      ) {
+        return showToast({
+          type: 'error',
+          title: 'Please add at least one guest or email.',
+        });
+      }
+
       onSubmit();
     };
 

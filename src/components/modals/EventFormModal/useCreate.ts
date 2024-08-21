@@ -18,7 +18,11 @@ export const useCreate = (onClose: (id: number) => void) => {
       guestKids: guestKids.map(({ id }) => id),
       startDate: date.startDate.toISOString(),
       endDate: date.endDate.toISOString(),
-      invitationEmails: emails.map(({ value }) => value),
+      invitationEmails: [
+        ...new Set(
+          emails.filter(({ value }) => value).map(({ value }) => value),
+        ),
+      ],
     };
 
     const response = await dispatch(
@@ -32,6 +36,9 @@ export const useCreate = (onClose: (id: number) => void) => {
         title: response.error.message,
         type: 'error',
         position: 'top',
+        props: {
+          icon: response.error.isInternalError ? 'dog' : 'excited_face',
+        },
       });
     }
 

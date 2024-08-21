@@ -60,6 +60,9 @@ export const useData = () => {
           title: response.error.message,
           type: 'error',
           position: 'bottom',
+          props: {
+            icon: response.error.isInternalError ? 'dog' : 'excited_face',
+          },
         });
       }
 

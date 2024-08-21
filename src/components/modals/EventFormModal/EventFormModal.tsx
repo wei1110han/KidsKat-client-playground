@@ -58,6 +58,10 @@ export const EventFormModal = ({
         capacity: copyFrom.capacity || 0,
         guestKids: copyFrom.guestKids || [],
         eventIcon: copyFrom.eventIcon,
+        emails: copyFrom.eventEmailInvitations.map(({ email, id }) => ({
+          value: email,
+          id,
+        })),
       };
 
       if (moment(copyFrom.startDate).isBefore(moment())) {

@@ -22,6 +22,7 @@ export const ReminderScreen = () => {
     onSubscribe,
     onClose,
     endTrialDateFormatted,
+    isTrialEnded,
   } = useData();
 
   return (
@@ -51,19 +52,35 @@ export const ReminderScreen = () => {
           <View style={styles.content}>
             <Icon />
             <View style={styles.text}>
-              <Typography type="bodySemiBold">
-                <Typography color="pink" type="largeText">
-                  Unlimited
-                </Typography>{' '}
-                free trial ends on{' '}
-                <Typography style={styles.underlineText}>
-                  {endTrialDateFormatted}
+              {isTrialEnded ? (
+                <Typography type="bodySemiBold">
+                  Your{' '}
+                  <Typography color="pink" type="largeText">
+                    Unlimited
+                  </Typography>{' '}
+                  free trial has ended. You’re now on our free
+                  <Typography color="blue" type="largeText">
+                    Unlimited
+                  </Typography>{' '}
+                  plan.
                 </Typography>
-                .
-              </Typography>
+              ) : (
+                <Typography type="bodySemiBold">
+                  <Typography color="pink" type="largeText">
+                    Your Unlimited
+                  </Typography>{' '}
+                  free trial will end on{'\n'}
+                  <Typography style={styles.underlineText}>
+                    {endTrialDateFormatted}
+                  </Typography>
+                  .
+                </Typography>
+              )}
             </View>
 
-            <SubscriptionDivider price={subscription?.price} />
+            {!isTrialEnded && (
+              <SubscriptionDivider price={subscription?.price} />
+            )}
           </View>
           <View style={styles.footer}>
             <ColouredBackgroundButton onPress={onSubscribe} color="pink">
