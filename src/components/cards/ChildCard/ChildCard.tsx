@@ -1,4 +1,4 @@
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View, ViewStyle } from 'react-native';
 import { styles } from './styles';
 
 import EditIcon from '@/assets/icons/edit.svg';
@@ -10,6 +10,7 @@ import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { Child } from '@/bus/child';
 import { getAge } from '@/helpers';
+import { boolean } from 'yup';
 
 interface Props {
   child: Child.Item;
@@ -21,6 +22,8 @@ interface Props {
   withTags?: boolean;
 
   isGoNext?: boolean;
+
+  wrapperStyle?: ViewStyle;
 }
 
 export const ChildCard = ({
@@ -30,9 +33,10 @@ export const ChildCard = ({
   onPress,
   withTags,
   isGoNext,
+  wrapperStyle,
 }: Props) => {
   return (
-    <View>
+    <View style={wrapperStyle}>
       <TouchableOpacity
         activeOpacity={0.6}
         onPress={onPress}

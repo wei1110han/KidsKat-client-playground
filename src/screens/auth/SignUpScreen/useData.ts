@@ -66,6 +66,9 @@ export const useData = () => {
       showToast({
         title: response.error.message,
         type: 'error',
+        props: {
+          icon: response.error.isInternalError ? 'dog' : 'excited_face',
+        },
       });
     }
   };

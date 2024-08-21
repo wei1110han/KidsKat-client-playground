@@ -15,6 +15,7 @@ interface Props {
   onClose: () => void;
 
   children: Child.Item[];
+  emails: Event.ItemEmail[];
   type: Event.Types;
 }
 
@@ -23,10 +24,20 @@ interface ChildrenGroup {
   notComing: Child.Item[];
 }
 
-export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
+interface EmailsGroup {
+  coming: number;
+  notComing: number;
+}
+
+export const UnknownChildrenModal = ({
+  children,
+  type,
+  emails,
+  ...rest
+}: Props) => {
   const [familyId, setFamilyId] = useState(0);
 
-  const { known, unknown } = useMemo(() => {
+  const { known, unknown, emailsObject } = useMemo(() => {
     const unknown: ChildrenGroup = {
       coming: [],
       notComing: [],
@@ -36,17 +47,34 @@ export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
       notComing: [],
     };
 
+    const emailsObject: EmailsGroup = {
+      coming: 0,
+      notComing: 0,
+    };
+
     children.forEach(item => {
       const key = item.status === 'COMING' ? 'coming' : 'notComing';
 
       (item.isFriend ? known : unknown)[key].push(item);
     });
 
+    emails.forEach(({ status }) => {
+      if (status === 'ACCEPTED') {
+        return (emailsObject['coming'] += 1);
+      }
+
+      emailsObject['notComing'] += 1;
+    });
+
     return {
       unknown,
       known,
+      emailsObject,
     };
-  }, [children]);
+  }, [children, emails]);
+
+  const comingAmount = unknown.coming.length + emailsObject.coming;
+  const notComingAmount = unknown.notComing.length + emailsObject.notComing;
 
   return (
     <ActionSheetLayout {...rest} title="">
@@ -63,11 +91,11 @@ export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
               onPress={() => setFamilyId(child.familyId || 0)}
             />
           ))}
-          {!!unknown.coming.length && (
+          {!!comingAmount && (
             <CountCard
               textColor="white"
               color={EVENT_COLORS[type]}
-              number={unknown.coming.length}
+              number={comingAmount}
               title="Unknown"
             />
           )}
@@ -81,11 +109,11 @@ export const UnknownChildrenModal = ({ children, type, ...rest }: Props) => {
                 onPress={() => setFamilyId(child.familyId || 0)}
               />
             ))}
-          {type === 'INVITE' && !!unknown.notComing.length && (
+          {type === 'INVITE' && !!notComingAmount && (
             <CountCard
               textColor="white"
               color={palette.text.disabled}
-              number={unknown.notComing.length}
+              number={notComingAmount}
               title="Unknown"
             />
           )}

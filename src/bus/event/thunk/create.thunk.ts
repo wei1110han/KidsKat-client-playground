@@ -4,6 +4,7 @@ import { uiActions } from '@/bus/ui';
 import { apiEvent } from '../api';
 import { getTypedError } from '@/helpers';
 import { refreshActions } from '@/bus/refresh';
+import { userActions } from '@/bus/user';
 
 export const createItem = createAsyncThunk(
   'event/createItem',
@@ -17,6 +18,7 @@ export const createItem = createAsyncThunk(
 
       dispatch(uiActions.toggleRefresh('new_events'));
       dispatch(uiActions.toggleRefresh('new_events'));
+      dispatch(userActions.fetchMeAsync());
 
       dispatch(refreshActions.callActionsAsync({ type: 'event' }));
 

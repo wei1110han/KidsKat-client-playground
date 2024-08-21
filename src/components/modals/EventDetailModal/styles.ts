@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   wrapper: {
-    minHeight: 320,
+    // minHeight: 320,
   },
   children: {
     marginVertical: 16,
@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
   },
   list: {
     marginTop: 24,
+    marginBottom: 12,
   },
   listContainer: {
     gap: 16,
@@ -29,10 +30,6 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
 
-  emails: {
-    marginTop: 12,
-    gap: 10,
-  },
   endedWrapper: {
     flexDirection: 'row',
     alignItems: 'center',

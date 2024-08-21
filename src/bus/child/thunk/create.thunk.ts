@@ -21,10 +21,7 @@ export const createItem = createAsyncThunk(
     } catch (e) {
       console.log('error create child thunk', e);
 
-      return getTypedError(
-        e,
-        'You already have a kid or pet with this name. Please choose another name.',
-      );
+      return getTypedError(e);
     } finally {
       dispatch(
         uiActions.toggleLoader({ name: 'child_actions', loading: false }),

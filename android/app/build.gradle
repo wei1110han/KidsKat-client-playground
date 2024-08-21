@@ -80,11 +80,8 @@ android {
         applicationId "com.kidskat"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1024
+        versionCode 1025
         versionName "1.0"
-
-
-
 
         missingDimensionStrategy "store", "play"
     }

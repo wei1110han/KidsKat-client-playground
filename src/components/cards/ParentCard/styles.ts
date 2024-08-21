@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   content: {
-    gap: 0,
+    gap: 4,
     flex: 1,
   },
   labels: {

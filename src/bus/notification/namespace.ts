@@ -12,6 +12,7 @@ export namespace Notification {
     | 'FRIENDSHIP_REQUEST_RECEIVED'
     | 'FRIENDSHIP_REQUEST_REJECTED'
     | 'INVITATION_REPLIED'
+    | 'EVENT_NOTE_UPDATED'
 
     //Internal
     | 'EVENT_REMINDER';

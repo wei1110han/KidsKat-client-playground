@@ -76,6 +76,9 @@ export const useData = ({ id }: Args) => {
         return showToast({
           title: response.error.message,
           type: 'error',
+          props: {
+            icon: response.error.isInternalError ? 'dog' : 'excited_face',
+          },
         });
       }
 
@@ -83,11 +86,11 @@ export const useData = ({ id }: Args) => {
 
       if (isLastParent) {
         showToast({
-          title: 'Profile deleted',
+          title: 'Your account and data have been successfully deleted.',
           type: 'info',
           position: 'bottom',
           props: {
-            icon: 'calm_face',
+            icon: 'excited_face',
           },
         });
       }

@@ -20,6 +20,15 @@ import { styles } from './styles';
 import { useData } from './useData';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useActionMiddleware } from '@/hooks';
+import { Child } from '@/bus/child';
+
+const transformChild = (child: Child.Item): Child.Item => ({
+  ...child,
+  family: {
+    ...child.family,
+    nickname: '',
+  },
+});
 
 export const ChildrenListScreen = ({
   navigation,
@@ -45,9 +54,13 @@ export const ChildrenListScreen = ({
 
       <FlatList
         data={items}
-        contentContainerStyle={styles.list}
-        renderItem={({ item }) => (
-          <ChildCard child={item} onPressEdit={onNavigate} />
+        contentContainerStyle={styles.listContainer}
+        renderItem={({ item, index }) => (
+          <ChildCard
+            wrapperStyle={index === items.length - 1 ? styles.lastChild : {}}
+            child={transformChild(item)}
+            onPressEdit={onNavigate}
+          />
         )}
       />
 

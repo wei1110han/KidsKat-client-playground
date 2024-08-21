@@ -55,9 +55,11 @@ export const useUpdate = ({ id, navigateTo }: Args) => {
 
     if (isApiError(response)) {
       return showToast({
-        //TODO: check that kid name is unique
         title: response.error.message,
         type: 'error',
+        props: {
+          icon: response.error.isInternalError ? 'dog' : 'excited_face',
+        },
       });
     }
 

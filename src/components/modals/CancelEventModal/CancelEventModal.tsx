@@ -45,11 +45,7 @@ export const CancelEventModal = ({
           value={note}
         />
 
-        <PrimaryButton
-          onPress={onSubmit}
-          rightIcon={props => <CheckMark {...props} width={15} height={15} />}>
-          Cancel
-        </PrimaryButton>
+        <PrimaryButton onPress={onSubmit}>Yes</PrimaryButton>
       </Container>
     </ActionSheetLayout>
   );

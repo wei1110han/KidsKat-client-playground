@@ -48,6 +48,15 @@ export const useData = () => {
       });
     }
 
+    showToast({
+      type: 'info',
+      title:
+        'Thank you for reaching out!\nWe’ll review your message carefully and get back to you if needed.',
+      props: {
+        icon: 'excited_face',
+      },
+    });
+
     navigation.goBack();
   };
 
