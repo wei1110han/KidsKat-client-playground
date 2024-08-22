@@ -8,6 +8,7 @@ import EditIcon from '@/assets/icons/edit.svg';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 import { Child } from '@/bus/child';
+import { useModalState } from '@/hooks';
 
 interface Props extends ViewProps {
   onChange: () => void;
@@ -16,7 +17,10 @@ interface Props extends ViewProps {
 }
 
 export const AvatarPicker = ({ value, type, onChange, ...rest }: Props) => {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useModalState<boolean>({
+    defaultValue: false,
+    close: () => false,
+  });
 
   return (
     <View {...rest}>

@@ -1,6 +1,6 @@
 import { eventActions, eventSelectors } from '@/bus/event';
 import { uiSelectors } from '@/bus/ui';
-import { useAppDispatch, useQueryRefresh } from '@/hooks';
+import { useAppDispatch, useModalState, useQueryRefresh } from '@/hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { familyActions, familySelectors } from '@/bus/family';
@@ -30,7 +30,10 @@ export const useData = () => {
   const myFamily = useSelector(familySelectors.getMyDetail);
 
   const [active, setActive] = useState(today);
-  const [isOpenedMenu, setIsOpenedMenu] = useState(false);
+  const [isOpenedMenu, setIsOpenedMenu] = useModalState({
+    defaultValue: false,
+    close: () => false,
+  });
   const [childId, setChildId] = useState<number | null>(null);
 
   const friendshipNotifications = useSelector(

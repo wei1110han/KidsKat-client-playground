@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo } from 'react';
 
-import { DefaultTheme } from '@react-navigation/native';
+import { DefaultTheme, LinkingOptions } from '@react-navigation/native';
 
 import { NavigationContainer } from '@react-navigation/native';
-import { useQueryRefresh, useTheme } from '@/hooks';
+import { useModalCommandsContext, useQueryRefresh, useTheme } from '@/hooks';
 import { OPTIONS, navigationRef } from '../helpers';
 import {
   createStackNavigator,
@@ -27,6 +27,7 @@ import {
 import notifee from '@notifee/react-native';
 import palette from '@/themes/palettes/light.palette';
 import { appActions } from '@/bus/app';
+import { Linking } from 'react-native';
 
 export type AppStackParamList = {
   [Routes.EMPTY]: undefined;
@@ -103,9 +104,52 @@ const Navigator = () => {
 };
 
 export const AppNavigator = () => {
+  const { setShouldBeClosed } = useModalCommandsContext();
+
+  const linking: LinkingOptions<any> = {
+    prefixes: ['kidskat://'],
+    subscribe: listener => {
+      const onReceiveURL = ({ url }: { url: string }) => {
+        setShouldBeClosed(true);
+        listener(url);
+      };
+
+      const subscription = Linking.addEventListener('url', onReceiveURL);
+
+      return () => subscription.remove();
+    },
+    config: {
+      screens: {
+        [Routes.CLIENT_NAVIGATOR]: {
+          path: 'client',
+          screens: {
+            [Routes.NOTIFICATION_LIST]: {
+              path: 'notifications/:eventId',
+              parse: {
+                eventId: (param: string) => (Number.isNaN(+param) ? 0 : +param),
+              },
+            },
+            [Routes.HOME_NAVIGATOR]: {
+              path: 'home',
+              initialRouteName: Routes.HOME,
+              screens: {
+                [Routes.FRIEND_NAVIGATOR]: {
+                  screens: {
+                    [Routes.FRIEND_INVITE_LIST]: 'invites',
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  };
+
   return (
     <NavigationContainer
       ref={navigationRef}
+      linking={linking}
       theme={{
         ...DefaultTheme,
         colors: {

@@ -8,14 +8,17 @@ import { useState } from 'react';
 import { EventFormModal, GetUnlimitedModal } from '@/components';
 import { useSelector } from 'react-redux';
 import { userSelectors } from '@/bus/user';
-import { useSubscription } from '@/hooks';
+import { useModalState, useSubscription } from '@/hooks';
 import { appSelectors } from '@/bus/app';
 import { showToast } from '@/helpers';
 
 interface Props extends BottomTabBarButtonProps {}
 
 export const PlusButton = ({ children, ...rest }: Props) => {
-  const [isOpened, setIsOpened] = useState(false);
+  const [isOpened, setIsOpened] = useModalState<boolean>({
+    defaultValue: false,
+    close: () => false,
+  });
 
   const user = useSelector(userSelectors.getMe);
   const { isSubscribed, isTrial } = useSubscription();

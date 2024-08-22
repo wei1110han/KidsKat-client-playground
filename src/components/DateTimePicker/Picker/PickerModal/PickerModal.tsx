@@ -13,6 +13,7 @@ import moment from 'moment-timezone';
 import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
 import { showToast } from '@/helpers';
+import { useModalState } from '@/hooks';
 
 interface Props {
   date: Date;
@@ -23,12 +24,17 @@ interface Props {
 
 const isAndroid = Platform.OS === 'android';
 
+const INITIAL_PICKER_STATE = {
+  date: false,
+  time: false,
+};
+
 export const PickerModal = ({ date, onChange, onClose }: Props) => {
   const [selectedDate, setSelectedDate] = useState(date);
 
-  const [pickerState, setPickerState] = useState({
-    date: false,
-    time: false,
+  const [pickerState, setPickerState] = useModalState({
+    defaultValue: INITIAL_PICKER_STATE,
+    close: () => INITIAL_PICKER_STATE,
   });
 
   const today = useSelector(refreshSelectors.getDate);

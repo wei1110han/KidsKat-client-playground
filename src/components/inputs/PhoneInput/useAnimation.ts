@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, useAnimatedValue } from 'react-native';
 
 export const useAnimation = () => {

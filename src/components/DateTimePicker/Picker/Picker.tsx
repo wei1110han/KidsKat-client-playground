@@ -8,6 +8,7 @@ import NativePicker from '@react-native-community/datetimepicker';
 import palette from '@/themes/palettes/light.palette';
 import { useState } from 'react';
 import { PickerModal } from './PickerModal';
+import { useModalState } from '@/hooks';
 
 interface Props {
   value: Date;
@@ -15,7 +16,10 @@ interface Props {
 }
 
 export const Picker = ({ onChange, value }: Props) => {
-  const [isOpened, setIsOpened] = useState(false);
+  const [isOpened, setIsOpened] = useModalState<boolean>({
+    defaultValue: false,
+    close: () => false,
+  });
 
   return (
     <View style={styles.wrapper}>

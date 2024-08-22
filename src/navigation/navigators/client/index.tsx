@@ -18,7 +18,6 @@ import { Loader } from '@/components';
 import { Routes } from '@/navigation/helpers/Routes';
 import { notificationActions } from '@/bus/notification';
 
-import { FamilyNavigator } from './navigators';
 import { ReminderScreen } from '@/screens';
 
 export type ClientTabParamList = {

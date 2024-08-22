@@ -2,7 +2,7 @@ import { ActionSheetLayout } from '@/components/layouts';
 import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { ShortChildCard } from '@/components/cards';
-import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
+import { FlatList, ScrollView, View } from 'react-native';
 import { useMemo, useState } from 'react';
 import { styles } from './styles';
 import {
@@ -29,9 +29,7 @@ import { EventActionsModal } from '../EventActionsModal';
 import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
 import { FamilyDetailModal } from '../FamilyDetailModal';
-import { useActionMiddleware } from '@/hooks';
-import { EmailField } from '../EventFormModal/forms/BaseInfoForm/component';
-import { EVENT_COLORS } from '@/bus/event';
+import { useActionMiddleware, useModalState } from '@/hooks';
 
 interface Props {
   visible: boolean;
@@ -41,8 +39,10 @@ interface Props {
 }
 
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
-  const [familyId, setFamilyId] = useState(0);
-  const [isExpandedEmailList, setIsExpandedEmailList] = useState(false);
+  const [familyId, setFamilyId] = useModalState<number>({
+    defaultValue: 0,
+    close: () => 0,
+  });
 
   const {
     isLoading,

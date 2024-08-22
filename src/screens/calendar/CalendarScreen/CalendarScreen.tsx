@@ -22,7 +22,7 @@ import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
 import { CalendarScreenProps } from '@/navigation/navigators/client/navigators';
 import { dateHandler } from '@/lib';
-import { useActionMiddleware } from '@/hooks';
+import { useActionMiddleware, useModalState } from '@/hooks';
 
 type ModalTypes = 'friends-calendar';
 
@@ -34,9 +34,18 @@ interface FullSchedule {
 interface Props extends CalendarScreenProps<Routes.CALENDAR> {}
 
 export const CalendarScreen = ({ navigation }: Props) => {
-  const [modalType, setModalType] = useState<ModalTypes | ''>('');
-  const [fullSchedule, setFullSchedule] = useState<FullSchedule | null>(null);
-  const [detailId, setDetailId] = useState(0);
+  const [modalType, setModalType] = useModalState<ModalTypes | ''>({
+    defaultValue: '',
+    close: () => '',
+  });
+  const [fullSchedule, setFullSchedule] = useModalState<FullSchedule | null>({
+    defaultValue: null,
+    close: () => null,
+  });
+  const [detailId, setDetailId] = useModalState<number>({
+    defaultValue: 0,
+    close: () => 0,
+  });
 
   const {
     kids,

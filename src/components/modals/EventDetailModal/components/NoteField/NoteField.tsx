@@ -8,13 +8,17 @@ import NoteIcon from '@/assets/icons/note.svg';
 import { Typography } from '@/components/base';
 import palette from '@/themes/palettes/light.palette';
 import { NoteAccordion } from './components';
+import { useModalState } from '@/hooks';
 
 interface Props {
   note: string;
 }
 
 export const NoteField = ({ note }: Props) => {
-  const [isOpened, setIsOpened] = useState(false);
+  const [isOpened, setIsOpened] = useModalState({
+    defaultValue: false,
+    close: () => false,
+  });
 
   return (
     <>

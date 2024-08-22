@@ -1,3 +1,4 @@
+import { useModalState } from '@/hooks';
 import palette from '@/themes/palettes/light.palette';
 import { useEffect, useMemo, useState } from 'react';
 import { Animated, useAnimatedValue, useWindowDimensions } from 'react-native';
@@ -11,7 +12,10 @@ interface Args {
 const MULTIPLAYER = 66;
 
 export const useAnimation = ({ length, maxHeight }: Args) => {
-  const [isOpened, setIsOpened] = useState(false);
+  const [isOpened, setIsOpened] = useModalState<boolean>({
+    defaultValue: false,
+    close: () => false,
+  });
   const animation = useAnimatedValue(0);
   const { bottom, top } = useSafeAreaInsets();
 

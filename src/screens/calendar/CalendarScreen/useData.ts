@@ -13,7 +13,7 @@ import {
 import { useAppDispatch, useQueryRefresh } from '@/hooks';
 import moment from 'moment';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 const ALL = { name: 'All', id: 0 };
