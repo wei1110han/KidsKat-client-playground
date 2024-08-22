@@ -53,7 +53,7 @@ export const ReminderScreen = () => {
             <Icon />
             <View style={styles.text}>
               {isTrialEnded ? (
-                <Typography type="bodySemiBold">
+                <Typography type="bodySemiBold" style={styles.textCenter}>
                   Your{' '}
                   <Typography color="pink" type="largeText">
                     Unlimited
@@ -65,7 +65,7 @@ export const ReminderScreen = () => {
                   plan.
                 </Typography>
               ) : (
-                <Typography type="bodySemiBold">
+                <Typography type="bodySemiBold" style={styles.textCenter}>
                   <Typography color="pink" type="largeText">
                     Your Unlimited
                   </Typography>{' '}

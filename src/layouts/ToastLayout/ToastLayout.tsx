@@ -1,6 +1,5 @@
 import Toast from 'react-native-toast-message';
 import { ConfirmToast, ErrorToast, InfoToast } from './toasts';
-import { View } from 'react-native';
 
 const config = {
   info: InfoToast,

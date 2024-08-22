@@ -12,7 +12,7 @@ import { SUBSCRIPTIONS } from '../constants';
 import { isIAPError } from '@/guards';
 import { Platform } from 'react-native';
 import { apiSubscription } from '../api';
-import { familyActions } from '@/bus/family';
+import { familyActions, familySelectors } from '@/bus/family';
 import { subscriptionSelectors } from '..';
 import { RootState } from '@/store/rootReducer';
 
@@ -20,6 +20,7 @@ const IS_SUBSCRIPTION_HOLDER_ERROR_KEY = 'IS_HOLDER_OF_ANOTHER_FAMILY';
 
 const confirmSubscription = async (
   purchase: SubscriptionPurchase | SubscriptionPurchase[],
+  familyId: number,
 ) => {
   if (Platform.OS === 'android') {
     const purchases = purchase as SubscriptionPurchase[];
@@ -27,7 +28,7 @@ const confirmSubscription = async (
     if (purchases[0].purchaseToken) {
       await acknowledgePurchaseAndroid({
         token: purchases[0].purchaseToken,
-        developerPayload: '',
+        developerPayload: JSON.stringify({ familyId }),
       });
 
       return purchases[0];
@@ -81,7 +82,9 @@ export const createItem = createAsyncThunk(
 
         console.log(_purchase.transactionReceipt);
 
-        await confirmSubscription(purchase);
+        const family = familySelectors.getMyDetail(getState() as RootState);
+
+        await confirmSubscription(purchase, family?.id || 0);
 
         if (Platform.OS === 'ios') {
           await apiSubscription.createIosItem({
