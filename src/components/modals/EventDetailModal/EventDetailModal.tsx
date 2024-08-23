@@ -29,7 +29,8 @@ import { EventActionsModal } from '../EventActionsModal';
 import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
 import { FamilyDetailModal } from '../FamilyDetailModal';
-import { useActionMiddleware, useModalState } from '@/hooks';
+import { useActionMiddleware, useModalState, useSubscription } from '@/hooks';
+import { GetUnlimitedModal } from '../GetUnlimitedModal';
 
 interface Props {
   visible: boolean;
@@ -39,6 +40,8 @@ interface Props {
 }
 
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
+  const { isSubscribed, isTrial } = useSubscription();
+
   const [familyId, setFamilyId] = useModalState<number>({
     defaultValue: 0,
     close: () => 0,
@@ -64,7 +67,11 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       return setModalType('actions');
     }
 
-    setModalType('form_duplicate');
+    if (isSubscribed || isTrial) {
+      return setModalType('form_duplicate');
+    }
+
+    setModalType('subscription-limit');
   });
 
   const kids = useMemo(() => {
@@ -222,7 +229,12 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       <EventActionsModal
         isMine={isMine}
         onClose={() => setModalType('')}
-        onDuplicate={() => setModalType('form_duplicate')}
+        onDuplicate={() => {
+          if (isSubscribed || isTrial) {
+            return setModalType('form_duplicate');
+          }
+          setModalType('subscription-limit');
+        }}
         visible={modalType === 'actions'}
       />
 
@@ -256,6 +268,10 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
         visible={modalType === 'hosts'}
         onClose={() => setModalType('')}
         kids={detail?.hostKids || []}
+      />
+      <GetUnlimitedModal
+        onClose={() => setModalType('')}
+        visible={modalType === 'subscription-limit'}
       />
     </ActionSheetLayout>
   );

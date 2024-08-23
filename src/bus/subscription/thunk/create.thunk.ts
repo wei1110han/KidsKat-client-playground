@@ -31,6 +31,10 @@ const confirmSubscription = async (
         developerPayload: JSON.stringify({ familyId }),
       });
 
+      await finishTransaction({
+        purchase: purchase as Subscription.CreateItemResult,
+      });
+
       return purchases[0];
     }
   }

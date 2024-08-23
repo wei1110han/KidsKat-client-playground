@@ -20,7 +20,7 @@ export const fetchItems = createAsyncThunk(
 
       await initConnection();
 
-      // dispatch(subscriptionActions.checkStatusAsync());
+      dispatch(subscriptionActions.checkStatusAsync());
 
       const subscriptions = await getSubscriptions({
         skus: [SUBSCRIPTIONS.YEARLY],

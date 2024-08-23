@@ -60,7 +60,7 @@ export const useInitNotifications = () => {
           const payload: { eventId?: number } = {};
 
           if (FRIENDSHIP_TYPES.includes(_notification.type)) {
-            return Linking.openURL('kiskat://client/invites');
+            return Linking.openURL('kidskat://client/invites');
           }
 
           if (
@@ -83,7 +83,7 @@ export const useInitNotifications = () => {
             ).unwrap();
 
             if (isApiError(response) || response.status === 'CANCELED') {
-              return Linking.openURL('kiskat://client/notifications/0');
+              return Linking.openURL('kidskat://client/notifications/0');
             }
 
             payload['eventId'] = response.id;
@@ -91,7 +91,7 @@ export const useInitNotifications = () => {
 
           if (_notification.event?.status !== 'CANCELED') {
             return Linking.openURL(
-              `kiskat://client/notifications/${_notification.event?.id}`,
+              `kidskat://client/notifications/${_notification.event?.id}`,
             );
           }
         } catch (e) {

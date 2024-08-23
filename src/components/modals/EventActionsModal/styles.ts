@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
 
   comingSoonWrapper: {
     position: 'absolute',
-    right: 0,
+    right: -6,
 
     backgroundColor: palette.colors.blue,
 

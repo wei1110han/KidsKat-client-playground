@@ -4,7 +4,6 @@ import { styles } from './styles';
 
 import PlusIcon from '@/assets/icons/plus.svg';
 import palette from '@/themes/palettes/light.palette';
-import { useState } from 'react';
 import { EventFormModal, GetUnlimitedModal } from '@/components';
 import { useSelector } from 'react-redux';
 import { userSelectors } from '@/bus/user';

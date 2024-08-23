@@ -19,7 +19,8 @@ type ModalTypes =
   | 'form_duplicate'
   | 'hosts'
   | 'note'
-  | 'location';
+  | 'location'
+  | 'subscription-limit';
 
 export const useData = ({ id, onClose }: Props) => {
   const dispatch = useAppDispatch();
