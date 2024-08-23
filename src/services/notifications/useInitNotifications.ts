@@ -60,7 +60,7 @@ export const useInitNotifications = () => {
           const payload: { eventId?: number } = {};
 
           if (FRIENDSHIP_TYPES.includes(_notification.type)) {
-            return Linking.openURL('kidskat://client/invites');
+            return Linking.openURL('kidskat://client/home/invites');
           }
 
           if (

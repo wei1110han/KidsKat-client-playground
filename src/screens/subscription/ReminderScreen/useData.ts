@@ -51,7 +51,7 @@ export const useData = () => {
         clearInterval(interval);
       };
     }
-  }, [family, today]);
+  }, [family, today, isSubscribed]);
 
   const onClose = () => {
     setIsOpened(false);

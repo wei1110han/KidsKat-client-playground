@@ -85,7 +85,7 @@ export const ReminderScreen = () => {
           </View>
           <View style={styles.footer}>
             <ColouredBackgroundButton onPress={onSubscribe} color="pink">
-              Continue with “Unlimited”
+              Continue with Unlimited
             </ColouredBackgroundButton>
           </View>
         </Container>
