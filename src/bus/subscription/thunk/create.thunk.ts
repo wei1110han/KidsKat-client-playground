@@ -31,6 +31,10 @@ const confirmSubscription = async (
         developerPayload: JSON.stringify({ familyId }),
       });
 
+      await finishTransaction({
+        purchase: purchase as Subscription.CreateItemResult,
+      });
+
       return purchases[0];
     }
   }
@@ -72,17 +76,17 @@ export const createItem = createAsyncThunk(
         sku: SUBSCRIPTIONS.YEARLY,
       });
 
-      // family?.subscription.receipt.
-
       if (purchase) {
         const _purchase =
           Platform.OS === 'ios'
             ? (purchase as SubscriptionPurchase)
             : (purchase as SubscriptionPurchase[])[0];
 
-        console.log(_purchase.transactionReceipt);
+        console.log(_purchase);
 
         const family = familySelectors.getMyDetail(getState() as RootState);
+
+        console.log(purchase, family?.id || 0);
 
         await confirmSubscription(purchase, family?.id || 0);
 

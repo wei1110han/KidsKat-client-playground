@@ -58,16 +58,17 @@ export const ReminderScreen = () => {
                   <Typography color="pink" type="largeText">
                     Unlimited
                   </Typography>{' '}
-                  free trial has ended. You’re now on our free
+                  free trial has ended.{'\n'}You’re now on our free{' '}
                   <Typography color="blue" type="largeText">
-                    Unlimited
+                    Basic
                   </Typography>{' '}
                   plan.
                 </Typography>
               ) : (
                 <Typography type="bodySemiBold" style={styles.textCenter}>
+                  Your{' '}
                   <Typography color="pink" type="largeText">
-                    Your Unlimited
+                    Unlimited
                   </Typography>{' '}
                   free trial will end on{'\n'}
                   <Typography style={styles.underlineText}>
@@ -84,7 +85,7 @@ export const ReminderScreen = () => {
           </View>
           <View style={styles.footer}>
             <ColouredBackgroundButton onPress={onSubscribe} color="pink">
-              Continue with “Unlimited”
+              Continue with Unlimited
             </ColouredBackgroundButton>
           </View>
         </Container>
