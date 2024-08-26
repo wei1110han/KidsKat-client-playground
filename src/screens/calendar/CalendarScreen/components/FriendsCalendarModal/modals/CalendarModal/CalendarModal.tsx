@@ -39,6 +39,7 @@ export const CalendarModal = ({ child, onClose, visible }: Props) => {
 
   return (
     <ActionSheetLayout
+      isLastInStack={!fullSchedule && !detailId}
       onClose={onClose}
       visible={visible}
       title={`Events with ${child?.name}`}>

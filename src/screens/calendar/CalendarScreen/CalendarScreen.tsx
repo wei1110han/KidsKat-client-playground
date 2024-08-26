@@ -15,14 +15,14 @@ import { styles } from './styles';
 
 import { FriendsCalendarModal, FullDayScheduleModal } from './components';
 import { useData } from './useData';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
 import { Event } from '@/bus/event';
 import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
 import { CalendarScreenProps } from '@/navigation/navigators/client/navigators';
 import { dateHandler } from '@/lib';
-import { useActionMiddleware, useModalState } from '@/hooks';
+import { useModalState } from '@/hooks';
 
 type ModalTypes = 'friends-calendar';
 

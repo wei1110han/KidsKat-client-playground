@@ -18,6 +18,8 @@ const EVENT: Event.Item = {
   status: 'CREATED',
   viewed: true,
   hostKids: [{ avatar: 0, type: 'KID', birthYear: 1, id: 0, name: 'Emilie' }],
+  eventEmailInvitations: [],
+  guestKids: [],
 };
 
 export const HeadingToSlideOnboarding = () => {

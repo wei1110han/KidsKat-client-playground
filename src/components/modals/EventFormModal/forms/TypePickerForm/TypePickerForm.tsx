@@ -27,7 +27,10 @@ export const TypePickerForm = ({ onNext, onOpenCopy, ...rest }: Props) => {
   });
 
   return (
-    <ActionSheetLayout {...rest} title="Create new">
+    <ActionSheetLayout
+      {...rest}
+      isLastInStack={!isOpenedHints}
+      title="Create new">
       <Container>
         <Container gap="small" style={styles.content}>
           <View style={styles.row}>

@@ -106,6 +106,8 @@ export const BaseInfoForm = ({
     () => {
       const isInThePast = (date: Date) => moment(date).diff(moment()) < 0;
 
+      console.log(isInThePast(endDate) || isInThePast(startDate));
+
       if (isInThePast(endDate) || isInThePast(startDate)) {
         return showToast({
           type: 'error',
@@ -133,6 +135,7 @@ export const BaseInfoForm = ({
 
   return (
     <ActionSheetLayout
+      isLastInStack={!modalType}
       isLoading={isLoading}
       visible={visible}
       onClose={onClose}
@@ -302,24 +305,26 @@ export const BaseInfoForm = ({
               )}
             />
 
-            {fields.map(({ id }, index) => (
-              <Controller
-                key={id}
-                name={`emails.${index}.value`}
-                control={control}
-                render={({
-                  field: { onChange, value },
-                  fieldState: { error },
-                }) => (
-                  <EmailField
-                    onRemove={() => remove(index)}
-                    value={value}
-                    onChange={onChange}
-                    error={error?.message}
-                  />
-                )}
-              />
-            ))}
+            <View style={styles.emails}>
+              {fields.map(({ id }, index) => (
+                <Controller
+                  key={id}
+                  name={`emails.${index}.value`}
+                  control={control}
+                  render={({
+                    field: { onChange, value },
+                    fieldState: { error },
+                  }) => (
+                    <EmailField
+                      onRemove={() => remove(index)}
+                      value={value}
+                      onChange={onChange}
+                      error={error?.message}
+                    />
+                  )}
+                />
+              ))}
+            </View>
 
             <Controller
               control={control}
