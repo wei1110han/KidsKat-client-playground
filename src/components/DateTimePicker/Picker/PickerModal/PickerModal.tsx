@@ -81,7 +81,7 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
 
   if (isAndroid) {
     return (
-      <ActionSheetLayout visible onClose={onClose} title="">
+      <ActionSheetLayout isLastInStack visible onClose={onClose} title="">
         <Container gap="small">
           <View style={styles.row}>
             <TouchableOpacity
@@ -120,7 +120,7 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
   }
 
   return (
-    <ActionSheetLayout visible onClose={onClose} title="">
+    <ActionSheetLayout isLastInStack visible onClose={onClose} title="">
       <NativePicker
         value={selectedDate}
         mode="datetime"

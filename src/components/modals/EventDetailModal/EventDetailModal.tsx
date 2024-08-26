@@ -104,6 +104,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
   return (
     <ActionSheetLayout
+      isLastInStack={!modalType && !familyId}
       isLoading={isLoading || detail?.id !== id}
       title=""
       onClose={onClose}

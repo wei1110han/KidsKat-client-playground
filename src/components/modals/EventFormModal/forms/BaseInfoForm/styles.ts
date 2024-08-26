@@ -44,6 +44,9 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 4,
   },
+  emails: {
+    flexDirection: 'column-reverse',
+  },
   receiverClose: {
     marginTop: -8,
   },

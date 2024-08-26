@@ -24,6 +24,8 @@ const EVENT: Event.Item = {
   status: 'CREATED',
   viewed: true,
   hostKids: [{ avatar: 3, type: 'KID', birthYear: 1, id: 0, name: 'Vivi' }],
+  eventEmailInvitations: [],
+  guestKids: [],
 };
 
 export const OpenHouseSlideOnboarding = () => {

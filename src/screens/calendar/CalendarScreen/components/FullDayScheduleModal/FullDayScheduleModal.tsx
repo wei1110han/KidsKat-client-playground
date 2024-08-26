@@ -47,6 +47,7 @@ export const FullDayScheduleModal = ({
   return (
     <>
       <ActionSheetLayout
+        isLastInStack={!detailId}
         title={date && moment(`${date}T00:00:00`).local().format('MMM DD')}
         onClose={onClose}
         visible={!detailId && visible}>

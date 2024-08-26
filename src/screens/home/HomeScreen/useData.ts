@@ -34,7 +34,6 @@ export const useData = () => {
     defaultValue: false,
     close: () => false,
   });
-  const [childId, setChildId] = useState<number | null>(null);
 
   const friendshipNotifications = useSelector(
     notificationSelectors.getFriendshipItems,
@@ -53,9 +52,8 @@ export const useData = () => {
       () => ({
         offset: 0,
         limit: 1000000,
-        myKidId: childId || undefined,
       }),
-      [childId],
+      [],
     ),
   });
 
@@ -65,9 +63,8 @@ export const useData = () => {
       () => ({
         startDate: moment().utc().add(-2, 'day').format('YYYY-MM-DD'),
         endDate: moment().utc().add(8, 'day').format('YYYY-MM-DD'),
-        myKidId: childId || undefined,
       }),
-      [childId, today],
+      [today],
     ),
   });
 
@@ -85,11 +82,6 @@ export const useData = () => {
     fetcher: familyActions.fetchDetailAsync,
     params: useMemo(() => ({}), []),
   });
-
-  const child = useMemo(
-    () => family?.kids?.find(({ id }) => id === childId),
-    [family, childId],
-  );
 
   useEffect(() => {
     dispatch(dateActions.saveHome(active));
@@ -112,13 +104,10 @@ export const useData = () => {
     setActive,
     isOpenedMenu,
     setIsOpenedMenu,
-    childId,
-    setChildId,
     newEvents: _newEvents,
     eventsByDate,
     isLoading,
     myFamily,
-    child,
     friendshipNotifications,
     isExpanded,
     setIsExpanded,
