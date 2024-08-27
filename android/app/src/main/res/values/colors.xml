@@ -3,4 +3,5 @@
     <color name="background">#ffff</color>
     <color name="notification_color_accent">#FEA900</color>
     <color name="notification_color_background">#2C2C2C</color>
+    <color name="bootsplash_background">#ffffff</color>
 </resources>

@@ -126,6 +126,8 @@ dependencies {
     implementation platform('com.google.firebase:firebase-bom:28.2.1')
     implementation "com.android.billingclient:billing-ktx:7.0.0"
 
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0"
+    implementation "androidx.core:core-splashscreen:1.0.0-beta01"
 
     debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}")
     debugImplementation("com.facebook.flipper:flipper-network-plugin:${FLIPPER_VERSION}") {

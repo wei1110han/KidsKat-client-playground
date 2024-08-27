@@ -20,7 +20,7 @@ export const WelcomeScreen = ({
   return (
     <>
       <View style={styles.logo}>
-        <LogoIcon />
+        <LogoIcon style={styles.icon} />
       </View>
       <SafeAreaView style={styles.wrapper}>
         <Container style={styles.content} gap="small">
