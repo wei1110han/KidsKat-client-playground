@@ -1,9 +1,9 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect } from 'react';
 
 import { DefaultTheme, LinkingOptions } from '@react-navigation/native';
 
 import { NavigationContainer } from '@react-navigation/native';
-import { useModalCommandsContext, useQueryRefresh, useTheme } from '@/hooks';
+import { useAppDispatch, useModalCommandsContext } from '@/hooks';
 import { OPTIONS, navigationRef } from '../helpers';
 import {
   createStackNavigator,
@@ -46,6 +46,7 @@ export interface AppScreenProps<Route extends keyof AppStackParamList>
 const AppStack = createStackNavigator<AppStackParamList>();
 
 const Navigator = () => {
+  const dispatch = useAppDispatch();
   const user = useSelector(userSelectors.getMe);
 
   useInitNotifications();
@@ -57,10 +58,15 @@ const Navigator = () => {
     }
   }, [user]);
 
-  useQueryRefresh({
-    fetcher: appActions.checkAPIConnectionAsync,
-    params: useMemo(() => ({}), []),
-  });
+  useEffect(() => {
+    const interval = setInterval(() => {
+      dispatch(appActions.checkAPIConnectionAsync);
+    });
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, []);
 
   return (
     <AppStack.Navigator

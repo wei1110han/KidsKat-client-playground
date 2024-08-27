@@ -1,7 +1,7 @@
 import { dateActions } from '@/bus/date';
 import { eventActions, eventSelectors } from '@/bus/event';
 import { familySelectors } from '@/bus/family';
-import { inviteSelectors } from '@/bus/invite';
+import { notificationSelectors } from '@/bus/notification';
 import { refreshSelectors } from '@/bus/refresh';
 import { uiSelectors } from '@/bus/ui';
 
@@ -24,7 +24,8 @@ export const useData = () => {
   const today = useSelector(refreshSelectors.getDate);
   const isLoading = useSelector(uiSelectors.getLoading('event'));
   const events = useSelector(eventSelectors.getMainItems);
-  const invites = useSelector(inviteSelectors.getItems);
+
+  const notifications = useSelector(notificationSelectors.getFriendshipItems);
 
   const [selectedChild, setSelectedChild] = useState(ALL);
   const [currentDate, setCurrentDate] = useState(moment().local());
@@ -88,6 +89,6 @@ export const useData = () => {
     setCurrentDate,
     currentDate,
     month,
-    invites,
+    notifications,
   };
 };

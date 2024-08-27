@@ -39,7 +39,7 @@ export const IncomingChildrenView = ({
   );
 
   const isInPast = useMemo(
-    () => moment(new Date(detail.startDate)).isBefore(),
+    () => moment(new Date(detail.endDate)).isBefore(),
     [detail],
   );
 
