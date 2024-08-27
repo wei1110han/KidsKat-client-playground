@@ -9,7 +9,7 @@ import { tagActions } from '@/bus/tag';
 import { subscriptionActions } from '@/bus/subscription';
 import { notificationActions } from '@/bus/notification';
 import { Routes } from '@/navigation/helpers/Routes';
-import SplashScreen from 'react-native-splash-screen';
+import SplashScreen from 'react-native-bootsplash';
 
 export const bootstrap = createAsyncThunk(
   'app/bootstrap',
@@ -33,7 +33,7 @@ export const bootstrap = createAsyncThunk(
     } catch (e) {
       console.log('error app bootstrap thunk', e);
     } finally {
-      SplashScreen.hide();
+      SplashScreen.hide({ fade: true });
     }
   },
 );

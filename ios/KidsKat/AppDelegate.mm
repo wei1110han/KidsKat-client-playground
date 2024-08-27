@@ -1,9 +1,8 @@
 #import "AppDelegate.h"
-#import "RNSplashScreen.h"
 #import <React/RCTBundleURLProvider.h>
-#import "RNSplashScreen.h" 
 #import <Firebase.h>
 #import <React/RCTLinkingManager.h>
+#import <RNBootSplash.h> // Add this import
 
 @implementation AppDelegate
 
@@ -25,7 +24,9 @@
   self.initialProps = @{};
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
-  [RNSplashScreen show];
+
+  [RNBootSplash initWithStoryboard:@"BootSplash" rootView:self.window.rootViewController.view];
+
 
   return YES;
 }
