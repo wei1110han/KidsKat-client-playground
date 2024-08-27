@@ -2,7 +2,7 @@ import { uiActions } from '@/bus/ui';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Event, eventSelectors } from '@/bus/event';
 import { apiEvent } from '../api';
-import { getTypedError } from '@/helpers';
+import { getDateRange, getTypedError } from '@/helpers';
 import moment from 'moment-timezone';
 import { refreshActions } from '@/bus/refresh';
 import { eventActions } from '../slice';
@@ -104,10 +104,9 @@ export const fetchNewItems = createAsyncThunk(
         );
       }
 
-      const date = new Date();
-      const startDate = date.toISOString().split('T')[0];
-
-      const endDate = moment(date).add(1, 'months').format('YYYY-MM-DD');
+      const date = moment();
+      const startDate = moment(date).format('YYYY-MM-DD');
+      const { endDate } = getDateRange(date.toISOString());
 
       const response = await apiEvent.fetchNewItems({
         ...rest,

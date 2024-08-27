@@ -59,13 +59,9 @@ export const apiEvent = {
   fetchNewItems: (
     _params: Event.ReqFetchNewItems,
   ): AxiosPromise<Event.ResFetchNewItems> => {
-    const { endDate } = getDateRange(new Date().toISOString());
-
     const params = {
       ..._params,
       isReacted: false,
-      startDate: new Date().toISOString().split('T')[0],
-      endDate,
       excludeOwnEvents: true,
     };
 

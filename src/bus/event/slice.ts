@@ -17,7 +17,11 @@ import { Event } from './namespace';
 
 const excludeEvent = (id: number) => (event: Event.Item) => event.id !== id;
 
-const changeIsReactedEvent = (id: number, events: Event.Item[]) => {
+const changeIsReactedEvent = (
+  id: number,
+  events: Event.Item[],
+  newGuestKids: Event.Detail['guestKids'] = [],
+) => {
   const index = events.findIndex(event => event.id === id);
 
   if (index === -1) return events;
@@ -25,6 +29,7 @@ const changeIsReactedEvent = (id: number, events: Event.Item[]) => {
   const event = {
     ...events[index],
     isReacted: true,
+    guestKids: newGuestKids,
   };
 
   return [...events.slice(0, index), event, ...events.slice(index + 1)];
@@ -118,16 +123,30 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
+        console.log(data.data);
         const { id, type } = data;
 
-        state.list = changeIsReactedEvent(id, state.list);
+        state.list = changeIsReactedEvent(id, state.list, data.data.guestKids);
 
-        state.mainItems = changeIsReactedEvent(id, state.mainItems || []);
-        state.subItems = changeIsReactedEvent(id, state.subItems || []);
-        state.friendsItems = changeIsReactedEvent(id, state.friendsItems || []);
+        state.mainItems = changeIsReactedEvent(
+          id,
+          state.mainItems || [],
+          data.data.guestKids,
+        );
+        state.subItems = changeIsReactedEvent(
+          id,
+          state.subItems || [],
+          data.data.guestKids,
+        );
+        state.friendsItems = changeIsReactedEvent(
+          id,
+          state.friendsItems || [],
+          data.data.guestKids,
+        );
         state.lastItems[type] = changeIsReactedEvent(
           id,
           state.lastItems[type] || [],
+          data.data.guestKids,
         );
 
         state.newItems = state.newItems.filter(event => id !== event.id);
@@ -135,6 +154,7 @@ const slice = createSlice({
         if (state.detail?.id === id) {
           state.detail = {
             ...state.detail,
+            guestKids: data.data.guestKids,
             isReacted: true,
           };
         }

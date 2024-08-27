@@ -93,7 +93,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   const isCanEdited = useMemo(() => {
     if (!detail) return null;
 
-    return !moment(new Date(detail.startDate)).isBefore();
+    return !moment(new Date(detail.endDate)).isBefore();
   }, [detail]);
 
   const isEnded = useMemo(() => {
