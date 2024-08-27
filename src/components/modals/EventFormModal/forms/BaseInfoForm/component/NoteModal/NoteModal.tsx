@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import CheckMark from '@/assets/icons/check-mark.svg';
 import { PrimaryButton } from '@/components/buttons';
 import { styles } from './styles';
-import { TextInput } from 'react-native';
+import { ScrollView, TextInput } from 'react-native';
 
 interface Props {
   visible: boolean;
@@ -45,6 +45,7 @@ export const NoteModal = ({ note, onChange, ...rest }: Props) => {
           maxChars={500}
           shouldNotDisplayError
         />
+
         <PrimaryButton
           rightIcon={props => <CheckMark {...props} width={12} height={12} />}
           onPress={() => {

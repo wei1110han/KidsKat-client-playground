@@ -28,6 +28,8 @@ export const ConfirmPhoneScreen = ({
 }: Props) => {
   const { phone } = route.params;
 
+  console.log(route.params);
+
   const {
     canResend,
     onResend,

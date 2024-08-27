@@ -21,7 +21,7 @@ export const init = () => {
   // axios.defaults.baseURL = `${'http://10.0.2.2:9000'}/api/v1`;
 
   // axios.defaults.baseURL = `${'http://localhost:9000'}/api/v1`;
-  // axios.defaults.baseURL = `${'http://192.168.0.104:9090'}/api`;
+  // axios.defaults.baseURL = `${'http://192.168.31.194:9000'}/api/v1`;
 
   axios.defaults.timeout = 12000;
 

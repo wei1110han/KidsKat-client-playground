@@ -54,13 +54,13 @@ export const CalendarScreen = ({ navigation }: Props) => {
     events,
     month,
     setCurrentDate,
-    invites,
+    notifications,
     currentDate,
   } = useData();
 
   const count = useMemo(
-    () => (invites.incoming.length > 99 ? '99+' : invites.incoming.length),
-    [invites],
+    () => (notifications.length > 99 ? '99+' : notifications.length),
+    [notifications],
   );
 
   const title = useMemo(() => {
