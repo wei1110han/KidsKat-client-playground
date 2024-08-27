@@ -38,7 +38,6 @@ export const useData = () => {
   const friendshipNotifications = useSelector(
     notificationSelectors.getFriendshipItems,
   );
-  const family = useSelector(familySelectors.getMyDetail);
 
   const eventsByDate = useMemo(() => groupEventsByDate(subItems), [subItems]);
 
@@ -90,7 +89,7 @@ export const useData = () => {
   const _newEvents = useMemo(
     () =>
       newEvents
-        ?.filter(event => !moment(new Date(event.startDate)).isBefore())
+        ?.filter(event => !moment(new Date(event.endDate)).isBefore())
         .sort(
           (prev, curr) =>
             new Date(prev.startDate).getTime() -

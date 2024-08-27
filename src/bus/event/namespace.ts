@@ -157,5 +157,5 @@ export namespace Event {
     date: string;
     type: Types;
   };
-  export type ResAcceptItem = {};
+  export type ResAcceptItem = Detail;
 }

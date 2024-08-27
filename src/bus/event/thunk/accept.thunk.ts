@@ -12,9 +12,10 @@ export const acceptItem = createAsyncThunk(
         uiActions.toggleLoader({ name: 'event_actions', loading: true }),
       );
 
-      await apiEvent.acceptItem(payload);
+      const response = await apiEvent.acceptItem(payload);
 
       return {
+        data: response.data,
         date: payload.date,
         id: payload.id,
         type: payload.type,
