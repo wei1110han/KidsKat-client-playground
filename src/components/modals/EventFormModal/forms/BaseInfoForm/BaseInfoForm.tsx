@@ -109,7 +109,9 @@ export const BaseInfoForm = ({
       if (isInThePast(endDate) || (!id ? isInThePast(startDate) : false)) {
         return showToast({
           type: 'error',
-          title: 'Please choose a future ending time.',
+          title: !id
+            ? 'Please select a future time'
+            : 'Please select a future end time.',
         });
       }
 

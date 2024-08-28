@@ -168,7 +168,7 @@ export const useSubscription = () => {
     endTrialDateFormatted,
     endDateFormatted,
     isTrial,
-    isSubscribed: true,
+    isSubscribed,
     isSubscriptionKeeper,
     checkThatUserIsSubscriptionKeeper,
     checkThatUserCanBeRemoved,
