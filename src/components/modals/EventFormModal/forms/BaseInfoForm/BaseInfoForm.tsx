@@ -106,12 +106,10 @@ export const BaseInfoForm = ({
     () => {
       const isInThePast = (date: Date) => moment(date).diff(moment()) < 0;
 
-      console.log(isInThePast(endDate) || isInThePast(startDate));
-
-      if (isInThePast(endDate) || isInThePast(startDate)) {
+      if (isInThePast(endDate) || (!id ? isInThePast(startDate) : false)) {
         return showToast({
           type: 'error',
-          title: 'Please choose a future time.',
+          title: 'Please choose a future ending time.',
         });
       }
 
