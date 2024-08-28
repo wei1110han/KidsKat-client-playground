@@ -108,7 +108,7 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        const { id, date, type } = data;
+        const { id, type } = data;
 
         state.list = state.list.filter(excludeEvent(id));
         state.mainItems = state.mainItems.filter(excludeEvent(id));
@@ -123,7 +123,6 @@ const slice = createSlice({
       const data = action.payload;
 
       if (!isApiError(data)) {
-        console.log(data.data);
         const { id, type } = data;
 
         state.list = changeIsReactedEvent(id, state.list, data.data.guestKids);
