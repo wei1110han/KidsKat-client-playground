@@ -31,14 +31,18 @@ export const EventDetailCard = ({
   const icon = event.type === 'INVITE' ? inviteIcon : eventIcon;
 
   const name = useMemo(() => {
+    const hostKids = [...event.hostKids].sort(
+      (prev, curr) => prev.id - curr.id,
+    );
+
     return (
       <Typography
         onPress={onExpandHosts}
         numberOfLines={1}
         type="smallTitle"
         color="secondary">
-        {event.hostKids?.[0]?.name}
-        {event.hostKids?.length > 1 && '...'}
+        {hostKids?.[0]?.name}
+        {hostKids?.length > 1 && '...'}
       </Typography>
     );
   }, [event.hostKids]);
