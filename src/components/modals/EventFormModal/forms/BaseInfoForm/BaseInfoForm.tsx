@@ -106,8 +106,6 @@ export const BaseInfoForm = ({
     () => {
       const isInThePast = (date: Date) => moment(date).diff(moment()) < 0;
 
-      console.log(isInThePast(endDate) || isInThePast(startDate));
-
       if (isInThePast(endDate) || (!id ? isInThePast(startDate) : false)) {
         return showToast({
           type: 'error',
