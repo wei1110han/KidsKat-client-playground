@@ -4,7 +4,7 @@ import { subscriptionActions } from '@/bus/subscription';
 import { useAppDispatch, useModalState, useSubscription } from '@/hooks';
 import moment from 'moment-timezone';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 
 export const useData = () => {
@@ -30,11 +30,16 @@ export const useData = () => {
     }
 
     const open = (stop: () => void = () => {}) => {
+      console.log(trialDateRef.current, family.subscription.trialEndDate);
+
       if (!trialDateRef.current) {
         return stop();
       }
 
       if (moment(trialDateRef.current).isBefore() && !isSubscribed) {
+        if (!trialDateRef.current) {
+          return;
+        }
         dispatch(subscriptionActions.updateTrialAsync());
         setIsOpened(true);
       }
@@ -65,13 +70,9 @@ export const useData = () => {
     }
   };
 
-  const isTrialEnded = useMemo(
-    () =>
-      !!family &&
-      family.subscription.nextTrialReminderDate ===
-        family.subscription.trialEndDate,
-    [family],
-  );
+  const isTrialEnded =
+    !!family &&
+    moment(family.subscription.trialEndDate).add(-30, 'seconds').isBefore();
 
   return {
     isOpened,
