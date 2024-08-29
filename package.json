@@ -12,7 +12,8 @@
     "build-android": "cd android && ./gradlew assembleRelease && cd ..",
     "build-android-bundle": "cd android && ./gradlew bundleRelease && cd ..",
     "storybook-generate": "sb-rn-get-stories",
-    "storybook-watch": "sb-rn-watcher"
+    "storybook-watch": "sb-rn-watcher",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.1",
