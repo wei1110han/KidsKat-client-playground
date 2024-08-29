@@ -31,9 +31,8 @@ import { isPhoneError } from '@/guards';
 import { styles } from './styles';
 import { BEHAVIOR } from '@/constants';
 import { Routes } from '@/navigation/helpers/Routes';
-import { useSubscription } from '@/hooks';
+import { useModalState, useSubscription } from '@/hooks';
 import { showToast } from '@/helpers';
-import { useState } from 'react';
 
 interface Props extends UserScreenProps<Routes.USER_FORM> {
   id: number;
@@ -44,7 +43,10 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
     useSubscription();
 
   const [isOpenedLastParentConfirmation, setIsOpenedLastParentConfirmation] =
-    useState(false);
+    useModalState({
+      defaultValue: false,
+      close: () => false,
+    });
 
   const {
     control,

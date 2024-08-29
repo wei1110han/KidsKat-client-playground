@@ -2,7 +2,7 @@ import { ActionSheetLayout } from '@/components/layouts';
 import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { ShortChildCard } from '@/components/cards';
-import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
+import { FlatList, ScrollView, View } from 'react-native';
 import { useMemo, useState } from 'react';
 import { styles } from './styles';
 import {
@@ -29,9 +29,8 @@ import { EventActionsModal } from '../EventActionsModal';
 import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
 import { FamilyDetailModal } from '../FamilyDetailModal';
-import { useActionMiddleware } from '@/hooks';
-import { EmailField } from '../EventFormModal/forms/BaseInfoForm/component';
-import { EVENT_COLORS } from '@/bus/event';
+import { useActionMiddleware, useModalState, useSubscription } from '@/hooks';
+import { GetUnlimitedModal } from '../GetUnlimitedModal';
 
 interface Props {
   visible: boolean;
@@ -41,8 +40,12 @@ interface Props {
 }
 
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
-  const [familyId, setFamilyId] = useState(0);
-  const [isExpandedEmailList, setIsExpandedEmailList] = useState(false);
+  const { isSubscribed, isTrial } = useSubscription();
+
+  const [familyId, setFamilyId] = useModalState<number>({
+    defaultValue: 0,
+    close: () => 0,
+  });
 
   const {
     isLoading,
@@ -64,7 +67,11 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       return setModalType('actions');
     }
 
-    setModalType('form_duplicate');
+    if (isSubscribed || isTrial) {
+      return setModalType('form_duplicate');
+    }
+
+    setModalType('subscription-limit');
   });
 
   const kids = useMemo(() => {
@@ -86,7 +93,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   const isCanEdited = useMemo(() => {
     if (!detail) return null;
 
-    return !moment(new Date(detail.startDate)).isBefore();
+    return !moment(new Date(detail.endDate)).isBefore();
   }, [detail]);
 
   const isEnded = useMemo(() => {
@@ -97,6 +104,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
   return (
     <ActionSheetLayout
+      isLastInStack={!modalType && !familyId}
       isLoading={isLoading || detail?.id !== id}
       title=""
       onClose={onClose}
@@ -222,7 +230,12 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       <EventActionsModal
         isMine={isMine}
         onClose={() => setModalType('')}
-        onDuplicate={() => setModalType('form_duplicate')}
+        onDuplicate={() => {
+          if (isSubscribed || isTrial) {
+            return setModalType('form_duplicate');
+          }
+          setModalType('subscription-limit');
+        }}
         visible={modalType === 'actions'}
       />
 
@@ -256,6 +269,10 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
         visible={modalType === 'hosts'}
         onClose={() => setModalType('')}
         kids={detail?.hostKids || []}
+      />
+      <GetUnlimitedModal
+        onClose={() => setModalType('')}
+        visible={modalType === 'subscription-limit'}
       />
     </ActionSheetLayout>
   );

@@ -9,6 +9,7 @@ import { Platform, View, useWindowDimensions } from 'react-native';
 import { FullDayScheduleModal } from '../../../FullDayScheduleModal';
 import { Event } from '@/bus/event';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { useModalState } from '@/hooks';
 
 interface Props {
   child: Child.Item | null;
@@ -22,8 +23,14 @@ interface FullSchedule {
 }
 
 export const CalendarModal = ({ child, onClose, visible }: Props) => {
-  const [detailId, setDetailId] = useState(0);
-  const [fullSchedule, setFullSchedule] = useState<FullSchedule | null>(null);
+  const [detailId, setDetailId] = useModalState({
+    defaultValue: 0,
+    close: () => 0,
+  });
+  const [fullSchedule, setFullSchedule] = useModalState<FullSchedule | null>({
+    defaultValue: null,
+    close: () => null,
+  });
 
   const { events, setCurrentDate, month } = useData({ id: child?.id });
 
@@ -32,6 +39,7 @@ export const CalendarModal = ({ child, onClose, visible }: Props) => {
 
   return (
     <ActionSheetLayout
+      isLastInStack={!fullSchedule && !detailId}
       onClose={onClose}
       visible={visible}
       title={`Events with ${child?.name}`}>

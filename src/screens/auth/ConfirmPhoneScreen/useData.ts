@@ -19,14 +19,13 @@ type Args = AuthStackParamList[Routes.CONFIRM_PHONE] & {
 
 export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
   const dispatch = useAppDispatch();
-  const [error, setError] = useState('');
 
+  const [error, setError] = useState('');
+  const [canResend, setCanResend] = useState(false);
   const [counter, setCounter] = useState(0);
 
   const navigation =
     useNavigation<AuthScreenProps<Routes.CONFIRM_PHONE>['navigation']>();
-
-  const [canResend, setCanResend] = useState(false);
 
   const isLoading = useSelector(uiSelectors.getLoading('validate_code'));
 

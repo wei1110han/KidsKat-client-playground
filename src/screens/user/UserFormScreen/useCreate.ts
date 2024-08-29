@@ -6,6 +6,7 @@ import { UserScreenProps } from '@/navigation/navigators/client/navigators';
 import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
 import { Routes } from '@/navigation/helpers/Routes';
+import { isApiError } from '@/guards';
 
 export const useCreate = () => {
   const dispatch = useAppDispatch();
@@ -27,17 +28,17 @@ export const useCreate = () => {
 
     const response = await dispatch(userActions.createItemAsync(data)).unwrap();
 
-    if (!response) {
-      return navigation.navigate(Routes.CONFIRM_PHONE, { phone: phoneNumber });
+    if (isApiError(response)) {
+      return showToast({
+        title: response.error.message,
+        type: 'error',
+        props: {
+          icon: response.error.isInternalError ? 'dog' : 'excited_face',
+        },
+      });
     }
 
-    showToast({
-      title: response.error.message,
-      type: 'error',
-      props: {
-        icon: response.error.isInternalError ? 'dog' : 'excited_face',
-      },
-    });
+    navigation.navigate(Routes.CONFIRM_PHONE, { phone: phoneNumber });
   };
 
   return { onCreate };

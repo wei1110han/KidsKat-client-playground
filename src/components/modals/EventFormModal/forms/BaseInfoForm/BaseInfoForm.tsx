@@ -106,10 +106,12 @@ export const BaseInfoForm = ({
     () => {
       const isInThePast = (date: Date) => moment(date).diff(moment()) < 0;
 
-      if (isInThePast(endDate) || isInThePast(startDate)) {
+      if (isInThePast(endDate) || (!id ? isInThePast(startDate) : false)) {
         return showToast({
           type: 'error',
-          title: 'Please choose a future time.',
+          title: !id
+            ? 'Please select a future time'
+            : 'Please select a future end time.',
         });
       }
 
@@ -133,6 +135,7 @@ export const BaseInfoForm = ({
 
   return (
     <ActionSheetLayout
+      isLastInStack={!modalType}
       isLoading={isLoading}
       visible={visible}
       onClose={onClose}
@@ -146,7 +149,7 @@ export const BaseInfoForm = ({
       titleColor={EVENT_COLORS[typedType]}
       title={EVENT_TITLES[typedType]}>
       {!!children.length && (
-        <ScrollView>
+        <ScrollView style={styles.content}>
           <Container gap="small">
             <Controller
               control={control}
@@ -302,24 +305,26 @@ export const BaseInfoForm = ({
               )}
             />
 
-            {fields.map(({ id }, index) => (
-              <Controller
-                key={id}
-                name={`emails.${index}.value`}
-                control={control}
-                render={({
-                  field: { onChange, value },
-                  fieldState: { error },
-                }) => (
-                  <EmailField
-                    onRemove={() => remove(index)}
-                    value={value}
-                    onChange={onChange}
-                    error={error?.message}
-                  />
-                )}
-              />
-            ))}
+            <View style={styles.emails}>
+              {fields.map(({ id }, index) => (
+                <Controller
+                  key={id}
+                  name={`emails.${index}.value`}
+                  control={control}
+                  render={({
+                    field: { onChange, value },
+                    fieldState: { error },
+                  }) => (
+                    <EmailField
+                      onRemove={() => remove(index)}
+                      value={value}
+                      onChange={onChange}
+                      error={error?.message}
+                    />
+                  )}
+                />
+              ))}
+            </View>
 
             <Controller
               control={control}

@@ -7,7 +7,7 @@ import { useCreate } from './useCreate';
 import { useUpdate } from './useUpdate';
 import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
-import { useActionMiddleware, useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch, useModalState } from '@/hooks';
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
 
 import { useNavigation } from '@react-navigation/native';
@@ -41,8 +41,10 @@ export const useData = ({ id }: Args) => {
     useNavigation<UserScreenProps<Routes.USER_FORM>['navigation']>();
 
   const family = useSelector(familySelectors.getMyDetail);
-
-  const [isOpenedConfirmModal, setIsOpenedConfirmModal] = useState(false);
+  const [isOpenedConfirmModal, setIsOpenedConfirmModal] = useModalState({
+    defaultValue: false,
+    close: () => false,
+  });
 
   const {
     control,

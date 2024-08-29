@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StatusBar, StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   wrapper: {
@@ -12,7 +12,11 @@ export const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    top: 0,
+    top: Platform.OS === 'android' ? -(StatusBar.currentHeight || 0) : 0,
+  },
+
+  icon: {
+    transform: [{ scale: 1.162 }],
   },
   content: {
     flex: 1,

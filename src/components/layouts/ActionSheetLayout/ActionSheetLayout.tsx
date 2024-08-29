@@ -34,6 +34,8 @@ interface Props extends Omit<ModalProps, Excluded> {
   onTitlePress?: () => void;
 
   isLoading?: boolean;
+
+  isLastInStack?: boolean;
 }
 
 export const ActionSheetLayout = ({
@@ -45,6 +47,7 @@ export const ActionSheetLayout = ({
   isLoading = false,
   rightIcon,
   onTitlePress,
+  isLastInStack = true,
   ...rest
 }: Props) => {
   const { bottom, top } = useSafeAreaInsets();
@@ -95,7 +98,7 @@ export const ActionSheetLayout = ({
 
           {children}
         </View>
-        <ToastLayout />
+        {isLastInStack && <ToastLayout />}
       </KeyboardAvoidingView>
     </Modal>
   );

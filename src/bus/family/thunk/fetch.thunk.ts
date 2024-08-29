@@ -10,6 +10,9 @@ import { friendSelectors } from '@/bus/friend';
 import { RootState } from '@/store/rootReducer';
 import { appSelectors } from '@/bus/app';
 
+import { clearTransactionIOS } from 'react-native-iap';
+import { Platform } from 'react-native';
+
 export const fetchItems = createAsyncThunk(
   'family/fetchItems',
   async (payload: Family.ReqFetchItems, { dispatch }) => {
@@ -89,11 +92,13 @@ export const fetchDetail = createAsyncThunk(
       const response = await apiFamily.fetchDetail(rest);
 
       if (!payload.id) {
-        dispatch(
-          subscriptionActions.updateIsBought(
-            response.data.subscription?.status === 'ACTIVE',
-          ),
-        );
+        const isBought = response.data.subscription?.status === 'ACTIVE';
+
+        if (!isBought && Platform.OS === 'ios') {
+          await clearTransactionIOS();
+        }
+
+        dispatch(subscriptionActions.updateIsBought(isBought));
 
         await dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' }));
       }

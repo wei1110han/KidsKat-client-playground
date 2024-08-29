@@ -12,7 +12,7 @@ import { useEffect, useState } from 'react';
 import { ChildScreenProps } from '@/navigation';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
-import { useActionMiddleware, useAppDispatch } from '@/hooks';
+import { useActionMiddleware, useAppDispatch, useModalState } from '@/hooks';
 import { familySelectors } from '@/bus/family';
 import { Routes } from '@/navigation/helpers/Routes';
 
@@ -31,7 +31,10 @@ const DEFAULT_VALUES = {
 export const useData = ({ id, navigateTo, isAuth }: Args) => {
   const dispatch = useAppDispatch();
 
-  const [isOpenedConfirmModal, setIsOpenedConfirmModal] = useState(false);
+  const [isOpenedConfirmModal, setIsOpenedConfirmModal] = useModalState({
+    defaultValue: false,
+    close: () => false,
+  });
 
   const { onCreate } = useCreate(navigateTo);
   const { onUpdate, defaultValue } = useUpdate({ id, navigateTo });

@@ -25,15 +25,24 @@ import { useEffect, useState } from 'react';
 import { ClientScreenProps } from '@/navigation/navigators/client';
 import { Routes } from '@/navigation/helpers/Routes';
 import palette from '@/themes/palettes/light.palette';
-import { useActionMiddleware } from '@/hooks';
+import { useActionMiddleware, useModalState } from '@/hooks';
 
 export const NotificationListScreen = ({
   route,
   navigation,
 }: ClientScreenProps<Routes.NOTIFICATION_LIST>) => {
-  const [isOpenedWarning, setIsOpenedWarning] = useState(false);
-  const [detailId, setDetailId] = useState(route.params?.eventId || 0);
-  const [isOpenedAlert, setIsOpenedAlert] = useState(false);
+  const [isOpenedWarning, setIsOpenedWarning] = useModalState({
+    defaultValue: false,
+    close: () => false,
+  });
+  const [detailId, setDetailId] = useModalState({
+    defaultValue: route.params?.eventId || 0,
+    close: () => route.params?.eventId || 0,
+  });
+  const [isOpenedAlert, setIsOpenedAlert] = useModalState({
+    defaultValue: false,
+    close: () => false,
+  });
 
   const { isLoading, items, onClearAll, onRemove } = useData();
 

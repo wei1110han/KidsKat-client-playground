@@ -60,7 +60,7 @@ export const schema = object({
     object({
       id: string(),
       value: string()
-        .required('This field is required')
+        .required('Please enter an email or delete this field')
         .email('Email is invalid'),
     }),
   ),

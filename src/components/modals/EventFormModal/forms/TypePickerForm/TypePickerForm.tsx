@@ -10,6 +10,7 @@ import { styles } from './styles';
 import { useState } from 'react';
 import { EventTypeButton, HintModal } from './components';
 import { View } from 'react-native';
+import { useModalState } from '@/hooks';
 
 interface Props {
   visible: boolean;
@@ -20,10 +21,16 @@ interface Props {
 }
 
 export const TypePickerForm = ({ onNext, onOpenCopy, ...rest }: Props) => {
-  const [isOpenedHints, setIsOpenedHints] = useState(false);
+  const [isOpenedHints, setIsOpenedHints] = useModalState<boolean>({
+    defaultValue: false,
+    close: () => false,
+  });
 
   return (
-    <ActionSheetLayout {...rest} title="Create new">
+    <ActionSheetLayout
+      {...rest}
+      isLastInStack={!isOpenedHints}
+      title="Create new">
       <Container>
         <Container gap="small" style={styles.content}>
           <View style={styles.row}>

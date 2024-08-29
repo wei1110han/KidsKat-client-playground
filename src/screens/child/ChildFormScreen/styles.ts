@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   footer: {
-    marginVertical: 8,
+    marginVertical: 10,
     gap: 8,
   },
   buttons: {

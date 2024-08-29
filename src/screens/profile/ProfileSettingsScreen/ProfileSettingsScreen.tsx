@@ -20,7 +20,7 @@ import { useState } from 'react';
 
 import { PRIVACY_POLICY_URL, HOW_TO_DELETE_USER_URL } from '@env';
 import { Routes } from '@/navigation/helpers/Routes';
-import { useActionMiddleware, useSubscription } from '@/hooks';
+import { useActionMiddleware, useModalState, useSubscription } from '@/hooks';
 
 export const ProfileSettingsScreen = ({
   navigation,
@@ -28,7 +28,10 @@ export const ProfileSettingsScreen = ({
   const { isSubscribed, isCanceled } = useSubscription();
 
   const { onLogout } = useData();
-  const [isOpened, setIsOpened] = useState(false);
+  const [isOpened, setIsOpened] = useModalState({
+    defaultValue: false,
+    close: () => false,
+  });
 
   return (
     <SafeAreaView style={styles.wrapper}>

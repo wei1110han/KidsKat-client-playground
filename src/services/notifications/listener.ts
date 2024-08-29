@@ -120,12 +120,10 @@ export const notificationListenerService = new (class Listener {
         const title = guestKids?.[0]?.name || '';
 
         return {
-          title: `${title} replied to ${
+          title: `${title} replied ${
             EVENT_TITLES[notification.event?.type as Event.Types]
           }`,
-          body: `from you \n${this.generateTimeRange(
-            notification.event as Event.Item,
-          )}`,
+          body: `${this.generateTimeRange(notification.event as Event.Item)}`,
         };
       case 'EVENT_REMINDER':
         return {
@@ -211,6 +209,12 @@ export const notificationListenerService = new (class Listener {
           );
         }
         case 'EVENT_UPDATED': {
+          if (!notification.event) return;
+          return this.dispatch(
+            refreshActions.callActionsAsync({ type: 'event' }),
+          );
+        }
+        case 'EVENT_NOTE_UPDATED': {
           if (!notification.event) return;
           return this.dispatch(
             refreshActions.callActionsAsync({ type: 'event' }),

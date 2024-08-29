@@ -30,6 +30,7 @@ export const EmailField = ({ onChange, value, onRemove, error }: Props) => {
         keyboardType="email-address"
         autoCapitalize="none"
         error={error}
+        importantForAutofill="no"
       />
 
       <IconButton style={styles.icon} padding={2} onPress={onRemove}>

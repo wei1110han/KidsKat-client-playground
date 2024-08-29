@@ -36,6 +36,9 @@ export const getStyles = ({
 
       minHeight: calculatedHeight,
     },
+    label: {
+      lineHeight: 14,
+    },
     content: {
       opacity: isOutFromMonth ? 0.25 : 1,
     },

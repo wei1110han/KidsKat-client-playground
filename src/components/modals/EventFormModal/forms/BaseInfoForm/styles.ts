@@ -9,6 +9,9 @@ export const styles = StyleSheet.create({
 
     paddingHorizontal: 8,
   },
+  content: {
+    marginTop: 12,
+  },
   capacityTitle: {
     marginBottom: 10,
 
@@ -40,6 +43,9 @@ export const styles = StyleSheet.create({
   receiver: {
     flexDirection: 'row',
     gap: 4,
+  },
+  emails: {
+    flexDirection: 'column-reverse',
   },
   receiverClose: {
     marginTop: -8,

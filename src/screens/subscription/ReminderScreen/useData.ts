@@ -1,7 +1,7 @@
 import { familyActions, familySelectors } from '@/bus/family';
 import { refreshSelectors } from '@/bus/refresh';
 import { subscriptionActions } from '@/bus/subscription';
-import { useAppDispatch, useSubscription } from '@/hooks';
+import { useAppDispatch, useModalState, useSubscription } from '@/hooks';
 import moment from 'moment-timezone';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -10,7 +10,10 @@ import { useSelector } from 'react-redux';
 export const useData = () => {
   const dispatch = useAppDispatch();
 
-  const [isOpened, setIsOpened] = useState(false);
+  const [isOpened, setIsOpened] = useModalState({
+    defaultValue: false,
+    close: () => false,
+  });
   const today = useSelector(refreshSelectors.getDate);
 
   const family = useSelector(familySelectors.getMyDetail);
@@ -48,7 +51,7 @@ export const useData = () => {
         clearInterval(interval);
       };
     }
-  }, [family, today]);
+  }, [family, today, isSubscribed]);
 
   const onClose = () => {
     setIsOpened(false);

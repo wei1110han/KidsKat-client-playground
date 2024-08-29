@@ -63,6 +63,7 @@ export const PhoneActionsModal = ({ phone, setPhone }: Props) => {
 
   return (
     <ActionSheetLayout
+      isLastInStack
       title={phone}
       onClose={() => setPhone('')}
       visible={!!phone}>

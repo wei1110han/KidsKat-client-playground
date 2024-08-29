@@ -10,6 +10,7 @@ import { UnknownChildrenModal } from './components';
 
 import moment from 'moment-timezone';
 import { Typography } from '@/components/base';
+import { useModalState } from '@/hooks';
 
 interface Props {
   detail: Event.Detail;
@@ -24,7 +25,8 @@ export const IncomingChildrenView = ({
   selectedChildren,
 }: Props) => {
   const family = useSelector(familySelectors.getMyDetail);
-  const [isOpenedUnknownModal, setIsOpenedUnknownModal] = useState(false);
+  const [isOpenedUnknownModal, setIsOpenedUnknownModal] =
+    useModalState<boolean>({ defaultValue: false, close: () => false });
 
   const myChildren = useMemo(
     () => detail.guestKids?.filter(item => item.familyId === family?.id) || [],
@@ -37,7 +39,7 @@ export const IncomingChildrenView = ({
   );
 
   const isInPast = useMemo(
-    () => moment(new Date(detail.startDate)).isBefore(),
+    () => moment(new Date(detail.endDate)).isBefore(),
     [detail],
   );
 

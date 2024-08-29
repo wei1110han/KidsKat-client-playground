@@ -10,7 +10,7 @@ import { uiActions } from '@/bus/ui';
 
 import { getToken } from '@/bus/auth/selectors';
 import { notificationListenerService } from './listener';
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import { Notification } from '@/bus/notification';
 import { eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
@@ -60,17 +60,7 @@ export const useInitNotifications = () => {
           const payload: { eventId?: number } = {};
 
           if (FRIENDSHIP_TYPES.includes(_notification.type)) {
-            return reset({
-              routes: [
-                { name: Routes.CLIENT_NAVIGATOR },
-                {
-                  name: Routes.FRIEND_NAVIGATOR,
-                  params: {
-                    screen: Routes.FRIEND_INVITE_LIST,
-                  },
-                },
-              ],
-            });
+            return Linking.openURL('kidskat://client/home/invites');
           }
 
           if (
@@ -93,23 +83,15 @@ export const useInitNotifications = () => {
             ).unwrap();
 
             if (isApiError(response) || response.status === 'CANCELED') {
-              return dispatch(
-                uiActions.updateRoute({
-                  name: Routes.NOTIFICATION_LIST,
-                  payload,
-                }),
-              );
+              return Linking.openURL('kidskat://client/notifications/0');
             }
 
             payload['eventId'] = response.id;
           }
 
           if (_notification.event?.status !== 'CANCELED') {
-            dispatch(
-              uiActions.updateRoute({
-                name: Routes.NOTIFICATION_LIST,
-                payload,
-              }),
+            return Linking.openURL(
+              `kidskat://client/notifications/${_notification.event?.id}`,
             );
           }
         } catch (e) {

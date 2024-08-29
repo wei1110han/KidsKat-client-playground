@@ -9,6 +9,7 @@ import { EVENT_COLORS, Event } from '@/bus/event';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { FamilyDetailModal } from '@/components/modals/FamilyDetailModal';
+import { useModalState } from '@/hooks';
 
 interface Props {
   visible: boolean;
@@ -35,7 +36,10 @@ export const UnknownChildrenModal = ({
   emails,
   ...rest
 }: Props) => {
-  const [familyId, setFamilyId] = useState(0);
+  const [familyId, setFamilyId] = useModalState<number>({
+    defaultValue: 0,
+    close: () => 0,
+  });
 
   const { known, unknown, emailsObject } = useMemo(() => {
     const unknown: ChildrenGroup = {

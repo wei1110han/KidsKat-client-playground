@@ -11,6 +11,7 @@ import { ScrollView } from 'react-native';
 import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
 import moment from 'moment';
+import { useModalState } from '@/hooks';
 
 interface Props {
   events: Event.Item[];
@@ -25,7 +26,10 @@ export const FullDayScheduleModal = ({
   onClose,
   visible,
 }: Props) => {
-  const [detailId, setDetailId] = useState(0);
+  const [detailId, setDetailId] = useModalState({
+    defaultValue: 0,
+    close: () => 0,
+  });
 
   const myFamily = useSelector(familySelectors.getMyDetail);
   const isMyEvent = (event: Event.Item) => event.hostFamily === myFamily?.id;
@@ -43,6 +47,7 @@ export const FullDayScheduleModal = ({
   return (
     <>
       <ActionSheetLayout
+        isLastInStack={!detailId}
         title={date && moment(`${date}T00:00:00`).local().format('MMM DD')}
         onClose={onClose}
         visible={!detailId && visible}>

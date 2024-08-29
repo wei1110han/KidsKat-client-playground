@@ -4,6 +4,7 @@ import {
   CanceledEvent,
   CreatedEvent,
   NewIncomingRequest,
+  NoteUpdating,
   RepliedEvent,
   RequestAccepted,
   RequestNotAccepted,
@@ -32,6 +33,8 @@ export const NotificationCard = ({
         return <RequestNotAccepted {...props} />;
       case 'FRIENDSHIP_REQUEST_RECEIVED':
         return <NewIncomingRequest {...props} />;
+      case 'EVENT_NOTE_UPDATED':
+        return <NoteUpdating {...props} onPress={onPressOnEvent} />;
       case 'NEW_EVENT_CREATED':
         return <CreatedEvent {...props} onPress={onPressOnEvent} />;
       case 'INVITATION_REPLIED':

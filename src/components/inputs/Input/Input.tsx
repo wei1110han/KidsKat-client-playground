@@ -26,20 +26,15 @@ export const Input = ({
 }: Props) => {
   const styles = getStyles({ error, editable, value: rest.value });
 
-  const onChangeText = (value: string) => {
-    const newValue = maxChars !== undefined ? value.slice(0, maxChars) : value;
-    rest.onChangeText?.(newValue);
-  };
-
   return (
     <View style={wrapperStyle}>
       <View style={[styles.inputContainer, containerStyle]}>
         <TextInput
           {...rest}
+          maxLength={maxChars}
           style={[styles.input, style]}
           editable={editable}
           placeholderTextColor={palette.text.hints}
-          onChangeText={onChangeText}
         />
         {rightIcon}
       </View>

@@ -11,6 +11,7 @@ const MULTIPLAYER = 58;
 
 export const useAnimation = ({ length, maxHeight }: Args) => {
   const [isOpened, setIsOpened] = useState(false);
+
   const animation = useAnimatedValue(0);
   const { bottom, top } = useSafeAreaInsets();
 

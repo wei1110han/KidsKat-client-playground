@@ -64,15 +64,6 @@ export const EventFormModal = ({
         })),
       };
 
-      if (moment(copyFrom.startDate).isBefore(moment())) {
-        setTimeout(() => {
-          showToast({
-            type: 'error',
-            title: 'Please choose a future time.',
-          });
-        }, 100);
-      }
-
       reset(form);
 
       setStep(2);

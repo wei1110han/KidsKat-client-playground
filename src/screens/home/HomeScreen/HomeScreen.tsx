@@ -18,21 +18,24 @@ import EmptyScheduledIcon from './assets/question.svg';
 import FriendsIcon from '@/assets/icons/friends.svg';
 import BurgerIcon from '@/assets/icons/burger.svg';
 import palette from '@/themes/palettes/light.palette';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Event } from '@/bus/event';
 import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
+import { useModalState } from '@/hooks';
 
 export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
-  const [detailId, setDetailId] = useState(0);
+  const [detailId, setDetailId] = useModalState({
+    defaultValue: 0,
+    close: () => 0,
+  });
 
   const {
     active,
     setActive,
     isOpenedMenu,
     setIsOpenedMenu,
-    childId,
-    setChildId,
+
     eventsByDate,
     newEvents,
     myFamily,
@@ -179,8 +182,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         }
         isOpened={isOpenedMenu}
         onClose={() => setIsOpenedMenu(false)}
-        setChildId={setChildId}
-        childId={childId}
       />
 
       <EventDetailModal

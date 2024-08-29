@@ -6,8 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EditIcon from '@/assets/icons/edit.svg';
 
 import DotsIcon from '@/assets/icons/dots.svg';
-import { IconButton } from '@/components/buttons';
-import { memo, useMemo } from 'react';
+import { useMemo } from 'react';
 import palette from '@/themes/palettes/light.palette';
 import { Day as DayInterface } from '@/helpers';
 
@@ -93,6 +92,7 @@ export const Day = ({
       style={styles.wrapper}>
       <View style={styles.content}>
         <Typography
+          style={styles.label}
           color={isToday ? 'pink' : 'default'}
           type={isToday ? 'tagLabel' : 'caption'}>
           {isToday ? 'Today' : dateHandler.format(`${day.date}T00:00:00`, 'DD')}
