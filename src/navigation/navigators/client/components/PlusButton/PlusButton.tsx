@@ -54,7 +54,10 @@ export const PlusButton = ({ children, ...rest }: Props) => {
       ) : (
         <GetUnlimitedModal
           visible={isOpened}
-          onClose={() => setIsOpened(false)}
+          onClose={() => {
+            setIsOpened(false);
+            console.log('tested');
+          }}
         />
       )}
     </>

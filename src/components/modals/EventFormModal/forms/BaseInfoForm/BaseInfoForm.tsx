@@ -50,11 +50,8 @@ interface Props {
   setConfirmModalState: Dispatch<SetStateAction<ConfirmModalState | undefined>>;
   confirmModalState: ConfirmModalState | undefined;
   watch: UseFormWatch<Event.Form>;
-
   onGlobalClose?: () => void;
-  eventDate?: string;
   id?: number;
-  eventType?: Event.Types;
 }
 
 type ModalTypes =
@@ -85,14 +82,18 @@ export const BaseInfoForm = ({
   setConfirmModalState,
   watch,
   onGlobalClose = () => {},
-
-  eventDate = '',
-  eventType,
   id = 0,
 }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
-  const { children } = useData({ onClose, visible });
+  const {
+    children,
+    checkThatGuestKidIsSelected,
+    checkThatHostKidIsSelected,
+    isEventStarted,
+    eventDate,
+    eventType,
+  } = useData({ onClose, visible });
 
   const typedType = type as Event.Types;
 
@@ -211,10 +212,16 @@ export const BaseInfoForm = ({
                         key={child.id}
                         child={child}
                         isActive={value.includes(child.id)}
-                        onPress={() =>
-                          onChange(
-                            getNewArr({ entities: value, entity: child.id }),
-                          )
+                        onPress={
+                          checkThatHostKidIsSelected(child.id) && isEventStarted
+                            ? undefined
+                            : () =>
+                                onChange(
+                                  getNewArr({
+                                    entities: value,
+                                    entity: child.id,
+                                  }),
+                                )
                         }
                       />
                     ))}
@@ -254,20 +261,23 @@ export const BaseInfoForm = ({
                     {groupKidsByFamily(value).map(child => (
                       <View key={child.id} style={styles.receiver}>
                         <ShortChildCard child={child} isActive />
-                        <IconButton
-                          style={styles.receiverClose}
-                          padding={4}
-                          onPress={() =>
-                            onChange(
-                              getNewArr({
-                                entities: value,
-                                entity: child,
-                                key: 'id',
-                              }),
-                            )
-                          }>
-                          <CloseIcon color={palette.text.hints} />
-                        </IconButton>
+                        {isEventStarted &&
+                        checkThatGuestKidIsSelected(child.id) ? undefined : (
+                          <IconButton
+                            style={styles.receiverClose}
+                            padding={4}
+                            onPress={() =>
+                              onChange(
+                                getNewArr({
+                                  entities: value,
+                                  entity: child,
+                                  key: 'id',
+                                }),
+                              )
+                            }>
+                            <CloseIcon color={palette.text.hints} />
+                          </IconButton>
+                        )}
                       </View>
                     ))}
                   </ScrollView>

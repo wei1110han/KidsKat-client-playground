@@ -55,6 +55,7 @@ export const FullDayScheduleModal = ({
           <Container gap="small" style={styles.restEvents}>
             {restEvents.map(event => (
               <PlateEventCard
+                familyId={myFamily?.id || 0}
                 pressable
                 onPress={() => setDetailId(event.id)}
                 key={event.id}

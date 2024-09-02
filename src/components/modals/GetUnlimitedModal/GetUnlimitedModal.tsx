@@ -15,9 +15,8 @@ export const GetUnlimitedModal = ({ ...rest }: Props) => {
   const { onSubscribe, subscription } = useSubscription();
 
   const _onSubscribe = async () => {
-    if (await onSubscribe()) {
-      rest.onClose();
-    }
+    rest.onClose();
+    await onSubscribe();
   };
 
   return (

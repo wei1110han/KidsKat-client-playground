@@ -23,6 +23,7 @@ interface Props {
   wrapperStyle?: TouchableOpacityProps['style'];
   viewed?: boolean;
   isMine?: boolean;
+  familyId: number;
 }
 
 export const PlateEventCard = ({
@@ -31,12 +32,19 @@ export const PlateEventCard = ({
   pressable,
   wrapperStyle,
   isMine,
+  familyId,
 }: Props) => {
   const { width } = useWindowDimensions();
 
   const { styles } = getStyles({ width });
 
-  const isGrayColor = !event.isReacted && !isMine;
+  const myGuests = useMemo(
+    () => event.guestKids.filter(kid => familyId === kid.familyId),
+    [event, familyId],
+  );
+
+  const isGrayColor =
+    !myGuests.some(({ status }) => status === 'COMING') && !isMine;
 
   const InviteIcon = (
     isGrayColor ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS

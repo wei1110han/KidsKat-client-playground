@@ -30,8 +30,6 @@ export const useData = () => {
     }
 
     const open = (stop: () => void = () => {}) => {
-      console.log(trialDateRef.current, family.subscription.trialEndDate);
-
       if (!trialDateRef.current) {
         return stop();
       }

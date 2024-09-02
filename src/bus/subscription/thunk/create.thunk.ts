@@ -52,9 +52,9 @@ export const createItem = createAsyncThunk(
       const isSubscriptionHolder =
         subscriptionSelectors.getIsSubscriptionHolder(getState() as RootState);
 
-      if (isSubscriptionHolder) {
-        throw new Error(IS_SUBSCRIPTION_HOLDER_ERROR_KEY);
-      }
+      // if (isSubscriptionHolder) {
+      //   throw new Error(IS_SUBSCRIPTION_HOLDER_ERROR_KEY);
+      // }
 
       dispatch(
         uiActions.toggleLoader({ name: 'subscription_actions', loading: true }),
@@ -75,14 +75,13 @@ export const createItem = createAsyncThunk(
         }),
         sku: SUBSCRIPTIONS.YEARLY,
       });
+      console.log(purchase);
 
       if (purchase) {
         const _purchase =
           Platform.OS === 'ios'
             ? (purchase as SubscriptionPurchase)
             : (purchase as SubscriptionPurchase[])[0];
-
-        console.log(_purchase);
 
         const family = familySelectors.getMyDetail(getState() as RootState);
 

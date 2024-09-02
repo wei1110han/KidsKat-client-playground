@@ -116,6 +116,5 @@ export const useData = ({ onClose, visible, id }: Args) => {
     setStep,
     setDefault,
     watch,
-    detail,
   };
 };
