@@ -28,7 +28,7 @@ export const getStyles = ({ bottom, height, top }: Props) =>
       marginTop: 4,
     },
     avoiding: {
-      maxHeight: height - 64,
+      maxHeight: height - 16,
     },
     content: {
       backgroundColor: palette.background.default,

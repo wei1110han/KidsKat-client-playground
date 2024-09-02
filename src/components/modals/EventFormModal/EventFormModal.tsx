@@ -36,6 +36,7 @@ export const EventFormModal = ({
     setStep,
     setDefault,
     watch,
+    isDirty,
   } = useData({
     onClose,
     visible,
@@ -99,6 +100,7 @@ export const EventFormModal = ({
               watch={watch}
               onGlobalClose={onGlobalClose}
               id={id}
+              isDirty={isDirty}
             />
           </>
         )}

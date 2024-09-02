@@ -13,5 +13,6 @@ export const getLastItemsByType = (name: Event.Types) =>
 export const getFriendsItems = (state: RootState) =>
   state.event.friendsItems || {};
 
-export const getDetailFormList = (id: number) => (state: RootState) =>
-  state.event.list.find(item => item.id === id);
+export const getList = (state: RootState) => state.event.list;
+export const getDetailFormList = (id: number) =>
+  createSelector([getList], items => items.find(item => item.id === id));
