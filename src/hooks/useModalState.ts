@@ -1,5 +1,5 @@
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { useModalCommandsContext } from './useModalCommandsContext';
+import { useModalCommandsContext } from './';
 
 interface Args<T> {
   defaultValue: T;

@@ -4,9 +4,6 @@ export const styles = StyleSheet.create({
   wrapper: {
     flex: 1,
   },
-  avoiding: {
-    flex: 1,
-  },
   scroll: {
     flex: 1,
   },

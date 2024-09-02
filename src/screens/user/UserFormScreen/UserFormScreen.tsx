@@ -2,6 +2,7 @@ import {
   Avatar,
   ConfirmModal,
   Container,
+  ExtendedScrollView,
   Header,
   IconButton,
   Input,
@@ -15,8 +16,8 @@ import {
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
 import {
   KeyboardAvoidingView,
+  Platform,
   SafeAreaView,
-  ScrollView,
   View,
 } from 'react-native';
 
@@ -33,6 +34,8 @@ import { BEHAVIOR } from '@/constants';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useModalState, useSubscription } from '@/hooks';
 import { showToast } from '@/helpers';
+
+const Wrapper = Platform.OS === 'ios' ? KeyboardAvoidingView : View;
 
 interface Props extends UserScreenProps<Routes.USER_FORM> {
   id: number;
@@ -84,8 +87,8 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
     <>
       <Loader visible={isLoading} />
 
-      <SafeAreaView style={styles.wrapper}>
-        <KeyboardAvoidingView style={styles.avoiding} behavior={BEHAVIOR}>
+      <Wrapper style={styles.wrapper} behavior={BEHAVIOR}>
+        <SafeAreaView style={styles.wrapper}>
           <Container gap="small" style={styles.container}>
             <Header
               leftIcon={
@@ -96,7 +99,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
               {id ? 'Parent | planner' : 'Add parent or planner'}
             </Header>
 
-            <ScrollView style={styles.content} scrollEnabled>
+            <ExtendedScrollView style={styles.content} scrollEnabled>
               <View style={styles.avatar}>
                 <Avatar type={'PARENT'} variation={1} size={76} />
                 {(user?.id === id || checkThatUserIsSubscriptionKeeper(id)) && (
@@ -170,7 +173,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
                   *You will be able to login with this phone number
                 </Typography>
               )}
-            </ScrollView>
+            </ExtendedScrollView>
             <View style={styles.footer}>
               <View style={styles.buttons}>
                 {!!id && (
@@ -193,29 +196,29 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
               </View>
             </View>
           </Container>
-        </KeyboardAvoidingView>
 
-        <ConfirmModal
-          visible={isOpenedConfirmModal}
-          onClose={() => setIsOpenedConfirmModal(false)}
-          onSubmit={
-            isLastParent
-              ? () => setIsOpenedLastParentConfirmation(true)
-              : onRemove
-          }
-          buttonTitle="Yes"
-          title="Delete profile?"
-        />
+          <ConfirmModal
+            visible={isOpenedConfirmModal}
+            onClose={() => setIsOpenedConfirmModal(false)}
+            onSubmit={
+              isLastParent
+                ? () => setIsOpenedLastParentConfirmation(true)
+                : onRemove
+            }
+            buttonTitle="Yes"
+            title="Delete profile?"
+          />
 
-        <ConfirmModal
-          subTitle="This is the only parent(planner) of this family account. Deleting this parent(planner) will delete the whole family account."
-          visible={isOpenedLastParentConfirmation}
-          onClose={() => setIsOpenedLastParentConfirmation(false)}
-          onSubmit={onRemove}
-          buttonTitle="Yes"
-          title="Delete account?"
-        />
-      </SafeAreaView>
+          <ConfirmModal
+            subTitle="This is the only parent(planner) of this family account. Deleting this parent(planner) will delete the whole family account."
+            visible={isOpenedLastParentConfirmation}
+            onClose={() => setIsOpenedLastParentConfirmation(false)}
+            onSubmit={onRemove}
+            buttonTitle="Yes"
+            title="Delete account?"
+          />
+        </SafeAreaView>
+      </Wrapper>
     </>
   );
 };

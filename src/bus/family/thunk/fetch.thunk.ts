@@ -94,10 +94,6 @@ export const fetchDetail = createAsyncThunk(
       if (!payload.id) {
         const isBought = response.data.subscription?.status === 'ACTIVE';
 
-        if (!isBought && Platform.OS === 'ios') {
-          await clearTransactionIOS();
-        }
-
         dispatch(subscriptionActions.updateIsBought(isBought));
 
         await dispatch(inviteActions.fetchItemsAsync({ type: 'incoming' }));

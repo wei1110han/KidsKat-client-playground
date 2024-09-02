@@ -141,6 +141,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
               {scheduledEvents.length ? (
                 scheduledEvents.map(event => (
                   <PlateEventCard
+                    familyId={myFamily?.id || 0}
                     key={event.id}
                     event={event}
                     viewed={isMyEvent(event) || event?.viewed}
