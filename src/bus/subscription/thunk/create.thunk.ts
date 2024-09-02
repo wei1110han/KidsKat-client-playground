@@ -52,9 +52,9 @@ export const createItem = createAsyncThunk(
       const isSubscriptionHolder =
         subscriptionSelectors.getIsSubscriptionHolder(getState() as RootState);
 
-      // if (isSubscriptionHolder) {
-      //   throw new Error(IS_SUBSCRIPTION_HOLDER_ERROR_KEY);
-      // }
+      if (isSubscriptionHolder) {
+        throw new Error(IS_SUBSCRIPTION_HOLDER_ERROR_KEY);
+      }
 
       dispatch(
         uiActions.toggleLoader({ name: 'subscription_actions', loading: true }),
