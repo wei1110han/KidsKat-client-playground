@@ -1,4 +1,4 @@
-import { Platform, ScrollView, ScrollViewProps } from 'react-native';
+import { Animated, Platform, ScrollView, ScrollViewProps } from 'react-native';
 
 const automaticallyAdjustKeyboardInsets = Platform.select({
   ios: undefined,
@@ -7,10 +7,10 @@ const automaticallyAdjustKeyboardInsets = Platform.select({
 
 export const ExtendedScrollView = ({ children, ...rest }: ScrollViewProps) => {
   return (
-    <ScrollView
+    <Animated.ScrollView
       {...rest}
       automaticallyAdjustKeyboardInsets={automaticallyAdjustKeyboardInsets}>
       {children}
-    </ScrollView>
+    </Animated.ScrollView>
   );
 };

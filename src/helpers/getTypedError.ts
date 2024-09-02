@@ -11,6 +11,16 @@ export const getTypedError = (e: unknown, message?: string): ErrorType => {
       },
     };
 
+  if (e.code === 'ERR_NETWORK') {
+    return {
+      error: {
+        isInternalError: true,
+        message:
+          "Oops! Something went wrong, probably because you're offline. Please try again later or contact us for assistance. ",
+      },
+    };
+  }
+
   if (!e.response?.data) {
     return {
       error: {

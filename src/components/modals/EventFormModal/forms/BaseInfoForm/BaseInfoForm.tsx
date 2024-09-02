@@ -1,5 +1,5 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
-import { Dispatch, SetStateAction, useMemo, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react';
 import {
   Control,
   Controller,
@@ -33,6 +33,8 @@ import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import moment from 'moment-timezone';
 import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 import { PickFriendsModal, CancelEventModal } from '@/components/modals';
+import { useKeyboardContext } from '@/hooks';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface ConfirmModalState {
   type: ('date' | 'location')[];
@@ -52,6 +54,7 @@ interface Props {
   watch: UseFormWatch<Event.Form>;
   onGlobalClose?: () => void;
   id?: number;
+  isDirty: boolean;
 }
 
 type ModalTypes =
@@ -83,10 +86,9 @@ export const BaseInfoForm = ({
   watch,
   onGlobalClose = () => {},
   id = 0,
+  isDirty,
 }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
-
-  const { height } = useWindowDimensions();
 
   const {
     children,
@@ -105,16 +107,14 @@ export const BaseInfoForm = ({
       : EVENT_ICONS[typedType];
 
   const _onSubmit =
-    ({ endDate, startDate }: Event.Form['date']) =>
+    ({ endDate }: Event.Form['date']) =>
     () => {
       const isInThePast = (date: Date) => moment(date).diff(moment()) < 0;
 
-      if (isInThePast(endDate) || (!id ? isInThePast(startDate) : false)) {
+      if (isInThePast(endDate)) {
         return showToast({
           type: 'error',
-          title: !id
-            ? 'Please select a future time'
-            : 'Please select a future end time.',
+          title: 'Please select a future end time.',
         });
       }
 
@@ -153,7 +153,7 @@ export const BaseInfoForm = ({
       title={EVENT_TITLES[typedType]}>
       {!!children.length && (
         <>
-          <ExtendedScrollView style={styles.content}>
+          <ExtendedScrollView style={[styles.content, { height: 310 }]}>
             <Container gap="small">
               <Controller
                 control={control}
@@ -380,7 +380,7 @@ export const BaseInfoForm = ({
                   rightIcon={props => (
                     <CheckMarkIcon {...props} height={15} width={15} />
                   )}
-                  disabled={!isValid}
+                  disabled={!isValid || !isDirty}
                   onPress={_onSubmit(value)}>
                   {id ? 'Save' : 'Create'}
                 </PrimaryButton>

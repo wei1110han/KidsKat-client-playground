@@ -44,7 +44,7 @@ export const NotificationListScreen = ({
     close: () => false,
   });
 
-  const { isLoading, items, onClearAll, onRemove } = useData();
+  const { isLoading, items, onClearAll, onRemove, onOpenEvent } = useData();
 
   useEffect(() => {
     if (route.params?.eventId) {
@@ -88,9 +88,10 @@ export const NotificationListScreen = ({
         renderItem={({ item }) => (
           <NotificationCard
             notification={item}
-            onPressOnEvent={() => {
-              item.event && setDetailId(item.event.id);
-            }}
+            onPressOnEvent={onOpenEvent(
+              () => setDetailId(item.event?.id || 0),
+              item.event,
+            )}
             onRemove={() => onRemove(item.id)}
           />
         )}

@@ -4,14 +4,17 @@ import { Keyboard } from 'react-native';
 
 export const KeyboardContextProvider = ({ children }: PropsWithChildren) => {
   const [isOpened, setIsOpened] = useState(false);
+  const [height, setHeight] = useState(0);
 
   useEffect(() => {
-    Keyboard.addListener('keyboardWillShow', () => {
+    Keyboard.addListener('keyboardWillShow', e => {
+      setHeight(e.endCoordinates.height);
+
       setIsOpened(true);
     });
 
-    Keyboard.addListener('keyboardWillHide', () => {
-      console.log('hide');
+    Keyboard.addListener('keyboardWillHide', e => {
+      setHeight(e.endCoordinates.height);
 
       setIsOpened(false);
     });
@@ -23,7 +26,7 @@ export const KeyboardContextProvider = ({ children }: PropsWithChildren) => {
   }, []);
 
   return (
-    <KeyboardContext.Provider value={{ isOpened }}>
+    <KeyboardContext.Provider value={{ isOpened, height }}>
       {children}
     </KeyboardContext.Provider>
   );

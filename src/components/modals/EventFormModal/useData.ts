@@ -81,7 +81,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const {
     control,
     reset,
-    formState: { errors },
+    formState: { errors, isDirty },
     handleSubmit,
     watch,
   } = useForm<Event.Form>({
@@ -116,5 +116,6 @@ export const useData = ({ onClose, visible, id }: Args) => {
     setStep,
     setDefault,
     watch,
+    isDirty,
   };
 };

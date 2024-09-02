@@ -39,7 +39,7 @@ export const CancelEventModal = ({
       onClose={onClose}
       title="Cancel event?">
       <ExtendedScrollView scrollEnabled={false}>
-        <Container gap="small">
+        <Container gap="small" style={{ marginTop: 12 }}>
           <Input
             onChangeText={setNote}
             placeholder="Short note to guests"

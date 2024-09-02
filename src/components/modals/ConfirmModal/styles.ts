@@ -6,6 +6,5 @@ export const styles = StyleSheet.create({
   },
   subTitle: {
     marginBottom: 24,
-    marginTop: -8,
   },
 });
