@@ -1,4 +1,4 @@
-import { Container } from '@/components/base';
+import { Container, ExtendedScrollView } from '@/components/base';
 import { MultilineInput } from '@/components/inputs';
 import { ActionSheetLayout } from '@/components/layouts';
 import { useEffect, useRef, useState } from 'react';
@@ -33,19 +33,23 @@ export const NoteModal = ({ note, onChange, ...rest }: Props) => {
 
   return (
     <ActionSheetLayout {...rest} title="Note from host">
-      <Container>
-        <MultilineInput
-          inputRef={ref}
-          containerStyle={styles.inputContainer}
-          style={styles.input}
-          wrapperStyle={styles.inputWrapper}
-          value={value}
-          placeholder="Note from host"
-          onChangeText={setValue}
-          maxChars={500}
-          shouldNotDisplayError
-        />
+      <ExtendedScrollView scrollEnabled={false}>
+        <Container>
+          <MultilineInput
+            inputRef={ref}
+            containerStyle={styles.inputContainer}
+            style={styles.input}
+            wrapperStyle={styles.inputWrapper}
+            value={value}
+            placeholder="Note from host"
+            onChangeText={setValue}
+            maxChars={500}
+            shouldNotDisplayError
+          />
+        </Container>
+      </ExtendedScrollView>
 
+      <Container>
         <PrimaryButton
           rightIcon={props => <CheckMark {...props} width={12} height={12} />}
           onPress={() => {

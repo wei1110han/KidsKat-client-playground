@@ -1,5 +1,6 @@
 import {
   KeyboardAvoidingView,
+  Platform,
   SafeAreaView,
   ScrollView,
   View,
@@ -11,6 +12,7 @@ import {
   Checkbox,
   ConfirmModal,
   Container,
+  ExtendedScrollView,
   Header,
   IconButton,
   Input,
@@ -30,11 +32,14 @@ import { styles } from './styles';
 import { TYPES } from './constants';
 import { useAnimation } from './useAnimation';
 import { Routes } from '@/navigation/helpers/Routes';
+import { BEHAVIOR } from '@/constants';
 
 interface Props extends ChildScreenProps<Routes.CHILD_FORM> {
   navigateTo?: keyof typeof Routes;
   isAuth?: boolean;
 }
+
+const Wrapper = Platform.OS === 'ios' ? KeyboardAvoidingView : View;
 
 export const ChildFormScreen = ({
   route,
@@ -42,7 +47,7 @@ export const ChildFormScreen = ({
   navigateTo,
   isAuth,
 }: Props) => {
-  const { opacity, setIsOpened } = useAnimation();
+  const { opacity } = useAnimation();
   const {
     control,
     isDirty,
@@ -60,143 +65,147 @@ export const ChildFormScreen = ({
   });
 
   return (
-    <SafeAreaView style={styles.wrapper}>
-      <Container gap="small">
-        <Header
-          leftIcon={
-            (!isAuth || !!route.params?.id) &&
-            (!isAuth || !!family?.kids.length) && (
-              <IconButton
-                onPress={() =>
-                  route.params?.id || !navigateTo
-                    ? navigation.goBack()
-                    : navigation.navigate(Routes[navigateTo] as never)
-                }>
-                <ArrowBackIcon color={palette.text.default} />
-              </IconButton>
-            )
-          }>
-          {route.params?.id ? 'Kid' : 'Add kid'}
-        </Header>
-      </Container>
+    <Wrapper style={styles.wrapper} behavior={BEHAVIOR}>
+      <SafeAreaView style={styles.wrapper}>
+        <Container gap="small">
+          <Header
+            leftIcon={
+              (!isAuth || !!route.params?.id) &&
+              (!isAuth || !!family?.kids.length) && (
+                <IconButton
+                  onPress={() =>
+                    route.params?.id || !navigateTo
+                      ? navigation.goBack()
+                      : navigation.navigate(Routes[navigateTo] as never)
+                  }>
+                  <ArrowBackIcon color={palette.text.default} />
+                </IconButton>
+              )
+            }>
+            {route.params?.id ? 'Kid' : 'Add kid'}
+          </Header>
+        </Container>
+        <ExtendedScrollView style={styles.scroll}>
+          <Controller
+            control={control}
+            name="avatar"
+            render={({ field: { onChange, value } }) => (
+              <Controller
+                control={control}
+                name="type"
+                render={({
+                  field: { onChange: onChangeType, value: type },
+                }) => (
+                  <Container gap="small">
+                    <View style={styles.avatar}>
+                      <AvatarPicker
+                        onChange={onChange}
+                        value={value}
+                        type={type?.id || 'KID'}
+                      />
+                    </View>
 
-      <ScrollView style={styles.scroll}>
-        <Controller
-          control={control}
-          name="avatar"
-          render={({ field: { onChange, value } }) => (
+                    <View style={styles.checkboxes}>
+                      <View style={styles.checkbox}>
+                        <Checkbox
+                          checked={type.id === 'KID'}
+                          pressable={type.id === 'KID'}
+                          onChange={() => onChangeType(TYPES[0])}
+                        />
+                        <Typography>Kid</Typography>
+                      </View>
+
+                      <View style={styles.checkbox}>
+                        <Checkbox
+                          checked={type.id === 'PET'}
+                          pressable={type.id === 'PET'}
+                          onChange={() => onChangeType(TYPES[1])}
+                        />
+                        <Typography>Pet</Typography>
+                      </View>
+                    </View>
+                  </Container>
+                )}
+              />
+            )}
+          />
+
+          <Container gap="small" style={{ opacity }}>
             <Controller
               control={control}
-              name="type"
-              render={({ field: { onChange: onChangeType, value: type } }) => (
-                <Container gap="small">
-                  <View style={styles.avatar}>
-                    <AvatarPicker
-                      onChange={onChange}
-                      value={value}
-                      type={type?.id || 'KID'}
-                    />
-                  </View>
-
-                  <View style={styles.checkboxes}>
-                    <View style={styles.checkbox}>
-                      <Checkbox
-                        checked={type.id === 'KID'}
-                        pressable={type.id === 'KID'}
-                        onChange={() => onChangeType(TYPES[0])}
-                      />
-                      <Typography>Kid</Typography>
-                    </View>
-
-                    <View style={styles.checkbox}>
-                      <Checkbox
-                        checked={type.id === 'PET'}
-                        pressable={type.id === 'PET'}
-                        onChange={() => onChangeType(TYPES[1])}
-                      />
-                      <Typography>Pet</Typography>
-                    </View>
-                  </View>
-                </Container>
+              name="name"
+              render={({
+                field: { onChange, value, onBlur },
+                fieldState: { error },
+              }) => (
+                <Input
+                  onChangeText={onChange}
+                  value={value}
+                  error={error?.message}
+                  onBlur={onBlur}
+                  placeholder="Name*"
+                  maxChars={20}
+                />
               )}
             />
-          )}
-        />
+            <Controller
+              control={control}
+              name="age"
+              render={({
+                field: { onChange, value, onBlur },
+                fieldState: { error },
+              }) => (
+                <Input
+                  onChangeText={onChange}
+                  value={`${value || ''}`}
+                  error={error?.message}
+                  onBlur={onBlur}
+                  placeholder="Age*"
+                  keyboardType="number-pad"
+                />
+              )}
+            />
+          </Container>
+        </ExtendedScrollView>
 
-        <Container gap="small" style={{ opacity }}>
-          <Controller
-            control={control}
-            name="name"
-            render={({
-              field: { onChange, value, onBlur },
-              fieldState: { error },
-            }) => (
-              <Input
-                onChangeText={onChange}
-                value={value}
-                error={error?.message}
-                onBlur={onBlur}
-                placeholder="Name*"
-                maxChars={20}
-              />
+        <Container gap="small" style={styles.footer}>
+          <View style={styles.buttons}>
+            {isAuth && !route.params?.id && (
+              <TertiaryButton
+                wrapperStyle={styles.button}
+                onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
+                I’ll do this later
+              </TertiaryButton>
             )}
-          />
-          <Controller
-            control={control}
-            name="age"
-            render={({
-              field: { onChange, value, onBlur },
-              fieldState: { error },
-            }) => (
-              <Input
-                onChangeText={onChange}
-                value={`${value || ''}`}
-                error={error?.message}
-                onBlur={onBlur}
-                placeholder="Age*"
-                keyboardType="number-pad"
-              />
+            {!!route.params?.id && (
+              <TertiaryButton
+                wrapperStyle={styles.button}
+                rightIcon={TrashIcon}
+                onPress={() => setIsOpenedConfirmModal(true)}>
+                Delete profile
+              </TertiaryButton>
             )}
-          />
+            <PrimaryButton
+              wrapperStyle={styles.button}
+              rightIcon={props => (
+                <CheckMarkIcon {...props} height={16} width={16} />
+              )}
+              onPress={onSubmit}
+              disabled={!isDirty || !isValid}>
+              Save
+            </PrimaryButton>
+          </View>
         </Container>
-      </ScrollView>
-      <Container gap="small" style={styles.footer}>
-        <View style={styles.buttons}>
-          {isAuth && !route.params?.id && (
-            <TertiaryButton
-              wrapperStyle={styles.button}
-              onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
-              I’ll do this later
-            </TertiaryButton>
-          )}
-          {!!route.params?.id && (
-            <TertiaryButton
-              wrapperStyle={styles.button}
-              rightIcon={TrashIcon}
-              onPress={() => setIsOpenedConfirmModal(true)}>
-              Delete profile
-            </TertiaryButton>
-          )}
-          <PrimaryButton
-            wrapperStyle={styles.button}
-            rightIcon={props => (
-              <CheckMarkIcon {...props} height={16} width={16} />
-            )}
-            onPress={onSubmit}
-            disabled={!isDirty || !isValid}>
-            Save
-          </PrimaryButton>
-        </View>
-      </Container>
 
-      <Loader visible={isLoading} />
+        <Loader visible={isLoading} />
 
-      <ConfirmModal
-        visible={isOpenedConfirmModal}
-        onClose={() => setIsOpenedConfirmModal(false)}
-        onSubmit={onRemove}
-        title="Delete profile?"
-      />
-    </SafeAreaView>
+        <ConfirmModal
+          visible={isOpenedConfirmModal}
+          onClose={() => setIsOpenedConfirmModal(false)}
+          onSubmit={onRemove}
+          title="Delete profile?"
+        />
+      </SafeAreaView>
+    </Wrapper>
   );
 };

@@ -2,8 +2,8 @@ import {
   KeyboardAvoidingView,
   Modal,
   ModalProps,
+  Platform,
   Pressable,
-  StyleSheet,
   TouchableOpacity,
   View,
   useWindowDimensions,
@@ -15,11 +15,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Container, Typography, Loader } from '../../base';
 import { IconButton } from '../../buttons';
 import CloseIcon from '@/assets/icons/close.svg';
-import { BEHAVIOR } from '@/constants';
 import { ReactNode } from 'react';
 import { ToastLayout } from '@/layouts';
-import { SafeAreaView } from 'react-native';
-import { TouchableWithoutFeedback } from 'react-native';
+import { BEHAVIOR } from '@/constants';
+import { useKeyboardContext } from '@/hooks';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
@@ -38,6 +37,8 @@ interface Props extends Omit<ModalProps, Excluded> {
   isLastInStack?: boolean;
 }
 
+const Wrapper = Platform.OS === 'ios' ? KeyboardAvoidingView : View;
+
 export const ActionSheetLayout = ({
   children,
   onClose,
@@ -50,6 +51,8 @@ export const ActionSheetLayout = ({
   isLastInStack = true,
   ...rest
 }: Props) => {
+  const { isOpened } = useKeyboardContext();
+
   const { bottom, top } = useSafeAreaInsets();
   const { height } = useWindowDimensions();
 
@@ -57,17 +60,21 @@ export const ActionSheetLayout = ({
 
   return (
     <Modal {...rest} onRequestClose={onClose} animationType="slide" transparent>
-      <KeyboardAvoidingView style={styles.avoiding} behavior={BEHAVIOR}>
-        <BlurView
-          style={styles.blur}
-          overlayColor={palette.background.overlay}
-          blurAmount={2}
-        />
+      <BlurView
+        style={styles.blur}
+        overlayColor={palette.background.overlay}
+        blurAmount={2}
+      />
 
-        <Loader visible={isLoading} />
-        <Pressable style={styles.overlay} onPress={onClose} />
+      <Loader visible={isLoading} />
+      <Pressable style={styles.overlay} onPress={onClose} />
 
-        <View style={styles.content}>
+      <Wrapper behavior={BEHAVIOR} style={[styles.avoiding]}>
+        <View
+          style={[
+            styles.content,
+            isOpened && Platform.OS === 'ios' && { paddingBottom: 8 },
+          ]}>
           <Container
             gap="small"
             style={[styles.header, !title && { paddingVertical: 12 }]}>
@@ -98,8 +105,9 @@ export const ActionSheetLayout = ({
 
           {children}
         </View>
-        {isLastInStack && <ToastLayout />}
-      </KeyboardAvoidingView>
+      </Wrapper>
+
+      {isLastInStack && <ToastLayout />}
     </Modal>
   );
 };

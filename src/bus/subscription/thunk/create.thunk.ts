@@ -85,8 +85,6 @@ export const createItem = createAsyncThunk(
 
         const family = familySelectors.getMyDetail(getState() as RootState);
 
-        console.log(purchase, family?.id || 0);
-
         await confirmSubscription(purchase, family?.id || 0);
 
         if (Platform.OS === 'ios') {

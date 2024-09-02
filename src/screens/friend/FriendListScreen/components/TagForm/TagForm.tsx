@@ -4,6 +4,7 @@ import {
   ChildCard,
   ConfirmModal,
   Container,
+  ExtendedScrollView,
   Input,
   PickFriendsModal,
   PrimaryButton,
@@ -11,7 +12,7 @@ import {
   TertiaryButton,
   Typography,
 } from '@/components';
-import { ScrollView, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
 import { Controller } from 'react-hook-form';
 import { styles } from './styles';
 
@@ -20,6 +21,7 @@ import TrashIcon from '@/assets/icons/trash.svg';
 
 import { useState } from 'react';
 import { groupKidsByFamily } from '@/helpers';
+import { BEHAVIOR } from '@/constants';
 
 interface Props {
   id: number | null;
@@ -49,7 +51,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
       visible={visible}
       onClose={onClose}
       title={''}>
-      <ScrollView>
+      <ExtendedScrollView>
         <Container gap="small">
           <Controller
             name="title"
@@ -69,10 +71,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
             <Controller
               control={control}
               name="kids"
-              render={({
-                field: { value, onChange },
-                fieldState: { error },
-              }) => (
+              render={({ field: { value, onChange } }) => (
                 <>
                   <View style={!!value.length && styles.childrenList}>
                     {groupKidsByFamily(value).map(child => (
@@ -100,7 +99,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
             />
           </View>
         </Container>
-      </ScrollView>
+      </ExtendedScrollView>
       <Container gap="small">
         <View style={styles.footer}>
           <Controller
@@ -141,6 +140,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
           )}
         </View>
       </Container>
+
       <ConfirmModal
         visible={modalType === 'confirm'}
         onClose={() => setModalType('')}

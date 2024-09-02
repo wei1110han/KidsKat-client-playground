@@ -12,9 +12,7 @@ export const getStyles = ({ bottom, height, top }: Props) =>
     blur: {
       ...StyleSheet.absoluteFillObject,
     },
-    avoiding: {
-      flex: 1,
-    },
+
     overlay: {
       flex: 1,
       width: '100%',
@@ -29,16 +27,18 @@ export const getStyles = ({ bottom, height, top }: Props) =>
       verticalAlign: 'middle',
       marginTop: 4,
     },
+    avoiding: {
+      maxHeight: height - 64,
+    },
     content: {
       backgroundColor: palette.background.default,
 
       borderTopLeftRadius: 30,
       borderTopRightRadius: 30,
 
-      paddingBottom: bottom + 16,
+      paddingBottom: bottom + 8,
 
       // height: 100,
-      maxHeight: height - 64,
 
       marginTop: top,
     },
