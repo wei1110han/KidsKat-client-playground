@@ -9,7 +9,12 @@ import {
 
 import { useData } from './useData';
 import { Container, ExtendedScrollView, Typography } from '@/components/base';
-import { TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import {
+  Platform,
+  TouchableOpacity,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { styles } from './styles';
 import { getNewArr, groupKidsByFamily, showToast } from '@/helpers';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -90,10 +95,24 @@ export const BaseInfoForm = ({
 }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
+  const { height } = useWindowDimensions();
+  const { top, bottom } = useSafeAreaInsets();
+  const { height: keyboardHeight, isOpened: isKeyboardOpened } =
+    useKeyboardContext();
+
+  const maxHeight = useMemo(
+    () =>
+      height -
+      top -
+      bottom -
+      (!isKeyboardOpened && !modalType ? keyboardHeight : 0) -
+      128,
+    [isKeyboardOpened, keyboardHeight, bottom, top, height, modalType],
+  );
+
   const {
     children,
-    checkThatGuestKidIsSelected,
-    checkThatHostKidIsSelected,
+
     isEventStarted,
     eventDate,
     eventType,
@@ -153,7 +172,9 @@ export const BaseInfoForm = ({
       title={EVENT_TITLES[typedType]}>
       {!!children.length && (
         <>
-          <ExtendedScrollView style={[styles.content, { height: 310 }]}>
+          <ExtendedScrollView
+            keyboardShouldPersistTaps={'always'}
+            style={[styles.content, { maxHeight }]}>
             <Container gap="small">
               <Controller
                 control={control}
@@ -217,17 +238,13 @@ export const BaseInfoForm = ({
                           key={child.id}
                           child={child}
                           isActive={value.includes(child.id)}
-                          onPress={
-                            checkThatHostKidIsSelected(child.id) &&
-                            isEventStarted
-                              ? undefined
-                              : () =>
-                                  onChange(
-                                    getNewArr({
-                                      entities: value,
-                                      entity: child.id,
-                                    }),
-                                  )
+                          onPress={() =>
+                            onChange(
+                              getNewArr({
+                                entities: value,
+                                entity: child.id,
+                              }),
+                            )
                           }
                         />
                       ))}
@@ -267,23 +284,20 @@ export const BaseInfoForm = ({
                       {groupKidsByFamily(value).map(child => (
                         <View key={child.id} style={styles.receiver}>
                           <ShortChildCard child={child} isActive />
-                          {isEventStarted &&
-                          checkThatGuestKidIsSelected(child.id) ? undefined : (
-                            <IconButton
-                              style={styles.receiverClose}
-                              padding={4}
-                              onPress={() =>
-                                onChange(
-                                  getNewArr({
-                                    entities: value,
-                                    entity: child,
-                                    key: 'id',
-                                  }),
-                                )
-                              }>
-                              <CloseIcon color={palette.text.hints} />
-                            </IconButton>
-                          )}
+                          <IconButton
+                            style={styles.receiverClose}
+                            padding={4}
+                            onPress={() =>
+                              onChange(
+                                getNewArr({
+                                  entities: value,
+                                  entity: child,
+                                  key: 'id',
+                                }),
+                              )
+                            }>
+                            <CloseIcon color={palette.text.hints} />
+                          </IconButton>
                         </View>
                       ))}
                     </ScrollView>

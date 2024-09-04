@@ -20,6 +20,8 @@ interface Props {
   onChange: (date: Date) => void;
 
   onClose: () => void;
+
+  isStartDate?: boolean;
 }
 
 const isAndroid = Platform.OS === 'android';
@@ -29,7 +31,12 @@ const INITIAL_PICKER_STATE = {
   time: false,
 };
 
-export const PickerModal = ({ date, onChange, onClose }: Props) => {
+export const PickerModal = ({
+  date,
+  onChange,
+  onClose,
+  isStartDate,
+}: Props) => {
   const [selectedDate, setSelectedDate] = useState(date);
 
   const [pickerState, setPickerState] = useModalState({
@@ -40,8 +47,8 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
   const today = useSelector(refreshSelectors.getDate);
 
   const minDate = useMemo(() => {
-    return moment().toDate();
-  }, [today]);
+    return isStartDate ? undefined : moment().toDate();
+  }, [today, isStartDate]);
 
   const renderAndroid = useMemo(
     () =>
@@ -58,7 +65,7 @@ export const PickerModal = ({ date, onChange, onClose }: Props) => {
           minuteInterval={5}
           onChange={(e, date) => {
             if (date) {
-              if (moment(date).isBefore(minDate)) {
+              if (!isStartDate && moment(date).isBefore(minDate)) {
                 showToast({
                   title: 'Date is incorrect',
                   type: 'error',
