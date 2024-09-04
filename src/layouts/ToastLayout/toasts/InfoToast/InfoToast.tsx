@@ -41,7 +41,7 @@ export const InfoToast = ({ hide, text1, props }: ToastConfigParams<Props>) => {
         <IconButton onPress={() => hide()} style={styles.close}>
           <CloseIcon color={palette.text.tertiary} height={15} width={15} />
         </IconButton>
-        <View style={styles.icon}>{ICONS[props.icon]}</View>
+        <View style={styles.icon}>{ICONS['excited_face']}</View>
         <Typography
           color="secondary"
           numberOfLines={3}

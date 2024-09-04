@@ -63,10 +63,8 @@ export const useInitNotifications = () => {
             return Linking.openURL('kidskat://client/home/invites');
           }
 
-          if (
-            ['EVENT_UPDATED', 'EVENT_CANCELED'].includes(_notification?.type)
-          ) {
-            return Linking.openURL('kidskat://client/notifications/0');
+          if (['EVENT_CANCELED'].includes(_notification?.type)) {
+            await Linking.openURL('kidskat://client/notifications/0');
           }
 
           if (_notification?.event) {

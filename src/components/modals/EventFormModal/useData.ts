@@ -116,6 +116,6 @@ export const useData = ({ onClose, visible, id }: Args) => {
     setStep,
     setDefault,
     watch,
-    isDirty,
+    isDirty: !id || isDirty,
   };
 };
