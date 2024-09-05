@@ -14,8 +14,8 @@ import { Linking, Platform } from 'react-native';
 import { Notification } from '@/bus/notification';
 import { eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
-import { reset } from '@/navigation';
 import { FRIENDSHIP_TYPES } from '@/bus/notification/constants';
+import { showToast } from '@/helpers';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
@@ -63,15 +63,8 @@ export const useInitNotifications = () => {
             return Linking.openURL('kidskat://client/home/invites');
           }
 
-          if (
-            ['EVENT_UPDATED', 'EVENT_CANCELED'].includes(_notification?.type)
-          ) {
-            dispatch(
-              uiActions.updateRoute({
-                name: Routes.NOTIFICATION_LIST,
-                payload: {},
-              }),
-            );
+          if (['EVENT_CANCELED'].includes(_notification?.type)) {
+            await Linking.openURL('kidskat://client/notifications/0');
           }
 
           if (_notification?.event) {
@@ -83,7 +76,15 @@ export const useInitNotifications = () => {
             ).unwrap();
 
             if (isApiError(response) || response.status === 'CANCELED') {
-              return Linking.openURL('kidskat://client/notifications/0');
+              await Linking.openURL('kidskat://client/notifications/0');
+
+              return showToast({
+                type: 'error',
+                title: 'This event has been canceled.',
+                props: {
+                  icon: 'dog',
+                },
+              });
             }
 
             payload['eventId'] = response.id;

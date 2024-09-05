@@ -57,6 +57,7 @@ export const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     gap: 8,
+    paddingBottom: 4,
   },
   button: {
     flex: 1,

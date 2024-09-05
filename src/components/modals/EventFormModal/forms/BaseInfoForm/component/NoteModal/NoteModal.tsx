@@ -7,6 +7,7 @@ import CheckMark from '@/assets/icons/check-mark.svg';
 import { PrimaryButton } from '@/components/buttons';
 import { styles } from './styles';
 import { ScrollView, TextInput } from 'react-native';
+import { useKeyboardContext } from '@/hooks';
 
 interface Props {
   visible: boolean;
@@ -21,6 +22,8 @@ export const NoteModal = ({ note, onChange, ...rest }: Props) => {
 
   const [value, setValue] = useState(note);
 
+  const { isOpened } = useKeyboardContext();
+
   useEffect(() => {
     setValue(note);
   }, [note]);
@@ -30,6 +33,12 @@ export const NoteModal = ({ note, onChange, ...rest }: Props) => {
       ref.current?.focus();
     }
   }, [rest.visible]);
+
+  useEffect(() => {
+    if (!isOpened) {
+      rest.onClose();
+    }
+  }, [isOpened]);
 
   return (
     <ActionSheetLayout {...rest} title="Note from host">

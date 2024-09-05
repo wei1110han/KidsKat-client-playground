@@ -12,16 +12,23 @@ import {
   TertiaryButton,
   Typography,
 } from '@/components';
-import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  ScrollView,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { Controller } from 'react-hook-form';
 import { styles } from './styles';
 
 import PlusIcon from '@/assets/icons/small-plus.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { groupKidsByFamily } from '@/helpers';
 import { BEHAVIOR } from '@/constants';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useKeyboardContext } from '@/hooks';
 
 interface Props {
   id: number | null;
@@ -34,6 +41,16 @@ type ModalTypes = 'friends' | 'confirm';
 
 export const TagForm = ({ id, onClose, visible }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
+
+  const { height } = useWindowDimensions();
+  const { top, bottom } = useSafeAreaInsets();
+  const { height: keyboardHeight, isOpened: isKeyboardOpened } =
+    useKeyboardContext();
+
+  const maxHeight = useMemo(
+    () => height - top - bottom - (isKeyboardOpened ? keyboardHeight : 0) - 164,
+    [isKeyboardOpened, keyboardHeight, bottom, top, height],
+  );
 
   const {
     control,
@@ -51,7 +68,10 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
       visible={visible}
       onClose={onClose}
       title={''}>
-      <ExtendedScrollView>
+      <ExtendedScrollView
+        style={{
+          maxHeight,
+        }}>
         <Container gap="small">
           <Controller
             name="title"
@@ -74,6 +94,15 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
               render={({ field: { value, onChange } }) => (
                 <>
                   <View style={!!value.length && styles.childrenList}>
+                    {groupKidsByFamily(value).map(child => (
+                      <ChildCard
+                        key={child.id}
+                        child={child}
+                        onPressClose={() =>
+                          onChange(value.filter(({ id }) => id !== child.id))
+                        }
+                      />
+                    ))}
                     {groupKidsByFamily(value).map(child => (
                       <ChildCard
                         key={child.id}

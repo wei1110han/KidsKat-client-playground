@@ -1,21 +1,18 @@
 import { Typography } from '@/components/base';
 import moment from 'moment-timezone';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import { styles } from './styles';
 import { Pressable, View } from 'react-native';
 
-import NativePicker from '@react-native-community/datetimepicker';
-import palette from '@/themes/palettes/light.palette';
-import { useState } from 'react';
 import { PickerModal } from './PickerModal';
 import { useModalState } from '@/hooks';
 
 interface Props {
   value: Date;
   onChange: (date: Date) => void;
+  isStartDate?: boolean;
 }
 
-export const Picker = ({ onChange, value }: Props) => {
+export const Picker = ({ onChange, value, isStartDate }: Props) => {
   const [isOpened, setIsOpened] = useModalState<boolean>({
     defaultValue: false,
     close: () => false,
@@ -34,6 +31,7 @@ export const Picker = ({ onChange, value }: Props) => {
           onClose={() => setIsOpened(false)}
           date={value}
           onChange={onChange}
+          isStartDate={isStartDate}
         />
       )}
     </View>

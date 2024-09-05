@@ -1,5 +1,5 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
-import { Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import {
   Control,
   Controller,
@@ -9,7 +9,7 @@ import {
 
 import { useData } from './useData';
 import { Container, ExtendedScrollView, Typography } from '@/components/base';
-import { TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { getNewArr, groupKidsByFamily, showToast } from '@/helpers';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -33,8 +33,6 @@ import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import moment from 'moment-timezone';
 import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 import { PickFriendsModal, CancelEventModal } from '@/components/modals';
-import { useKeyboardContext } from '@/hooks';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface ConfirmModalState {
   type: ('date' | 'location')[];
@@ -92,9 +90,7 @@ export const BaseInfoForm = ({
 
   const {
     children,
-    checkThatGuestKidIsSelected,
-    checkThatHostKidIsSelected,
-    isEventStarted,
+
     eventDate,
     eventType,
   } = useData({ onClose, visible });
@@ -114,7 +110,10 @@ export const BaseInfoForm = ({
       if (isInThePast(endDate)) {
         return showToast({
           type: 'error',
-          title: 'Please select a future end time.',
+          props: {
+            icon: 'excited_face',
+          },
+          title: 'Please choose a future end time.',
         });
       }
 
@@ -124,6 +123,9 @@ export const BaseInfoForm = ({
       ) {
         return showToast({
           type: 'error',
+          props: {
+            icon: 'excited_face',
+          },
           title: 'Please add at least one guest or email.',
         });
       }
@@ -153,7 +155,9 @@ export const BaseInfoForm = ({
       title={EVENT_TITLES[typedType]}>
       {!!children.length && (
         <>
-          <ExtendedScrollView style={[styles.content, { height: 310 }]}>
+          <ExtendedScrollView
+            keyboardShouldPersistTaps={'always'}
+            style={[styles.content]}>
             <Container gap="small">
               <Controller
                 control={control}
@@ -217,17 +221,13 @@ export const BaseInfoForm = ({
                           key={child.id}
                           child={child}
                           isActive={value.includes(child.id)}
-                          onPress={
-                            checkThatHostKidIsSelected(child.id) &&
-                            isEventStarted
-                              ? undefined
-                              : () =>
-                                  onChange(
-                                    getNewArr({
-                                      entities: value,
-                                      entity: child.id,
-                                    }),
-                                  )
+                          onPress={() =>
+                            onChange(
+                              getNewArr({
+                                entities: value,
+                                entity: child.id,
+                              }),
+                            )
                           }
                         />
                       ))}
@@ -267,23 +267,20 @@ export const BaseInfoForm = ({
                       {groupKidsByFamily(value).map(child => (
                         <View key={child.id} style={styles.receiver}>
                           <ShortChildCard child={child} isActive />
-                          {isEventStarted &&
-                          checkThatGuestKidIsSelected(child.id) ? undefined : (
-                            <IconButton
-                              style={styles.receiverClose}
-                              padding={4}
-                              onPress={() =>
-                                onChange(
-                                  getNewArr({
-                                    entities: value,
-                                    entity: child,
-                                    key: 'id',
-                                  }),
-                                )
-                              }>
-                              <CloseIcon color={palette.text.hints} />
-                            </IconButton>
-                          )}
+                          <IconButton
+                            style={styles.receiverClose}
+                            padding={4}
+                            onPress={() =>
+                              onChange(
+                                getNewArr({
+                                  entities: value,
+                                  entity: child,
+                                  key: 'id',
+                                }),
+                              )
+                            }>
+                            <CloseIcon color={palette.text.hints} />
+                          </IconButton>
                         </View>
                       ))}
                     </ScrollView>

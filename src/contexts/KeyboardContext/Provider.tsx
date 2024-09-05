@@ -1,32 +1,57 @@
 import { KeyboardContext } from './context';
 import { PropsWithChildren, useEffect, useState } from 'react';
-import { Keyboard } from 'react-native';
+import { Keyboard, Platform } from 'react-native';
 
-export const KeyboardContextProvider = ({ children }: PropsWithChildren) => {
-  const [isOpened, setIsOpened] = useState(false);
-  const [height, setHeight] = useState(0);
-
+const useKeyboardHeight = (platforms: string[] = ['ios', 'android']) => {
+  const [keyboardHeight, setKeyboardHeight] = useState<number>(0);
   useEffect(() => {
-    Keyboard.addListener('keyboardWillShow', e => {
-      setHeight(e.endCoordinates.height);
+    if (isEventRequired(platforms)) {
+      let keyboardShowEvent = Keyboard.addListener(
+        'keyboardWillShow',
+        keyboardDidShow,
+      );
+      let keyboardHideEvent = Keyboard.addListener(
+        'keyboardWillHide',
+        keyboardDidHide,
+      );
 
-      setIsOpened(true);
-    });
-
-    Keyboard.addListener('keyboardWillHide', e => {
-      setHeight(e.endCoordinates.height);
-
-      setIsOpened(false);
-    });
-
-    return () => {
-      Keyboard.removeAllListeners('keyboardDidShow');
-      Keyboard.removeAllListeners('keyboardWillHide');
-    };
+      // cleanup function
+      return () => {
+        keyboardShowEvent.remove();
+        keyboardHideEvent.remove();
+      };
+    } else {
+      return () => {};
+    }
   }, []);
 
+  const isEventRequired = (platforms: any) => {
+    try {
+      return (
+        platforms?.map((p: string) => p?.toLowerCase()).indexOf(Platform.OS) !==
+          -1 || !platforms
+      );
+    } catch (ex: any) {}
+
+    return false;
+  };
+
+  const keyboardDidShow = (frames: any) => {
+    setKeyboardHeight(frames.endCoordinates.height);
+  };
+
+  const keyboardDidHide = () => {
+    setKeyboardHeight(0);
+  };
+
+  return keyboardHeight;
+};
+
+export const KeyboardContextProvider = ({ children }: PropsWithChildren) => {
+  const height = useKeyboardHeight();
+
   return (
-    <KeyboardContext.Provider value={{ isOpened, height }}>
+    <KeyboardContext.Provider value={{ isOpened: false, height }}>
       {children}
     </KeyboardContext.Provider>
   );
