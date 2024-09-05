@@ -64,8 +64,6 @@ export const PickerModal = ({
           display="inline"
           minuteInterval={5}
           onChange={(e, date) => {
-            console.log(date);
-
             if (date) {
               if (isStartDate) {
                 setTimeout(() => setSelectedDate(date), 50);

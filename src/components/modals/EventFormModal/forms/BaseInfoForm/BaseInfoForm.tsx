@@ -1,5 +1,5 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
-import { Dispatch, SetStateAction, useEffect, useMemo, useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 import {
   Control,
   Controller,
@@ -9,12 +9,7 @@ import {
 
 import { useData } from './useData';
 import { Container, ExtendedScrollView, Typography } from '@/components/base';
-import {
-  Platform,
-  TouchableOpacity,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { getNewArr, groupKidsByFamily, showToast } from '@/helpers';
 import { ScrollView } from 'react-native-gesture-handler';
@@ -38,8 +33,6 @@ import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import moment from 'moment-timezone';
 import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 import { PickFriendsModal, CancelEventModal } from '@/components/modals';
-import { useKeyboardContext } from '@/hooks';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface ConfirmModalState {
   type: ('date' | 'location')[];
@@ -95,25 +88,9 @@ export const BaseInfoForm = ({
 }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
-  const { height } = useWindowDimensions();
-  const { top, bottom } = useSafeAreaInsets();
-  const { height: keyboardHeight, isOpened: isKeyboardOpened } =
-    useKeyboardContext();
-
-  const maxHeight = useMemo(
-    () =>
-      height -
-      top -
-      bottom -
-      (!isKeyboardOpened && !modalType ? keyboardHeight : 0) -
-      128,
-    [isKeyboardOpened, keyboardHeight, bottom, top, height, modalType],
-  );
-
   const {
     children,
 
-    isEventStarted,
     eventDate,
     eventType,
   } = useData({ onClose, visible });

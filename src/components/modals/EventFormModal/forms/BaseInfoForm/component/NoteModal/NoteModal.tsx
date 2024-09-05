@@ -34,8 +34,6 @@ export const NoteModal = ({ note, onChange, ...rest }: Props) => {
     }
   }, [rest.visible]);
 
-  console.log(isOpened);
-
   useEffect(() => {
     if (!isOpened) {
       rest.onClose();

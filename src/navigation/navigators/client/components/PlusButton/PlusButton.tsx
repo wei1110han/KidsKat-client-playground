@@ -56,7 +56,6 @@ export const PlusButton = ({ children, ...rest }: Props) => {
           visible={isOpened}
           onClose={() => {
             setIsOpened(false);
-            console.log('tested');
           }}
         />
       )}
