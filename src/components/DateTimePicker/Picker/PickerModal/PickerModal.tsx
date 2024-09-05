@@ -64,8 +64,12 @@ export const PickerModal = ({
           display="inline"
           minuteInterval={5}
           onChange={(e, date) => {
+            console.log(date);
+
             if (date) {
-              if (!isStartDate && moment(date).isBefore(minDate)) {
+              if (isStartDate) {
+                setTimeout(() => setSelectedDate(date), 50);
+              } else if (moment(date).isBefore(minDate)) {
                 showToast({
                   title: 'Date is incorrect',
                   type: 'error',

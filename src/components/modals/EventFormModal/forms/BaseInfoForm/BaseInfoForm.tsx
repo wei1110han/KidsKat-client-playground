@@ -133,7 +133,10 @@ export const BaseInfoForm = ({
       if (isInThePast(endDate)) {
         return showToast({
           type: 'error',
-          title: 'Please select a future end time.',
+          props: {
+            icon: 'excited_face',
+          },
+          title: 'Please choose a future end time.',
         });
       }
 
@@ -143,6 +146,9 @@ export const BaseInfoForm = ({
       ) {
         return showToast({
           type: 'error',
+          props: {
+            icon: 'excited_face',
+          },
           title: 'Please add at least one guest or email.',
         });
       }
@@ -174,7 +180,7 @@ export const BaseInfoForm = ({
         <>
           <ExtendedScrollView
             keyboardShouldPersistTaps={'always'}
-            style={[styles.content, { maxHeight }]}>
+            style={[styles.content]}>
             <Container gap="small">
               <Controller
                 control={control}
