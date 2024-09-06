@@ -69,9 +69,11 @@ export const PickerModal = ({
                 setTimeout(() => setSelectedDate(date), 50);
               } else if (moment(date).isBefore(minDate)) {
                 showToast({
-                  title: 'Date is incorrect',
                   type: 'error',
-                  position: 'bottom',
+                  props: {
+                    icon: 'excited_face',
+                  },
+                  title: 'Please choose a future end time.',
                 });
               } else {
                 setTimeout(() => setSelectedDate(date), 50);

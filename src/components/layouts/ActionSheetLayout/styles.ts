@@ -12,6 +12,7 @@ export const getStyles = ({ bottom, height, keyboardHeight, top }: Props) =>
   StyleSheet.create({
     safeAreaView: {
       flex: 1,
+      zIndex: 3,
     },
     blur: {
       ...StyleSheet.absoluteFillObject,
@@ -63,6 +64,7 @@ export const getStyles = ({ bottom, height, keyboardHeight, top }: Props) =>
       left: 0,
       right: 0,
 
-      height: bottom,
+      height: Platform.OS === 'ios' ? bottom : 32,
+      zIndex: 2,
     },
   });
