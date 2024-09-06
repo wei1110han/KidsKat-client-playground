@@ -103,15 +103,6 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
                         }
                       />
                     ))}
-                    {groupKidsByFamily(value).map(child => (
-                      <ChildCard
-                        key={child.id}
-                        child={child}
-                        onPressClose={() =>
-                          onChange(value.filter(({ id }) => id !== child.id))
-                        }
-                      />
-                    ))}
                   </View>
 
                   <PickFriendsModal

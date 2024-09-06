@@ -101,9 +101,8 @@ export const ActionSheetLayout = ({
             {children}
           </View>
         </Wrapper>
+        {isLastInStack && <ToastLayout />}
       </SafeAreaView>
-
-      {isLastInStack && <ToastLayout />}
     </Modal>
   );
 };
