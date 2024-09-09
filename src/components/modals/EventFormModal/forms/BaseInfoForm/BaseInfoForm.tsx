@@ -117,6 +117,11 @@ export const BaseInfoForm = ({
         });
       }
 
+      console.log(
+        !watch('emails').filter(({ value }) => value).length &&
+          !watch('guestKids').length,
+      );
+
       if (
         !watch('emails').filter(({ value }) => value).length &&
         !watch('guestKids').length
