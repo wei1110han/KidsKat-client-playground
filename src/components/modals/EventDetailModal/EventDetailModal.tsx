@@ -58,6 +58,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     setId,
     modalType,
     setModalType,
+    newId,
   } = useData({ id, onClose });
 
   const today = useSelector(refreshSelectors.getDate);
@@ -86,8 +87,8 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   }, [detail]);
 
   const _id = useMemo(
-    () => (modalType === 'form' ? id : undefined),
-    [modalType],
+    () => (modalType === 'form' ? newId : undefined),
+    [modalType, newId],
   );
 
   const isCanEdited = useMemo(() => {
@@ -105,12 +106,12 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   return (
     <ActionSheetLayout
       isLastInStack={!modalType && !familyId}
-      isLoading={isLoading || detail?.id !== id}
+      isLoading={isLoading}
       title=""
       onClose={onClose}
       visible={visible}>
       <Container style={styles.wrapper}>
-        {!isLoading && detail?.id === id && (
+        {!isLoading && detail?.id === newId && (
           <ScrollView showsVerticalScrollIndicator={false}>
             <EventDetailCard
               event={detail}

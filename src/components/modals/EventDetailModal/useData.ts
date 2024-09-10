@@ -161,5 +161,6 @@ export const useData = ({ id, onClose }: Props) => {
     setId: _setId,
     modalType,
     setModalType,
+    newId: _id,
   };
 };

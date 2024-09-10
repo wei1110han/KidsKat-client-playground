@@ -15,7 +15,10 @@ import { isApiError } from '@/guards';
 import { fetchFriendsItems } from './thunk/fetch.thunk';
 import { Event } from './namespace';
 
-const excludeEvent = (id: number) => (event: Event.Item) => event.id !== id;
+const excludeEvent = (id: number) => (event: Event.Detail) => event.id !== id;
+const changeEvent =
+  (oldId: number, newEvent: Event.Detail) => (event: Event.Detail) =>
+    event.id === oldId ? newEvent : event;
 
 const changeIsReactedEvent = (
   id: number,
@@ -116,6 +119,23 @@ const slice = createSlice({
         state.friendsItems = state.friendsItems.filter(excludeEvent(id));
         state.lastItems[type] = state.lastItems[type]?.filter(excludeEvent(id));
         state.newItems = state.newItems.filter(excludeEvent(id));
+      }
+    });
+    builder.addCase(updateItem.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        console.log(data.event?.guestKids);
+
+        state.list = state.list.map(changeEvent(data.id, data.event));
+        state.mainItems = state.mainItems.map(changeEvent(data.id, data.event));
+        state.subItems = state.subItems.map(changeEvent(data.id, data.event));
+        state.friendsItems = state.friendsItems.map(
+          changeEvent(data.id, data.event),
+        );
+        state.newItems = state.newItems.map(changeEvent(data.id, data.event));
+
+        state.detail = data.event;
       }
     });
 

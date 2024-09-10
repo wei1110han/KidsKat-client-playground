@@ -58,13 +58,8 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const date = useMemo(() => getDate(selectedDate), [selectedDate]);
 
   const { onCreate } = useCreate(onClose);
-  const {
-    onUpdate,
-    defaultValues,
-    detail,
-    confirmModalState,
-    setConfirmModalState,
-  } = useUpdate({ onClose, id });
+  const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =
+    useUpdate({ onClose, id });
 
   const DEFAULT_VALUES: Event.Form = {
     type: '',
