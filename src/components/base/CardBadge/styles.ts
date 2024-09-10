@@ -19,16 +19,11 @@ export const styles = StyleSheet.create({
   },
 
   shadowAndroid: {
-    width: '100%',
-    backgroundColor: palette.system.shadow,
-
-    // shadowColor: palette.system.shadow,
-
-    position: 'absolute',
-    bottom: 7,
-
-    elevation: 6,
-    height: 2,
+    shadowColor: palette.system.shadow,
+    shadowOffset: { width: 1, height: 1 },
+    shadowOpacity: 0.4,
+    shadowRadius: 3,
+    elevation: 5,
   },
 
   content: {
