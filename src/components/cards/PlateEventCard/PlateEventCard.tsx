@@ -39,7 +39,7 @@ export const PlateEventCard = ({
   const { styles } = getStyles({ width });
 
   const myGuests = useMemo(
-    () => event.guestKids.filter(kid => familyId === kid.familyId),
+    () => event.guestKids?.filter(kid => familyId === kid.familyId) || [],
     [event, familyId],
   );
 
