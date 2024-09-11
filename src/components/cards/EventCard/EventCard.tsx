@@ -42,9 +42,9 @@ export const EventCard = ({
   const { date, isToday, startTime } = useEventDate({ event });
 
   const name = useMemo(() => {
-    const hostKids = [...event.hostKids].sort(
-      (prev, curr) => prev.id - curr.id,
-    );
+    const hostKids = event?.hostKids?.length
+      ? [...event.hostKids].sort((prev, curr) => prev.id - curr.id)
+      : [];
 
     return (
       <>
