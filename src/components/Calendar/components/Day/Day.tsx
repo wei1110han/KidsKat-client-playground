@@ -44,7 +44,7 @@ export const Day = ({
 
   const checkIsActive = (date: string) => selectedDate === date;
   const checkThatEventIsReplied = (event: Event.Detail) =>
-    event.guestKids.some(
+    (event?.guestKids ?? []).some(
       ({ familyId, status }) => familyId === family?.id && status === 'COMING',
     );
 
