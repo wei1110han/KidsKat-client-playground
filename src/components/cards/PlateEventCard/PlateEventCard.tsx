@@ -76,7 +76,7 @@ export const PlateEventCard = ({
   );
 
   const name = useMemo(() => {
-    const hostKids = [...event.hostKids].sort(
+    const hostKids = [...(event.hostKids ?? [])].sort(
       (prev, curr) => prev.id - curr.id,
     );
 
