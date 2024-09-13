@@ -3,7 +3,7 @@ import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { ShortChildCard } from '@/components/cards';
 import { FlatList, ScrollView, View } from 'react-native';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { styles } from './styles';
 import {
   Emails,
@@ -105,12 +105,12 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   return (
     <ActionSheetLayout
       isLastInStack={!modalType && !familyId}
-      isLoading={isLoading}
+      isLoading={isLoading || newId !== detail?.id}
       title=""
       onClose={onClose}
       visible={visible}>
       <Container style={styles.wrapper}>
-        {!isLoading && detail?.id === newId && (
+        {!isLoading && detail && (
           <ScrollView showsVerticalScrollIndicator={false}>
             <EventDetailCard
               event={detail}

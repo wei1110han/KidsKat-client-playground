@@ -3,7 +3,7 @@ import { ActionSheetLayout } from '@/components/layouts';
 import { FamilySelect } from '@/components/selects';
 import { PrimaryButton, SecondaryButton } from '@/components/buttons';
 import { useData } from './useData';
-import { FlatList, Share, useWindowDimensions } from 'react-native';
+import { FlatList, useWindowDimensions } from 'react-native';
 
 import SaveIcon from '@/assets/icons/check-mark.svg';
 import SearchIcon from '@/assets/icons/search.svg';
@@ -47,8 +47,7 @@ export const PickFriendsModal = ({
   isCalendar,
 }: Props) => {
   const [children, setChildren] = useState<Child.Item[]>([]);
-  const { items, isLoading, childItems, setSelectedTag, selectedTag, tags } =
-    useData();
+  const { items, setSelectedTag, selectedTag, tags } = useData();
 
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
@@ -73,14 +72,8 @@ export const PickFriendsModal = ({
 
   const onShare = share;
 
-  const data = selectedTag ? childItems : items;
-
   return (
-    <ActionSheetLayout
-      isLoading={isLoading}
-      visible={visible}
-      onClose={onClose}
-      title={title}>
+    <ActionSheetLayout visible={visible} onClose={onClose} title={title}>
       {withTags && !!tags?.length && (
         <Tags onSelectTag={setSelectedTag} selected={selectedTag} tags={tags} />
       )}
@@ -120,7 +113,7 @@ export const PickFriendsModal = ({
             </View>
           </View>
         }
-        data={data}
+        data={items as any[]}
         contentContainerStyle={styles.listContainer}
         keyExtractor={({ id }) => `${id}`}
         renderItem={({ item }) =>
@@ -162,7 +155,7 @@ export const PickFriendsModal = ({
         }
       />
 
-      {!single && !!data.length && (
+      {!single && !!items.length && (
         <Container gap="small" style={styles.footer}>
           <PrimaryButton
             rightIcon={props => <SaveIcon {...props} height={15} width={15} />}

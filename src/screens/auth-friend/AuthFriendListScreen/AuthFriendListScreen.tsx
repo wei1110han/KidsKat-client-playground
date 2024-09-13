@@ -43,7 +43,6 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
     onShare,
     items,
     isLoading,
-    setWasSent,
     myFamily,
     _value,
     set_value,
@@ -84,7 +83,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
 
         <FlatList
           ListEmptyComponent={
-            value ? (
+            useDebounce(value && !isLoading, 200) ? (
               <Container gap="small" style={styles.empty}>
                 <EmptyIcon />
                 <Typography
@@ -110,7 +109,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           style={styles.list}
           contentContainerStyle={styles.listContainer}
           data={
-            useDebounce(_value === value && value.replace(/\D/g, ''), 100)
+            useDebounce(_value === value && value.replace(/\D/g, ''), 200)
               ? items
               : []
           }

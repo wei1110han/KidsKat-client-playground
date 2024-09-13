@@ -1,17 +1,14 @@
 import { friendActions, friendSelectors } from '@/bus/friend';
 import { Tag, tagSelectors } from '@/bus/tag';
 import { uiSelectors } from '@/bus/ui';
-import { useAppDispatch, useQueryRefresh } from '@/hooks';
+import { useQueryRefresh } from '@/hooks';
 import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 export const useData = () => {
-  const dispatch = useAppDispatch();
-
   const tags = useSelector(tagSelectors.getItems);
 
-  const childItems = useSelector(friendSelectors.getItems);
-  const items = useSelector(friendSelectors.getFullItems);
+  const fullItems = useSelector(friendSelectors.getFullItems);
 
   const isLoading = useSelector(uiSelectors.getLoading('friend'));
 
@@ -25,5 +22,13 @@ export const useData = () => {
     ),
   });
 
-  return { items, childItems, tags, selectedTag, setSelectedTag, isLoading };
+  const items = useMemo(() => {
+    if (!selectedTag) {
+      return fullItems;
+    }
+
+    return tags.find(({ id }) => id === selectedTag.id)?.kids || [];
+  }, [selectedTag, fullItems, tags]);
+
+  return { items, tags, selectedTag, setSelectedTag, isLoading };
 };
