@@ -87,7 +87,7 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     const confirmAttemptDate = await getItem();
 
     const updateAttemptDate = async () => {
-      await setItem(dateHandler.addMinutes(new Date(), 1).toISOString());
+      await setItem(dateHandler.addMinutes(new Date(), 60).toISOString());
       setAttempt(0);
       showErrorAttemptToast();
 
