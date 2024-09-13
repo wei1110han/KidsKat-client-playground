@@ -9,6 +9,6 @@ export const styles = StyleSheet.create({
   },
   list: {
     gap: 8,
-    marginBottom: 8,
+    marginVertical: 8,
   },
 });

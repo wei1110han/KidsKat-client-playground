@@ -46,14 +46,13 @@ export const getStyles = ({ bottom, height, keyboardHeight, top }: Props) =>
         height - keyboardHeight - (bottom + 16 + (keyboardHeight ? 32 : top)),
 
       marginTop: top,
-      // flex: 1,
     },
     header: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
 
-      paddingVertical: 8,
+      paddingVertical: 16,
       paddingTop: 16,
     },
     footer: {
