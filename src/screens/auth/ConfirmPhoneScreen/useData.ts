@@ -5,10 +5,12 @@ import { isApiError } from '@/guards';
 import { AuthScreenProps, AuthStackParamList } from '@/navigation';
 import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { useAsyncStorage } from '@react-native-async-storage/async-storage';
 import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Routes } from '@/navigation/helpers/Routes';
 import { showToast } from '@/helpers';
+import { dateHandler } from '@/lib';
 
 const MINUTE = 60000;
 const ONE_HOUR = MINUTE * 60;
@@ -23,6 +25,7 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
   const [error, setError] = useState('');
   const [canResend, setCanResend] = useState(false);
   const [counter, setCounter] = useState(0);
+  const [attempt, setAttempt] = useState(0);
 
   const navigation =
     useNavigation<AuthScreenProps<Routes.CONFIRM_PHONE>['navigation']>();
@@ -69,9 +72,36 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     dispatch(authActions.resendCodeAsync({ phoneNumber: phone }));
     setCounter(prev => prev + 1);
   });
+
   const onConfirm = useActionMiddleware(async (verificationCode: string) => {
+    const { getItem, setItem, removeItem } = useAsyncStorage('CONFIRM_ATTEMPT');
     const [code, ...phoneNumberArr] = phone.split(' ');
     const phoneNumber = phoneNumberArr.join('');
+    const showErrorAttemptToast = () =>
+      showToast({
+        title: "You've reached the 3-attempt limit.\nPlease retry in 1 hour.",
+        type: 'error',
+        position: 'bottom',
+      });
+
+    const confirmAttemptDate = await getItem();
+    if (
+      confirmAttemptDate &&
+      !dateHandler.compare(
+        new Date(),
+        dateHandler.createDate(confirmAttemptDate),
+      ).secondDateIsEarlier
+    ) {
+      await removeItem();
+    } else if (confirmAttemptDate) {
+      setAttempt(0);
+      return showErrorAttemptToast();
+    }
+
+    if (attempt === 3) {
+      await setItem(dateHandler.addMinutes(new Date(), 1).toString());
+      return showErrorAttemptToast();
+    }
 
     const response = await dispatch(
       authActions.validateCodeAsync({
@@ -83,6 +113,7 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     ).unwrap();
 
     if (isApiError(response)) {
+      setAttempt(prev => prev + 1);
       return showToast({
         title: response.error.message,
         type: 'error',

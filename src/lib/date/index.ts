@@ -13,6 +13,10 @@ export const dateHandler = new (class DateHandler {
 
   addHours = (date: DateVariations, amount: number) =>
     moment(date).add(amount, 'hours');
+
+  //FIXME: Only for testing
+  addMinutes = (date: DateVariations, amount: number) =>
+    moment(date).add(amount, 'minutes');
   compare = (firstDate: DateVariations, secondDate: DateVariations) => ({
     secondDateIsEarlier: this.createDate(firstDate).isSameOrBefore(secondDate),
     secondDateIsPaster: this.createDate(firstDate).isSameOrAfter(secondDate),
