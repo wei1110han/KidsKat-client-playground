@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   row: {
+    marginTop: 8,
     flexDirection: 'row',
     gap: 25,
   },

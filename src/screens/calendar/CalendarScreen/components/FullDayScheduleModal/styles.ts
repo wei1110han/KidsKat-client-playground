@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: 16,
 
+    marginTop: 8,
     paddingBottom: 12,
   },
 });
