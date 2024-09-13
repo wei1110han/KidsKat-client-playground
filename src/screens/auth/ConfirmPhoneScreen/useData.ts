@@ -6,20 +6,30 @@ import { AuthScreenProps, AuthStackParamList } from '@/navigation';
 import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { useAsyncStorage } from '@react-native-async-storage/async-storage';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Routes } from '@/navigation/helpers/Routes';
 import { showToast } from '@/helpers';
 import { dateHandler } from '@/lib';
+import moment from 'moment-timezone';
 
 const MINUTE = 60000;
 const ONE_HOUR = MINUTE * 60;
+const CONFIRM_ATTEMPT_KEY = 'CONFIRM_ATTEMPT';
 
 type Args = AuthStackParamList[Routes.CONFIRM_PHONE] & {
   isFromUser?: boolean;
 };
 
+const showErrorAttemptToast = () =>
+  showToast({
+    title: "You've reached the 3-attempt limit.\nPlease retry in 1 hour.",
+    type: 'error',
+    position: 'bottom',
+  });
+
 export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
+  const { getItem, setItem, removeItem } = useAsyncStorage(CONFIRM_ATTEMPT_KEY);
   const dispatch = useAppDispatch();
 
   const [error, setError] = useState('');
@@ -73,35 +83,50 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     setCounter(prev => prev + 1);
   });
 
+  const checkThatUserCanSendCode = useCallback(async () => {
+    const confirmAttemptDate = await getItem();
+
+    const updateAttemptDate = async () => {
+      await setItem(dateHandler.addMinutes(new Date(), 1).toISOString());
+      setAttempt(0);
+      showErrorAttemptToast();
+
+      return false;
+    };
+
+    if (!confirmAttemptDate) {
+      setAttempt(prev => prev + 1);
+
+      if (attempt > 2) {
+        return await updateAttemptDate();
+      }
+
+      return true;
+    }
+
+    const forbidden = moment(confirmAttemptDate).isAfter();
+
+    if (forbidden) {
+      showErrorAttemptToast();
+      return false;
+    }
+
+    if (attempt > 2) {
+      return await updateAttemptDate();
+    }
+
+    setAttempt(prev => prev + 1);
+
+    return true;
+  }, [attempt]);
+
   const onConfirm = useActionMiddleware(async (verificationCode: string) => {
-    const { getItem, setItem, removeItem } = useAsyncStorage('CONFIRM_ATTEMPT');
     const [code, ...phoneNumberArr] = phone.split(' ');
     const phoneNumber = phoneNumberArr.join('');
-    const showErrorAttemptToast = () =>
-      showToast({
-        title: "You've reached the 3-attempt limit.\nPlease retry in 1 hour.",
-        type: 'error',
-        position: 'bottom',
-      });
 
-    const confirmAttemptDate = await getItem();
-    if (
-      confirmAttemptDate &&
-      !dateHandler.compare(
-        new Date(),
-        dateHandler.createDate(confirmAttemptDate),
-      ).secondDateIsEarlier
-    ) {
-      await removeItem();
-    } else if (confirmAttemptDate) {
-      setAttempt(0);
-      return showErrorAttemptToast();
-    }
+    const canProceed = await checkThatUserCanSendCode();
 
-    if (attempt === 3) {
-      await setItem(dateHandler.addMinutes(new Date(), 1).toString());
-      return showErrorAttemptToast();
-    }
+    if (!canProceed) return;
 
     const response = await dispatch(
       authActions.validateCodeAsync({
@@ -113,7 +138,6 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     ).unwrap();
 
     if (isApiError(response)) {
-      setAttempt(prev => prev + 1);
       return showToast({
         title: response.error.message,
         type: 'error',
