@@ -14,6 +14,7 @@ import { useModalState } from '@/hooks';
 
 interface Props {
   detail: Event.Detail;
+  kids: Child.Item[];
 
   onSelectChild: (child: Child.Item) => void;
   selectedChildren: Child.Item[];
@@ -23,19 +24,20 @@ export const IncomingChildrenView = ({
   detail,
   onSelectChild,
   selectedChildren,
+  kids,
 }: Props) => {
   const family = useSelector(familySelectors.getMyDetail);
   const [isOpenedUnknownModal, setIsOpenedUnknownModal] =
     useModalState<boolean>({ defaultValue: false, close: () => false });
 
   const myChildren = useMemo(
-    () => detail.guestKids?.filter(item => item.familyId === family?.id) || [],
-    [detail, family],
+    () => kids.filter(item => item.familyId === family?.id) || [],
+    [kids, family],
   );
 
   const restChildren = useMemo(
-    () => detail.guestKids?.filter(item => item.familyId !== family?.id) || [],
-    [detail, family],
+    () => kids.filter(item => item.familyId !== family?.id) || [],
+    [kids, family],
   );
 
   const isInPast = useMemo(

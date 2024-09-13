@@ -90,7 +90,6 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     () => (modalType === 'form' ? newId : undefined),
     [modalType, newId],
   );
-
   const isCanEdited = useMemo(() => {
     if (!detail) return null;
 
@@ -160,6 +159,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 )
               ) : (
                 <IncomingChildrenView
+                  kids={kids}
                   detail={detail}
                   onSelectChild={child =>
                     setSelectedChildren(
