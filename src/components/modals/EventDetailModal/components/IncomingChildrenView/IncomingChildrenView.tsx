@@ -31,12 +31,12 @@ export const IncomingChildrenView = ({
     useModalState<boolean>({ defaultValue: false, close: () => false });
 
   const myChildren = useMemo(
-    () => kids.filter(item => item.familyId === family?.id) || [],
+    () => (kids ?? []).filter(item => item.familyId === family?.id) || [],
     [kids, family],
   );
 
   const restChildren = useMemo(
-    () => kids.filter(item => item.familyId !== family?.id) || [],
+    () => (kids ?? []).filter(item => item.familyId !== family?.id) || [],
     [kids, family],
   );
 
@@ -47,10 +47,10 @@ export const IncomingChildrenView = ({
 
   const hasUnknown = useMemo(
     () =>
-      !!detail.eventEmailInvitations.filter(
+      !![...(detail?.eventEmailInvitations ?? [])].filter(
         ({ status }) => status === 'ACCEPTED',
       ).length ||
-      detail.guestKids.some(
+      [...(detail?.guestKids ?? [])].some(
         ({ id, status }) =>
           !myChildren.find(child => child.id === id) && status === 'COMING',
       ),
@@ -98,18 +98,6 @@ export const IncomingChildrenView = ({
         emails={detail.eventEmailInvitations}
         type={detail.type}
       />
-
-      {/* 
-      {known.map(child => (
-        <ShortChildCard key={child.id} child={child} isActive />
-      ))}
-      {!!unknown.length && (
-        <CountCard
-          color={palette.background.dark}
-          number={unknown.length}
-          title="Unknown"
-        />
-      )} */}
     </ScrollView>
   );
 };
