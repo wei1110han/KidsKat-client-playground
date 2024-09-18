@@ -31,7 +31,7 @@ export const EventDetailCard = ({
   const icon = event.type === 'INVITE' ? inviteIcon : eventIcon;
 
   const name = useMemo(() => {
-    const hostKids = [...event.hostKids].sort(
+    const hostKids = [...(event?.hostKids ?? [])].sort(
       (prev, curr) => prev.id - curr.id,
     );
 
@@ -48,17 +48,17 @@ export const EventDetailCard = ({
   }, [event.hostKids]);
 
   const location = useMemo(() => {
-    const text = event.location.slice(0, 20);
+    const text = event?.location?.slice(0, 20) || '';
 
     return (
       <Typography
         onPress={onOpenLocationModal}
-        disabled={event.location.length < 21}
+        disabled={event?.location?.length < 21}
         type="footnoteMedium"
         color="tertiary"
         numberOfLines={1}>
         {text}
-        {event.location.length > 20 && '...'}
+        {event?.location?.length > 20 && '...'}
       </Typography>
     );
   }, [event]);
