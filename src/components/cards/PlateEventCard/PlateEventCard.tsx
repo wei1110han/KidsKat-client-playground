@@ -1,5 +1,5 @@
 import { DISABLED_EVENT_ICONS, EVENT_ICONS, Event } from '@/bus/event';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import {
   Text,
   TouchableOpacity,
@@ -15,11 +15,12 @@ import {
   INVITE_EVENT_ICONS,
 } from '@/bus/event/constants';
 import moment from 'moment-timezone';
+import { useUpdateEventView } from '@/hooks';
 
 interface Props {
   event: Event.Item;
   pressable?: boolean;
-  onPress?: TouchableOpacityProps['onPress'];
+  onPress?: () => void;
   wrapperStyle?: TouchableOpacityProps['style'];
   viewed?: boolean;
   isMine?: boolean;
@@ -34,6 +35,7 @@ export const PlateEventCard = ({
   isMine,
   familyId,
 }: Props) => {
+  const { onViewEventItem } = useUpdateEventView();
   const { width } = useWindowDimensions();
 
   const { styles } = getStyles({ width });
@@ -88,12 +90,19 @@ export const PlateEventCard = ({
     );
   }, [event.hostKids]);
 
+  const onClickCard = useCallback(
+    (item: Event.Item) => {
+      onViewEventItem(item, onPress);
+    },
+    [onViewEventItem, onPress],
+  );
+
   return (
     <TouchableOpacity
       style={[styles.wrapper, isGrayColor && styles.isNotReacted, wrapperStyle]}
       disabled={!pressable}
       activeOpacity={0.6}
-      onPress={onPress}>
+      onPress={() => onClickCard(event)}>
       <View style={styles.header}>{icon}</View>
       <View style={styles.footer}>
         <Typography

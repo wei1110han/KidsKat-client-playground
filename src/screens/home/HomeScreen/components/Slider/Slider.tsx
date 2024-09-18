@@ -6,7 +6,7 @@ import {
   Typography,
   CardBadge,
 } from '@/components';
-import { Dispatch, SetStateAction } from 'react';
+import { Dispatch, SetStateAction, useCallback } from 'react';
 import {
   FlatList,
   TouchableOpacity,
@@ -16,11 +16,12 @@ import {
 import { getStyles } from './styles';
 import { Family } from '@/bus/family';
 import EmptyIcon from '@/assets/icons/waiting-for-new.svg';
+import { useUpdateEventView } from '@/hooks';
 
 interface Props {
   events: Event.Item[];
   myFamily: Family.Detail | null;
-  setDetailId: Dispatch<SetStateAction<number>>;
+  setDetailId: (id: number) => void;
   isExpanded: boolean;
   setIsExpanded: Dispatch<SetStateAction<boolean>>;
   setIsEventsInView: Dispatch<SetStateAction<boolean>>;
@@ -33,8 +34,16 @@ export const Slider = ({
   setIsExpanded,
   setIsEventsInView,
 }: Props) => {
+  const { onViewEventItem } = useUpdateEventView();
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
+
+  const onClickCard = useCallback(
+    (item: Event.Item) => {
+      onViewEventItem(item, () => setDetailId(item.id));
+    },
+    [onViewEventItem, setDetailId],
+  );
 
   return (
     <View style={styles.wrapper}>
@@ -57,7 +66,7 @@ export const Slider = ({
               onExpandHosts={() => {}}
               event={item}
               pressable
-              onPress={() => setDetailId(item.id)}
+              onPress={() => onClickCard(item)}
             />
 
             {events.length > 1 && !isExpanded && (
