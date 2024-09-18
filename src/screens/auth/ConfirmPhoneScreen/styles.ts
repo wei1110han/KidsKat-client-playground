@@ -15,10 +15,11 @@ export const styles = StyleSheet.create({
   title: {
     color: palette.text.tertiary,
     textAlign: 'center',
+    padding: 5,
   },
   input: {
     paddingHorizontal: 8,
-    marginTop: 16,
+    marginTop: 24,
     marginBottom: 8,
   },
   button: {
