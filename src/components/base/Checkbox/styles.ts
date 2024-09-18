@@ -9,7 +9,9 @@ export const getStyles = ({ checked, disabled }: Partial<Props>) =>
       width: 16,
 
       borderWidth: +(!checked || !!disabled),
-      borderColor: disabled ? palette.background.disabled : palette.icon.stroke,
+      borderColor: disabled
+        ? palette.background.disabled
+        : palette.colors.black,
       borderRadius: 4,
 
       backgroundColor:
