@@ -1,17 +1,10 @@
-import {
-  NativeSyntheticEvent,
-  Pressable,
-  Text,
-  TextInput,
-  TextInputKeyPressEventData,
-  View,
-  ViewProps,
-} from 'react-native';
-import { getStyles } from './styles';
 import { Dispatch, SetStateAction, useEffect, useRef, useState } from 'react';
-import palette from '@/themes/palettes/light.palette';
+import { Text, TextInput, View, ViewProps } from 'react-native';
 
-const CELLS = [0, 1, 2, 3];
+import palette from '@/themes/palettes/light.palette';
+import { getStyles } from './styles';
+
+const MAX_NUM_LENGTH = 4;
 
 interface Props extends ViewProps {
   editable?: boolean;
@@ -29,63 +22,40 @@ export const CodeInput = ({
 }: Props) => {
   const [value, setValue] = useState('');
 
-  const ref = useRef<(TextInput | null)[]>([]);
+  const ref = useRef<TextInput | null>(null);
   const styles = getStyles({ error, editable });
 
   useEffect(() => {
-    ref.current[0]?.focus();
+    ref.current?.focus();
   }, []);
 
-  const onChangeText = (index: number) => (_value: string) => {
+  const onChangeText = (value: string) => {
     setError('');
-    const arr = value.split('').slice(0, CELLS.length - 1);
+    const numericOnly = value.replace(/[^0-9]/g, '');
 
-    arr[index] = _value[0] || '';
-
-    const newValue = arr.join('');
-    setValue(newValue);
-
-    if (!_value) return;
-
-    if (index + 1 === CELLS.length) {
-      return onChange(newValue);
-    }
-
-    ref.current[index + 1]?.focus();
-  };
-
-  const onKeyPress =
-    (index: number) =>
-    (event: NativeSyntheticEvent<TextInputKeyPressEventData>) => {
-      if (event.nativeEvent.key === 'Backspace') {
-        ref.current[index - 1]?.focus();
+    if (numericOnly.length <= MAX_NUM_LENGTH) {
+      setValue(numericOnly);
+      if (numericOnly.length === MAX_NUM_LENGTH) {
+        return onChange(numericOnly);
       }
-    };
-
-  const onPress = () => {
-    const index = value.length;
-    const maxLength = CELLS.length;
-
-    ref.current[index === maxLength ? maxLength - 1 : index]?.focus();
+    }
   };
 
   return (
     <View {...rest} style={rest.style}>
       <View style={styles.wrapper}>
-        {CELLS.map(item => (
-          <Pressable onPress={onPress} style={styles.cell} key={item}>
-            <TextInput
-              value={value.split('')[item] || ''}
-              onChangeText={onChangeText(item)}
-              onKeyPress={onKeyPress(item)}
-              keyboardType="numeric"
-              style={styles.input}
-              placeholder="1"
-              ref={_ref => (ref.current[item] = _ref)}
-              placeholderTextColor={palette.text.hints}
-            />
-          </Pressable>
-        ))}
+        <View style={styles.cell}>
+          <TextInput
+            ref={ref}
+            value={value}
+            onChangeText={onChangeText}
+            keyboardType="numeric"
+            style={styles.input}
+            placeholder="1111"
+            maxLength={MAX_NUM_LENGTH}
+            placeholderTextColor={palette.text.hints}
+          />
+        </View>
       </View>
       <Text style={styles.error}>{error}</Text>
     </View>
