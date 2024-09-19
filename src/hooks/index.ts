@@ -7,4 +7,5 @@ export { useEventDate } from './useEventDate';
 export { useSubscription } from './useSubscription';
 export { useActionMiddleware } from './useActionMiddleware';
 export { useModalState } from './useModalState';
+export { useUpdateEventView } from './useUpdateEventView';
 export * from './context';

@@ -1,5 +1,5 @@
+import { useCallback, useMemo } from 'react';
 import { Notification } from '@/bus/notification';
-import { useMemo } from 'react';
 import {
   CanceledEvent,
   CreatedEvent,
@@ -10,6 +10,7 @@ import {
   RequestNotAccepted,
   UpdatedEvent,
 } from './components';
+import { useUpdateEventView } from '@/hooks';
 
 interface Props {
   notification: Notification.Item;
@@ -23,7 +24,12 @@ export const NotificationCard = ({
   onPressOnEvent,
   onRemove,
 }: Props) => {
+  const { onViewEventItem } = useUpdateEventView();
   const props = useMemo(() => ({ notification, onRemove }), [notification]);
+
+  const handleOnPress = useCallback(() => {
+    onViewEventItem(props.notification?.event, onPressOnEvent);
+  }, [onPressOnEvent, onViewEventItem]);
 
   return useMemo(() => {
     switch (notification.type) {
@@ -34,13 +40,13 @@ export const NotificationCard = ({
       case 'FRIENDSHIP_REQUEST_RECEIVED':
         return <NewIncomingRequest {...props} />;
       case 'EVENT_NOTE_UPDATED':
-        return <NoteUpdating {...props} onPress={onPressOnEvent} />;
+        return <NoteUpdating {...props} onPress={handleOnPress} />;
       case 'NEW_EVENT_CREATED':
-        return <CreatedEvent {...props} onPress={onPressOnEvent} />;
+        return <CreatedEvent {...props} onPress={handleOnPress} />;
       case 'INVITATION_REPLIED':
-        return <RepliedEvent {...props} onPress={onPressOnEvent} />;
+        return <RepliedEvent {...props} onPress={handleOnPress} />;
       case 'EVENT_UPDATED':
-        return <UpdatedEvent {...props} onPress={onPressOnEvent} />;
+        return <UpdatedEvent {...props} onPress={handleOnPress} />;
       case 'EVENT_CANCELED':
         return <CanceledEvent {...props} />;
       default:

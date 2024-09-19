@@ -3,7 +3,7 @@ import messaging from '@react-native-firebase/messaging';
 
 import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { useAppDispatch } from '@/hooks';
+import { useAppDispatch, useUpdateEventView } from '@/hooks';
 import { userActions } from '@/bus/user';
 import { Routes } from '@/navigation/helpers/Routes';
 import { uiActions } from '@/bus/ui';
@@ -19,6 +19,7 @@ import { showToast } from '@/helpers';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
+  const { onViewEventItem } = useUpdateEventView();
   const logged = useSelector(getToken);
 
   const bootstrapToken = useCallback(async () => {
@@ -91,6 +92,7 @@ export const useInitNotifications = () => {
           }
 
           if (_notification.event?.status !== 'CANCELED') {
+            onViewEventItem(_notification.event);
             return Linking.openURL(
               `kidskat://client/notifications/${_notification.event?.id}`,
             );

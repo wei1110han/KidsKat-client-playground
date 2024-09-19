@@ -59,19 +59,6 @@ export const useData = ({ id, onClose }: Props) => {
     setIsChildrenSet(false);
   }, [id]);
 
-  useEffect(() => {
-    if (!detail?.viewed && detail?.id === id && !isMine) {
-      dispatch(
-        eventActions.updateItemAsync({
-          id,
-          data: {
-            viewed: true,
-          },
-        }),
-      );
-    }
-  }, [detail, isMine]);
-
   const accepted = useMemo(
     () =>
       myFamily
