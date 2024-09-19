@@ -62,6 +62,9 @@ export const styles = StyleSheet.create({
   button: {
     flex: 1,
   },
+  addChildButton: {
+    justifyContent: 'center',
+  },
   noteWrapper: {
     borderWidth: 1,
     borderColor: palette.text.disabled,

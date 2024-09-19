@@ -264,6 +264,7 @@ export const BaseInfoForm = ({
                       horizontal
                       contentContainerStyle={styles.receivers}>
                       <IconButton
+                        contentContainerStyle={styles.addChildButton}
                         padding={0}
                         onPress={() => setModalType('friend-picker')}>
                         <PlusIcon color={palette.text.tertiary} />
