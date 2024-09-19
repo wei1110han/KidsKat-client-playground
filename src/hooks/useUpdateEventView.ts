@@ -19,6 +19,8 @@ export const useUpdateEventView = () => {
       ) {
         dispatch(eventActions.viewItemAsync(event.id));
         if (callback) setTimeout(callback, 300);
+      } else {
+        callback && callback();
       }
     },
     [myFamily],
