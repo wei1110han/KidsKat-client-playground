@@ -71,7 +71,7 @@ export const ConfirmPhoneScreen = ({
               disabled={!canResend}
               onPress={onResend}
               style={styles.button}>
-              I haven’t received my code
+              Resend the code
             </TertiaryButton>
           )}
         </ScrollView>
