@@ -62,7 +62,7 @@ export const UnknownChildrenModal = ({
       (item.isFriend ? known : unknown)[key].push(item);
     });
 
-    (emails ?? []).forEach(({ status }) => {
+    [...(emails ?? [])].forEach(({ status }) => {
       if (status === 'ACCEPTED') {
         return (emailsObject['coming'] += 1);
       }

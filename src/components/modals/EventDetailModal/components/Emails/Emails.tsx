@@ -17,7 +17,7 @@ export const Emails = ({ emails, isMine, eventType }: Props) => {
 
   const sorted = useMemo(
     () =>
-      (emails ?? []).sort((prev, current) =>
+      [...(emails ?? [])].sort((prev, current) =>
         prev.status === 'ACCEPTED' && current.status !== 'ACCEPTED' ? -1 : 1,
       ),
     [emails],
