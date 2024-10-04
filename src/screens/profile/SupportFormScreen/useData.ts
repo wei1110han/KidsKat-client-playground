@@ -36,8 +36,10 @@ export const useData = () => {
   });
 
   const onSubmit = async (data: Support.Form) => {
+    const { email, ...rest } = data;
+
     const response = await dispatch(
-      supportActions.createContactUsAsync(data),
+      supportActions.createContactUsAsync(!email?.trim() ? rest : data),
     ).unwrap();
 
     if (isApiError(response)) {
