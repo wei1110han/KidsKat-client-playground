@@ -33,7 +33,10 @@ export const EmailField = ({ onChange, value, onRemove, error }: Props) => {
         importantForAutofill="no"
       />
 
-      <IconButton style={styles.icon} padding={2} onPress={onRemove}>
+      <IconButton
+        contentContainerStyle={styles.icon}
+        padding={2}
+        onPress={onRemove}>
         <CloseIcon width={15} height={15} color={palette.text.hints} />
       </IconButton>
     </View>

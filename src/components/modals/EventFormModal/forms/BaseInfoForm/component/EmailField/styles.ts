@@ -4,8 +4,7 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   wrapper: {
     flexDirection: 'row',
-
-    gap: 24,
+    gap: 20,
   },
   field: {
     flex: 1,
@@ -17,6 +16,8 @@ export const styles = StyleSheet.create({
     borderColor: palette.text.white,
   },
   icon: {
-    marginTop: 18,
+    justifyContent: 'center',
+    marginRight: 5,
+    marginBottom: 18,
   },
 });
