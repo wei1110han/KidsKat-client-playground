@@ -2,7 +2,7 @@ export namespace Support {
   export type PrivacyAndTerms = {};
 
   export type Form = {
-    email: string;
+    email?: string;
     message: string;
   };
 
