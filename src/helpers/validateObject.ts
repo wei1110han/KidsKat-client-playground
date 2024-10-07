@@ -1,22 +1,18 @@
-export const validateObject = <T extends Record<string, unknown>>(
-  obj: T,
-): T => {
-  const result = {} as T;
+import { isString } from './isString';
 
-  for (const key in obj) {
-    if (obj.hasOwnProperty(key)) {
-      const value = obj[key];
-
-      if (typeof value === 'string') {
-        const trimmedValue = value.trim();
-        if (trimmedValue !== '') {
-          result[key as keyof T] = trimmedValue as T[keyof T];
+export const validateObject = <T extends Record<string, unknown>>(obj: T): T =>
+  Object.fromEntries(
+    Object.entries(obj)
+      .filter(([_, value]) => {
+        if (isString(value)) {
+          return value.trim() !== '';
         }
-      } else if (value !== undefined) {
-        result[key] = value;
-      }
-    }
-  }
-
-  return result;
-};
+        return value !== undefined;
+      })
+      .map(([key, value]) => {
+        if (isString(value)) {
+          return [key, value.trim()];
+        }
+        return [key, value];
+      }),
+  ) as T;
