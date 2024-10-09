@@ -8,10 +8,10 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { schema } from './validate';
 import { useUpdate } from './useUpdate';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import { ChildScreenProps } from '@/navigation';
 import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
+import { isEmptyObj, showToast } from '@/helpers';
 import { useActionMiddleware, useAppDispatch, useModalState } from '@/hooks';
 import { familySelectors } from '@/bus/family';
 import { Routes } from '@/navigation/helpers/Routes';
@@ -50,7 +50,7 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   const {
     control,
     handleSubmit,
-    formState: { isDirty, isValid },
+    formState: { isDirty, isValid, errors },
     reset,
   } = useForm<Child.Form>({
     defaultValues: DEFAULT_VALUES,
@@ -64,9 +64,28 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
     }
   }, [defaultValue, isFocused, id]);
 
-  const onSubmit = useActionMiddleware(async (data: Child.Form) =>
+  const hasErrors = !isEmptyObj(errors);
+
+  const onSubmit = useActionMiddleware((data: Child.Form) =>
     (id ? onUpdate : onCreate)(data),
   );
+
+  const customSubmit = useCallback(() => {
+    if (!isDirty && !isValid) {
+      return () => {
+        showToast({
+          title:
+            'Please add at least one kid or pet. You can add yourself as a kid to plan your own events!',
+          type: 'error',
+          position: 'bottom',
+          props: {
+            icon: 'excited_face',
+          },
+        });
+      };
+    }
+    return handleSubmit(onSubmit);
+  }, [isValid, isDirty, onSubmit, handleSubmit]);
 
   const onRemove = useActionMiddleware(async () => {
     if (id) {
@@ -93,10 +112,11 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
 
   return {
     control,
-    onSubmit: handleSubmit(onSubmit),
+    onSubmit: customSubmit(),
     isLoading: isLoading || isLoadingAction,
     isDirty,
     isValid,
+    hasErrors,
     family,
     onRemove,
     isOpenedConfirmModal,
