@@ -53,6 +53,7 @@ export const ChildFormScreen = ({
     isDirty,
     isLoading,
     isValid,
+    hasErrors,
     onSubmit,
     family,
     onRemove,
@@ -191,7 +192,7 @@ export const ChildFormScreen = ({
                 <CheckMarkIcon {...props} height={16} width={16} />
               )}
               onPress={onSubmit}
-              disabled={!isDirty || !isValid}>
+              disabled={!hasErrors}>
               Save
             </PrimaryButton>
           </View>
