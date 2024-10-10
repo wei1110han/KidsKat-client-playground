@@ -19,6 +19,7 @@ export const Typography = ({
 }: Props) => {
   return (
     <Text
+      selectable
       style={[styles.base, styles[type], { color: palette.text[color] }, style]}
       {...rest}>
       {children}
