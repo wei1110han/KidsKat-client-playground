@@ -371,36 +371,35 @@ export const BaseInfoForm = ({
                 )}
               />
             </Container>
-          </ExtendedScrollView>
+            <Container gap="small" style={styles.footer}>
+              <Controller
+                name="date"
+                control={control}
+                render={({ field: { value } }) => (
+                  <PrimaryButton
+                    wrapperStyle={styles.button}
+                    rightIcon={props => (
+                      <CheckMarkIcon {...props} height={15} width={15} />
+                    )}
+                    disabled={!isValid || !isDirty}
+                    onPress={_onSubmit(value)}>
+                    {id ? 'Save' : 'Create'}
+                  </PrimaryButton>
+                )}
+              />
 
-          <Container gap="small" style={styles.footer}>
-            <Controller
-              name="date"
-              control={control}
-              render={({ field: { value } }) => (
-                <PrimaryButton
+              {!!id && (
+                <SecondaryButton
                   wrapperStyle={styles.button}
+                  onPress={() => setModalType('cancel-event')}
                   rightIcon={props => (
-                    <CheckMarkIcon {...props} height={15} width={15} />
-                  )}
-                  disabled={!isValid || !isDirty}
-                  onPress={_onSubmit(value)}>
-                  {id ? 'Save' : 'Create'}
-                </PrimaryButton>
+                    <CloseIcon {...props} width={12} height={12} />
+                  )}>
+                  Cancel event
+                </SecondaryButton>
               )}
-            />
-
-            {!!id && (
-              <SecondaryButton
-                wrapperStyle={styles.button}
-                onPress={() => setModalType('cancel-event')}
-                rightIcon={props => (
-                  <CloseIcon {...props} width={12} height={12} />
-                )}>
-                Cancel event
-              </SecondaryButton>
-            )}
-          </Container>
+            </Container>
+          </ExtendedScrollView>
         </>
       )}
 
