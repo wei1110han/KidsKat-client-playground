@@ -169,13 +169,6 @@ export const ChildFormScreen = ({
 
         <Container gap="small" style={styles.footer}>
           <View style={styles.buttons}>
-            {isAuth && !route.params?.id && (
-              <TertiaryButton
-                wrapperStyle={styles.button}
-                onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
-                I’ll do this later
-              </TertiaryButton>
-            )}
             {!!route.params?.id && (
               <TertiaryButton
                 wrapperStyle={styles.button}
