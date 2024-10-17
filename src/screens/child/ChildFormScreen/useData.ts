@@ -8,7 +8,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { schema } from './validate';
 import { useUpdate } from './useUpdate';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ChildScreenProps } from '@/navigation';
 import { isApiError } from '@/guards';
 import { isEmptyObj, showToast } from '@/helpers';
@@ -46,17 +46,24 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   const isFocused = useIsFocused();
   const navigation =
     useNavigation<ChildScreenProps<Routes.CHILD_FORM>['navigation']>();
+  const [isSecondChild, setIsSecondChild] = useState(false);
 
   const {
     control,
     handleSubmit,
-    formState: { isDirty, isValid, errors },
+    formState: { isDirty, isValid, errors, isSubmitSuccessful },
     reset,
   } = useForm<Child.Form>({
     defaultValues: DEFAULT_VALUES,
     mode: 'onChange',
     resolver: yupResolver(schema),
   });
+
+  useEffect(() => {
+    if (isFocused && isSubmitSuccessful) {
+      setIsSecondChild(true);
+    }
+  }, [isFocused, isSubmitSuccessful]);
 
   useEffect(() => {
     if (isFocused) {
@@ -116,6 +123,7 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
     isLoading: isLoading || isLoadingAction,
     isDirty,
     isValid,
+    isSecondChild,
     hasErrors,
     family,
     onRemove,
