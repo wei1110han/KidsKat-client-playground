@@ -50,9 +50,7 @@ export const ChildFormScreen = ({
   const { opacity } = useAnimation();
   const {
     control,
-    isDirty,
     isLoading,
-    isValid,
     hasErrors,
     onSubmit,
     family,
