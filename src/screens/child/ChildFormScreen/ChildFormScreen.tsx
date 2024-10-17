@@ -51,7 +51,6 @@ export const ChildFormScreen = ({
   const {
     control,
     isLoading,
-    isValid,
     hasErrors,
     onSubmit,
     family,
