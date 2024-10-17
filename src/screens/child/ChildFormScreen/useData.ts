@@ -60,16 +60,12 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   });
 
   useEffect(() => {
-    if (isFocused && isSubmitSuccessful) {
-      setIsSecondChild(true);
-    }
-  }, [isFocused, isSubmitSuccessful]);
-
-  useEffect(() => {
     if (isFocused) {
       reset(id ? defaultValue || DEFAULT_VALUES : DEFAULT_VALUES);
+    } else if (isFocused && isSubmitSuccessful) {
+      setIsSecondChild(true);
     }
-  }, [defaultValue, isFocused, id]);
+  }, [defaultValue, isFocused, isSubmitSuccessful, id]);
 
   const hasErrors = !isEmptyObj(errors);
 
