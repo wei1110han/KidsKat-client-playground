@@ -62,8 +62,9 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   useEffect(() => {
     if (isFocused) {
       reset(id ? defaultValue || DEFAULT_VALUES : DEFAULT_VALUES);
-    } else if (isFocused && isSubmitSuccessful) {
-      setIsSecondChild(true);
+      if (isSubmitSuccessful) {
+        setIsSecondChild(true);
+      }
     }
   }, [defaultValue, isFocused, isSubmitSuccessful, id]);
 
