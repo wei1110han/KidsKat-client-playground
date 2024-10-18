@@ -50,9 +50,9 @@ export const ChildFormScreen = ({
   const { opacity } = useAnimation();
   const {
     control,
-    isDirty,
     isLoading,
-    isValid,
+    hasErrors,
+    isSecondChild,
     onSubmit,
     family,
     onRemove,
@@ -170,7 +170,7 @@ export const ChildFormScreen = ({
 
         <Container gap="small" style={styles.footer}>
           <View style={styles.buttons}>
-            {isAuth && !route.params?.id && (
+            {isAuth && !route.params?.id && isSecondChild && (
               <TertiaryButton
                 wrapperStyle={styles.button}
                 onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
@@ -191,7 +191,7 @@ export const ChildFormScreen = ({
                 <CheckMarkIcon {...props} height={16} width={16} />
               )}
               onPress={onSubmit}
-              disabled={!isDirty || !isValid}>
+              disabled={!hasErrors}>
               Save
             </PrimaryButton>
           </View>
