@@ -40,7 +40,9 @@ export const EventTypeLayout = ({
         <HostMessage avatar={event.hostKids[0].avatar}>
           {hostMessage}
         </HostMessage>
-        <GuestMessage>{guestMessage}</GuestMessage>
+        <GuestMessage avatar={event.hostKids[0].avatar}>
+          {guestMessage}
+        </GuestMessage>
       </View>
       <View style={styles.eventCard}>
         <ArrowIcon />
