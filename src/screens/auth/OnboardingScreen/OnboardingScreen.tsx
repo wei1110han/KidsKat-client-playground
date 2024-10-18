@@ -1,36 +1,82 @@
-import { SafeAreaView, ScrollView, useWindowDimensions } from 'react-native';
+import { SafeAreaView, useWindowDimensions, View } from 'react-native';
 
+import { GuestMessage, HostMessage } from '@/components/onboarding/components';
+import { PrimaryButton, Typography } from '@/components';
+import ChevronIcon from '@/assets/icons/chevron.svg';
+import { EVENT_ICONS, EVENT_TITLES } from '@/bus/event';
 import { useData } from './useData';
-
 import { getStyles } from './styles';
 
-import { Slide1 } from './slides/Slide1';
-import { Slide2, Slide3, Slide4, Slide5, Slide6 } from './slides';
-
 export const OnboardingScreen = () => {
-  const { ref, onNext, setActive } = useData();
-
+  const { onStart } = useData();
   const { width } = useWindowDimensions();
   const styles = getStyles({ width });
 
   return (
     <SafeAreaView style={styles.wrapper}>
-      <ScrollView
-        ref={ref}
-        onMomentumScrollEnd={({ nativeEvent }) =>
-          setActive(Math.round(nativeEvent.contentOffset.x / width))
-        }
-        showsHorizontalScrollIndicator={false}
-        pagingEnabled
-        horizontal
-        style={styles.scroll}>
-        <Slide1 onPressNext={onNext} />
-        <Slide2 onPressNext={onNext} />
-        <Slide3 onPressNext={onNext} />
-        <Slide4 onPressNext={onNext} />
-        <Slide5 onPressNext={onNext} />
-        <Slide6 onPressNext={onNext} />
-      </ScrollView>
+      <View style={styles.content}>
+        <View style={styles.chat}>
+          <HostMessage avatar={8}>
+            <Typography
+              color="secondary"
+              type="footnoteMedium"
+              style={styles.message}>
+              On KidsKat you can invite your friends using 3 different tones:
+            </Typography>
+          </HostMessage>
+        </View>
+        <View>
+          <View style={styles.eventBlock}>
+            {EVENT_ICONS.INVITE}
+            <Typography color="blue" type="bodyBold" style={styles.eventText}>
+              {EVENT_TITLES.INVITE}
+            </Typography>
+          </View>
+          <View style={[styles.eventBlock, styles.eventBlockRow]}>
+            <View style={styles.eventBlockItems}>
+              {EVENT_ICONS.OPEN_HOUSE}
+              <Typography
+                type="bodyBold"
+                style={[styles.eventText, styles.openHouseColor]}>
+                {EVENT_TITLES.OPEN_HOUSE}
+              </Typography>
+            </View>
+            <View style={styles.eventBlockItems}>
+              {EVENT_ICONS.HEADING_TO}
+              <Typography
+                type="bodyBold"
+                style={[styles.eventText, styles.headingToColor]}>
+                {EVENT_TITLES.HEADING_TO}
+              </Typography>
+            </View>
+          </View>
+        </View>
+        <View style={styles.chat}>
+          <GuestMessage avatar={1}>
+            <View style={styles.messagesBlock}>
+              <Typography
+                color="secondary"
+                type="footnoteMedium"
+                style={styles.message}>
+                Start and have fun!
+              </Typography>
+              <Typography
+                color="secondary"
+                type="footnoteMedium"
+                style={styles.message}>
+                Meow ~
+              </Typography>
+            </View>
+          </GuestMessage>
+        </View>
+      </View>
+      <View style={styles.footer}>
+        <PrimaryButton
+          rightIcon={props => <ChevronIcon {...props} height={16} width={16} />}
+          onPress={onStart}>
+          Start
+        </PrimaryButton>
+      </View>
     </SafeAreaView>
   );
 };

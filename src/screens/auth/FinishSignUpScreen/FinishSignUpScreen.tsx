@@ -59,7 +59,7 @@ export const FinishSignUpScreen = ({
             rightIcon={props => (
               <ChevronIcon {...props} height={16} width={16} />
             )}>
-            Start
+            Next
           </PrimaryButton>
         </View>
       </Container>

@@ -1,1 +1,0 @@
-export { EventTypePlate } from './EventTypePlate';
