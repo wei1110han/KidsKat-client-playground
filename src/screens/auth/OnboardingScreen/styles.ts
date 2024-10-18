@@ -53,6 +53,6 @@ export const getStyles = ({ width }: Args) =>
     },
     message: {
       fontFamily: Fonts.poorStoryRegular,
-      fontSize: 18,
+      fontSize: 17,
     },
   });
