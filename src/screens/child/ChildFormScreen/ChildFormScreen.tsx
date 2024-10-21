@@ -25,7 +25,7 @@ import {
 import ArrowBackIcon from '@/assets/icons/back-arrow.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
-
+import ChevronIcon from '@/assets/icons/chevron.svg';
 import palette from '@/themes/palettes/light.palette';
 import { Controller } from 'react-hook-form';
 import { styles } from './styles';
@@ -33,6 +33,7 @@ import { TYPES } from './constants';
 import { useAnimation } from './useAnimation';
 import { Routes } from '@/navigation/helpers/Routes';
 import { BEHAVIOR } from '@/constants';
+import { isUndefined } from '@/helpers/isUndefined';
 
 interface Props extends ChildScreenProps<Routes.CHILD_FORM> {
   navigateTo?: keyof typeof Routes;
@@ -185,15 +186,27 @@ export const ChildFormScreen = ({
                 Delete profile
               </TertiaryButton>
             )}
-            <PrimaryButton
-              wrapperStyle={styles.button}
-              rightIcon={props => (
-                <CheckMarkIcon {...props} height={16} width={16} />
-              )}
-              onPress={onSubmit}
-              disabled={!hasErrors}>
-              Save
-            </PrimaryButton>
+            {isUndefined(route.params?.id) ? (
+              <PrimaryButton
+                wrapperStyle={styles.button}
+                rightIcon={props => (
+                  <ChevronIcon {...props} height={16} width={16} />
+                )}
+                onPress={onSubmit}
+                disabled={!hasErrors}>
+                Next
+              </PrimaryButton>
+            ) : (
+              <PrimaryButton
+                wrapperStyle={styles.button}
+                rightIcon={props => (
+                  <CheckMarkIcon {...props} height={16} width={16} />
+                )}
+                onPress={onSubmit}
+                disabled={!hasErrors}>
+                Save
+              </PrimaryButton>
+            )}
           </View>
         </Container>
 
