@@ -186,27 +186,19 @@ export const ChildFormScreen = ({
                 Delete profile
               </TertiaryButton>
             )}
-            {isUndefined(route.params?.id) ? (
-              <PrimaryButton
-                wrapperStyle={styles.button}
-                rightIcon={props => (
+            <PrimaryButton
+              wrapperStyle={styles.button}
+              rightIcon={props =>
+                isUndefined(route.params?.id) ? (
                   <ChevronIcon {...props} height={16} width={16} />
-                )}
-                onPress={onSubmit}
-                disabled={!hasErrors}>
-                Next
-              </PrimaryButton>
-            ) : (
-              <PrimaryButton
-                wrapperStyle={styles.button}
-                rightIcon={props => (
+                ) : (
                   <CheckMarkIcon {...props} height={16} width={16} />
-                )}
-                onPress={onSubmit}
-                disabled={!hasErrors}>
-                Save
-              </PrimaryButton>
-            )}
+                )
+              }
+              onPress={onSubmit}
+              disabled={!hasErrors}>
+              {isUndefined(route.params?.id) ? 'Next' : 'Save'}
+            </PrimaryButton>
           </View>
         </Container>
 
