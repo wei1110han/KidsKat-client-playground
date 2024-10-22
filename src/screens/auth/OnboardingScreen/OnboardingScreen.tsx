@@ -1,6 +1,6 @@
 import { SafeAreaView, useWindowDimensions, View } from 'react-native';
 
-import { GuestMessage, HostMessage } from '@/components/onboarding/components';
+import { OnboardingMessage } from '@/components/onboarding/components';
 import { PrimaryButton, Typography } from '@/components';
 import ChevronIcon from '@/assets/icons/chevron.svg';
 import { EVENT_ICONS, EVENT_TITLES } from '@/bus/event';
@@ -16,14 +16,14 @@ export const OnboardingScreen = () => {
     <SafeAreaView style={styles.wrapper}>
       <View style={styles.content}>
         <View style={styles.chat}>
-          <HostMessage avatar={8}>
+          <OnboardingMessage avatarType="KID" avatar={8}>
             <Typography
               color="secondary"
               type="footnoteMedium"
               style={styles.message}>
               On KidsKat you can invite your friends using 3 different tones:
             </Typography>
-          </HostMessage>
+          </OnboardingMessage>
         </View>
         <View>
           <View style={styles.eventBlock}>
@@ -52,7 +52,7 @@ export const OnboardingScreen = () => {
           </View>
         </View>
         <View style={styles.chat}>
-          <GuestMessage avatar={1}>
+          <OnboardingMessage avatarType="PET" avatar={1}>
             <View style={styles.messagesBlock}>
               <Typography
                 color="secondary"
@@ -67,7 +67,7 @@ export const OnboardingScreen = () => {
                 Meow ~
               </Typography>
             </View>
-          </GuestMessage>
+          </OnboardingMessage>
         </View>
       </View>
       <View style={styles.footer}>

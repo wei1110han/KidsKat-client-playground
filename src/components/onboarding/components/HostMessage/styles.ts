@@ -9,13 +9,11 @@ export const styles = StyleSheet.create({
     paddingLeft: 8,
   },
   content: {
-    flex: 1,
     borderWidth: 1,
-    borderColor: palette.text.hints,
+    borderColor: palette.text.disabled,
     padding: 10,
+    flex: 1,
     borderRadius: 20,
     borderBottomLeftRadius: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });
