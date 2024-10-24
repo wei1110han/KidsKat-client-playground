@@ -15,6 +15,7 @@ import { isEmptyObj, showToast } from '@/helpers';
 import { useActionMiddleware, useAppDispatch, useModalState } from '@/hooks';
 import { familySelectors } from '@/bus/family';
 import { Routes } from '@/navigation/helpers/Routes';
+import { isUndefined } from '@/helpers/isUndefined';
 
 interface Args {
   id?: number;
@@ -75,7 +76,7 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   );
 
   const customSubmit = useCallback(() => {
-    if (!isDirty && !isValid) {
+    if (!isDirty && !isValid && isUndefined(id) && !isSecondChild) {
       return () => {
         showToast({
           title:
@@ -89,7 +90,7 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
       };
     }
     return handleSubmit(onSubmit);
-  }, [isValid, isDirty, onSubmit, handleSubmit]);
+  }, [isValid, isDirty, onSubmit, handleSubmit, id, isSecondChild]);
 
   const onRemove = useActionMiddleware(async () => {
     if (id) {
