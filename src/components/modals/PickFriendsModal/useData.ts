@@ -13,6 +13,7 @@ export const useData = () => {
   const isLoading = useSelector(uiSelectors.getLoading('friend'));
 
   const [selectedTag, setSelectedTag] = useState<Tag.Item | null>(null);
+  const [savedEmails, setSavedEmails] = useState<string>('');
 
   useQueryRefresh({
     fetcher: friendActions.fetchItemsAsync,
@@ -30,5 +31,13 @@ export const useData = () => {
     return tags.find(({ id }) => id === selectedTag.id)?.kids || [];
   }, [selectedTag, fullItems, tags]);
 
-  return { items, tags, selectedTag, setSelectedTag, isLoading };
+  return {
+    tags,
+    items,
+    isLoading,
+    selectedTag,
+    savedEmails,
+    setSelectedTag,
+    setSavedEmails,
+  };
 };
