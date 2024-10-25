@@ -1,11 +1,6 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
-import { Dispatch, SetStateAction, useState } from 'react';
-import {
-  Control,
-  Controller,
-  UseFormWatch,
-  useFieldArray,
-} from 'react-hook-form';
+import { Dispatch, SetStateAction, useCallback, useState } from 'react';
+import { Control, Controller, UseFormWatch } from 'react-hook-form';
 
 import { useData } from './useData';
 import { Container, ExtendedScrollView, Typography } from '@/components/base';
@@ -89,11 +84,19 @@ export const BaseInfoForm = ({
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
   const {
+    fields,
     children,
-
     eventDate,
     eventType,
-  } = useData({ onClose, visible });
+    stringEmails,
+    remove,
+    populateEmails,
+    stringifyEmails,
+  } = useData({
+    control,
+    onClose,
+    visible,
+  });
 
   const typedType = type as Event.Types;
 
@@ -117,11 +120,6 @@ export const BaseInfoForm = ({
         });
       }
 
-      console.log(
-        !watch('emails').filter(({ value }) => value).length &&
-          !watch('guestKids').length,
-      );
-
       if (
         !watch('emails').filter(({ value }) => value).length &&
         !watch('guestKids').length
@@ -138,10 +136,10 @@ export const BaseInfoForm = ({
       onSubmit();
     };
 
-  const { append, fields, remove } = useFieldArray({
-    control,
-    name: 'emails',
-  });
+  const handleOpenFriendPicker = useCallback(() => {
+    stringifyEmails();
+    setModalType('friend-picker');
+  }, [stringifyEmails]);
 
   return (
     <ActionSheetLayout
@@ -263,8 +261,8 @@ export const BaseInfoForm = ({
                     <IconButton
                       contentContainerStyle={styles.addChildButton}
                       padding={0}
-                      onPress={() => setModalType('friend-picker')}>
-                      <PlusIcon color={palette.text.tertiary} />
+                      onPress={handleOpenFriendPicker}>
+                      <PlusIcon color={palette.text.default} />
                     </IconButton>
 
                     {groupKidsByFamily(value).map(child => (
@@ -293,31 +291,14 @@ export const BaseInfoForm = ({
                     visible={modalType === 'friend-picker'}
                     onClose={() => setModalType('')}
                     onChange={onChange}
+                    onEmailsChange={populateEmails}
+                    emailsString={stringEmails}
                     value={value}
                     withTags
                     onGlobalClose={onClose}
                     isCalendar
                   />
                 </View>
-              )}
-            />
-
-            <Controller
-              name="type"
-              control={control}
-              render={({ field: { value } }) => (
-                <TouchableOpacity
-                  onPress={() => append({ value: '' })}
-                  activeOpacity={0.6}
-                  style={styles.emailAddButton}>
-                  <Typography
-                    type="footnote"
-                    style={{
-                      color: EVENT_COLORS[value as keyof typeof EVENT_COLORS],
-                    }}>
-                    Add guest with email
-                  </Typography>
-                </TouchableOpacity>
               )}
             />
 
@@ -354,7 +335,7 @@ export const BaseInfoForm = ({
                     <Typography
                       type="bodySmall"
                       color={value ? 'default' : 'tertiary'}>
-                      {value || 'Note from host'}
+                      {value || 'Note to your guests'}
                     </Typography>
                   </TouchableOpacity>
 

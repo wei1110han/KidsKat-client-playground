@@ -1,21 +1,23 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Control, useFieldArray } from 'react-hook-form';
+import { useSelector } from 'react-redux';
+import moment from 'moment-timezone';
+
 import { familySelectors } from '@/bus/family';
 import { getEventDate, showToast } from '@/helpers';
 import { useNavigation } from '@react-navigation/native';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useSelector } from 'react-redux';
-
-import PlusIcon from '@/assets/icons/plus.svg';
 import { Routes } from '@/navigation/helpers/Routes';
 import { StackNavigationProp } from '@react-navigation/stack';
-import moment from 'moment-timezone';
-import { eventSelectors } from '@/bus/event';
+import { Event, eventSelectors } from '@/bus/event';
+import PlusIcon from '@/assets/icons/plus.svg';
 
 interface Args {
   onClose: () => void;
+  control: Control<Event.Form>;
   visible: boolean;
 }
 
-export const useData = ({ onClose, visible }: Args) => {
+export const useData = ({ onClose, visible, control }: Args) => {
   const family = useSelector(familySelectors.getMyDetail);
   const detail = useSelector(eventSelectors.getDetail);
   const children = useMemo(() => family?.kids || [], [family]);
@@ -23,12 +25,26 @@ export const useData = ({ onClose, visible }: Args) => {
   const navigation = useNavigation<StackNavigationProp<any>>();
 
   const [wasShown, setWasShown] = useState(false);
+  const [stringEmails, setStringEmails] = useState<string>('');
+
+  const { append, fields, remove } = useFieldArray({
+    control,
+    name: 'emails',
+  });
 
   useEffect(() => {
     if (!visible) {
       setWasShown(false);
     }
   }, [visible]);
+
+  const showToMatchEmailsError = () =>
+    showToast({
+      title:
+        "Oops! You've exceeded the number of concurrent email requests, so only 50 emails were processed.",
+      position: 'bottom',
+      type: 'error',
+    });
 
   useEffect(() => {
     if (!children.length && visible && !wasShown) {
@@ -71,11 +87,37 @@ export const useData = ({ onClose, visible }: Args) => {
     (id: number) => !!detail?.hostKids.some(kid => kid.id === id),
     [detail],
   );
+
   const checkThatGuestKidIsSelected = useCallback(
     (id: number) =>
       !!detail?.guestKids.some(kid => kid.status === 'COMING' && kid.id === id),
     [detail],
   );
+
+  const splitEmailsString = (emailsStr: string) => {
+    if (!emailsStr) return [];
+    return emailsStr.split(/[,; ]\s*/).filter(e => e.trim().length > 0);
+  };
+
+  const populateEmails = useCallback(
+    (emails: string) => {
+      remove();
+      splitEmailsString(emails).forEach((e, i) => {
+        if (i > 49) {
+          setTimeout(showToMatchEmailsError, 500);
+          return;
+        }
+        append({ value: e });
+      });
+    },
+    [remove, append, showToMatchEmailsError],
+  );
+
+  const stringifyEmails = useCallback(() => {
+    let emailsStr = '';
+    fields.forEach(e => (emailsStr += `${e.value}; `));
+    setStringEmails(emailsStr.trim());
+  }, [fields]);
 
   const eventType = detail?.type;
   const eventDate = detail?.startDate && getEventDate(detail);
@@ -84,8 +126,14 @@ export const useData = ({ onClose, visible }: Args) => {
     children,
     checkThatGuestKidIsSelected,
     checkThatHostKidIsSelected,
+    stringifyEmails,
+    populateEmails,
     isEventStarted,
+    stringEmails,
     eventType,
     eventDate,
+    fields,
+    append,
+    remove,
   };
 };
