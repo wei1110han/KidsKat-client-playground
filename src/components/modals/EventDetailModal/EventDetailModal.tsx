@@ -109,9 +109,9 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       title=""
       onClose={onClose}
       visible={visible}>
-      <Container style={styles.wrapper}>
-        {!isLoading && detail && (
-          <ScrollView showsVerticalScrollIndicator={false}>
+      {!isLoading && detail && (
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <Container gap="small">
             <EventDetailCard
               event={detail}
               onExpandHosts={() => {
@@ -179,48 +179,47 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 isMine={isMine}
               />
             </View>
-
-            <View style={styles.footer}>
-              <View style={styles.buttons}>
-                {isEnded ? (
-                  <View style={[styles.button, styles.endedWrapper]}>
-                    <Typography type="button" color="darkDisabled">
-                      Event ended
-                    </Typography>
-                    <OffIcon color={palette.text.darkDisabled} />
-                  </View>
-                ) : isMine ? (
-                  <SecondaryButton
-                    disabled={!isCanEdited}
-                    rightIcon={EditIcon}
-                    onPress={() => setModalType('form')}
-                    wrapperStyle={styles.button}>
-                    Edit
-                  </SecondaryButton>
-                ) : (
-                  <PrimaryButton
-                    disabled={!isCanEdited || !isUpdated}
-                    rightIcon={props => (
-                      <CheckMarkIcon {...props} height={15} width={15} />
-                    )}
-                    onPress={onAccept}
-                    wrapperStyle={styles.button}>
-                    Save
-                  </PrimaryButton>
-                )}
-                {(!isEnded || isMine) && (
-                  <SecondaryButton
-                    rightIcon={isEnded ? DuplicateIcon : ShareIcon}
-                    onPress={onDuplicate}
-                    wrapperStyle={styles.button}>
-                    {isEnded ? 'Duplicate' : ''}
-                  </SecondaryButton>
-                )}
-              </View>
+          </Container>
+          <Container gap="small" style={styles.footer}>
+            <View style={styles.buttons}>
+              {isEnded ? (
+                <View style={[styles.button, styles.endedWrapper]}>
+                  <Typography type="button" color="darkDisabled">
+                    Event ended
+                  </Typography>
+                  <OffIcon color={palette.text.darkDisabled} />
+                </View>
+              ) : isMine ? (
+                <SecondaryButton
+                  disabled={!isCanEdited}
+                  rightIcon={EditIcon}
+                  onPress={() => setModalType('form')}
+                  wrapperStyle={styles.button}>
+                  Edit
+                </SecondaryButton>
+              ) : (
+                <PrimaryButton
+                  disabled={!isCanEdited || !isUpdated}
+                  rightIcon={props => (
+                    <CheckMarkIcon {...props} height={15} width={15} />
+                  )}
+                  onPress={onAccept}
+                  wrapperStyle={styles.button}>
+                  Save
+                </PrimaryButton>
+              )}
+              {(!isEnded || isMine) && (
+                <SecondaryButton
+                  rightIcon={isEnded ? DuplicateIcon : ShareIcon}
+                  onPress={onDuplicate}
+                  wrapperStyle={styles.button}>
+                  {isEnded ? 'Duplicate' : ''}
+                </SecondaryButton>
+              )}
             </View>
-          </ScrollView>
-        )}
-      </Container>
+          </Container>
+        </ScrollView>
+      )}
 
       <LocationModal
         onClose={() => setModalType('')}
