@@ -17,6 +17,8 @@ interface Args {
   visible: boolean;
 }
 
+const MAX_AMOUNT_PARSE_EMAILS = 50;
+
 export const useData = ({ onClose, visible, control }: Args) => {
   const family = useSelector(familySelectors.getMyDetail);
   const detail = useSelector(eventSelectors.getDetail);
@@ -102,12 +104,12 @@ export const useData = ({ onClose, visible, control }: Args) => {
   const populateEmails = useCallback(
     (emails: string) => {
       remove();
-      splitEmailsString(emails).forEach((e, i) => {
-        if (i > 49) {
+      splitEmailsString(emails).forEach((email, i) => {
+        if (i > MAX_AMOUNT_PARSE_EMAILS - 1) {
           setTimeout(showToMatchEmailsError, 500);
           return;
         }
-        append({ value: e });
+        append({ value: email });
       });
     },
     [remove, append, showToMatchEmailsError],
@@ -115,7 +117,7 @@ export const useData = ({ onClose, visible, control }: Args) => {
 
   const stringifyEmails = useCallback(() => {
     let emailsStr = '';
-    fields.forEach(e => (emailsStr += `${e.value}; `));
+    fields.forEach(field => (emailsStr += `${field.value}; `));
     setStringEmails(emailsStr.trim());
   }, [fields]);
 
