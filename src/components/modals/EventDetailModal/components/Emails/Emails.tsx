@@ -23,6 +23,15 @@ export const Emails = ({ emails, isMine, eventType }: Props) => {
     [emails],
   );
 
+  const renderEmailCards = useMemo(
+    () =>
+      sorted.map((email, i) => {
+        if (i > 2) return;
+        return <EmailCard key={email.id} email={email} type={eventType} />;
+      }),
+    [sorted],
+  );
+
   if (!isMine || !emails.length) {
     return <></>;
   }
@@ -30,15 +39,21 @@ export const Emails = ({ emails, isMine, eventType }: Props) => {
   return (
     <View style={styles.wrapper}>
       {!isExpanded && (
-        <TouchableOpacity
-          onPress={() => setIsExpanded(true)}
-          activeOpacity={0.6}>
-          <Typography
-            type="footnote"
-            style={{ color: EVENT_COLORS[eventType] }}>
-            Guests from email
-          </Typography>
-        </TouchableOpacity>
+        <>
+          <View style={styles.content}>{renderEmailCards}</View>
+          {sorted.length > 3 && (
+            <TouchableOpacity
+              style={styles.showLessMore}
+              onPress={() => setIsExpanded(true)}
+              activeOpacity={0.6}>
+              <Typography
+                type="footnote"
+                style={{ color: EVENT_COLORS[eventType] }}>
+                Show more
+              </Typography>
+            </TouchableOpacity>
+          )}
+        </>
       )}
 
       {isExpanded && (
@@ -50,7 +65,7 @@ export const Emails = ({ emails, isMine, eventType }: Props) => {
       )}
       {isExpanded && (
         <TouchableOpacity
-          style={styles.showLess}
+          style={styles.showLessMore}
           onPress={() => setIsExpanded(false)}
           activeOpacity={0.6}>
           <Typography

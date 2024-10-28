@@ -1,3 +1,4 @@
+import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
 interface Args {
@@ -23,15 +24,34 @@ export const getStyles = ({ bottom, top, height }: Args) =>
     containerRemover: {
       marginHorizontal: -16,
     },
-    textCenter: {
+    textTitleBlock: {
+      alignItems: 'center',
+      marginTop: 26,
+    },
+    textTitle: {
+      marginVertical: 16,
       textAlign: 'center',
     },
+    emailAddBlock: {
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    emailAddButtonText: {
+      color: palette.colors.blue,
+    },
+    emailAddButtonTextWeight: {
+      fontSize: 15,
+    },
+    button: {
+      flex: 1,
+    },
     emptyButtons: {
-      width: '100%',
-
-      paddingHorizontal: 68,
+      gap: 8,
       marginTop: 16,
-
-      gap: 16,
+      paddingBottom: 16,
+      flexDirection: 'row',
+    },
+    buttonPadding: {
+      paddingHorizontal: 68,
     },
   });

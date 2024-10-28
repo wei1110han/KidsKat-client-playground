@@ -1,14 +1,12 @@
 import { Container, Typography } from '@/components/base';
 import { ActionSheetLayout } from '@/components/layouts';
 import { FamilySelect } from '@/components/selects';
-import { PrimaryButton, SecondaryButton } from '@/components/buttons';
+import { PrimaryButton } from '@/components/buttons';
 import { useData } from './useData';
-import { FlatList, useWindowDimensions } from 'react-native';
-
+import { FlatList, TouchableOpacity, useWindowDimensions } from 'react-native';
 import SaveIcon from '@/assets/icons/check-mark.svg';
-import SearchIcon from '@/assets/icons/search.svg';
-import MessageIcon from '@/assets/icons/message.svg';
-
+import LeftIcon from '@/assets/icons/left-down-arrow.svg';
+import ExcitedFaceIcon from '@/assets/icons/toast/excited-face.svg';
 import { getStyles } from './styles';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEffect, useState } from 'react';
@@ -16,9 +14,8 @@ import { Child } from '@/bus/child';
 import { getNewArr, share } from '@/helpers';
 import { Tags } from '@/components/Tags';
 import { ChildOptionCard } from '@/components/cards';
+import { MultipleEmailsAreaModal } from '@/components/modals';
 import { View } from 'react-native';
-import { navigate } from '@/navigation';
-import { Routes } from '@/navigation/helpers/Routes';
 
 interface Props {
   visible: boolean;
@@ -27,7 +24,8 @@ interface Props {
 
   value: Child.Item[];
   onChange: (children: Child.Item[]) => void;
-
+  onEmailsChange: (emails: string) => void;
+  emailsString: string;
   title: string;
   single?: boolean;
 
@@ -39,6 +37,8 @@ export const PickFriendsModal = ({
   onClose,
   visible,
   onChange,
+  onEmailsChange,
+  emailsString,
   value,
   title,
   single,
@@ -47,7 +47,15 @@ export const PickFriendsModal = ({
   isCalendar,
 }: Props) => {
   const [children, setChildren] = useState<Child.Item[]>([]);
-  const { items, setSelectedTag, selectedTag, tags } = useData();
+  const {
+    items,
+    setSelectedTag,
+    selectedTag,
+    tags,
+    savedEmails,
+    setSavedEmails,
+  } = useData();
+  const [viewEmailsModal, setViewEmailsModal] = useState<boolean>(false);
 
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
@@ -57,20 +65,19 @@ export const PickFriendsModal = ({
   useEffect(() => {
     if (visible) {
       setChildren(value);
+      setSavedEmails(emailsString);
     }
-  }, [visible]);
+  }, [visible, emailsString]);
 
   const onSubmit = () => {
     onChange(children);
+    onEmailsChange(savedEmails);
     onClose();
   };
 
   const onSingleSubmit = (child: Child.Item) => {
     onChange([child]);
-    // onClose();
   };
-
-  const onShare = share;
 
   return (
     <ActionSheetLayout visible={visible} onClose={onClose} title={title}>
@@ -86,31 +93,42 @@ export const PickFriendsModal = ({
           },
         ]}
         ListEmptyComponent={
-          <View>
+          <View style={styles.textTitleBlock}>
+            <ExcitedFaceIcon />
             <Typography
-              style={styles.textCenter}
+              style={styles.textTitle}
               type="footnote"
               color="secondary">
-              No friends yet.{'\n'}
-              {isCalendar &&
-                'You can also add guests directly using their\nemails!'}
+              {'No friends yet.\n'} No worries, you can:
             </Typography>
-
-            <View style={styles.emptyButtons}>
+            <LeftIcon />
+            <Container gap="small" style={styles.emptyButtons}>
               <PrimaryButton
-                rightIcon={SearchIcon}
-                onPress={() => {
-                  navigate(Routes.AUTH_FRIEND_LIST);
-                  onGlobalClose();
-                  onClose();
-                }}>
-                Search friend
+                wrapperStyle={[
+                  styles.button,
+                  !savedEmails && styles.buttonPadding,
+                ]}
+                onPress={() => setViewEmailsModal(true)}>
+                <Typography
+                  type="footnote"
+                  style={[
+                    styles.emailAddButtonText,
+                    styles.emailAddButtonTextWeight,
+                  ]}>
+                  + guest with email
+                </Typography>
               </PrimaryButton>
-
-              <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>
-                Invite friend to KidsKat
-              </SecondaryButton>
-            </View>
+              {savedEmails && (
+                <PrimaryButton
+                  wrapperStyle={styles.button}
+                  onPress={onSubmit}
+                  rightIcon={props => (
+                    <SaveIcon {...props} height={15} width={15} />
+                  )}>
+                  Save emails
+                </PrimaryButton>
+              )}
+            </Container>
           </View>
         }
         data={items as any[]}
@@ -164,6 +182,25 @@ export const PickFriendsModal = ({
           </PrimaryButton>
         </Container>
       )}
+
+      {!single && !!items.length && (
+        <View style={styles.emailAddBlock}>
+          <TouchableOpacity
+            onPress={() => setViewEmailsModal(true)}
+            activeOpacity={0.6}>
+            <Typography type="footnote" style={styles.emailAddButtonText}>
+              + guest with email
+            </Typography>
+          </TouchableOpacity>
+        </View>
+      )}
+
+      <MultipleEmailsAreaModal
+        visible={viewEmailsModal}
+        onClose={() => setViewEmailsModal(false)}
+        onChange={setSavedEmails}
+        value={savedEmails}
+      />
     </ActionSheetLayout>
   );
 };
