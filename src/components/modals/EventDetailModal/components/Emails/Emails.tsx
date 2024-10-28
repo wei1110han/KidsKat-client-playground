@@ -23,6 +23,15 @@ export const Emails = ({ emails, isMine, eventType }: Props) => {
     [emails],
   );
 
+  const renderEmailCards = useMemo(
+    () =>
+      sorted.map((email, i) => {
+        if (i > 2) return;
+        return <EmailCard key={email.id} email={email} type={eventType} />;
+      }),
+    [sorted],
+  );
+
   if (!isMine || !emails.length) {
     return <></>;
   }
@@ -31,14 +40,7 @@ export const Emails = ({ emails, isMine, eventType }: Props) => {
     <View style={styles.wrapper}>
       {!isExpanded && (
         <>
-          <View style={styles.content}>
-            {sorted.map((email, i) => {
-              if (i > 2) return;
-              return (
-                <EmailCard key={email.id} email={email} type={eventType} />
-              );
-            })}
-          </View>
+          <View style={styles.content}>{renderEmailCards}</View>
           {sorted.length > 3 && (
             <TouchableOpacity
               style={styles.showLessMore}
