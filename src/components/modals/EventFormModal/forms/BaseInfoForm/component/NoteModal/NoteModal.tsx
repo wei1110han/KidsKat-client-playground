@@ -41,7 +41,7 @@ export const NoteModal = ({ note, onChange, ...rest }: Props) => {
   }, [isOpened]);
 
   return (
-    <ActionSheetLayout {...rest} title="Note from host">
+    <ActionSheetLayout {...rest} title="Note to your guests">
       <ExtendedScrollView scrollEnabled={false}>
         <Container>
           <MultilineInput
@@ -50,7 +50,7 @@ export const NoteModal = ({ note, onChange, ...rest }: Props) => {
             style={styles.input}
             wrapperStyle={styles.inputWrapper}
             value={value}
-            placeholder="Note from host"
+            placeholder="Note to your guests"
             onChangeText={setValue}
             maxChars={500}
             shouldNotDisplayError
