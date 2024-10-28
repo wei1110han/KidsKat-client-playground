@@ -31,7 +31,6 @@ export const styles = StyleSheet.create({
   },
   descriptionText: {
     marginTop: 16,
-    fontSize: 14,
     paddingHorizontal: 26,
     textAlign: 'center',
   },

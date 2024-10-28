@@ -43,7 +43,7 @@ export const MultipleEmailsAreaModal = ({
       <Container gap="small">
         <View style={styles.description}>
           <ExcitedFaceIcon />
-          <Typography style={styles.descriptionText}>
+          <Typography type="bodySmall" style={styles.descriptionText}>
             {'Please separate emails with\n'} comma or semicolon
           </Typography>
         </View>
