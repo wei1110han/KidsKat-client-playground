@@ -37,7 +37,7 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
     close: () => false,
   });
 
-  const { onCreate } = useCreate(navigateTo);
+  const { onCreate } = useCreate({ navigateTo, isAuth });
   const { onUpdate, defaultValue } = useUpdate({ id, navigateTo });
 
   const family = useSelector(familySelectors.getMyDetail);
