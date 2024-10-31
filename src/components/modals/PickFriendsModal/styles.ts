@@ -39,9 +39,6 @@ export const getStyles = ({ bottom, top, height }: Args) =>
     emailAddButtonText: {
       color: palette.colors.blue,
     },
-    emailAddButtonTextWeight: {
-      fontSize: 15,
-    },
     button: {
       flex: 1,
     },

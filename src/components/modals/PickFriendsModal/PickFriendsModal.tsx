@@ -109,12 +109,7 @@ export const PickFriendsModal = ({
                   !savedEmails && styles.buttonPadding,
                 ]}
                 onPress={() => setViewEmailsModal(true)}>
-                <Typography
-                  type="footnote"
-                  style={[
-                    styles.emailAddButtonText,
-                    styles.emailAddButtonTextWeight,
-                  ]}>
+                <Typography type="caption" style={styles.emailAddButtonText}>
                   + guest with email
                 </Typography>
               </PrimaryButton>
@@ -125,7 +120,7 @@ export const PickFriendsModal = ({
                   rightIcon={props => (
                     <SaveIcon {...props} height={15} width={15} />
                   )}>
-                  Save emails
+                  <Typography type="caption">Save emails</Typography>
                 </PrimaryButton>
               )}
             </Container>
