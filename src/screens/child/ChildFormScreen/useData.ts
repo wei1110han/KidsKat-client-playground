@@ -47,12 +47,12 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   const isFocused = useIsFocused();
   const navigation =
     useNavigation<ChildScreenProps<Routes.CHILD_FORM>['navigation']>();
-  const [isSecondChild, setIsSecondChild] = useState(false);
+  const [isHaveChildren, setIsHaveChildren] = useState(false);
 
   const {
     control,
     handleSubmit,
-    formState: { isDirty, isValid, errors, isSubmitSuccessful },
+    formState: { isDirty, isValid, errors },
     reset,
   } = useForm<Child.Form>({
     defaultValues: DEFAULT_VALUES,
@@ -63,11 +63,11 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   useEffect(() => {
     if (isFocused) {
       reset(id ? defaultValue || DEFAULT_VALUES : DEFAULT_VALUES);
-      if (isSubmitSuccessful) {
-        setIsSecondChild(true);
+      if (family?.kids?.length) {
+        setIsHaveChildren(true);
       }
     }
-  }, [defaultValue, isFocused, isSubmitSuccessful, id]);
+  }, [id, defaultValue, isFocused, family?.kids?.length]);
 
   const hasErrors = !isEmptyObj(errors);
 
@@ -76,7 +76,7 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   );
 
   const customSubmit = useCallback(() => {
-    if (!isDirty && !isValid && isUndefined(id) && !isSecondChild) {
+    if (!isDirty && !isValid && isUndefined(id) && !isHaveChildren) {
       return () => {
         showToast({
           title:
@@ -90,7 +90,7 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
       };
     }
     return handleSubmit(onSubmit);
-  }, [isValid, isDirty, onSubmit, handleSubmit, id, isSecondChild]);
+  }, [isValid, isDirty, onSubmit, handleSubmit, id, isHaveChildren]);
 
   const onRemove = useActionMiddleware(async () => {
     if (id) {
@@ -121,7 +121,7 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
     isLoading: isLoading || isLoadingAction,
     isDirty,
     isValid,
-    isSecondChild,
+    isHaveChildren,
     hasErrors,
     family,
     onRemove,
