@@ -1,17 +1,17 @@
-import { authActions } from '@/bus/auth';
+import moment from 'moment-timezone';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { useAsyncStorage } from '@react-native-async-storage/async-storage';
 
+import { authActions } from '@/bus/auth';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { AuthScreenProps, AuthStackParamList } from '@/navigation';
 import { useActionMiddleware, useAppDispatch } from '@/hooks';
-import { useIsFocused, useNavigation } from '@react-navigation/native';
-import { useAsyncStorage } from '@react-native-async-storage/async-storage';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { Routes } from '@/navigation/helpers/Routes';
 import { showToast } from '@/helpers';
 import { dateHandler } from '@/lib';
-import moment from 'moment-timezone';
 
 const MINUTE = 60000;
 const ONE_HOUR = MINUTE * 60;
@@ -29,7 +29,7 @@ const showErrorAttemptToast = () =>
   });
 
 export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
-  const { getItem, setItem, removeItem } = useAsyncStorage(CONFIRM_ATTEMPT_KEY);
+  const { getItem, setItem } = useAsyncStorage(CONFIRM_ATTEMPT_KEY);
   const dispatch = useAppDispatch();
 
   const [error, setError] = useState('');
@@ -44,7 +44,18 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
 
   const timer = useRef<ReturnType<typeof setTimeout>>();
 
+  const checkThatUserCanReTrySignIn = async () => {
+    const confirmAttemptDate = await getItem();
+    const forbidden = moment(confirmAttemptDate).isAfter();
+
+    if (forbidden) {
+      setCanResend(false);
+    }
+  };
+
   useEffect(() => {
+    checkThatUserCanReTrySignIn();
+
     if (!canResend) {
       timer.current = setTimeout(() => {
         setCanResend(true);
@@ -89,6 +100,7 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     const updateAttemptDate = async () => {
       await setItem(dateHandler.addMinutes(new Date(), 60).toISOString());
       setAttempt(0);
+      setCanResend(false);
       showErrorAttemptToast();
 
       return false;
