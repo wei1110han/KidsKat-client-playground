@@ -132,13 +132,9 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 styles.children,
                 isMine && !kids.length && { minHeight: undefined },
               ]}>
-              {isMine && !kids.length ? (
-                <></>
-              ) : (
-                <Typography type="subHeadlineSemiBold">
-                  {isMine ? 'Who’s coming:' : 'Select who’s going:'}
-                </Typography>
-              )}
+              <Typography type="subHeadlineSemiBold">
+                {isMine ? 'Who’s coming:' : 'Select who’s going:'}
+              </Typography>
               {isMine ? (
                 !!kids.length && (
                   <FlatList
