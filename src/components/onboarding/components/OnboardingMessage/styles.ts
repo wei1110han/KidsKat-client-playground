@@ -4,11 +4,11 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   wrapper: {
     flexDirection: 'row',
-    gap: 16,
+    gap: 11,
     paddingLeft: 8,
   },
   content: {
-    flex: 1,
+    width: 210,
     borderWidth: 1,
     borderColor: palette.text.hints,
     padding: 10,

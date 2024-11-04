@@ -48,11 +48,12 @@ export const getStyles = ({ width }: Args) =>
     headingToColor: {
       color: palette.colors.yellow,
     },
-    messagesBlock: {
-      alignItems: 'center',
-    },
     message: {
       fontFamily: Fonts.poorStoryRegular,
-      fontSize: 16,
+      lineHeight: 22.4,
+      fontWeight: '400',
+    },
+    textCenter: {
+      textAlign: 'center',
     },
   });

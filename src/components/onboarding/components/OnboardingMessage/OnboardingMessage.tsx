@@ -19,7 +19,7 @@ export const OnboardingMessage = ({ children, avatar, avatarType }: Props) => {
           styles.content,
           messageType ? styles.leftCorner : styles.rightCorner,
         ]}>
-        <Text>{children}</Text>
+        {children}
       </View>
       {!messageType && (
         <Avatar size={56} type={avatarType} variation={avatar} />
