@@ -18,7 +18,7 @@ export const init = () => {
   // axios.defaults.baseURL = `${API_BASE_PROD}/api/v1`;
   // axios.defaults.baseURL = `${API_BASE_STAGE}/api/v1`;
 
-  // axios.defaults.baseURL = `${'http://192.168.0.101:9000'}/api/v1`;
+  // axios.defaults.baseURL = `${'http://192.168.50.107:9000'}/api/v1`;
 
   // axios.defaults.baseURL = `${'http://localhost:9000'}/api/v1`;
   // axios.defaults.baseURL = `${'http://192.168.31.194:9000'}/api/v1`;
