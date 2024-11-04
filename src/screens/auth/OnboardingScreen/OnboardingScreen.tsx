@@ -17,15 +17,12 @@ export const OnboardingScreen = () => {
       <View style={styles.content}>
         <View style={styles.chat}>
           <OnboardingMessage avatarType="KID" avatar={8}>
-            <Typography
-              color="secondary"
-              type="footnoteMedium"
-              style={styles.message}>
+            <Typography color="secondary" type="body" style={styles.message}>
               On KidsKat you can invite your friends using 3 different tones:
             </Typography>
           </OnboardingMessage>
         </View>
-        <View>
+        <View style={{ width: 343 }}>
           <View style={styles.eventBlock}>
             {EVENT_ICONS.INVITE}
             <Typography color="blue" type="bodyBold" style={styles.eventText}>
@@ -53,20 +50,12 @@ export const OnboardingScreen = () => {
         </View>
         <View style={styles.chat}>
           <OnboardingMessage avatarType="PET" avatar={1}>
-            <View style={styles.messagesBlock}>
-              <Typography
-                color="secondary"
-                type="footnoteMedium"
-                style={styles.message}>
-                Start and have fun!
-              </Typography>
-              <Typography
-                color="secondary"
-                type="footnoteMedium"
-                style={styles.message}>
-                Meow ~
-              </Typography>
-            </View>
+            <Typography
+              color="secondary"
+              type="body"
+              style={[styles.message, styles.textCenter]}>
+              Start and have fun!{'\nMeow ~'}
+            </Typography>
           </OnboardingMessage>
         </View>
       </View>
