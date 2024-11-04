@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   },
   content: {
     borderWidth: 1,
-    borderColor: palette.text.disabled,
+    borderColor: palette.text.hints,
     padding: 10,
     flex: 1,
     borderRadius: 20,
