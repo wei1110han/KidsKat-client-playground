@@ -1,4 +1,3 @@
-import { Fonts } from '@/themes';
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
@@ -10,7 +9,7 @@ export const styles = StyleSheet.create({
   },
   content: {
     borderWidth: 1,
-    borderColor: palette.text.hints,
+    borderColor: palette.text.disabled,
     padding: 10,
     flex: 1,
     borderRadius: 20,

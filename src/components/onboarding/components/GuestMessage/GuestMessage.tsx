@@ -6,7 +6,7 @@ import { styles } from './styles';
 export const GuestMessage = ({ children }: PropsWithChildren) => {
   return (
     <View style={styles.content}>
-      <Typography color="secondary" type="footnoteMedium">
+      <Typography color="tertiary" type="footnoteMedium">
         {children}
       </Typography>
     </View>
