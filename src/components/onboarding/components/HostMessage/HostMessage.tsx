@@ -12,7 +12,9 @@ export const HostMessage = ({ children, avatar }: Props) => {
     <View style={styles.wrapper}>
       <Avatar size={56} type="KID" variation={avatar} />
       <View style={styles.content}>
-        <Text>{children}</Text>
+        <Typography color="tertiary" type="footnoteMedium">
+          {children}
+        </Typography>
       </View>
     </View>
   );
