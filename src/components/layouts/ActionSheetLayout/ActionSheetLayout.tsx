@@ -24,7 +24,7 @@ type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
 interface Props extends Omit<ModalProps, Excluded> {
   onClose: () => void;
-  title: string;
+  title: string | JSX.Element;
 
   titleColor?: string;
   leftIcon?: ReactNode;
@@ -79,16 +79,19 @@ export const ActionSheetLayout = ({
                 disabled={!onTitlePress}>
                 <View style={styles.titleWrapper}>
                   {leftIcon}
-                  {!!title && (
-                    <Typography
-                      type="smallTitle"
-                      style={[
-                        styles.title,
-                        !!titleColor && { color: titleColor },
-                      ]}>
-                      {title}
-                    </Typography>
-                  )}
+                  {!!title &&
+                    (typeof title === 'string' ? (
+                      <Typography
+                        type="smallTitle"
+                        style={[
+                          styles.title,
+                          !!titleColor && { color: titleColor },
+                        ]}>
+                        {title}
+                      </Typography>
+                    ) : (
+                      title
+                    ))}
                   {rightIcon}
                 </View>
               </TouchableOpacity>

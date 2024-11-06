@@ -29,7 +29,7 @@ export const useData = ({ onClose, visible, control }: Args) => {
   const [wasShown, setWasShown] = useState(false);
   const [stringEmails, setStringEmails] = useState<string>('');
 
-  const { append, fields, remove } = useFieldArray({
+  const { prepend, fields, remove } = useFieldArray({
     control,
     name: 'emails',
   });
@@ -40,7 +40,7 @@ export const useData = ({ onClose, visible, control }: Args) => {
     }
   }, [visible]);
 
-  const showToMatchEmailsError = () =>
+  const showTooMuchEmailsError = () =>
     showToast({
       title:
         "Oops! You've exceeded the number of concurrent email requests, so only 50 emails were processed.",
@@ -106,18 +106,21 @@ export const useData = ({ onClose, visible, control }: Args) => {
       remove();
       splitEmailsString(emails).forEach((email, i) => {
         if (i > MAX_AMOUNT_PARSE_EMAILS - 1) {
-          setTimeout(showToMatchEmailsError, 500);
+          setTimeout(showTooMuchEmailsError, 500);
           return;
         }
-        append({ value: email });
+        prepend({ value: email });
       });
     },
-    [remove, append, showToMatchEmailsError],
+    [remove, prepend, showTooMuchEmailsError],
   );
 
   const stringifyEmails = useCallback(() => {
     let emailsStr = '';
-    fields.forEach(field => (emailsStr += `${field.value}; `));
+    fields
+      .slice()
+      .reverse()
+      .forEach(field => (emailsStr += `${field.value}; `));
     setStringEmails(emailsStr.trim());
   }, [fields]);
 
@@ -135,7 +138,6 @@ export const useData = ({ onClose, visible, control }: Args) => {
     eventType,
     eventDate,
     fields,
-    append,
     remove,
   };
 };
