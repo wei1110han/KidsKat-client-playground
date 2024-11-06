@@ -32,9 +32,6 @@ export const getStyles = ({ bottom, top, height }: Args) =>
       marginVertical: 16,
       textAlign: 'center',
     },
-    emailAddButtonText: {
-      color: palette.colors.blue,
-    },
     button: {
       flex: 1,
     },
@@ -81,11 +78,5 @@ export const getStyles = ({ bottom, top, height }: Args) =>
     toFriendsBlock: {
       justifyContent: 'center',
       alignItems: 'center',
-    },
-    toFriendsButtonText: {
-      color: palette.colors.blue,
-    },
-    textDisabled: {
-      color: palette.text.hints,
     },
   });

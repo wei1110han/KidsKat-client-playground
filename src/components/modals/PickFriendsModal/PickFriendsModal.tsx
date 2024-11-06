@@ -84,9 +84,9 @@ export const PickFriendsModal = ({
     onChange([child]);
   };
 
-  const getActiveStyle = useCallback(
+  const getColor = useCallback(
     (mode: ContentViewMode) =>
-      contentViewMode !== mode ? styles.textDisabled : {},
+      contentViewMode !== mode ? 'disabled' : 'default',
     [contentViewMode],
   );
 
@@ -113,20 +113,20 @@ export const PickFriendsModal = ({
         <Pressable onPress={() => onSwitchMode(ContentViewMode.FRIENDS_MODE)}>
           <Typography
             type="headlineLight"
-            style={getActiveStyle(ContentViewMode.FRIENDS_MODE)}>
+            color={getColor(ContentViewMode.FRIENDS_MODE)}>
             Friend
           </Typography>
         </Pressable>
         <Pressable onPress={() => onSwitchMode(ContentViewMode.EMAILS_MODE)}>
           <Typography
             type="headlineLight"
-            style={getActiveStyle(ContentViewMode.EMAILS_MODE)}>
+            color={getColor(ContentViewMode.EMAILS_MODE)}>
             Email
           </Typography>
         </Pressable>
       </View>
     ),
-    [getActiveStyle],
+    [getColor],
   );
 
   const renderSaveButton = useMemo(
@@ -178,7 +178,7 @@ export const PickFriendsModal = ({
                   onPress={() =>
                     setContentViewMode(ContentViewMode.EMAILS_MODE)
                   }>
-                  <Typography type="caption" style={styles.emailAddButtonText}>
+                  <Typography type="caption" color="blue">
                     + guest with email
                   </Typography>
                 </PrimaryButton>
