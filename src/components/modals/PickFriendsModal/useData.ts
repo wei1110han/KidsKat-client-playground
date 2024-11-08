@@ -1,9 +1,16 @@
+import { useSelector } from 'react-redux';
+import { useCallback, useMemo, useState } from 'react';
+
 import { friendActions, friendSelectors } from '@/bus/friend';
 import { Tag, tagSelectors } from '@/bus/tag';
 import { uiSelectors } from '@/bus/ui';
 import { useQueryRefresh } from '@/hooks';
-import { useMemo, useState } from 'react';
-import { useSelector } from 'react-redux';
+import type { TypographyProps } from '@/components/base';
+
+export enum ContentViewMode {
+  FRIENDS_MODE = 'FRIENDS_MODE',
+  EMAILS_MODE = 'EMAILS_MODE',
+}
 
 export const useData = () => {
   const tags = useSelector(tagSelectors.getItems);
@@ -14,6 +21,9 @@ export const useData = () => {
 
   const [selectedTag, setSelectedTag] = useState<Tag.Item | null>(null);
   const [savedEmails, setSavedEmails] = useState<string>('');
+  const [contentViewMode, setContentViewMode] = useState<ContentViewMode>(
+    ContentViewMode.FRIENDS_MODE,
+  );
 
   useQueryRefresh({
     fetcher: friendActions.fetchItemsAsync,
@@ -22,6 +32,26 @@ export const useData = () => {
       [selectedTag],
     ),
   });
+
+  const getTypeAndColor = useCallback(
+    (mode: ContentViewMode): TypographyProps => {
+      const isActive = contentViewMode === mode;
+      return {
+        color: isActive ? 'default' : 'disabled',
+        type: isActive ? 'headlineBold' : 'headlineLight',
+      };
+    },
+    [contentViewMode],
+  );
+
+  const onSwitchMode = useCallback(
+    (mode: ContentViewMode) => {
+      if (contentViewMode !== mode) {
+        setContentViewMode(mode);
+      }
+    },
+    [contentViewMode],
+  );
 
   const items = useMemo(() => {
     if (!selectedTag) {
@@ -37,7 +67,10 @@ export const useData = () => {
     isLoading,
     selectedTag,
     savedEmails,
+    contentViewMode,
+    onSwitchMode,
     setSelectedTag,
     setSavedEmails,
+    getTypeAndColor,
   };
 };

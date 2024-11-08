@@ -20,26 +20,23 @@ import { getNewArr } from '@/helpers';
 import { Tags } from '@/components/Tags';
 import { ChildOptionCard } from '@/components/cards';
 import { Input } from '@/components/inputs';
-import { useData } from './useData';
+import { useData, ContentViewMode } from './useData';
 import { getStyles } from './styles';
-
-enum ContentViewMode {
-  FRIENDS_MODE = 'FRIENDS_MODE',
-  EMAILS_MODE = 'EMAILS_MODE',
-}
 
 interface Props {
   visible: boolean;
   onClose: () => void;
   value: Child.Item[];
   onChange: (children: Child.Item[]) => void;
-  onEmailsChange: (emails: string) => void;
-  emailsString: string;
+  onEmailsChange?: (emails: string) => void;
+  emailsString?: string;
+  title?: string;
   single?: boolean;
   withTags?: boolean;
 }
 
 export const PickFriendsModal = ({
+  title,
   onClose,
   visible,
   onChange,
@@ -50,16 +47,17 @@ export const PickFriendsModal = ({
   withTags,
 }: Props) => {
   const [children, setChildren] = useState<Child.Item[]>([]);
-  const [contentViewMode, setContentViewMode] = useState<ContentViewMode>(
-    ContentViewMode.FRIENDS_MODE,
-  );
+
   const {
-    items,
-    setSelectedTag,
-    selectedTag,
     tags,
+    items,
+    selectedTag,
     savedEmails,
+    contentViewMode,
+    onSwitchMode,
+    setSelectedTag,
     setSavedEmails,
+    getTypeAndColor,
   } = useData();
 
   const insets = useSafeAreaInsets();
@@ -70,34 +68,19 @@ export const PickFriendsModal = ({
   useEffect(() => {
     if (visible) {
       setChildren(value);
-      setSavedEmails(emailsString);
+      setSavedEmails && setSavedEmails(emailsString || '');
     }
   }, [visible, emailsString]);
 
-  const onSubmit = () => {
+  const onSubmit = useCallback(() => {
     onChange(children);
-    onEmailsChange(savedEmails);
+    onEmailsChange && onEmailsChange(savedEmails);
     onClose();
-  };
+  }, [onChange, onEmailsChange, onClose, children, savedEmails]);
 
   const onSingleSubmit = (child: Child.Item) => {
     onChange([child]);
   };
-
-  const getColor = useCallback(
-    (mode: ContentViewMode) =>
-      contentViewMode !== mode ? 'disabled' : 'default',
-    [contentViewMode],
-  );
-
-  const onSwitchMode = useCallback(
-    (mode: ContentViewMode) => {
-      if (contentViewMode !== mode) {
-        setContentViewMode(mode);
-      }
-    },
-    [contentViewMode],
-  );
 
   const isViewTags = useMemo(
     () =>
@@ -111,22 +94,18 @@ export const PickFriendsModal = ({
     () => (
       <View style={styles.switchButtonsBlock}>
         <Pressable onPress={() => onSwitchMode(ContentViewMode.FRIENDS_MODE)}>
-          <Typography
-            type="headlineLight"
-            color={getColor(ContentViewMode.FRIENDS_MODE)}>
+          <Typography {...getTypeAndColor(ContentViewMode.FRIENDS_MODE)}>
             Friend
           </Typography>
         </Pressable>
         <Pressable onPress={() => onSwitchMode(ContentViewMode.EMAILS_MODE)}>
-          <Typography
-            type="headlineLight"
-            color={getColor(ContentViewMode.EMAILS_MODE)}>
+          <Typography {...getTypeAndColor(ContentViewMode.EMAILS_MODE)}>
             Email
           </Typography>
         </Pressable>
       </View>
     ),
-    [getColor],
+    [getTypeAndColor, onSwitchMode],
   );
 
   const renderSaveButton = useMemo(
@@ -146,7 +125,7 @@ export const PickFriendsModal = ({
     <ActionSheetLayout
       visible={visible}
       onClose={onClose}
-      title={renderSwitchTitle}>
+      title={title ?? renderSwitchTitle}>
       {isViewTags && (
         <Tags onSelectTag={setSelectedTag} selected={selectedTag} tags={tags} />
       )}
@@ -175,9 +154,7 @@ export const PickFriendsModal = ({
                     styles.button,
                     !savedEmails && styles.buttonPadding,
                   ]}
-                  onPress={() =>
-                    setContentViewMode(ContentViewMode.EMAILS_MODE)
-                  }>
+                  onPress={() => onSwitchMode(ContentViewMode.EMAILS_MODE)}>
                   <Typography type="caption" color="blue">
                     + guest with email
                   </Typography>
