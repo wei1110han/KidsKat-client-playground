@@ -112,7 +112,6 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
                     onClose={() => setModalType('')}
                     visible={modalType === 'friends'}
                     withTags
-                    onGlobalClose={onClose}
                   />
                 </>
               )}
