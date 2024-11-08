@@ -3,11 +3,14 @@ import { Platform, Text, TextProps } from 'react-native';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 
-interface Props extends TextProps {
+export interface TypographyProps {
   type?: keyof typeof styles;
-  children: React.ReactNode;
-  error?: boolean;
   color?: keyof typeof palette.text;
+  error?: boolean;
+}
+
+interface Props extends TextProps, TypographyProps {
+  children: React.ReactNode;
 }
 
 export const Typography = ({
