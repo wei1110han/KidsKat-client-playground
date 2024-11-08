@@ -68,7 +68,7 @@ export const PickFriendsModal = ({
   useEffect(() => {
     if (visible) {
       setChildren(value);
-      setSavedEmails && setSavedEmails(emailsString || '');
+      setSavedEmails(emailsString || '');
     }
   }, [visible, emailsString]);
 
