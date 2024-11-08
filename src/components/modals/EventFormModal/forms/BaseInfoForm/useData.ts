@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Control, useFieldArray } from 'react-hook-form';
+import { Control, useFieldArray, type UseFormGetValues } from 'react-hook-form';
 import { useSelector } from 'react-redux';
 import moment from 'moment-timezone';
 
@@ -14,12 +14,13 @@ import PlusIcon from '@/assets/icons/plus.svg';
 interface Args {
   onClose: () => void;
   control: Control<Event.Form>;
+  getValues: UseFormGetValues<Event.Form>;
   visible: boolean;
 }
 
 const MAX_AMOUNT_PARSE_EMAILS = 50;
 
-export const useData = ({ onClose, visible, control }: Args) => {
+export const useData = ({ onClose, visible, control, getValues }: Args) => {
   const family = useSelector(familySelectors.getMyDetail);
   const detail = useSelector(eventSelectors.getDetail);
   const children = useMemo(() => family?.kids || [], [family]);
@@ -117,12 +118,12 @@ export const useData = ({ onClose, visible, control }: Args) => {
 
   const stringifyEmails = useCallback(() => {
     let emailsStr = '';
-    fields
+    getValues('emails')
       .slice()
       .reverse()
       .forEach(field => (emailsStr += `${field.value}; `));
     setStringEmails(emailsStr.trim());
-  }, [fields]);
+  }, [getValues]);
 
   const eventType = detail?.type;
   const eventDate = detail?.startDate && getEventDate(detail);

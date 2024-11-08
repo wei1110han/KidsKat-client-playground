@@ -1,6 +1,11 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
 import { Dispatch, SetStateAction, useCallback, useState } from 'react';
-import { Control, Controller, UseFormWatch } from 'react-hook-form';
+import {
+  Control,
+  Controller,
+  UseFormGetValues,
+  UseFormWatch,
+} from 'react-hook-form';
 
 import { useData } from './useData';
 import { Container, ExtendedScrollView, Typography } from '@/components/base';
@@ -45,6 +50,7 @@ interface Props {
   setConfirmModalState: Dispatch<SetStateAction<ConfirmModalState | undefined>>;
   confirmModalState: ConfirmModalState | undefined;
   watch: UseFormWatch<Event.Form>;
+  getValues: UseFormGetValues<Event.Form>;
   onGlobalClose?: () => void;
   id?: number;
   isDirty: boolean;
@@ -77,6 +83,7 @@ export const BaseInfoForm = ({
   confirmModalState,
   setConfirmModalState,
   watch,
+  getValues,
   onGlobalClose = () => {},
   id = 0,
   isDirty,
@@ -94,6 +101,7 @@ export const BaseInfoForm = ({
     stringifyEmails,
   } = useData({
     control,
+    getValues,
     onClose,
     visible,
   });
