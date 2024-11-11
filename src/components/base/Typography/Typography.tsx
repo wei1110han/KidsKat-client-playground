@@ -3,11 +3,11 @@ import { Platform, Text, TextProps } from 'react-native';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 
-interface Props extends TextProps {
-  type?: keyof typeof styles;
+export interface TypographyProps extends TextProps {
   children: React.ReactNode;
-  error?: boolean;
+  type?: keyof typeof styles;
   color?: keyof typeof palette.text;
+  error?: boolean;
 }
 
 export const Typography = ({
@@ -16,7 +16,7 @@ export const Typography = ({
   style,
   color = 'default',
   ...rest
-}: Props) => {
+}: TypographyProps) => {
   const { disabled, onPress, ...otherProps } = rest;
 
   const handleClick = (callback: () => void, condition: boolean) =>

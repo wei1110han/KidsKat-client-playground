@@ -79,6 +79,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     formState: { errors, isDirty },
     handleSubmit,
     watch,
+    getValues,
   } = useForm<Event.Form>({
     defaultValues: DEFAULT_VALUES,
     resolver: yupResolver(schema),
@@ -111,6 +112,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     setStep,
     setDefault,
     watch,
+    getValues,
     isDirty: !id || isDirty,
   };
 };

@@ -132,7 +132,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 styles.children,
                 isMine && !kids.length && { minHeight: undefined },
               ]}>
-              <Typography type="subHeadlineSemiBold">
+              <Typography type="subHeadlineSemiBold" style={styles.comingTitle}>
                 {isMine ? 'Who’s coming:' : 'Select who’s going:'}
               </Typography>
               {isMine ? (

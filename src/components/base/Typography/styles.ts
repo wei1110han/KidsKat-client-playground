@@ -57,6 +57,12 @@ export const styles = StyleSheet.create({
     lineHeight: 28,
     fontFamily: Fonts.regular,
   },
+  headlineBold: {
+    fontSize: 20,
+    fontWeight: '500',
+    lineHeight: 28,
+    fontFamily: Fonts.medium,
+  },
   subHeadline: {
     fontSize: 15,
     fontWeight: '600',
