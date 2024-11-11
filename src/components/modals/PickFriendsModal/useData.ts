@@ -34,7 +34,7 @@ export const useData = () => {
   });
 
   const getTypeAndColor = useCallback(
-    (mode: ContentViewMode): TypographyProps => {
+    (mode: ContentViewMode): Pick<TypographyProps, 'color' | 'type'> => {
       const isActive = contentViewMode === mode;
       return {
         color: isActive ? 'default' : 'disabled',
