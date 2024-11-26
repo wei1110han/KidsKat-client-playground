@@ -1,5 +1,5 @@
 import { DISABLED_EVENT_ICONS, EVENT_ICONS, Event } from '@/bus/event';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import {
   Text,
   TouchableOpacity,
@@ -15,14 +15,16 @@ import {
   INVITE_EVENT_ICONS,
 } from '@/bus/event/constants';
 import moment from 'moment-timezone';
+import { useUpdateEventView } from '@/hooks';
 
 interface Props {
   event: Event.Item;
   pressable?: boolean;
-  onPress?: TouchableOpacityProps['onPress'];
+  onPress?: () => void;
   wrapperStyle?: TouchableOpacityProps['style'];
   viewed?: boolean;
   isMine?: boolean;
+  familyId: number;
 }
 
 export const PlateEventCard = ({
@@ -31,12 +33,20 @@ export const PlateEventCard = ({
   pressable,
   wrapperStyle,
   isMine,
+  familyId,
 }: Props) => {
+  const { onViewEventItem } = useUpdateEventView();
   const { width } = useWindowDimensions();
 
   const { styles } = getStyles({ width });
 
-  const isGrayColor = !event.isReacted && !isMine;
+  const myGuests = useMemo(
+    () => event.guestKids?.filter(kid => familyId === kid.familyId) || [],
+    [event, familyId],
+  );
+
+  const isGrayColor =
+    !myGuests.some(({ status }) => status === 'COMING') && !isMine;
 
   const InviteIcon = (
     isGrayColor ? DISABLED_INVITE_EVENT_ICONS : INVITE_EVENT_ICONS
@@ -68,7 +78,7 @@ export const PlateEventCard = ({
   );
 
   const name = useMemo(() => {
-    const hostKids = [...event.hostKids].sort(
+    const hostKids = [...(event.hostKids ?? [])].sort(
       (prev, curr) => prev.id - curr.id,
     );
 
@@ -80,12 +90,19 @@ export const PlateEventCard = ({
     );
   }, [event.hostKids]);
 
+  const onClickCard = useCallback(
+    (item: Event.Item) => {
+      onViewEventItem(item, onPress);
+    },
+    [onViewEventItem, onPress],
+  );
+
   return (
     <TouchableOpacity
       style={[styles.wrapper, isGrayColor && styles.isNotReacted, wrapperStyle]}
       disabled={!pressable}
       activeOpacity={0.6}
-      onPress={onPress}>
+      onPress={() => onClickCard(event)}>
       <View style={styles.header}>{icon}</View>
       <View style={styles.footer}>
         <Typography

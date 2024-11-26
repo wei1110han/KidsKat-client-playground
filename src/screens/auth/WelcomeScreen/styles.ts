@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   },
 
   icon: {
-    transform: [{ scale: 1.162 }],
+    // transform: [{ scale: 1.162 }],
   },
   content: {
     flex: 1,

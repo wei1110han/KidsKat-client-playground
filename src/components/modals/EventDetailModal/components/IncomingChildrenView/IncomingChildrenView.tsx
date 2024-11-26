@@ -14,6 +14,7 @@ import { useModalState } from '@/hooks';
 
 interface Props {
   detail: Event.Detail;
+  kids: Child.Item[];
 
   onSelectChild: (child: Child.Item) => void;
   selectedChildren: Child.Item[];
@@ -23,19 +24,20 @@ export const IncomingChildrenView = ({
   detail,
   onSelectChild,
   selectedChildren,
+  kids,
 }: Props) => {
   const family = useSelector(familySelectors.getMyDetail);
   const [isOpenedUnknownModal, setIsOpenedUnknownModal] =
     useModalState<boolean>({ defaultValue: false, close: () => false });
 
   const myChildren = useMemo(
-    () => detail.guestKids?.filter(item => item.familyId === family?.id) || [],
-    [detail, family],
+    () => (kids ?? []).filter(item => item.familyId === family?.id) || [],
+    [kids, family],
   );
 
   const restChildren = useMemo(
-    () => detail.guestKids?.filter(item => item.familyId !== family?.id) || [],
-    [detail, family],
+    () => (kids ?? []).filter(item => item.familyId !== family?.id) || [],
+    [kids, family],
   );
 
   const isInPast = useMemo(
@@ -45,10 +47,10 @@ export const IncomingChildrenView = ({
 
   const hasUnknown = useMemo(
     () =>
-      !!detail.eventEmailInvitations.filter(
+      !![...(detail?.eventEmailInvitations ?? [])].filter(
         ({ status }) => status === 'ACCEPTED',
       ).length ||
-      detail.guestKids.some(
+      [...(detail?.guestKids ?? [])].some(
         ({ id, status }) =>
           !myChildren.find(child => child.id === id) && status === 'COMING',
       ),
@@ -96,18 +98,6 @@ export const IncomingChildrenView = ({
         emails={detail.eventEmailInvitations}
         type={detail.type}
       />
-
-      {/* 
-      {known.map(child => (
-        <ShortChildCard key={child.id} child={child} isActive />
-      ))}
-      {!!unknown.length && (
-        <CountCard
-          color={palette.background.dark}
-          number={unknown.length}
-          title="Unknown"
-        />
-      )} */}
     </ScrollView>
   );
 };

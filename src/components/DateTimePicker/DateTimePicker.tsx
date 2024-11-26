@@ -61,7 +61,11 @@ export const DateTimePicker = ({ value, onChange, error }: Props) => {
   return (
     <View>
       <View style={styles.wrapper}>
-        <Picker onChange={onChangeStartDate} value={value.startDate} />
+        <Picker
+          isStartDate
+          onChange={onChangeStartDate}
+          value={value.startDate}
+        />
         <Typography>-</Typography>
         <Picker onChange={onChangeEndDate} value={value.endDate} />
       </View>

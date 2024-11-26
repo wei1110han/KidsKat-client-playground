@@ -1,54 +1,64 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  View,
+  FlatList,
+  Pressable,
+  ScrollView,
+  useWindowDimensions,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 import { Container, Typography } from '@/components/base';
 import { ActionSheetLayout } from '@/components/layouts';
 import { FamilySelect } from '@/components/selects';
-import { PrimaryButton, SecondaryButton } from '@/components/buttons';
-import { useData } from './useData';
-import { FlatList, Share, useWindowDimensions } from 'react-native';
-
+import { PrimaryButton } from '@/components/buttons';
 import SaveIcon from '@/assets/icons/check-mark.svg';
-import SearchIcon from '@/assets/icons/search.svg';
-import MessageIcon from '@/assets/icons/message.svg';
-
-import { getStyles } from './styles';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useEffect, useState } from 'react';
+import LeftIcon from '@/assets/icons/left-down-arrow.svg';
+import ExcitedFaceIcon from '@/assets/icons/toast/excited-face.svg';
 import { Child } from '@/bus/child';
-import { getNewArr, share } from '@/helpers';
+import { getNewArr } from '@/helpers';
 import { Tags } from '@/components/Tags';
 import { ChildOptionCard } from '@/components/cards';
-import { View } from 'react-native';
-import { navigate } from '@/navigation';
-import { Routes } from '@/navigation/helpers/Routes';
+import { Input } from '@/components/inputs';
+import { useData, ContentViewMode } from './useData';
+import { getStyles } from './styles';
 
 interface Props {
   visible: boolean;
   onClose: () => void;
-  onGlobalClose?: () => void;
-
   value: Child.Item[];
   onChange: (children: Child.Item[]) => void;
-
-  title: string;
+  onEmailsChange?: (emails: string) => void;
+  emailsString?: string;
+  title?: string;
   single?: boolean;
-
   withTags?: boolean;
-  isCalendar?: boolean;
 }
 
 export const PickFriendsModal = ({
+  title,
   onClose,
   visible,
   onChange,
+  onEmailsChange,
+  emailsString,
   value,
-  title,
   single,
   withTags,
-  onGlobalClose = () => {},
-  isCalendar,
 }: Props) => {
   const [children, setChildren] = useState<Child.Item[]>([]);
-  const { items, isLoading, childItems, setSelectedTag, selectedTag, tags } =
-    useData();
+
+  const {
+    tags,
+    items,
+    selectedTag,
+    savedEmails,
+    contentViewMode,
+    onSwitchMode,
+    setSelectedTag,
+    setSavedEmails,
+    getTypeAndColor,
+  } = useData();
 
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
@@ -58,119 +68,176 @@ export const PickFriendsModal = ({
   useEffect(() => {
     if (visible) {
       setChildren(value);
+      setSavedEmails(emailsString || '');
     }
-  }, [visible]);
+  }, [visible, emailsString]);
 
-  const onSubmit = () => {
+  const onSubmit = useCallback(() => {
     onChange(children);
+    onEmailsChange && onEmailsChange(savedEmails);
     onClose();
-  };
+  }, [onChange, onEmailsChange, onClose, children, savedEmails]);
 
   const onSingleSubmit = (child: Child.Item) => {
     onChange([child]);
-    // onClose();
   };
 
-  const onShare = share;
+  const isViewTags = useMemo(
+    () =>
+      !!withTags &&
+      !!tags?.length &&
+      contentViewMode === ContentViewMode.FRIENDS_MODE,
+    [withTags, tags?.length, contentViewMode],
+  );
 
-  const data = selectedTag ? childItems : items;
+  const renderSwitchTitle = useMemo(
+    () => (
+      <View style={styles.switchButtonsBlock}>
+        <Pressable onPress={() => onSwitchMode(ContentViewMode.FRIENDS_MODE)}>
+          <Typography {...getTypeAndColor(ContentViewMode.FRIENDS_MODE)}>
+            Friend
+          </Typography>
+        </Pressable>
+        <Pressable onPress={() => onSwitchMode(ContentViewMode.EMAILS_MODE)}>
+          <Typography {...getTypeAndColor(ContentViewMode.EMAILS_MODE)}>
+            Email
+          </Typography>
+        </Pressable>
+      </View>
+    ),
+    [getTypeAndColor, onSwitchMode],
+  );
+
+  const renderSaveButton = useMemo(
+    () => (
+      <Container gap="small" style={styles.footer}>
+        <PrimaryButton
+          rightIcon={props => <SaveIcon {...props} height={15} width={15} />}
+          onPress={onSubmit}>
+          Save
+        </PrimaryButton>
+      </Container>
+    ),
+    [onSubmit],
+  );
 
   return (
     <ActionSheetLayout
-      isLoading={isLoading}
       visible={visible}
       onClose={onClose}
-      title={title}>
-      {withTags && !!tags?.length && (
+      title={title ?? renderSwitchTitle}>
+      {isViewTags && (
         <Tags onSelectTag={setSelectedTag} selected={selectedTag} tags={tags} />
       )}
 
-      <FlatList
-        style={[
-          styles.list,
-          !!tags.length && {
-            marginTop: 16,
-          },
-        ]}
-        ListEmptyComponent={
-          <View>
-            <Typography
-              style={styles.textCenter}
-              type="footnote"
-              color="secondary">
-              No friends yet.{'\n'}
-              {isCalendar &&
-                'You can also add guests directly using their\nemails!'}
-            </Typography>
-
-            <View style={styles.emptyButtons}>
-              <PrimaryButton
-                rightIcon={SearchIcon}
-                onPress={() => {
-                  navigate(Routes.AUTH_FRIEND_LIST);
-                  onGlobalClose();
-                  onClose();
-                }}>
-                Search friend
-              </PrimaryButton>
-
-              <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>
-                Invite friend to KidsKat
-              </SecondaryButton>
+      {contentViewMode === ContentViewMode.FRIENDS_MODE ? (
+        <FlatList
+          style={[
+            styles.list,
+            !!tags.length && {
+              marginTop: 16,
+            },
+          ]}
+          ListEmptyComponent={
+            <View style={styles.textTitleBlock}>
+              <ExcitedFaceIcon />
+              <Typography
+                style={styles.textTitle}
+                type="footnote"
+                color="secondary">
+                {'No friends yet.\n'} No worries, you can:
+              </Typography>
+              <LeftIcon />
+              <Container gap="small" style={styles.emptyButtons}>
+                <PrimaryButton
+                  wrapperStyle={[
+                    styles.button,
+                    !savedEmails && styles.buttonPadding,
+                  ]}
+                  onPress={() => onSwitchMode(ContentViewMode.EMAILS_MODE)}>
+                  <Typography type="caption" color="blue">
+                    + guest with email
+                  </Typography>
+                </PrimaryButton>
+                {savedEmails && (
+                  <PrimaryButton
+                    wrapperStyle={styles.button}
+                    onPress={onSubmit}
+                    rightIcon={props => (
+                      <SaveIcon {...props} height={15} width={15} />
+                    )}>
+                    <Typography type="caption">Save emails</Typography>
+                  </PrimaryButton>
+                )}
+              </Container>
             </View>
-          </View>
-        }
-        data={data}
-        contentContainerStyle={styles.listContainer}
-        keyExtractor={({ id }) => `${id}`}
-        renderItem={({ item }) =>
-          selectedTag ? (
-            <View style={styles.containerRemover}>
-              <ChildOptionCard
-                isSelected={children.some(({ id }) => id === item.id)}
-                onPress={() =>
+          }
+          data={items as any[]}
+          contentContainerStyle={styles.listContainer}
+          keyExtractor={({ id }) => `${id}`}
+          renderItem={({ item }) =>
+            selectedTag ? (
+              <View style={styles.containerRemover}>
+                <ChildOptionCard
+                  isSelected={children.some(({ id }) => id === item.id)}
+                  onPress={() =>
+                    single
+                      ? onSingleSubmit(item as unknown as Child.Item)
+                      : setChildren(
+                          getNewArr({
+                            entities: children,
+                            entity: item as unknown as Child.Item,
+                            key: 'id',
+                          }),
+                        )
+                  }
+                  child={item as unknown as Child.Item}
+                />
+              </View>
+            ) : (
+              <FamilySelect
+                selected={children}
+                onPress={child =>
                   single
-                    ? onSingleSubmit(item as unknown as Child.Item)
+                    ? onSingleSubmit(child)
                     : setChildren(
                         getNewArr({
                           entities: children,
-                          entity: item as unknown as Child.Item,
+                          entity: child,
                           key: 'id',
                         }),
                       )
                 }
-                child={item as unknown as Child.Item}
+                family={item}
               />
+            )
+          }
+        />
+      ) : (
+        <ScrollView>
+          <Container gap="small">
+            <View style={styles.textArea}>
+              <View style={styles.textContent}>
+                <Input
+                  multiline
+                  maxChars={1000}
+                  style={styles.inputText}
+                  containerStyle={styles.inputContainer}
+                  autoCapitalize="none"
+                  placeholder={
+                    'one@email.com; two@email.com; ...\n(Please separate emails with comma\nor semicolon)'
+                  }
+                  value={savedEmails}
+                  onChangeText={setSavedEmails}
+                />
+              </View>
             </View>
-          ) : (
-            <FamilySelect
-              selected={children}
-              onPress={child =>
-                single
-                  ? onSingleSubmit(child)
-                  : setChildren(
-                      getNewArr({
-                        entities: children,
-                        entity: child,
-                        key: 'id',
-                      }),
-                    )
-              }
-              family={item}
-            />
-          )
-        }
-      />
-
-      {!single && !!data.length && (
-        <Container gap="small" style={styles.footer}>
-          <PrimaryButton
-            rightIcon={props => <SaveIcon {...props} height={15} width={15} />}
-            onPress={onSubmit}>
-            Save
-          </PrimaryButton>
-        </Container>
+          </Container>
+          {!items?.length && renderSaveButton}
+        </ScrollView>
       )}
+
+      {!single && !!items?.length && renderSaveButton}
     </ActionSheetLayout>
   );
 };

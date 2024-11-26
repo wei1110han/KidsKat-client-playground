@@ -25,6 +25,7 @@
 		B3A73446593F4552910A5AFA /* Poppins-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A7E299F306DC45AD8FB0CE47 /* Poppins-Regular.ttf */; };
 		E245E441EF244BF9BBB03F0F /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 92298A49B7BA45E0BCC05266 /* Colors.xcassets */; };
 		F9C84BBC5AAC4A48A62EEC05 /* Poppins-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3CFAF9928C9A461EA9420EA5 /* Poppins-Bold.ttf */; };
+		E666D46B8AA142679F48600F /* PoorStory-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 48B5A87CE839444E9E55F14E /* PoorStory-Regular.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,14 +61,15 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = KidsKat/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		8326B04E53BF40A5917F8DF5 /* Poppins-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-SemiBold.ttf"; path = "../src/assets/fonts/Poppins-SemiBold.ttf"; sourceTree = "<group>"; };
 		88B67B6CD0B34DC589040F40 /* Poppins-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Light.ttf"; path = "../src/assets/fonts/Poppins-Light.ttf"; sourceTree = "<group>"; };
-		92298A49B7BA45E0BCC05266 /* Colors.xcassets */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = folder.assetcatalog; name = Colors.xcassets; path = KidsKat/Colors.xcassets; sourceTree = "<group>"; };
+		92298A49B7BA45E0BCC05266 /* Colors.xcassets */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = folder.assetcatalog; name = Colors.xcassets; path = KidsKat/Colors.xcassets; sourceTree = "<group>"; };
 		A27280D8F199A49CADCBA65C /* Pods-KidsKat-KidsKatTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KidsKat-KidsKatTests.release.xcconfig"; path = "Target Support Files/Pods-KidsKat-KidsKatTests/Pods-KidsKat-KidsKatTests.release.xcconfig"; sourceTree = "<group>"; };
 		A7E299F306DC45AD8FB0CE47 /* Poppins-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Regular.ttf"; path = "../src/assets/fonts/Poppins-Regular.ttf"; sourceTree = "<group>"; };
-		AEB13D75D2A446DBBE705E03 /* BootSplash.storyboard */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = BootSplash.storyboard; path = KidsKat/BootSplash.storyboard; sourceTree = "<group>"; };
+		AEB13D75D2A446DBBE705E03 /* BootSplash.storyboard */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = BootSplash.storyboard; path = KidsKat/BootSplash.storyboard; sourceTree = "<group>"; };
 		DFF5A4A5D934218ECB373024 /* Pods_KidsKat.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_KidsKat.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		E75738D81A4D44578D06BB2F /* Poppins-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraBold.ttf"; path = "../src/assets/fonts/Poppins-ExtraBold.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		FF09CF474AC167E03E5E1655 /* Pods-KidsKat-KidsKatTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KidsKat-KidsKatTests.debug.xcconfig"; path = "Target Support Files/Pods-KidsKat-KidsKatTests/Pods-KidsKat-KidsKatTests.debug.xcconfig"; sourceTree = "<group>"; };
+		48B5A87CE839444E9E55F14E /* PoorStory-Regular.ttf */ = {isa = PBXFileReference; name = "PoorStory-Regular.ttf"; path = "../src/assets/fonts/PoorStory-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -145,6 +147,7 @@
 				271B533A214143B3A855EF5B /* Poppins-Medium.ttf */,
 				A7E299F306DC45AD8FB0CE47 /* Poppins-Regular.ttf */,
 				8326B04E53BF40A5917F8DF5 /* Poppins-SemiBold.ttf */,
+				48B5A87CE839444E9E55F14E /* PoorStory-Regular.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -248,7 +251,8 @@
 		83CBB9F71A601CBA00E9B192 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 1210;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					00E356ED1AD99517003FC87E = {
 						CreatedOnToolsVersion = 6.2;
@@ -302,6 +306,7 @@
 				336895B590D2489C8349277F /* Poppins-SemiBold.ttf in Resources */,
 				076C1753BD0D4A68A91A6B9A /* BootSplash.storyboard in Resources */,
 				E245E441EF244BF9BBB03F0F /* Colors.xcassets in Resources */,
+				E666D46B8AA142679F48600F /* PoorStory-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -582,7 +587,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.028;
+				MARKETING_VERSION = 1.032;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -614,7 +619,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.028;
+				MARKETING_VERSION = 1.032;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -632,6 +637,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CLANG_CXX_LIBRARY = "libc++";
@@ -713,6 +719,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				CLANG_CXX_LIBRARY = "libc++";

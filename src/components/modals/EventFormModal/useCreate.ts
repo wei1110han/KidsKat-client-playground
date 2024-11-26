@@ -45,9 +45,12 @@ export const useCreate = (onClose: (id: number) => void) => {
     onClose(0);
     setTimeout(() => {
       showToast({
-        title: `“${
-          EVENT_TITLES[newData.type as Event.Types]
-        }” shared with your friends`,
+        title:
+          newData.type !== 'INVITE'
+            ? `“${
+                EVENT_TITLES[newData.type as Event.Types]
+              }” shared with your friends`
+            : `${EVENT_TITLES[newData.type as Event.Types]} sent your friends`,
         type: 'info',
         props: {
           icon: 'funny_face',

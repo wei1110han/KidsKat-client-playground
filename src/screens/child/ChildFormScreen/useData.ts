@@ -8,13 +8,14 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { schema } from './validate';
 import { useUpdate } from './useUpdate';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ChildScreenProps } from '@/navigation';
 import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
+import { isEmptyObj, showToast } from '@/helpers';
 import { useActionMiddleware, useAppDispatch, useModalState } from '@/hooks';
 import { familySelectors } from '@/bus/family';
 import { Routes } from '@/navigation/helpers/Routes';
+import { isUndefined } from '@/helpers/isUndefined';
 
 interface Args {
   id?: number;
@@ -36,7 +37,7 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
     close: () => false,
   });
 
-  const { onCreate } = useCreate(navigateTo);
+  const { onCreate } = useCreate({ navigateTo, isAuth });
   const { onUpdate, defaultValue } = useUpdate({ id, navigateTo });
 
   const family = useSelector(familySelectors.getMyDetail);
@@ -46,11 +47,12 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   const isFocused = useIsFocused();
   const navigation =
     useNavigation<ChildScreenProps<Routes.CHILD_FORM>['navigation']>();
+  const [isHaveChildren, setIsHaveChildren] = useState(false);
 
   const {
     control,
     handleSubmit,
-    formState: { isDirty, isValid },
+    formState: { isDirty, isValid, errors },
     reset,
   } = useForm<Child.Form>({
     defaultValues: DEFAULT_VALUES,
@@ -61,12 +63,34 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   useEffect(() => {
     if (isFocused) {
       reset(id ? defaultValue || DEFAULT_VALUES : DEFAULT_VALUES);
+      if (family?.kids?.length) {
+        setIsHaveChildren(true);
+      }
     }
-  }, [defaultValue, isFocused, id]);
+  }, [id, defaultValue, isFocused, family?.kids?.length]);
 
-  const onSubmit = useActionMiddleware(async (data: Child.Form) =>
+  const hasErrors = !isEmptyObj(errors);
+
+  const onSubmit = useActionMiddleware((data: Child.Form) =>
     (id ? onUpdate : onCreate)(data),
   );
+
+  const customSubmit = useCallback(() => {
+    if (!isDirty && !isValid && isUndefined(id) && !isHaveChildren) {
+      return () => {
+        showToast({
+          title:
+            'Please add at least one kid or pet. You can add yourself as a kid to plan your own events!',
+          type: 'error',
+          position: 'bottom',
+          props: {
+            icon: 'excited_face',
+          },
+        });
+      };
+    }
+    return handleSubmit(onSubmit);
+  }, [isValid, isDirty, onSubmit, handleSubmit, id, isHaveChildren]);
 
   const onRemove = useActionMiddleware(async () => {
     if (id) {
@@ -93,10 +117,12 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
 
   return {
     control,
-    onSubmit: handleSubmit(onSubmit),
+    onSubmit: customSubmit(),
     isLoading: isLoading || isLoadingAction,
     isDirty,
     isValid,
+    isHaveChildren,
+    hasErrors,
     family,
     onRemove,
     isOpenedConfirmModal,

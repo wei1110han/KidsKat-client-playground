@@ -42,7 +42,7 @@ export const useData = (id: number) => {
         position: 'bottom',
         type: 'info',
         props: {
-          icon: 'calm_face',
+          icon: 'excited_face',
           hasAdditionalMargin: true,
         },
       });

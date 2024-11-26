@@ -1,34 +1,38 @@
-import { Animated } from 'react-native';
+import {
+  TouchableOpacity,
+  View,
+  TouchableOpacityProps,
+  StyleProp,
+  ViewStyle,
+} from 'react-native';
 import { getStyles } from './styles';
-import { pressable } from '@/hoc/pressable';
-import { ViewProps } from 'react-native-svg/lib/typescript/fabric/utils';
-import { useAnimation } from './useAnimation';
 
-interface Props extends ViewProps {
-  pressed: boolean;
+interface Props extends TouchableOpacityProps {
   disabled?: boolean;
   padding?: number;
   pressable?: boolean;
+  contentContainerStyle?: StyleProp<ViewStyle>;
 }
 
-export const Component = ({
+export const IconButton = ({
   children,
-  pressed,
   disabled,
   padding,
-  pressable,
+  contentContainerStyle,
+  pressable = true,
   ...rest
 }: Props) => {
   const styles = getStyles({ disabled, padding });
-  const { backgroundColor } = useAnimation({ pressed, pressable });
 
   return (
-    <Animated.View
-      {...rest}
-      style={[styles.wrapper, { backgroundColor }, rest.style]}>
-      {children}
-    </Animated.View>
+    <View style={contentContainerStyle}>
+      <TouchableOpacity
+        {...rest}
+        activeOpacity={0.6}
+        disabled={!pressable}
+        style={[styles.wrapper, rest.style]}>
+        {children}
+      </TouchableOpacity>
+    </View>
   );
 };
-
-export const IconButton = pressable<Omit<Props, 'pressed'>>(Component);

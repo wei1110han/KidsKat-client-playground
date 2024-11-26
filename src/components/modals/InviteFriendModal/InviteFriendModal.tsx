@@ -1,5 +1,5 @@
 import { Family } from '@/bus/family';
-import { Container } from '@/components/base';
+import { Container, ExtendedScrollView } from '@/components/base';
 import { PrimaryButton } from '@/components/buttons';
 import { Input } from '@/components/inputs';
 import { ActionSheetLayout } from '@/components/layouts';
@@ -26,13 +26,16 @@ export const InviteFriendModal = ({ family, onClose, onCreate }: Props) => {
       visible={!!family}
       title={`${family?.nickname || ''}'s Family`}
       onClose={onClose}>
+      <ExtendedScrollView>
+        <Container gap="small">
+          <Input
+            value={value}
+            onChangeText={setValue}
+            placeholder="Leave a short note: Hi! It’s Lily from..."
+          />
+        </Container>
+      </ExtendedScrollView>
       <Container gap="small">
-        <Input
-          value={value}
-          onChangeText={setValue}
-          placeholder="Leave a short note: Hi! It’s Lily from..."
-        />
-
         <PrimaryButton
           rightIcon={props => (
             <CheckMarkIcon {...props} width={16} height={16} />

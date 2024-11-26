@@ -11,3 +11,6 @@ export { sortChildren } from './sortChildren';
 export { groupKidsByFamily } from './groupKidsByFamily';
 export { share } from './share';
 export { groupEventsByDate } from './groupEventsByDate';
+export { validateObject } from './validateObject';
+export { isString } from './isString';
+export { isEmptyObj } from './isEmptyObj';

@@ -5,9 +5,8 @@ export const styles = StyleSheet.create({
   content: {
     gap: 10,
   },
-  showLess: {
+  showLessMore: {
     alignSelf: 'flex-end',
-
     marginTop: 8,
   },
 });

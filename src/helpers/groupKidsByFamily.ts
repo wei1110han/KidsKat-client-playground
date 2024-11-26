@@ -8,7 +8,7 @@ interface Families {
 export const groupKidsByFamily = (value: Child.Item[]): Child.Item[] => {
   const families: Families = {};
 
-  value.forEach(item => {
+  [...value].forEach(item => {
     if (families[item.familyId || 0]) {
       return families[item.familyId || 0].push(item);
     }

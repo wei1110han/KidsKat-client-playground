@@ -5,8 +5,6 @@ import { Controller } from 'react-hook-form';
 import { Event } from '@/bus/event';
 import { useEffect } from 'react';
 import { getFormDate } from './helpers';
-import { getEventDate, showToast } from '@/helpers';
-import moment from 'moment-timezone';
 
 interface Props {
   visible: boolean;
@@ -37,8 +35,9 @@ export const EventFormModal = ({
     step,
     setStep,
     setDefault,
-    detail,
     watch,
+    getValues,
+    isDirty,
   } = useData({
     onClose,
     visible,
@@ -100,10 +99,10 @@ export const EventFormModal = ({
               confirmModalState={confirmModalState}
               setConfirmModalState={setConfirmModalState}
               watch={watch}
+              getValues={getValues}
               onGlobalClose={onGlobalClose}
               id={id}
-              eventDate={detail?.startDate && getEventDate(detail)}
-              eventType={detail?.type}
+              isDirty={isDirty}
             />
           </>
         )}

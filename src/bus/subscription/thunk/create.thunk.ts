@@ -75,6 +75,7 @@ export const createItem = createAsyncThunk(
         }),
         sku: SUBSCRIPTIONS.YEARLY,
       });
+      console.log(purchase);
 
       if (purchase) {
         const _purchase =
@@ -82,11 +83,7 @@ export const createItem = createAsyncThunk(
             ? (purchase as SubscriptionPurchase)
             : (purchase as SubscriptionPurchase[])[0];
 
-        console.log(_purchase);
-
         const family = familySelectors.getMyDetail(getState() as RootState);
-
-        console.log(purchase, family?.id || 0);
 
         await confirmSubscription(purchase, family?.id || 0);
 

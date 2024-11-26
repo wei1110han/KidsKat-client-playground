@@ -1,4 +1,4 @@
-import { Container } from '@/components/base';
+import { Container, ExtendedScrollView } from '@/components/base';
 import { Input } from '@/components/inputs';
 import { ActionSheetLayout } from '@/components/layouts';
 import { useData } from './useData';
@@ -38,13 +38,16 @@ export const CancelEventModal = ({
       visible={visible}
       onClose={onClose}
       title="Cancel event?">
+      <ExtendedScrollView scrollEnabled={false}>
+        <Container gap="small" style={{ marginTop: 12 }}>
+          <Input
+            onChangeText={setNote}
+            placeholder="Short note to guests"
+            value={note}
+          />
+        </Container>
+      </ExtendedScrollView>
       <Container gap="small">
-        <Input
-          onChangeText={setNote}
-          placeholder="Short note to guests"
-          value={note}
-        />
-
         <PrimaryButton onPress={onSubmit}>Yes</PrimaryButton>
       </Container>
     </ActionSheetLayout>

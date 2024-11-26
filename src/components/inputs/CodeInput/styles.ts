@@ -25,10 +25,10 @@ export const getStyles = (props: Props) => {
     },
     cell: {
       height: 64,
-      width: 64,
+      width: 230,
 
       borderWidth: 1,
-      borderRadius: 40,
+      borderRadius: 24,
       borderColor,
 
       alignItems: 'center',

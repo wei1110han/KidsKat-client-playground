@@ -29,8 +29,6 @@ export const ConfirmBuyingSubscriptionModal = ({
   const _onSubscribe = async () => {
     const response = await onSubscribe();
 
-    console.log(response);
-
     setTimeout(() => {
       if (response) {
         rest.onClose();

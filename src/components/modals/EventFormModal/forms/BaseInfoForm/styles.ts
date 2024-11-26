@@ -57,9 +57,13 @@ export const styles = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     gap: 8,
+    paddingBottom: 4,
   },
   button: {
     flex: 1,
+  },
+  addChildButton: {
+    justifyContent: 'center',
   },
   noteWrapper: {
     borderWidth: 1,

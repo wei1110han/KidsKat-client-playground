@@ -71,7 +71,7 @@ export const notificationListenerService = new (class Listener {
     const eventType = EVENT_TITLES[notification.event?.type as Event.Types];
 
     if (isMine) {
-      return `${eventType} from you \n${this.generateTimeRange(
+      return `${eventType}\nfrom you\n${this.generateTimeRange(
         notification.event as Event.Item,
       )}`;
     }
@@ -99,7 +99,7 @@ export const notificationListenerService = new (class Listener {
       case 'FRIENDSHIP_REQUEST_RECEIVED':
         return {
           title: 'Friend request',
-          body: `from ${notification.senderFamily?.nickname}'s family`,
+          body: `from ${notification.senderFamily?.nickname}`,
         };
       case 'FRIENDSHIP_REQUEST_ACCEPTED':
         return {
@@ -109,15 +109,20 @@ export const notificationListenerService = new (class Listener {
       case 'FRIENDSHIP_REQUEST_REJECTED':
         return {
           title: 'Request not accepted',
-          body: `${notification.senderFamily?.nickname}'s family`,
+          body: `${notification.senderFamily?.nickname}`,
         };
       case 'INVITATION_REPLIED':
         const guestKids =
           notification.event?.guestKids?.filter?.(
-            ({ familyId }) => familyId === notification.senderFamily.id,
+            ({ familyId, name }) =>
+              familyId === notification.senderFamily.id && name,
           ) || [];
 
-        const title = guestKids?.[0]?.name || '';
+        const isMoreThenOne = (guestKids?.length || 0) > 1;
+
+        const title = `${guestKids?.[0]?.name || ''} ${
+          isMoreThenOne ? '(and others)' : ''
+        }`;
 
         return {
           title: `${title} replied ${

@@ -4,6 +4,7 @@ import {
   ChildCard,
   ConfirmModal,
   Container,
+  ExtendedScrollView,
   Input,
   PickFriendsModal,
   PrimaryButton,
@@ -11,15 +12,23 @@ import {
   TertiaryButton,
   Typography,
 } from '@/components';
-import { ScrollView, View } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  ScrollView,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { Controller } from 'react-hook-form';
 import { styles } from './styles';
 
 import PlusIcon from '@/assets/icons/small-plus.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { groupKidsByFamily } from '@/helpers';
+import { BEHAVIOR } from '@/constants';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useKeyboardContext } from '@/hooks';
 
 interface Props {
   id: number | null;
@@ -32,6 +41,16 @@ type ModalTypes = 'friends' | 'confirm';
 
 export const TagForm = ({ id, onClose, visible }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
+
+  const { height } = useWindowDimensions();
+  const { top, bottom } = useSafeAreaInsets();
+  const { height: keyboardHeight, isOpened: isKeyboardOpened } =
+    useKeyboardContext();
+
+  const maxHeight = useMemo(
+    () => height - top - bottom - (isKeyboardOpened ? keyboardHeight : 0) - 164,
+    [isKeyboardOpened, keyboardHeight, bottom, top, height],
+  );
 
   const {
     control,
@@ -49,7 +68,10 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
       visible={visible}
       onClose={onClose}
       title={''}>
-      <ScrollView>
+      <ExtendedScrollView
+        style={{
+          maxHeight,
+        }}>
         <Container gap="small">
           <Controller
             name="title"
@@ -69,10 +91,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
             <Controller
               control={control}
               name="kids"
-              render={({
-                field: { value, onChange },
-                fieldState: { error },
-              }) => (
+              render={({ field: { value, onChange } }) => (
                 <>
                   <View style={!!value.length && styles.childrenList}>
                     {groupKidsByFamily(value).map(child => (
@@ -93,14 +112,13 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
                     onClose={() => setModalType('')}
                     visible={modalType === 'friends'}
                     withTags
-                    onGlobalClose={onClose}
                   />
                 </>
               )}
             />
           </View>
         </Container>
-      </ScrollView>
+      </ExtendedScrollView>
       <Container gap="small">
         <View style={styles.footer}>
           <Controller
@@ -141,6 +159,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
           )}
         </View>
       </Container>
+
       <ConfirmModal
         visible={modalType === 'confirm'}
         onClose={() => setModalType('')}

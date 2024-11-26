@@ -6,7 +6,12 @@ import { useAppDispatch } from '@/hooks';
 import { useNavigation } from '@react-navigation/native';
 import { Routes } from '@/navigation/helpers/Routes';
 
-export const useCreate = (navigateTo?: keyof typeof Routes) => {
+interface Args {
+  navigateTo?: keyof typeof Routes;
+  isAuth?: boolean;
+}
+
+export const useCreate = ({ navigateTo, isAuth }: Args) => {
   const dispatch = useAppDispatch();
   const navigation =
     useNavigation<ChildScreenProps<Routes.CHILD_FORM>['navigation']>();
@@ -30,7 +35,16 @@ export const useCreate = (navigateTo?: keyof typeof Routes) => {
       });
     }
 
-    navigateTo ? navigation.navigate(navigateTo as never) : navigation.goBack();
+    if (navigateTo) {
+      isAuth
+        ? navigation.reset({
+            index: 0,
+            routes: [{ name: Routes.CHILDREN_LIST }],
+          })
+        : navigation.navigate(navigateTo as never);
+    } else {
+      navigation.goBack();
+    }
   };
 
   return { onCreate };

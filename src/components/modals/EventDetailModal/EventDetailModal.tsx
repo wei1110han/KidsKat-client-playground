@@ -3,7 +3,7 @@ import { useData } from './useData';
 import { Container, Typography } from '@/components/base';
 import { ShortChildCard } from '@/components/cards';
 import { FlatList, ScrollView, View } from 'react-native';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { styles } from './styles';
 import {
   Emails,
@@ -58,6 +58,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     setId,
     modalType,
     setModalType,
+    newId,
   } = useData({ id, onClose });
 
   const today = useSelector(refreshSelectors.getDate);
@@ -86,10 +87,9 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   }, [detail]);
 
   const _id = useMemo(
-    () => (modalType === 'form' ? id : undefined),
-    [modalType],
+    () => (modalType === 'form' ? newId : undefined),
+    [modalType, newId],
   );
-
   const isCanEdited = useMemo(() => {
     if (!detail) return null;
 
@@ -105,13 +105,13 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   return (
     <ActionSheetLayout
       isLastInStack={!modalType && !familyId}
-      isLoading={isLoading || detail?.id !== id}
+      isLoading={isLoading || newId !== detail?.id}
       title=""
       onClose={onClose}
       visible={visible}>
-      <Container style={styles.wrapper}>
-        {!isLoading && detail?.id === id && (
-          <ScrollView showsVerticalScrollIndicator={false}>
+      {!isLoading && detail && (
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <Container gap="small">
             <EventDetailCard
               event={detail}
               onExpandHosts={() => {
@@ -132,13 +132,9 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 styles.children,
                 isMine && !kids.length && { minHeight: undefined },
               ]}>
-              {isMine && !kids.length ? (
-                <></>
-              ) : (
-                <Typography type="subHeadlineSemiBold">
-                  {isMine ? 'Who’s coming:' : 'Select who’s going:'}
-                </Typography>
-              )}
+              <Typography type="subHeadlineSemiBold" style={styles.comingTitle}>
+                {isMine ? 'Who’s coming:' : 'Select who’s going:'}
+              </Typography>
               {isMine ? (
                 !!kids.length && (
                   <FlatList
@@ -159,6 +155,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 )
               ) : (
                 <IncomingChildrenView
+                  kids={kids}
                   detail={detail}
                   onSelectChild={child =>
                     setSelectedChildren(
@@ -178,48 +175,47 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 isMine={isMine}
               />
             </View>
-
-            <View style={styles.footer}>
-              <View style={styles.buttons}>
-                {isEnded ? (
-                  <View style={[styles.button, styles.endedWrapper]}>
-                    <Typography type="button" color="darkDisabled">
-                      Event ended
-                    </Typography>
-                    <OffIcon color={palette.text.darkDisabled} />
-                  </View>
-                ) : isMine ? (
-                  <SecondaryButton
-                    disabled={!isCanEdited}
-                    rightIcon={EditIcon}
-                    onPress={() => setModalType('form')}
-                    wrapperStyle={styles.button}>
-                    Edit
-                  </SecondaryButton>
-                ) : (
-                  <PrimaryButton
-                    disabled={!isCanEdited || !isUpdated}
-                    rightIcon={props => (
-                      <CheckMarkIcon {...props} height={15} width={15} />
-                    )}
-                    onPress={onAccept}
-                    wrapperStyle={styles.button}>
-                    Save
-                  </PrimaryButton>
-                )}
-                {(!isEnded || isMine) && (
-                  <SecondaryButton
-                    rightIcon={isEnded ? DuplicateIcon : ShareIcon}
-                    onPress={onDuplicate}
-                    wrapperStyle={styles.button}>
-                    {isEnded ? 'Duplicate' : ''}
-                  </SecondaryButton>
-                )}
-              </View>
+          </Container>
+          <Container gap="small" style={styles.footer}>
+            <View style={styles.buttons}>
+              {isEnded ? (
+                <View style={[styles.button, styles.endedWrapper]}>
+                  <Typography type="button" color="darkDisabled">
+                    Event ended
+                  </Typography>
+                  <OffIcon color={palette.text.darkDisabled} />
+                </View>
+              ) : isMine ? (
+                <SecondaryButton
+                  disabled={!isCanEdited}
+                  rightIcon={EditIcon}
+                  onPress={() => setModalType('form')}
+                  wrapperStyle={styles.button}>
+                  Edit
+                </SecondaryButton>
+              ) : (
+                <PrimaryButton
+                  disabled={!isCanEdited || !isUpdated}
+                  rightIcon={props => (
+                    <CheckMarkIcon {...props} height={15} width={15} />
+                  )}
+                  onPress={onAccept}
+                  wrapperStyle={styles.button}>
+                  Save
+                </PrimaryButton>
+              )}
+              {(!isEnded || isMine) && (
+                <SecondaryButton
+                  rightIcon={isEnded ? DuplicateIcon : ShareIcon}
+                  onPress={onDuplicate}
+                  wrapperStyle={styles.button}>
+                  {isEnded ? 'Duplicate' : ''}
+                </SecondaryButton>
+              )}
             </View>
-          </ScrollView>
-        )}
-      </Container>
+          </Container>
+        </ScrollView>
+      )}
 
       <LocationModal
         onClose={() => setModalType('')}

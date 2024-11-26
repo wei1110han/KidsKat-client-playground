@@ -42,14 +42,7 @@ export const ChildrenListScreen = ({
   return (
     <SafeAreaView style={styles.wrapper}>
       <Container gap="small">
-        <Header
-          leftIcon={
-            <IconButton onPress={navigation.goBack}>
-              <ArrowBackIcon color={palette.text.default} />
-            </IconButton>
-          }>
-          Add kid
-        </Header>
+        <Header>Add kid</Header>
       </Container>
 
       <FlatList
@@ -59,7 +52,7 @@ export const ChildrenListScreen = ({
           <ChildCard
             wrapperStyle={index === items.length - 1 ? styles.lastChild : {}}
             child={transformChild(item)}
-            onPressEdit={onNavigate}
+            onPressEdit={() => onNavigate(item.id)}
           />
         )}
       />

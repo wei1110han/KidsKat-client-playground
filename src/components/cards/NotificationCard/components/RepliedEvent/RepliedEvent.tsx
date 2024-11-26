@@ -16,19 +16,10 @@ import { EventDate } from '../components';
 interface Props {
   notification: Notification.Item;
   onRemove: () => void;
-  onPress: (id: number) => void;
+  onPress: () => void;
 }
 
 export const RepliedEvent = ({ notification, onRemove, onPress }: Props) => {
-  const range = useMemo(() => {
-    if (!notification.event) return '';
-
-    return getTimeRange(
-      notification.event.startDate,
-      notification.event.endDate,
-    );
-  }, [notification]);
-
   const name = useMemo(() => {
     if (!notification.event) return;
 
@@ -45,7 +36,7 @@ export const RepliedEvent = ({ notification, onRemove, onPress }: Props) => {
   }, [notification]);
 
   return (
-    <Layout onPress={() => onPress(notification.event?.id || 0)}>
+    <Layout onPress={onPress}>
       <View style={styles.wrapper}>
         <Typography
           style={{

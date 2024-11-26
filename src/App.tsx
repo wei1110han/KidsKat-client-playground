@@ -7,7 +7,11 @@ import { store, persistor } from './store';
 import { PersistGate } from 'redux-persist/integration/react';
 
 import { AppNavigator } from '@/navigation';
-import { ModalCommandsProvider, StatusBarProvider } from './contexts';
+import {
+  KeyboardContextProvider,
+  ModalCommandsProvider,
+  StatusBarProvider,
+} from './contexts';
 import { Initializer } from './initializer';
 
 import { init } from '@/services/axios';
@@ -25,7 +29,9 @@ export const App = withIAPContext(() => {
           <Initializer>
             <StatusBarProvider>
               <ModalCommandsProvider>
-                <AppNavigator />
+                <KeyboardContextProvider>
+                  <AppNavigator />
+                </KeyboardContextProvider>
               </ModalCommandsProvider>
               <ToastLayout />
             </StatusBarProvider>

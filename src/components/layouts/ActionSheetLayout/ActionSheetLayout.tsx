@@ -2,8 +2,8 @@ import {
   KeyboardAvoidingView,
   Modal,
   ModalProps,
-  Pressable,
-  StyleSheet,
+  Platform,
+  SafeAreaView,
   TouchableOpacity,
   View,
   useWindowDimensions,
@@ -15,17 +15,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Container, Typography, Loader } from '../../base';
 import { IconButton } from '../../buttons';
 import CloseIcon from '@/assets/icons/close.svg';
-import { BEHAVIOR } from '@/constants';
 import { ReactNode } from 'react';
 import { ToastLayout } from '@/layouts';
-import { SafeAreaView } from 'react-native';
-import { TouchableWithoutFeedback } from 'react-native';
+import { BEHAVIOR } from '@/constants';
+import { useKeyboardContext } from '@/hooks';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
 interface Props extends Omit<ModalProps, Excluded> {
   onClose: () => void;
-  title: string;
+  title: string | JSX.Element;
 
   titleColor?: string;
   leftIcon?: ReactNode;
@@ -37,6 +36,8 @@ interface Props extends Omit<ModalProps, Excluded> {
 
   isLastInStack?: boolean;
 }
+
+const Wrapper = Platform.OS === 'ios' ? KeyboardAvoidingView : View;
 
 export const ActionSheetLayout = ({
   children,
@@ -52,54 +53,59 @@ export const ActionSheetLayout = ({
 }: Props) => {
   const { bottom, top } = useSafeAreaInsets();
   const { height } = useWindowDimensions();
+  const { height: keyboardHeight } = useKeyboardContext();
 
-  const styles = getStyles({ bottom, height, top });
+  const styles = getStyles({ bottom, height, top, keyboardHeight });
 
   return (
     <Modal {...rest} onRequestClose={onClose} animationType="slide" transparent>
-      <KeyboardAvoidingView style={styles.avoiding} behavior={BEHAVIOR}>
-        <BlurView
-          style={styles.blur}
-          overlayColor={palette.background.overlay}
-          blurAmount={2}
-        />
+      <BlurView
+        style={styles.blur}
+        overlayColor={palette.background.overlay}
+        blurAmount={2}
+      />
 
+      <View style={styles.footer} />
+      <SafeAreaView style={styles.safeAreaView}>
         <Loader visible={isLoading} />
-        <Pressable style={styles.overlay} onPress={onClose} />
+        <Wrapper behavior={BEHAVIOR} style={styles.avoiding}>
+          <View style={[styles.content]}>
+            <Container
+              gap="small"
+              style={[styles.header, !title && { paddingVertical: 12 }]}>
+              <TouchableOpacity
+                activeOpacity={0.6}
+                onPress={onTitlePress}
+                disabled={!onTitlePress}>
+                <View style={styles.titleWrapper}>
+                  {leftIcon}
+                  {!!title &&
+                    (typeof title === 'string' ? (
+                      <Typography
+                        type="smallTitle"
+                        style={[
+                          styles.title,
+                          !!titleColor && { color: titleColor },
+                        ]}>
+                        {title}
+                      </Typography>
+                    ) : (
+                      title
+                    ))}
+                  {rightIcon}
+                </View>
+              </TouchableOpacity>
 
-        <View style={styles.content}>
-          <Container
-            gap="small"
-            style={[styles.header, !title && { paddingVertical: 12 }]}>
-            <TouchableOpacity
-              activeOpacity={0.6}
-              onPress={onTitlePress}
-              disabled={!onTitlePress}>
-              <View style={styles.titleWrapper}>
-                {leftIcon}
-                {!!title && (
-                  <Typography
-                    type="smallTitle"
-                    style={[
-                      styles.title,
-                      !!titleColor && { color: titleColor },
-                    ]}>
-                    {title}
-                  </Typography>
-                )}
-                {rightIcon}
-              </View>
-            </TouchableOpacity>
+              <IconButton onPress={onClose}>
+                <CloseIcon width={14} height={14} color={palette.text.hints} />
+              </IconButton>
+            </Container>
 
-            <IconButton onPress={onClose}>
-              <CloseIcon width={14} height={14} color={palette.text.hints} />
-            </IconButton>
-          </Container>
-
-          {children}
-        </View>
+            {children}
+          </View>
+        </Wrapper>
         {isLastInStack && <ToastLayout />}
-      </KeyboardAvoidingView>
+      </SafeAreaView>
     </Modal>
   );
 };

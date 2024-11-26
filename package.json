@@ -12,7 +12,8 @@
     "build-android": "cd android && ./gradlew assembleRelease && cd ..",
     "build-android-bundle": "cd android && ./gradlew bundleRelease && cd ..",
     "storybook-generate": "sb-rn-get-stories",
-    "storybook-watch": "sb-rn-watcher"
+    "storybook-watch": "sb-rn-watcher",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.1",
@@ -37,6 +38,7 @@
     "react-native": "0.72.4",
     "react-native-bootsplash": "^6.1.2",
     "react-native-dotenv": "^3.4.9",
+    "react-native-drop-shadow": "^1.0.0",
     "react-native-gesture-handler": "^2.12.1",
     "react-native-iap": "^12.15.1",
     "react-native-intersection-observer": "^0.2.0",

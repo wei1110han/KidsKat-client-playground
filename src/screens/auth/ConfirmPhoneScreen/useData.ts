@@ -1,28 +1,41 @@
-import { authActions } from '@/bus/auth';
+import moment from 'moment-timezone';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { useAsyncStorage } from '@react-native-async-storage/async-storage';
 
+import { authActions } from '@/bus/auth';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { AuthScreenProps, AuthStackParamList } from '@/navigation';
 import { useActionMiddleware, useAppDispatch } from '@/hooks';
-import { useIsFocused, useNavigation } from '@react-navigation/native';
-import { useEffect, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
 import { Routes } from '@/navigation/helpers/Routes';
 import { showToast } from '@/helpers';
+import { dateHandler } from '@/lib';
 
 const MINUTE = 60000;
 const ONE_HOUR = MINUTE * 60;
+const CONFIRM_ATTEMPT_KEY = 'CONFIRM_ATTEMPT';
 
 type Args = AuthStackParamList[Routes.CONFIRM_PHONE] & {
   isFromUser?: boolean;
 };
 
+const showErrorAttemptToast = () =>
+  showToast({
+    title: "You've reached the 3-attempt limit.\nPlease retry in 1 hour.",
+    type: 'error',
+    position: 'bottom',
+  });
+
 export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
+  const { getItem, setItem } = useAsyncStorage(CONFIRM_ATTEMPT_KEY);
   const dispatch = useAppDispatch();
 
   const [error, setError] = useState('');
   const [canResend, setCanResend] = useState(false);
   const [counter, setCounter] = useState(0);
+  const [attempt, setAttempt] = useState(0);
 
   const navigation =
     useNavigation<AuthScreenProps<Routes.CONFIRM_PHONE>['navigation']>();
@@ -31,7 +44,18 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
 
   const timer = useRef<ReturnType<typeof setTimeout>>();
 
+  const checkThatUserCanReTrySignIn = async () => {
+    const confirmAttemptDate = await getItem();
+    const forbidden = moment(confirmAttemptDate).isAfter();
+
+    if (forbidden) {
+      setCanResend(false);
+    }
+  };
+
   useEffect(() => {
+    checkThatUserCanReTrySignIn();
+
     if (!canResend) {
       timer.current = setTimeout(() => {
         setCanResend(true);
@@ -69,9 +93,52 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     dispatch(authActions.resendCodeAsync({ phoneNumber: phone }));
     setCounter(prev => prev + 1);
   });
+
+  const checkThatUserCanSendCode = useCallback(async () => {
+    const confirmAttemptDate = await getItem();
+
+    const updateAttemptDate = async () => {
+      await setItem(dateHandler.addMinutes(new Date(), 60).toISOString());
+      setAttempt(0);
+      setCanResend(false);
+      showErrorAttemptToast();
+
+      return false;
+    };
+
+    if (!confirmAttemptDate) {
+      setAttempt(prev => prev + 1);
+
+      if (attempt > 2) {
+        return await updateAttemptDate();
+      }
+
+      return true;
+    }
+
+    const forbidden = moment(confirmAttemptDate).isAfter();
+
+    if (forbidden) {
+      showErrorAttemptToast();
+      return false;
+    }
+
+    if (attempt > 2) {
+      return await updateAttemptDate();
+    }
+
+    setAttempt(prev => prev + 1);
+
+    return true;
+  }, [attempt]);
+
   const onConfirm = useActionMiddleware(async (verificationCode: string) => {
     const [code, ...phoneNumberArr] = phone.split(' ');
     const phoneNumber = phoneNumberArr.join('');
+
+    const canProceed = await checkThatUserCanSendCode();
+
+    if (!canProceed) return;
 
     const response = await dispatch(
       authActions.validateCodeAsync({

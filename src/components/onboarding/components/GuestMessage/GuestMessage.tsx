@@ -1,14 +1,12 @@
-import { Avatar, Typography } from '@/components';
+import { Typography } from '@/components';
 import { PropsWithChildren } from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
 
-interface Props extends PropsWithChildren {}
-
-export const GuestMessage = ({ children }: Props) => {
+export const GuestMessage = ({ children }: PropsWithChildren) => {
   return (
     <View style={styles.content}>
-      <Typography color="secondary" type="footnoteMedium">
+      <Typography color="tertiary" type="footnoteMedium">
         {children}
       </Typography>
     </View>

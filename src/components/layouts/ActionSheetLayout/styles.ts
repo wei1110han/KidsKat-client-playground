@@ -1,24 +1,23 @@
 import palette from '@/themes/palettes/light.palette';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StatusBar, StyleSheet } from 'react-native';
 
 interface Props {
   bottom: number;
   top: number;
   height: number;
+  keyboardHeight: number;
 }
 
-export const getStyles = ({ bottom, height, top }: Props) =>
+export const getStyles = ({ bottom, height, keyboardHeight, top }: Props) =>
   StyleSheet.create({
+    safeAreaView: {
+      flex: 1,
+      zIndex: 3,
+    },
     blur: {
       ...StyleSheet.absoluteFillObject,
     },
-    avoiding: {
-      flex: 1,
-    },
-    overlay: {
-      flex: 1,
-      width: '100%',
-    },
+
     titleWrapper: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -29,16 +28,22 @@ export const getStyles = ({ bottom, height, top }: Props) =>
       verticalAlign: 'middle',
       marginTop: 4,
     },
+    avoiding: {
+      justifyContent: 'flex-end',
+
+      maxHeight: height - 16,
+      flex: 1,
+    },
     content: {
       backgroundColor: palette.background.default,
 
       borderTopLeftRadius: 30,
       borderTopRightRadius: 30,
 
-      paddingBottom: bottom + 16,
+      paddingBottom: 8,
 
-      // height: 100,
-      maxHeight: height - 64,
+      maxHeight:
+        height - keyboardHeight - (bottom + 16 + (keyboardHeight ? 32 : top)),
 
       marginTop: top,
     },
@@ -47,7 +52,18 @@ export const getStyles = ({ bottom, height, top }: Props) =>
       alignItems: 'center',
       justifyContent: 'space-between',
 
-      paddingVertical: 8,
+      paddingVertical: 16,
       paddingTop: 16,
+    },
+    footer: {
+      backgroundColor: palette.background.default,
+
+      position: 'absolute',
+      bottom: 0,
+      left: 0,
+      right: 0,
+
+      height: Platform.OS === 'ios' ? bottom : 32,
+      zIndex: 2,
     },
   });

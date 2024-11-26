@@ -1,14 +1,14 @@
 import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
-import { Dispatch, SetStateAction, useMemo, useState } from 'react';
+import { Dispatch, SetStateAction, useCallback, useState } from 'react';
 import {
   Control,
   Controller,
+  UseFormGetValues,
   UseFormWatch,
-  useFieldArray,
 } from 'react-hook-form';
 
 import { useData } from './useData';
-import { Container, Typography } from '@/components/base';
+import { Container, ExtendedScrollView, Typography } from '@/components/base';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { getNewArr, groupKidsByFamily, showToast } from '@/helpers';
@@ -50,11 +50,10 @@ interface Props {
   setConfirmModalState: Dispatch<SetStateAction<ConfirmModalState | undefined>>;
   confirmModalState: ConfirmModalState | undefined;
   watch: UseFormWatch<Event.Form>;
-
+  getValues: UseFormGetValues<Event.Form>;
   onGlobalClose?: () => void;
-  eventDate?: string;
   id?: number;
-  eventType?: Event.Types;
+  isDirty: boolean;
 }
 
 type ModalTypes =
@@ -84,15 +83,28 @@ export const BaseInfoForm = ({
   confirmModalState,
   setConfirmModalState,
   watch,
+  getValues,
   onGlobalClose = () => {},
-
-  eventDate = '',
-  eventType,
   id = 0,
+  isDirty,
 }: Props) => {
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
 
-  const { children } = useData({ onClose, visible });
+  const {
+    fields,
+    children,
+    eventDate,
+    eventType,
+    stringEmails,
+    remove,
+    populateEmails,
+    stringifyEmails,
+  } = useData({
+    control,
+    getValues,
+    onClose,
+    visible,
+  });
 
   const typedType = type as Event.Types;
 
@@ -102,16 +114,17 @@ export const BaseInfoForm = ({
       : EVENT_ICONS[typedType];
 
   const _onSubmit =
-    ({ endDate, startDate }: Event.Form['date']) =>
+    ({ endDate }: Event.Form['date']) =>
     () => {
       const isInThePast = (date: Date) => moment(date).diff(moment()) < 0;
 
-      if (isInThePast(endDate) || (!id ? isInThePast(startDate) : false)) {
+      if (isInThePast(endDate)) {
         return showToast({
           type: 'error',
-          title: !id
-            ? 'Please select a future time'
-            : 'Please select a future end time.',
+          props: {
+            icon: 'excited_face',
+          },
+          title: 'Please choose a future end time.',
         });
       }
 
@@ -121,6 +134,9 @@ export const BaseInfoForm = ({
       ) {
         return showToast({
           type: 'error',
+          props: {
+            icon: 'excited_face',
+          },
           title: 'Please add at least one guest or email.',
         });
       }
@@ -128,10 +144,10 @@ export const BaseInfoForm = ({
       onSubmit();
     };
 
-  const { append, fields, remove } = useFieldArray({
-    control,
-    name: 'emails',
-  });
+  const handleOpenFriendPicker = useCallback(() => {
+    stringifyEmails();
+    setModalType('friend-picker');
+  }, [stringifyEmails]);
 
   return (
     <ActionSheetLayout
@@ -149,7 +165,9 @@ export const BaseInfoForm = ({
       titleColor={EVENT_COLORS[typedType]}
       title={EVENT_TITLES[typedType]}>
       {!!children.length && (
-        <ScrollView style={styles.content}>
+        <ExtendedScrollView
+          keyboardShouldPersistTaps={'always'}
+          style={[styles.content]}>
           <Container gap="small">
             <Controller
               control={control}
@@ -213,7 +231,10 @@ export const BaseInfoForm = ({
                         isActive={value.includes(child.id)}
                         onPress={() =>
                           onChange(
-                            getNewArr({ entities: value, entity: child.id }),
+                            getNewArr({
+                              entities: value,
+                              entity: child.id,
+                            }),
                           )
                         }
                       />
@@ -246,9 +267,10 @@ export const BaseInfoForm = ({
                     horizontal
                     contentContainerStyle={styles.receivers}>
                     <IconButton
+                      contentContainerStyle={styles.addChildButton}
                       padding={0}
-                      onPress={() => setModalType('friend-picker')}>
-                      <PlusIcon color={palette.text.tertiary} />
+                      onPress={handleOpenFriendPicker}>
+                      <PlusIcon color={palette.text.default} />
                     </IconButton>
 
                     {groupKidsByFamily(value).map(child => (
@@ -273,35 +295,15 @@ export const BaseInfoForm = ({
                   </ScrollView>
 
                   <PickFriendsModal
-                    title="Select friends"
+                    withTags
+                    value={value}
+                    emailsString={stringEmails}
                     visible={modalType === 'friend-picker'}
                     onClose={() => setModalType('')}
                     onChange={onChange}
-                    value={value}
-                    withTags
-                    onGlobalClose={onClose}
-                    isCalendar
+                    onEmailsChange={populateEmails}
                   />
                 </View>
-              )}
-            />
-
-            <Controller
-              name="type"
-              control={control}
-              render={({ field: { value } }) => (
-                <TouchableOpacity
-                  onPress={() => append({ value: '' })}
-                  activeOpacity={0.6}
-                  style={styles.emailAddButton}>
-                  <Typography
-                    type="footnote"
-                    style={{
-                      color: EVENT_COLORS[value as keyof typeof EVENT_COLORS],
-                    }}>
-                    Add guest with email
-                  </Typography>
-                </TouchableOpacity>
               )}
             />
 
@@ -338,7 +340,7 @@ export const BaseInfoForm = ({
                     <Typography
                       type="bodySmall"
                       color={value ? 'default' : 'tertiary'}>
-                      {value || 'Note from host'}
+                      {value || 'Note to your guests'}
                     </Typography>
                   </TouchableOpacity>
 
@@ -351,37 +353,36 @@ export const BaseInfoForm = ({
                 </>
               )}
             />
-
-            <View style={styles.footer}>
-              <Controller
-                name="date"
-                control={control}
-                render={({ field: { value } }) => (
-                  <PrimaryButton
-                    wrapperStyle={styles.button}
-                    rightIcon={props => (
-                      <CheckMarkIcon {...props} height={15} width={15} />
-                    )}
-                    disabled={!isValid}
-                    onPress={_onSubmit(value)}>
-                    {id ? 'Save' : 'Create'}
-                  </PrimaryButton>
-                )}
-              />
-
-              {!!id && (
-                <SecondaryButton
-                  wrapperStyle={styles.button}
-                  onPress={() => setModalType('cancel-event')}
-                  rightIcon={props => (
-                    <CloseIcon {...props} width={12} height={12} />
-                  )}>
-                  Cancel event
-                </SecondaryButton>
-              )}
-            </View>
           </Container>
-        </ScrollView>
+          <Container gap="small" style={styles.footer}>
+            <Controller
+              name="date"
+              control={control}
+              render={({ field: { value } }) => (
+                <PrimaryButton
+                  wrapperStyle={styles.button}
+                  rightIcon={props => (
+                    <CheckMarkIcon {...props} height={15} width={15} />
+                  )}
+                  disabled={!isValid || !isDirty}
+                  onPress={_onSubmit(value)}>
+                  {id ? 'Save' : 'Create'}
+                </PrimaryButton>
+              )}
+            />
+
+            {!!id && (
+              <SecondaryButton
+                wrapperStyle={styles.button}
+                onPress={() => setModalType('cancel-event')}
+                rightIcon={props => (
+                  <CloseIcon {...props} width={12} height={12} />
+                )}>
+                Cancel event
+              </SecondaryButton>
+            )}
+          </Container>
+        </ExtendedScrollView>
       )}
 
       <Controller

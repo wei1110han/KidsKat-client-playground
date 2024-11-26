@@ -56,13 +56,13 @@ export const UnknownChildrenModal = ({
       notComing: 0,
     };
 
-    children.forEach(item => {
+    (children ?? []).forEach(item => {
       const key = item.status === 'COMING' ? 'coming' : 'notComing';
 
       (item.isFriend ? known : unknown)[key].push(item);
     });
 
-    emails.forEach(({ status }) => {
+    [...(emails ?? [])].forEach(({ status }) => {
       if (status === 'ACCEPTED') {
         return (emailsObject['coming'] += 1);
       }

@@ -1,26 +1,39 @@
-import { familySelectors } from '@/bus/family';
-import { showToast } from '@/helpers';
-import { useNavigation } from '@react-navigation/native';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Control, useFieldArray, type UseFormGetValues } from 'react-hook-form';
 import { useSelector } from 'react-redux';
+import moment from 'moment-timezone';
 
-import PlusIcon from '@/assets/icons/plus.svg';
+import { familySelectors } from '@/bus/family';
+import { getEventDate, showToast } from '@/helpers';
+import { useNavigation } from '@react-navigation/native';
 import { Routes } from '@/navigation/helpers/Routes';
 import { StackNavigationProp } from '@react-navigation/stack';
+import { Event, eventSelectors } from '@/bus/event';
+import PlusIcon from '@/assets/icons/plus.svg';
 
 interface Args {
   onClose: () => void;
+  control: Control<Event.Form>;
+  getValues: UseFormGetValues<Event.Form>;
   visible: boolean;
 }
 
-export const useData = ({ onClose, visible }: Args) => {
-  const family = useSelector(familySelectors.getMyDetail);
+const MAX_AMOUNT_PARSE_EMAILS = 50;
 
+export const useData = ({ onClose, visible, control, getValues }: Args) => {
+  const family = useSelector(familySelectors.getMyDetail);
+  const detail = useSelector(eventSelectors.getDetail);
   const children = useMemo(() => family?.kids || [], [family]);
 
   const navigation = useNavigation<StackNavigationProp<any>>();
 
   const [wasShown, setWasShown] = useState(false);
+  const [stringEmails, setStringEmails] = useState<string>('');
+
+  const { prepend, fields, remove } = useFieldArray({
+    control,
+    name: 'emails',
+  });
 
   useEffect(() => {
     if (!visible) {
@@ -28,10 +41,18 @@ export const useData = ({ onClose, visible }: Args) => {
     }
   }, [visible]);
 
+  const showTooMuchEmailsError = () =>
+    showToast({
+      title:
+        "Oops! You've exceeded the number of concurrent email requests, so only 50 emails were processed.",
+      position: 'bottom',
+      type: 'error',
+    });
+
   useEffect(() => {
     if (!children.length && visible && !wasShown) {
       showToast({
-        title: `Please add at least one kid or pet.\nYou can also add yourself as a kid to plan your own events!`,
+        title: `Please add at least one kid or pet to host the event. You can also add yourself as a kid to plan your own events!`,
         type: 'confirm',
         position: 'bottom',
 
@@ -57,5 +78,67 @@ export const useData = ({ onClose, visible }: Args) => {
     }
   }, [children, visible, wasShown, onClose]);
 
-  return { children };
+  const isEventStarted = useMemo(() => {
+    if (!detail) {
+      return false;
+    }
+
+    return moment(detail.startDate).isBefore();
+  }, [detail]);
+
+  const checkThatHostKidIsSelected = useCallback(
+    (id: number) => !!detail?.hostKids.some(kid => kid.id === id),
+    [detail],
+  );
+
+  const checkThatGuestKidIsSelected = useCallback(
+    (id: number) =>
+      !!detail?.guestKids.some(kid => kid.status === 'COMING' && kid.id === id),
+    [detail],
+  );
+
+  const splitEmailsString = (emailsStr: string) => {
+    if (!emailsStr) return [];
+    return emailsStr.split(/[,; ]\s*/).filter(e => e.trim().length > 0);
+  };
+
+  const populateEmails = useCallback(
+    (emails: string) => {
+      remove();
+      splitEmailsString(emails).forEach((email, i) => {
+        if (i > MAX_AMOUNT_PARSE_EMAILS - 1) {
+          setTimeout(showTooMuchEmailsError, 500);
+          return;
+        }
+        prepend({ value: email });
+      });
+    },
+    [remove, prepend, showTooMuchEmailsError],
+  );
+
+  const stringifyEmails = useCallback(() => {
+    let emailsStr = '';
+    getValues('emails')
+      .slice()
+      .reverse()
+      .forEach(field => (emailsStr += `${field.value}; `));
+    setStringEmails(emailsStr.trim());
+  }, [getValues]);
+
+  const eventType = detail?.type;
+  const eventDate = detail?.startDate && getEventDate(detail);
+
+  return {
+    children,
+    checkThatGuestKidIsSelected,
+    checkThatHostKidIsSelected,
+    stringifyEmails,
+    populateEmails,
+    isEventStarted,
+    stringEmails,
+    eventType,
+    eventDate,
+    fields,
+    remove,
+  };
 };

@@ -61,7 +61,10 @@ export const schema = object({
       id: string(),
       value: string()
         .required('Please enter an email or delete this field')
-        .email('Email is invalid'),
+        .matches(
+          /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+          'Email is invalid',
+        ),
     }),
   ),
 }) as ObjectSchema<Event.Form>;

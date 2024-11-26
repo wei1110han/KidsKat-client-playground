@@ -4,7 +4,7 @@ import { useForm } from 'react-hook-form';
 import { schema } from './validate';
 import { useAppDispatch } from '@/hooks';
 import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
+import { showToast, validateObject } from '@/helpers';
 import { useNavigation } from '@react-navigation/native';
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 
@@ -37,7 +37,7 @@ export const useData = () => {
 
   const onSubmit = async (data: Support.Form) => {
     const response = await dispatch(
-      supportActions.createContactUsAsync(data),
+      supportActions.createContactUsAsync(validateObject(data)),
     ).unwrap();
 
     if (isApiError(response)) {

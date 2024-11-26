@@ -43,6 +43,10 @@ export const Day = ({
   const selectedDate = useSelector(dateSelectors.getCalendar);
 
   const checkIsActive = (date: string) => selectedDate === date;
+  const checkThatEventIsReplied = (event: Event.Detail) =>
+    (event?.guestKids ?? []).some(
+      ({ familyId, status }) => familyId === family?.id && status === 'COMING',
+    );
 
   const { height } = useWindowDimensions();
   const { bottom, top } = useSafeAreaInsets();
@@ -107,7 +111,7 @@ export const Day = ({
                 {
                   backgroundColor:
                     EVENT_COLORS[
-                      !isMyEvent(event) && !event.isReacted
+                      !isMyEvent(event) && !checkThatEventIsReplied(event)
                         ? 'NOT_ACCEPTED'
                         : event.type
                     ],

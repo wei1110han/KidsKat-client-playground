@@ -1,13 +1,13 @@
 import React from 'react';
-import { Text, TextProps } from 'react-native';
+import { Platform, Text, TextProps } from 'react-native';
 import { styles } from './styles';
 import palette from '@/themes/palettes/light.palette';
 
-interface Props extends TextProps {
-  type?: keyof typeof styles;
+export interface TypographyProps extends TextProps {
   children: React.ReactNode;
-  error?: boolean;
+  type?: keyof typeof styles;
   color?: keyof typeof palette.text;
+  error?: boolean;
 }
 
 export const Typography = ({
@@ -16,12 +16,43 @@ export const Typography = ({
   style,
   color = 'default',
   ...rest
-}: Props) => {
-  return (
-    <Text
-      style={[styles.base, styles[type], { color: palette.text[color] }, style]}
-      {...rest}>
-      {children}
-    </Text>
-  );
+}: TypographyProps) => {
+  const { disabled, onPress, ...otherProps } = rest;
+
+  const handleClick = (callback: () => void, condition: boolean) =>
+    condition && callback();
+
+  return Platform.select({
+    ios: (
+      <Text
+        disabled={disabled}
+        onPress={onPress}
+        selectable
+        style={[
+          styles.base,
+          styles[type],
+          { color: palette.text[color] },
+          style,
+        ]}
+        {...otherProps}>
+        {children}
+      </Text>
+    ),
+    android: (
+      <Text
+        selectable
+        onPress={
+          onPress ? e => handleClick(() => onPress(e), !disabled) : undefined
+        }
+        style={[
+          styles.base,
+          styles[type],
+          { color: palette.text[color] },
+          style,
+        ]}
+        {...otherProps}>
+        {children}
+      </Text>
+    ),
+  }) as React.JSX.Element;
 };

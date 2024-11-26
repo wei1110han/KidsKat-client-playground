@@ -1,0 +1,46 @@
+diff --git a/node_modules/react-native-toast-message/lib/src/components/AnimatedContainer.js b/node_modules/react-native-toast-message/lib/src/components/AnimatedContainer.js
+index bed804f..6b9a886 100644
+--- a/node_modules/react-native-toast-message/lib/src/components/AnimatedContainer.js
++++ b/node_modules/react-native-toast-message/lib/src/components/AnimatedContainer.js
+@@ -75,7 +75,7 @@ export function AnimatedContainer({ children, isVisible, position, topOffset, bo
+     return (<Animated.View testID={getTestId('AnimatedContainer')} onLayout={computeViewDimensions} style={[styles.base, styles[position], animationStyles]} 
+     // This container View is never the target of touch events but its subviews can be.
+     // By doing this, tapping buttons behind the Toast is allowed
+-    pointerEvents='box-none' {...panResponder.panHandlers}>
++    >
+       {children}
+     </Animated.View>);
+ }
+diff --git a/node_modules/react-native-toast-message/lib/src/hooks/useSlideAnimation.js b/node_modules/react-native-toast-message/lib/src/hooks/useSlideAnimation.js
+index 33f0b87..deb6dcd 100644
+--- a/node_modules/react-native-toast-message/lib/src/hooks/useSlideAnimation.js
++++ b/node_modules/react-native-toast-message/lib/src/hooks/useSlideAnimation.js
+@@ -4,9 +4,10 @@ import { additiveInverseArray } from '../utils/array';
+ import { useKeyboard } from './useKeyboard';
+ export function translateYOutputRangeFor({ position, height, topOffset, bottomOffset, keyboardHeight, keyboardOffset }) {
+     const offset = position === 'bottom' ? bottomOffset : topOffset;
+-    const keyboardAwareOffset = position === 'bottom' ? keyboardHeight + keyboardOffset : 0;
++    const keyboardAwareOffset = position === 'bottom' ? keyboardHeight : 0;
+     const range = [-(height * 2), Math.max(offset, keyboardAwareOffset)];
+     const outputRange = position === 'bottom' ? additiveInverseArray(range) : range;
++
+     return outputRange;
+ }
+ const useNativeDriver = Platform.select({ native: true, default: false });
+@@ -14,12 +15,14 @@ export function useSlideAnimation({ position, height, topOffset, bottomOffset, k
+     const animatedValue = React.useRef(new Animated.Value(0));
+     const { keyboardHeight } = useKeyboard();
+     const animate = React.useCallback((toValue) => {
+-        Animated.spring(animatedValue.current, {
++
++        Animated.timing(animatedValue.current, {
+             toValue,
+             useNativeDriver,
+-            friction: 8
++
+         }).start();
+     }, []);
++
+     const translateY = React.useMemo(() => animatedValue.current.interpolate({
+         inputRange: [0, 1],
+         outputRange: translateYOutputRangeFor({

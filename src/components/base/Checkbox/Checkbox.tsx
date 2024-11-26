@@ -25,7 +25,7 @@ export const Checkbox = ({
   return (
     <IconButton
       padding={8}
-      pressable={disabled || !pressable}
+      pressable={!disabled || !pressable}
       onPress={() => onChange(!checked)}>
       <View style={styles.wrapper}>
         {disabled ? (

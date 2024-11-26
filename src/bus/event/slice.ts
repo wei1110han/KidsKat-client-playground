@@ -1,4 +1,4 @@
-import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { PayloadAction, createSlice, isFulfilled } from '@reduxjs/toolkit';
 import { EventState } from './types';
 import {
   createItem,
@@ -10,12 +10,18 @@ import {
   cancelItem,
   updateItem,
   acceptItem,
+  viewItem,
 } from './thunk';
 import { isApiError } from '@/guards';
 import { fetchFriendsItems } from './thunk/fetch.thunk';
 import { Event } from './namespace';
 
-const excludeEvent = (id: number) => (event: Event.Item) => event.id !== id;
+const isUpdateEventFulfilled = isFulfilled(updateItem, viewItem);
+
+const excludeEvent = (id: number) => (event: Event.Detail) => event.id !== id;
+const changeEvent =
+  (oldId: number, newEvent: Event.Detail) => (event: Event.Detail) =>
+    event.id === oldId ? newEvent : event;
 
 const changeIsReactedEvent = (
   id: number,
@@ -215,6 +221,27 @@ const slice = createSlice({
         state.lastItems[data.type] = data.events;
       }
     });
+
+    builder.addMatcher(
+      action => isUpdateEventFulfilled(action),
+      (state, action) => {
+        const data = action.payload;
+
+        if (!isApiError(data)) {
+          state.list = state.list.map(changeEvent(data.id, data.event));
+          state.mainItems = state.mainItems.map(
+            changeEvent(data.id, data.event),
+          );
+          state.subItems = state.subItems.map(changeEvent(data.id, data.event));
+          state.friendsItems = state.friendsItems.map(
+            changeEvent(data.id, data.event),
+          );
+          state.newItems = state.newItems.map(changeEvent(data.id, data.event));
+
+          state.detail = data.event;
+        }
+      },
+    );
   },
 });
 
@@ -231,5 +258,6 @@ export const eventActions = {
   fetchFriendsItemsAsync: fetchFriendsItems,
   cancelItemAsync: cancelItem,
   updateItemAsync: updateItem,
+  viewItemAsync: viewItem,
   acceptItemAsync: acceptItem,
 };

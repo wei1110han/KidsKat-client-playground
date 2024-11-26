@@ -11,8 +11,11 @@ export const styles = StyleSheet.create({
 
     minHeight: 80,
   },
+  comingTitle: {
+    marginBottom: 10,
+  },
   list: {
-    marginTop: 24,
+    marginTop: 5,
     marginBottom: 12,
   },
   listContainer: {

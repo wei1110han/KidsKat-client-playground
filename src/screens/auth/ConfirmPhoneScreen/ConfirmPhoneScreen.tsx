@@ -28,8 +28,6 @@ export const ConfirmPhoneScreen = ({
 }: Props) => {
   const { phone } = route.params;
 
-  console.log(route.params);
-
   const {
     canResend,
     onResend,
@@ -73,7 +71,7 @@ export const ConfirmPhoneScreen = ({
               disabled={!canResend}
               onPress={onResend}
               style={styles.button}>
-              I haven’t received my code
+              Resend the code
             </TertiaryButton>
           )}
         </ScrollView>
