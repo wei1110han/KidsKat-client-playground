@@ -1,4 +1,3 @@
-import { ReactNode } from 'react';
 import { Text, TouchableOpacity, TouchableOpacityProps } from 'react-native';
 import { getStyles } from './styles';
 

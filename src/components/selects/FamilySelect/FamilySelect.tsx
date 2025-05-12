@@ -5,7 +5,7 @@ import palette from '@/themes/palettes/light.palette';
 
 import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
 import { getStyles } from './styles';
-import { Typography } from '@/components/base';
+import { TagLabel, Typography } from '@/components/base';
 
 import { Child } from '@/bus/child';
 import { ChildOptionCard } from '@/components/cards';
@@ -16,6 +16,7 @@ interface Props {
   maxHeight?: number;
   selected: Child.Item[];
   onPress: (value: Child.Item) => void;
+  ownerId?: number | null;
 }
 
 export const FamilySelect = ({
@@ -23,6 +24,7 @@ export const FamilySelect = ({
   maxHeight,
   selected,
   onPress,
+  ownerId,
 }: Props) => {
   const { backgroundColor, height, isOpened, rotate, setIsOpened } =
     useAnimation({ length: family.kids.length, maxHeight });
@@ -33,11 +35,23 @@ export const FamilySelect = ({
     <View>
       <Animated.View style={[styles.fieldWrapper, { backgroundColor }]}>
         <Pressable style={styles.field} onPress={() => setIsOpened(!isOpened)}>
-          <Typography
-            type="subHeadlineSemiBold"
-            color={isOpened ? 'white' : 'default'}>
-            {family.nickname}
-          </Typography>
+          <View style={styles.content}>
+            <Typography
+              type="subHeadlineSemiBold"
+              color={isOpened ? 'white' : 'default'}>
+              {family.nickname}
+            </Typography>
+          </View>
+
+          <View style={styles.labels}>
+            {ownerId === family?.id && (
+              <TagLabel
+                backgroundColor={palette.colors.blue}
+                textColor={'white'}>
+                owner
+              </TagLabel>
+            )}
+          </View>
 
           <Animated.View style={[styles.arrow, { transform: [{ rotate }] }]}>
             <ArrowIcon color={palette.text[isOpened ? 'white' : 'default']} />

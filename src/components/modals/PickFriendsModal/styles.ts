@@ -1,15 +1,18 @@
 import palette from '@/themes/palettes/light.palette';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 interface Args {
   top: number;
   bottom: number;
-
   height: number;
 }
 
 export const getStyles = ({ bottom, top, height }: Args) =>
   StyleSheet.create({
+    modalContent: {
+      // 60% of the current screen height
+      height: (height * 60) / 100,
+    },
     list: {
       maxHeight: height - 370,
       paddingHorizontal: 16,
@@ -19,30 +22,10 @@ export const getStyles = ({ bottom, top, height }: Args) =>
       paddingBottom: bottom,
     },
     footer: {
-      paddingVertical: 16,
+      paddingVertical: Platform.OS === 'android' ? 16 : 5,
     },
     containerRemover: {
       marginHorizontal: -16,
-    },
-    textTitleBlock: {
-      alignItems: 'center',
-      marginTop: 26,
-    },
-    textTitle: {
-      marginVertical: 16,
-      textAlign: 'center',
-    },
-    button: {
-      flex: 1,
-    },
-    emptyButtons: {
-      gap: 8,
-      marginTop: 16,
-      paddingBottom: 16,
-      flexDirection: 'row',
-    },
-    buttonPadding: {
-      paddingHorizontal: 68,
     },
     switchButtonsBlock: {
       flexDirection: 'row',
@@ -78,5 +61,16 @@ export const getStyles = ({ bottom, top, height }: Args) =>
     toFriendsBlock: {
       justifyContent: 'center',
       alignItems: 'center',
+    },
+    itemsContent: {
+      marginBottom: 16,
+    },
+    emptyGroupContainer: {
+      height: (height * 30) / 100,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    emptyGroupText: {
+      marginTop: 21,
     },
   });

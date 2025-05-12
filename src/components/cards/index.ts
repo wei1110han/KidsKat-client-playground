@@ -9,3 +9,5 @@ export * from './ShortChildCard';
 export * from './InviteCard';
 export * from './ChildOptionCard';
 export * from './NotificationCard';
+export * from './GroupCard';
+export * from './ShareGroupCard';

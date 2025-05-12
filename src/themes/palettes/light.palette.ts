@@ -20,6 +20,7 @@ const palette = {
     light: '#FAFAFA',
     lightBlue: '#E2E9FF',
     overlay: '#2C2C2C33',
+    lightYellow: '#FFDD99',
   },
   text: {
     default: '#2C2C2C',

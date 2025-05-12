@@ -13,15 +13,16 @@ import { ActionSheetLayout } from '@/components/layouts';
 import { FamilySelect } from '@/components/selects';
 import { PrimaryButton } from '@/components/buttons';
 import SaveIcon from '@/assets/icons/check-mark.svg';
-import LeftIcon from '@/assets/icons/left-down-arrow.svg';
 import ExcitedFaceIcon from '@/assets/icons/toast/excited-face.svg';
 import { Child } from '@/bus/child';
 import { getNewArr } from '@/helpers';
 import { Tags } from '@/components/Tags';
+import { Groups } from '@/components/Groups';
 import { ChildOptionCard } from '@/components/cards';
 import { Input } from '@/components/inputs';
 import { useData, ContentViewMode } from './useData';
 import { getStyles } from './styles';
+import { EmptyFriends } from './components';
 
 interface Props {
   visible: boolean;
@@ -33,6 +34,7 @@ interface Props {
   title?: string;
   single?: boolean;
   withTags?: boolean;
+  withGroups?: boolean;
 }
 
 export const PickFriendsModal = ({
@@ -45,17 +47,23 @@ export const PickFriendsModal = ({
   value,
   single,
   withTags,
+  withGroups,
 }: Props) => {
   const [children, setChildren] = useState<Child.Item[]>([]);
 
   const {
     tags,
     items,
-    selectedTag,
+    groups,
+    ownerId,
+    hasFriends,
+    focusRef,
+    selectedItem,
     savedEmails,
     contentViewMode,
+    onUnFocus,
     onSwitchMode,
-    setSelectedTag,
+    setSelectedItem,
     setSavedEmails,
     getTypeAndColor,
   } = useData();
@@ -72,11 +80,16 @@ export const PickFriendsModal = ({
     }
   }, [visible, emailsString]);
 
+  const handleClose = useCallback(() => {
+    setSelectedItem(null);
+    onClose();
+  }, [setSelectedItem, onClose]);
+
   const onSubmit = useCallback(() => {
     onChange(children);
     onEmailsChange && onEmailsChange(savedEmails);
-    onClose();
-  }, [onChange, onEmailsChange, onClose, children, savedEmails]);
+    handleClose();
+  }, [onChange, onEmailsChange, handleClose, children, savedEmails]);
 
   const onSingleSubmit = (child: Child.Item) => {
     onChange([child]);
@@ -88,6 +101,26 @@ export const PickFriendsModal = ({
       !!tags?.length &&
       contentViewMode === ContentViewMode.FRIENDS_MODE,
     [withTags, tags?.length, contentViewMode],
+  );
+
+  const isViewGroups = useMemo(
+    () => !!withGroups && contentViewMode === ContentViewMode.FRIENDS_MODE,
+    [withGroups, groups?.length, contentViewMode],
+  );
+
+  const isFriendMode = useMemo(
+    () => contentViewMode === ContentViewMode.FRIENDS_MODE,
+    [contentViewMode],
+  );
+
+  const isGroupsSelected = useMemo(
+    () => selectedItem?.type === 'group',
+    [selectedItem?.type],
+  );
+
+  const isTagsSelected = useMemo(
+    () => selectedItem?.type === 'tag',
+    [selectedItem?.type],
   );
 
   const renderSwitchTitle = useMemo(
@@ -124,59 +157,66 @@ export const PickFriendsModal = ({
   return (
     <ActionSheetLayout
       visible={visible}
-      onClose={onClose}
-      title={title ?? renderSwitchTitle}>
-      {isViewTags && (
-        <Tags onSelectTag={setSelectedTag} selected={selectedTag} tags={tags} />
+      onClose={handleClose}
+      title={title ?? renderSwitchTitle}
+      contentStyle={isFriendMode && styles.modalContent}>
+      {(isViewTags || isViewGroups) && (
+        <View style={styles.itemsContent}>
+          {isViewGroups && (
+            <Groups
+              isShownAllBtn={hasFriends}
+              selected={selectedItem}
+              groups={groups}
+              onSelectGroup={group =>
+                setSelectedItem(group ? { id: group.id, type: 'group' } : null)
+              }
+              onFocus={focus => (focusRef.current = focus)}
+              containerStyle={{ marginVertical: 8 }}
+              size="small"
+            />
+          )}
+
+          {hasFriends && isViewTags ? (
+            <Tags
+              onSelectTag={tag =>
+                setSelectedItem(tag ? { id: tag.id, type: 'tag' } : null)
+              }
+              onUnFocus={onUnFocus}
+              selected={selectedItem}
+              containerStyle={{ marginVertical: 8 }}
+              tags={tags}
+            />
+          ) : null}
+        </View>
       )}
 
       {contentViewMode === ContentViewMode.FRIENDS_MODE ? (
         <FlatList
-          style={[
-            styles.list,
-            !!tags.length && {
-              marginTop: 16,
-            },
-          ]}
+          style={styles.list}
           ListEmptyComponent={
-            <View style={styles.textTitleBlock}>
-              <ExcitedFaceIcon />
-              <Typography
-                style={styles.textTitle}
-                type="footnote"
-                color="secondary">
-                {'No friends yet.\n'} No worries, you can:
-              </Typography>
-              <LeftIcon />
-              <Container gap="small" style={styles.emptyButtons}>
-                <PrimaryButton
-                  wrapperStyle={[
-                    styles.button,
-                    !savedEmails && styles.buttonPadding,
-                  ]}
-                  onPress={() => onSwitchMode(ContentViewMode.EMAILS_MODE)}>
-                  <Typography type="caption" color="blue">
-                    + guest with email
-                  </Typography>
-                </PrimaryButton>
-                {savedEmails && (
-                  <PrimaryButton
-                    wrapperStyle={styles.button}
-                    onPress={onSubmit}
-                    rightIcon={props => (
-                      <SaveIcon {...props} height={15} width={15} />
-                    )}>
-                    <Typography type="caption">Save emails</Typography>
-                  </PrimaryButton>
-                )}
-              </Container>
-            </View>
+            isGroupsSelected ? (
+              <View style={styles.emptyGroupContainer}>
+                <ExcitedFaceIcon />
+                <Typography
+                  style={styles.emptyGroupText}
+                  type="hintMedium"
+                  color="secondary">
+                  No friends yet in this group.
+                </Typography>
+              </View>
+            ) : (
+              <EmptyFriends
+                isSavedEmails={!!savedEmails}
+                onSwitchMode={() => onSwitchMode(ContentViewMode.EMAILS_MODE)}
+                onSubmit={onSubmit}
+              />
+            )
           }
           data={items as any[]}
           contentContainerStyle={styles.listContainer}
           keyExtractor={({ id }) => `${id}`}
           renderItem={({ item }) =>
-            selectedTag ? (
+            isTagsSelected ? (
               <View style={styles.containerRemover}>
                 <ChildOptionCard
                   isSelected={children.some(({ id }) => id === item.id)}
@@ -209,6 +249,7 @@ export const PickFriendsModal = ({
                       )
                 }
                 family={item}
+                ownerId={ownerId}
               />
             )
           }
@@ -238,6 +279,7 @@ export const PickFriendsModal = ({
       )}
 
       {!single && !!items?.length && renderSaveButton}
+      {!items?.length && isGroupsSelected && renderSaveButton}
     </ActionSheetLayout>
   );
 };

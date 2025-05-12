@@ -7,6 +7,7 @@ import { friendActions } from '@/bus/friend';
 import { refreshActions } from '@/bus/refresh';
 import { Event, EVENT_TITLES } from '@/bus/event';
 import moment from 'moment-timezone';
+import { groupActions } from '@/bus/group';
 export const notificationListenerService = new (class Listener {
   private dispatch = store.dispatch;
 
@@ -111,6 +112,11 @@ export const notificationListenerService = new (class Listener {
           title: 'Request not accepted',
           body: `${notification.senderFamily?.nickname}`,
         };
+      case 'GROUP_JOINED':
+        return {
+          title: 'Your group has a new member!',
+          body: `${notification.senderFamily?.nickname} connected to:\n${notification.group?.name}`,
+        };
       case 'INVITATION_REPLIED':
         const guestKids =
           notification.event?.guestKids?.filter?.(
@@ -206,6 +212,9 @@ export const notificationListenerService = new (class Listener {
           return this.dispatch(
             inviteActions.fetchItemsAsync({ type: 'outgoing' }),
           );
+        }
+        case 'GROUP_JOINED': {
+          return this.dispatch(groupActions.fetchItemsAsync({}));
         }
         case 'NEW_EVENT_CREATED': {
           if (!notification.event) return;

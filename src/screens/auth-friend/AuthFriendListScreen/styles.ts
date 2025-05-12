@@ -37,4 +37,8 @@ export const getStyles = ({ height }: Args) =>
     inviteButton: {
       width: 220,
     },
+    inviteButtonContainer: {
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
   });

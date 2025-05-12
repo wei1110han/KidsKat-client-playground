@@ -1,14 +1,25 @@
+import { parse } from 'libphonenumber-js';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
+
+import { StackNavigationProp } from '@react-navigation/stack';
 import { Family, familyActions, familySelectors } from '@/bus/family';
 import { inviteActions } from '@/bus/invite';
 import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { share, showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
-import { useCallback, useEffect, useState } from 'react';
-import { Share } from 'react-native';
-import { useSelector } from 'react-redux';
-import { parse } from 'libphonenumber-js';
 import { COUNTRY_CODES } from '@/constants';
+import { Group, groupActions, groupSelectors } from '@/bus/group';
+import { AuthFriendStackParamList } from '@/navigation';
+import { Routes } from '@/navigation/helpers/Routes';
+
+interface Args {
+  navigation: StackNavigationProp<
+    AuthFriendStackParamList,
+    Routes.AUTH_FRIEND_LIST
+  >;
+}
 
 const getPhone = (value: string) => {
   const phone = value.replace(/\D/g, '');
@@ -31,7 +42,13 @@ const getPhone = (value: string) => {
   };
 };
 
-export const useData = () => {
+const showErrorToast = (title: string) =>
+  showToast({
+    title,
+    type: 'error',
+  });
+
+export const useData = ({ navigation }: Args) => {
   const [_value, set_value] = useState('');
 
   const dispatch = useAppDispatch();
@@ -43,14 +60,21 @@ export const useData = () => {
   const items = useSelector(familySelectors.getItems);
   const isLoading = useSelector(uiSelectors.getLoading('family'));
 
+  const detail = useSelector(groupSelectors.getDetail);
   const myFamily = useSelector(familySelectors.getMyDetail);
 
   const onShare = share;
 
   const bootstrap = useCallback(async () => {
     dispatch(familyActions.clearItems());
+    dispatch(groupActions.clearDetail());
 
     if (value) {
+      if (value.startsWith('#')) {
+        const code = Number(value.substring(1));
+        await dispatch(groupActions.searchItemAsync({ code })).unwrap();
+      }
+
       const data = getPhone(value);
 
       if (!data) return;
@@ -89,11 +113,9 @@ export const useData = () => {
       setFamily(null);
 
       if (isApiError(response)) {
-        return showToast({
-          title: response.error.message,
-          type: 'error',
-        });
+        return showErrorToast(response.error.message);
       }
+
       showToast({
         title: 'Request sent',
         type: 'info',
@@ -105,13 +127,57 @@ export const useData = () => {
     }
   };
 
+  const onConnect = async (passcode: number) => {
+    if (detail) {
+      const response = await dispatch(
+        groupActions.joinItemAsync({
+          id: detail.id,
+          data: {
+            passcode,
+          },
+        }),
+      ).unwrap();
+
+      if (isApiError(response)) {
+        return showErrorToast(response.error.message);
+      }
+
+      dispatch(groupActions.clearDetail());
+
+      showToast({
+        title: 'You’re connected to all families in this group.',
+        type: 'info',
+        props: {
+          icon: 'funny_face',
+        },
+      });
+
+      navigation.reset({
+        index: 0,
+        routes: [
+          {
+            name: Routes.FRIEND_LIST as never,
+            params: { connectedGroupCode: response.code },
+          },
+        ],
+      });
+    }
+  };
+
+  const displayedItems: (Group.Item | Family.Item)[] = useMemo(() => {
+    if (detail) {
+      return [detail];
+    }
+    return items;
+  }, [detail, items]);
+
   return {
     value,
     setValue,
     family,
     setFamily,
     onShare,
-    items,
+    items: displayedItems,
     isLoading,
     onCreate,
     wasSent,
@@ -119,5 +185,6 @@ export const useData = () => {
     myFamily,
     _value,
     set_value,
+    onConnect,
   };
 };

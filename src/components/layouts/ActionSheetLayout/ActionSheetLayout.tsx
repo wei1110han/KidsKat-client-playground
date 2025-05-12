@@ -4,8 +4,10 @@ import {
   ModalProps,
   Platform,
   SafeAreaView,
+  StyleProp,
   TouchableOpacity,
   View,
+  ViewStyle,
   useWindowDimensions,
 } from 'react-native';
 import { BlurView } from '@react-native-community/blur';
@@ -33,7 +35,7 @@ interface Props extends Omit<ModalProps, Excluded> {
   onTitlePress?: () => void;
 
   isLoading?: boolean;
-
+  contentStyle?: StyleProp<ViewStyle>;
   isLastInStack?: boolean;
 }
 
@@ -49,6 +51,7 @@ export const ActionSheetLayout = ({
   rightIcon,
   onTitlePress,
   isLastInStack = true,
+  contentStyle,
   ...rest
 }: Props) => {
   const { bottom, top } = useSafeAreaInsets();
@@ -69,7 +72,7 @@ export const ActionSheetLayout = ({
       <SafeAreaView style={styles.safeAreaView}>
         <Loader visible={isLoading} />
         <Wrapper behavior={BEHAVIOR} style={styles.avoiding}>
-          <View style={[styles.content]}>
+          <View style={[styles.content, contentStyle]}>
             <Container
               gap="small"
               style={[styles.header, !title && { paddingVertical: 12 }]}>

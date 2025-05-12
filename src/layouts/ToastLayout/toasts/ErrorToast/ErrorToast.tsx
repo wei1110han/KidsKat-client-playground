@@ -46,7 +46,7 @@ export const ErrorToast = ({
         <View style={styles.icon}>{ICONS[props.icon || 'dog']}</View>
         <Typography
           color="secondary"
-          numberOfLines={3}
+          numberOfLines={5}
           style={styles.text}
           type="bodySmall">
           {text1}

@@ -37,16 +37,27 @@ export const styles = StyleSheet.create({
     lineHeight: 22,
     fontFamily: Fonts.semiBold,
   },
+  headlineLower: {
+    fontSize: 14,
+    fontWeight: '400',
+    fontFamily: Fonts.regular,
+    lineHeight: 19.6,
+  },
   headline: {
     fontSize: 17,
     fontWeight: '500',
 
     fontFamily: Fonts.medium,
   },
+  headlineSmall: {
+    fontSize: 16,
+    fontWeight: '400',
+    fontFamily: Fonts.regular,
+    lineHeight: 19.6,
+  },
   headlineMedium: {
     fontSize: 17,
     fontWeight: '400',
-
     fontFamily: Fonts.medium,
   },
 
@@ -62,6 +73,12 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
     lineHeight: 28,
     fontFamily: Fonts.medium,
+  },
+  headlineLarge: {
+    fontSize: 18,
+    fontWeight: '700',
+    fontFamily: Fonts.bold,
+    lineHeight: 19.6,
   },
   subHeadline: {
     fontSize: 15,
@@ -90,7 +107,11 @@ export const styles = StyleSheet.create({
     fontWeight: '700',
     fontFamily: Fonts.bold,
   },
-
+  footnoteBold2: {
+    fontSize: 14,
+    fontWeight: '700',
+    fontFamily: Fonts.bold,
+  },
   caption: { fontSize: 12, fontWeight: '500', fontFamily: Fonts.medium },
   smallCaption: { fontSize: 12, fontWeight: '400', fontFamily: Fonts.medium },
   smallerCaption: {
@@ -122,6 +143,11 @@ export const styles = StyleSheet.create({
   },
   hint: {
     fontSize: 10,
+    fontWeight: '400',
+    fontFamily: Fonts.regular,
+  },
+  hintMedium: {
+    fontSize: 13,
     fontWeight: '400',
     fontFamily: Fonts.regular,
   },

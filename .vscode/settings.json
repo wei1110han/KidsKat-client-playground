@@ -6,6 +6,11 @@
     "source.fixAll.tslint": "explicit",
     "source.fixAll.stylelint": "explicit"
   },
+  "eslint.useFlatConfig": true,
+  "eslint.workingDirectories": [{ "mode": "auto" }],
+  "eslint.options": {
+    "overrideConfigFile": "./.eslintrc.js"
+  },
   "[javascript]": {
     "editor.formatOnSave": true
   },

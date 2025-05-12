@@ -5,6 +5,8 @@ import { useIsFocused } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
 import { authActions, authSelectors } from '@/bus/auth';
 
+//TODO: use for fetching group
+
 type ParamsWithLoadingController<Params> = Params & {
   withoutLoading?: boolean;
 };

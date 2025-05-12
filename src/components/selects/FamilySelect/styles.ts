@@ -38,6 +38,15 @@ export const getStyles = () => {
       marginHorizontal: -16,
     },
 
+    content: {
+      flex: 1,
+    },
+
+    labels: {
+      flexDirection: 'row',
+      gap: 4,
+    },
+
     // option: {
     //   paddingHorizontal: 16,
     //   paddingVertical: 8,

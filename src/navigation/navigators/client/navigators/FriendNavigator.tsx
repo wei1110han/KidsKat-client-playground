@@ -12,7 +12,7 @@ import { FamilyNavigator } from './FamilyNavigator';
 import { Routes } from '@/navigation/helpers/Routes';
 
 export type FriendStackParamList = {
-  [Routes.FRIEND_LIST]: undefined;
+  [Routes.FRIEND_LIST]: { connectedGroupCode?: number };
   [Routes.FRIEND_INVITE_LIST]: undefined;
   [Routes.FAMILY_NAVIGATOR]: { id: number };
   [Routes.AUTH_FRIEND_LIST]: undefined;
