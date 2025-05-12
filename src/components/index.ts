@@ -11,6 +11,7 @@ export * from './selects';
 export * from './helpers';
 export * from './DateTimePicker';
 export * from './Tags';
+export * from './Groups';
 export * from './TypeSelectors';
 export * from './Calendar';
 export * from './Poll';

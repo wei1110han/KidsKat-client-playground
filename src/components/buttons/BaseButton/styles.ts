@@ -29,7 +29,7 @@ export const getStyles = (props: Args) => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      gap: 4,
+      gap: 8,
 
       flex: 1,
     },

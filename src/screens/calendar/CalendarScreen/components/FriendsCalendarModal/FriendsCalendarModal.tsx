@@ -31,6 +31,7 @@ export const FriendsCalendarModal = ({ onClose, visible }: Props) => {
         single
         title="Select a friend"
         withTags
+        withGroups
         onGlobalClose={onClose}
       />
 

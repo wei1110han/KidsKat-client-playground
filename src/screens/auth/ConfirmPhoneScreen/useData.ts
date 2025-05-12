@@ -33,7 +33,9 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
   const dispatch = useAppDispatch();
 
   const [error, setError] = useState('');
+  const [timeLeft, setTimeLeft] = useState('');
   const [canResend, setCanResend] = useState(false);
+  const [canSend, setCanSend] = useState(true);
   const [counter, setCounter] = useState(0);
   const [attempt, setAttempt] = useState(0);
 
@@ -46,10 +48,15 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
 
   const checkThatUserCanReTrySignIn = async () => {
     const confirmAttemptDate = await getItem();
+
     const forbidden = moment(confirmAttemptDate).isAfter();
 
     if (forbidden) {
       setCanResend(false);
+      setCanSend(false);
+      setTimeLeft(confirmAttemptDate!);
+    } else {
+      setCanSend(true);
     }
   };
 
@@ -81,11 +88,7 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
 
   const onResend = useActionMiddleware(async () => {
     if (counter > 2) {
-      showToast({
-        title: "You've reached the 3-attempt limit.\nPlease retry in 1 hour.",
-        type: 'error',
-        position: 'bottom',
-      });
+      showErrorAttemptToast();
       return setCounter(counter + 1);
     }
 
@@ -98,10 +101,15 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
     const confirmAttemptDate = await getItem();
 
     const updateAttemptDate = async () => {
-      await setItem(dateHandler.addMinutes(new Date(), 60).toISOString());
-      setAttempt(0);
+      // FIXME: change ot to 1 hour
+      await setItem(dateHandler.addMinutes(new Date(), 2).toISOString());
+      const attemptDate = await getItem();
+
+      setTimeLeft(attemptDate!);
+      setCanSend(false);
       setCanResend(false);
       showErrorAttemptToast();
+      setAttempt(0);
 
       return false;
     };
@@ -120,6 +128,8 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
 
     if (forbidden) {
       showErrorAttemptToast();
+      setTimeLeft(confirmAttemptDate!);
+      setCanSend(false);
       return false;
     }
 
@@ -180,10 +190,12 @@ export const useData = ({ phone, isSignUp, isFromUser, parentId }: Args) => {
   return {
     canResend,
     onResend,
+    canSend,
     onConfirm,
     isLoading,
+    counter,
     error,
     setError,
-    counter,
+    timeLeft,
   };
 };

@@ -25,4 +25,8 @@ export const styles = StyleSheet.create({
   button: {
     alignSelf: 'center',
   },
+  timer: {
+    width: '60%',
+    alignSelf: 'center',
+  },
 });

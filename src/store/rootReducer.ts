@@ -32,6 +32,8 @@ import { dateReducer } from '@/bus/date';
 import { DateState } from '@/bus/date/types';
 import { RefreshState } from '@/bus/refresh/types';
 import { refreshReducer } from '@/bus/refresh';
+import { groupReducer } from '@/bus/group';
+import { GroupState } from '@/bus/group/types';
 
 const rootReducer = combineReducers({
   app: appReducer,
@@ -48,6 +50,7 @@ const rootReducer = combineReducers({
   notification: createPersistReducer(notificationReducer, 'NOTIFICATION'),
   onboarding: createPersistReducer(onboardingReducer, 'ONBOARDING'),
   subscription: createPersistReducer(subscriptionReducer, 'SUBSCRIPTION'),
+  group: createPersistReducer(groupReducer, 'GROUP'),
   date: dateReducer,
   refresh: refreshReducer,
 });
@@ -67,6 +70,7 @@ export type RootState = {
   notification: NotificationState;
   onboarding: OnboardingState;
   subscription: SubscriptionState;
+  group: GroupState;
   date: DateState;
   refresh: RefreshState;
 };

@@ -1,6 +1,7 @@
 import { Event } from '../event';
 import { Family } from '../family';
 import { Friend } from '../friend';
+import { Group } from '../group';
 import { User } from '../user';
 
 export namespace Notification {
@@ -13,6 +14,7 @@ export namespace Notification {
     | 'FRIENDSHIP_REQUEST_REJECTED'
     | 'INVITATION_REPLIED'
     | 'EVENT_NOTE_UPDATED'
+    | 'GROUP_JOINED'
 
     //Internal
     | 'EVENT_REMINDER';
@@ -24,6 +26,7 @@ export namespace Notification {
     friendship: Friend.Item;
     receiverFamily: Family.Item;
     senderFamily: Family.Item;
+    group: Group.Item;
 
     reminderType?: 'HOUR' | 'WEEK' | 'DAY';
   };

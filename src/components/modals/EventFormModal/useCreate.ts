@@ -50,7 +50,9 @@ export const useCreate = (onClose: (id: number) => void) => {
             ? `“${
                 EVENT_TITLES[newData.type as Event.Types]
               }” shared with your friends`
-            : `${EVENT_TITLES[newData.type as Event.Types]} sent your friends`,
+            : `${
+                EVENT_TITLES[newData.type as Event.Types]
+              } sent to your friends`,
         type: 'info',
         props: {
           icon: 'funny_face',

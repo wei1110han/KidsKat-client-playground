@@ -42,4 +42,17 @@ export const getStyles = (height: number) =>
       marginBottom: 16,
       marginTop: 16,
     },
+    hasContent: {
+      marginBottom: 16,
+    },
+    hasNoContent: {
+      margin: 0,
+    },
+    itemOffset: {
+      flex: 1,
+      paddingBottom: 8,
+    },
+    itemContent: {
+      marginBottom: 8,
+    },
   });

@@ -296,6 +296,7 @@ export const BaseInfoForm = ({
 
                   <PickFriendsModal
                     withTags
+                    withGroups
                     value={value}
                     emailsString={stringEmails}
                     visible={modalType === 'friend-picker'}

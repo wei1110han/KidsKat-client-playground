@@ -16,6 +16,7 @@ import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { useData } from './useData';
 import { Routes } from '@/navigation/helpers/Routes';
+import TimerView from '@/components/TimerView/TimerView';
 
 interface Props extends AuthScreenProps<Routes.CONFIRM_PHONE> {
   isFromUser?: boolean;
@@ -31,11 +32,13 @@ export const ConfirmPhoneScreen = ({
   const {
     canResend,
     onResend,
+    canSend,
     onConfirm,
     isLoading,
     error,
     setError,
     counter,
+    timeLeft,
   } = useData({
     ...route.params,
     isSignUp: route.params?.isSignUp,
@@ -63,6 +66,11 @@ export const ConfirmPhoneScreen = ({
             error={error}
             style={styles.input}
             onChange={onConfirm}
+          />
+          <TimerView
+            style={styles.timer}
+            timeEstimate={timeLeft}
+            isShow={!canSend}
           />
 
           {counter < 5 && (

@@ -6,3 +6,4 @@ export * from './UpdatedEvent';
 export * from './CanceledEvent';
 export * from './RequestAccepted';
 export * from './NoteUpdating';
+export * from './JoinedGroup';

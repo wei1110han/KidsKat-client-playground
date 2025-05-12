@@ -2,6 +2,7 @@ import { useCallback, useMemo } from 'react';
 import { Notification } from '@/bus/notification';
 import {
   CanceledEvent,
+  JoinedGroup,
   CreatedEvent,
   NewIncomingRequest,
   NoteUpdating,
@@ -49,6 +50,8 @@ export const NotificationCard = ({
         return <UpdatedEvent {...props} onPress={handleOnPress} />;
       case 'EVENT_CANCELED':
         return <CanceledEvent {...props} />;
+      case 'GROUP_JOINED':
+        return <JoinedGroup {...props} />;
       default:
         return <></>;
     }

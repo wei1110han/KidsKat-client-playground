@@ -29,7 +29,9 @@ export namespace Ui {
     | 'notification'
     | 'notification_actions'
     | 'subscription'
-    | 'subscription_actions';
+    | 'subscription_actions'
+    | 'group'
+    | 'group_actions';
 
   export type Loader = {
     name: FormName;

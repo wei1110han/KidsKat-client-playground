@@ -1,0 +1,1 @@
+export { JoinedGroup } from './JoinedGroup';

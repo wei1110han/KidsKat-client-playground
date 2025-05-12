@@ -14,9 +14,9 @@ export const dateHandler = new (class DateHandler {
   addHours = (date: DateVariations, amount: number) =>
     moment(date).add(amount, 'hours');
 
-  //FIXME: Only for testing
   addMinutes = (date: DateVariations, amount: number) =>
     moment(date).add(amount, 'minutes');
+
   compare = (firstDate: DateVariations, secondDate: DateVariations) => ({
     secondDateIsEarlier: this.createDate(firstDate).isSameOrBefore(secondDate),
     secondDateIsPaster: this.createDate(firstDate).isSameOrAfter(secondDate),
@@ -24,5 +24,15 @@ export const dateHandler = new (class DateHandler {
 
   getLocalDate = (date?: DateVariations) => {
     return moment(date).format('YYYY-MM-DD');
+  };
+
+  getMinutesUntilTargetTime = (targetTime: string): number => {
+    if (!targetTime) return 0;
+
+    const now = moment();
+    const target = moment(targetTime);
+
+    const diffInMinutes = target.diff(now, 'minutes');
+    return diffInMinutes + 1;
   };
 })();

@@ -1,6 +1,7 @@
+import React from 'react';
 import {
   Container,
-  FamilyCard,
+  GroupFormModal,
   Header,
   IconButton,
   Input,
@@ -28,6 +29,8 @@ import { getStyles } from './styles';
 import { useData } from './useData';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useDebounce } from '@/hooks';
+import { useModalState } from '@/hooks';
+import { ItemCard } from './components';
 
 interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {
   isClient?: boolean;
@@ -46,7 +49,8 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
     myFamily,
     _value,
     set_value,
-  } = useData();
+    onConnect,
+  } = useData({ navigation });
 
   const { height } = useWindowDimensions();
   const styles = getStyles({ height });
@@ -62,21 +66,21 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
               </IconButton>
             )
           }>
-          Connect with families
+          Connect with friends
         </Header>
       </Container>
       <View style={styles.content}>
         <Container>
           <Input
             returnKeyType="search"
-            placeholder="Phone number"
+            placeholder="Phone number or Group code"
             value={_value}
             onChangeText={set_value}
             onSubmitEditing={() => setValue(_value)}
             rightIcon={
-              // <IconButton padding={4} onPress={() => setValue(_value)}>
-              <SearchIcon color={palette.text.hints} />
-              // </IconButton>
+              <IconButton padding={4} onPress={() => setValue(_value)}>
+                <SearchIcon color={palette.text.hints} />
+              </IconButton>
             }
           />
         </Container>
@@ -93,6 +97,7 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
                   No results{'\n'}
                   {'\n'}Search with or without country code.
                   {'\n'}e.g. 9990001111 or +19990001111
+                  {'\n'}Group code starts with #
                 </Typography>
 
                 <SecondaryButton
@@ -115,10 +120,11 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
           }
           keyExtractor={({ id }) => `${id}`}
           renderItem={({ item }) => (
-            <FamilyCard
-              family={item}
-              isMine={item.id === myFamily?.id}
-              onAdd={() => setFamily(item)}
+            <ItemCard
+              item={item}
+              myFamily={myFamily}
+              setFamily={setFamily}
+              onConnect={onConnect}
             />
           )}
         />
@@ -126,16 +132,21 @@ export const AuthFriendListScreen = ({ navigation, isClient }: Props) => {
 
       <Container gap="small" style={styles.footer}>
         {!isClient && (
-          <PrimaryButton rightIcon={MessageIcon} onPress={onShare}>
-            Invite friend to KidsKat
-          </PrimaryButton>
-        )}
-
-        {!isClient && (
           <PrimaryButton
             onPress={() => navigation.navigate(Routes.FINISH_SIGN_UP)}>
             Skip
           </PrimaryButton>
+        )}
+
+        {!_value && (
+          <View style={styles.inviteButtonContainer}>
+            <SecondaryButton
+              rightIcon={MessageIcon}
+              wrapperStyle={styles.inviteButton}
+              onPress={onShare}>
+              Invite friend to KidsKat
+            </SecondaryButton>
+          </View>
         )}
       </Container>
 

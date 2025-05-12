@@ -4,17 +4,19 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import { useData } from './useData';
+import React, { useCallback, useMemo, useState } from 'react';
 
 import {
-  ChildCard,
+  ConfirmModal,
   Container,
-  FamilyCard,
+  FamilyDetailModal,
+  GroupFormModal,
+  Groups,
   Header,
   IconButton,
   Loader,
   PrimaryButton,
-  SecondaryButton,
+  ShareGroupCard,
   Tags,
   Typography,
 } from '@/components';
@@ -23,37 +25,58 @@ import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import ClockIcon from '@/assets/icons/clock.svg';
 import PlusIcon from '@/assets/icons/plus.svg';
 import SearchIcon from '@/assets/icons/search.svg';
-import MessageIcon from '@/assets/icons/message.svg';
 import SadDogIcon from '@/assets/icons/sad-dog.svg';
 
 import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
+import { Routes } from '@/navigation/helpers/Routes';
 
+import { badgeStyles } from '@/themes/badgeStyles';
 import palette from '@/themes/palettes/light.palette';
 
-import { TagForm } from './components';
-import { Child } from '@/bus/child';
-import { badgeStyles } from '@/themes/badgeStyles';
-import { Routes } from '@/navigation/helpers/Routes';
+import { useActionMiddleware, useModalState } from '@/hooks';
+import { RenderItem } from './components/RenderItem';
 import { getStyles } from './styles';
-import { useMemo } from 'react';
-import { Share } from 'react-native';
-import { useActionMiddleware } from '@/hooks';
-import { share } from '@/helpers';
+import { useData } from './useData';
+import { TagForm } from './components';
+import EditButtonsBlock from './components/EditButtonsBlock/EditButtonsBlock';
+
+type ModalTypes = 'confirm';
 
 export const FriendListScreen = ({
   navigation,
+  route,
 }: FriendScreenProps<Routes.FRIEND_LIST>) => {
+  const [familyId, setFamilyId] = useModalState<number>({
+    defaultValue: 0,
+    close: () => 0,
+  });
+
+  const [modalType, setModalType] = useState<ModalTypes | ''>('');
+
   const {
+    myFamilyId,
     isLoading,
     items,
+    focusRef,
+    preselectRef,
     modalState,
     setModalState,
+    groupModalState,
+    setGroupModalState,
+    handleOnFocus,
+    handleOnPreselect,
+    hasFriends,
     tags,
-    selectedTag,
-    setSelectedTag,
+    groups,
+    selectedItem,
+    setSelectedItem,
     friendshipNotifications,
     fullItems,
-  } = useData();
+    isMine,
+    onLeave,
+    hasContent,
+    ownerId,
+  } = useData({ route });
 
   const { height } = useWindowDimensions();
   const styles = getStyles(height);
@@ -66,7 +89,23 @@ export const FriendListScreen = ({
     [friendshipNotifications],
   );
 
-  const onShare = share;
+  const selectedGroup = useMemo(
+    () =>
+      groups.find(
+        ({ id }) => selectedItem?.type === 'group' && id === selectedItem?.id,
+      ),
+    [selectedItem, groups],
+  );
+
+  const handleTapOnTag = useCallback(() => {
+    const findItem = tags.find(({ id }) => id === selectedItem?.id)!;
+    setModalState({ visible: true, id: findItem.id });
+  }, [selectedItem, tags]);
+
+  const handleTapOnGroup = useCallback(() => {
+    const findItem = groups.find(({ id }) => id === selectedItem?.id)!;
+    setGroupModalState({ visible: true, id: findItem.id });
+  }, [selectedItem, groups]);
 
   return (
     <>
@@ -111,44 +150,68 @@ export const FriendListScreen = ({
             Friends
           </Header>
         </Container>
-        <Tags
-          hasFriends={!!fullItems.length}
-          isEditable
-          selected={selectedTag}
-          tags={tags}
-          onPressEditTag={tag => setModalState({ visible: true, id: tag.id })}
-          onPressAddTag={() => setModalState({ visible: true, id: null })}
-          onSelectTag={setSelectedTag}
-        />
+
+        <View style={hasContent ? styles.hasContent : styles.hasNoContent}>
+          <Groups
+            isEditable
+            isMine={isMine}
+            isShownAllBtn={hasFriends}
+            selected={selectedItem}
+            groups={groups}
+            containerStyle={styles.itemContent}
+            onFocus={focus => (focusRef.current = focus)}
+            onPreselect={preselect => (preselectRef.current = preselect)}
+            onPressAddGroup={() =>
+              setGroupModalState({ visible: true, id: null })
+            }
+            onSelectGroup={group =>
+              setSelectedItem(group ? { id: group.id, type: 'group' } : null)
+            }
+          />
+
+          {groups?.length ? <View style={styles.itemOffset} /> : null}
+
+          {fullItems.length ? (
+            <Tags
+              isEditable
+              hasFriends={!!fullItems.length}
+              selected={selectedItem}
+              containerStyle={styles.itemContent}
+              tags={tags}
+              onPressAddTag={() => setModalState({ visible: true, id: null })}
+              onSelectTag={tag =>
+                setSelectedItem(tag ? { id: tag.id, type: 'tag' } : null)
+              }
+              onUnFocus={() => handleOnFocus(null)}
+            />
+          ) : null}
+
+          <EditButtonsBlock
+            isMine={isMine}
+            selectedItem={selectedItem?.type}
+            onTapOnTag={handleTapOnTag}
+            onTapOnGroup={handleTapOnGroup}
+            onTapOnLeaveGroup={() => setModalType('confirm')}
+          />
+
+          {selectedGroup && <ShareGroupCard groupToShare={selectedGroup} />}
+        </View>
 
         <FlatList
           contentContainerStyle={styles.listContainer}
           style={styles.list}
           data={items as any[]}
           keyExtractor={({ id }, i) => `${id}-${i}`}
-          renderItem={({ item }) =>
-            selectedTag ? (
-              <Container gap="small">
-                <ChildCard
-                  onPress={() =>
-                    navigation.navigate(Routes.FAMILY_NAVIGATOR, {
-                      id: (item as unknown as Child.Item)?.familyId || 0,
-                    })
-                  }
-                  child={item as unknown as Child.Item}
-                  isGoNext
-                />
-              </Container>
-            ) : (
-              <FamilyCard
-                onPress={() =>
-                  navigation.navigate(Routes.FAMILY_NAVIGATOR, { id: item.id })
-                }
-                onAdd={() => {}}
-                family={item}
-              />
-            )
-          }
+          renderItem={({ item }) => (
+            <RenderItem
+              item={item}
+              myFamilyId={myFamilyId}
+              selectedItem={selectedItem}
+              navigation={navigation}
+              setFamilyId={setFamilyId}
+              ownerId={ownerId}
+            />
+          )}
           ListEmptyComponent={
             isLoading ? null : (
               <View style={styles.empty}>
@@ -165,28 +228,36 @@ export const FriendListScreen = ({
                     }>
                     Search friend
                   </PrimaryButton>
-
-                  <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>
-                    Invite friend to KidsKat
-                  </SecondaryButton>
                 </View>
               </View>
             )
           }
         />
-        {!!items?.length && (
-          <Container style={styles.footer}>
-            <Container>
-              <SecondaryButton onPress={onShare} rightIcon={MessageIcon}>
-                Invite friend to KidsKat
-              </SecondaryButton>
-            </Container>
-          </Container>
-        )}
 
         <TagForm
           {...modalState}
           onClose={() => setModalState({ visible: false, id: null })}
+        />
+
+        <GroupFormModal
+          {...groupModalState}
+          onFocus={handleOnFocus}
+          onPreselect={handleOnPreselect}
+          onClose={() => setGroupModalState({ visible: false, id: null })}
+        />
+
+        <FamilyDetailModal
+          id={familyId}
+          onClose={() => setFamilyId(0)}
+          visible={!!familyId}
+        />
+
+        <ConfirmModal
+          visible={modalType === 'confirm'}
+          subTitle="You will keep the existing friends of this group, but new members of this group won’t be connected with you."
+          onClose={() => setModalType('')}
+          title="Leave group?"
+          onSubmit={onLeave}
         />
       </SafeAreaView>
     </>
