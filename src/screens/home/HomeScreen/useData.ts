@@ -1,7 +1,7 @@
 import { eventActions, eventSelectors } from '@/bus/event';
 import { uiSelectors } from '@/bus/ui';
 import { useAppDispatch, useModalState, useQueryRefresh } from '@/hooks';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { familyActions, familySelectors } from '@/bus/family';
 import { Invite, inviteActions } from '@/bus/invite';
@@ -10,11 +10,14 @@ import moment from 'moment-timezone';
 import { refreshSelectors } from '@/bus/refresh';
 import { notificationSelectors } from '@/bus/notification';
 import { groupEventsByDate } from '@/helpers';
+import { onboardingActions, onboardingSelectors } from '@/bus/onboarding';
+import { useCopilot } from 'react-native-copilot';
 
 const LIMIT = 5;
 
 export const useData = () => {
   const dispatch = useAppDispatch();
+  const { start } = useCopilot();
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [isEventsInView, setIsEventsInView] = useState(false);
@@ -39,7 +42,24 @@ export const useData = () => {
     notificationSelectors.getFriendshipItems,
   );
 
+  const shouldShowQuickTour = useSelector(
+    onboardingSelectors.getShouldShowQuickTour,
+  );
+
   const eventsByDate = useMemo(() => groupEventsByDate(subItems), [subItems]);
+
+  const setShowQuickTourViewed = useCallback(() => {
+    dispatch(onboardingActions.showQuickTour(false));
+  }, [dispatch]);
+
+  const skipTour = useCallback(() => {
+    setShowQuickTourViewed();
+  }, [setShowQuickTourViewed]);
+
+  const startTour = useCallback(() => {
+    start();
+    setShowQuickTourViewed();
+  }, [start, setShowQuickTourViewed]);
 
   useEffect(() => {
     setActive(today);
@@ -113,5 +133,8 @@ export const useData = () => {
     LIMIT,
     isEventsInView,
     setIsEventsInView,
+    shouldShowQuickTour,
+    skipTour,
+    startTour,
   };
 };

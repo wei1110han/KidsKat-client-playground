@@ -19,6 +19,9 @@ import { Routes } from '@/navigation/helpers/Routes';
 import { notificationActions } from '@/bus/notification';
 
 import { ReminderScreen } from '@/screens';
+import { CopilotStep } from 'react-native-copilot';
+import { COPILOT_STEPS } from '@/components/onboarding/quickTour/types';
+import { WalkthroughableView } from '@/components/onboarding/quickTour/components';
 
 export type ClientTabParamList = {
   [Routes.FAMILY_NAVIGATOR]: { id: number; isChildFirst?: boolean };
@@ -70,7 +73,14 @@ export const ClientNavigator = () => {
               tabBarIcon: icon,
               tabBarButton: props =>
                 isAdd ? (
-                  <PlusButton {...props} />
+                  <CopilotStep
+                    text="Invites step"
+                    order={2}
+                    name={COPILOT_STEPS.INVITES}>
+                    <WalkthroughableView>
+                      <PlusButton {...props} />
+                    </WalkthroughableView>
+                  </CopilotStep>
                 ) : hasBadge ? (
                   <BadgeButton {...props} />
                 ) : (

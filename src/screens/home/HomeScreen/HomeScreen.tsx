@@ -7,10 +7,16 @@ import {
   ShrinkButton,
   Typography,
 } from '@/components';
+import { CopilotStep } from 'react-native-copilot';
 import { SafeAreaView, View, useWindowDimensions } from 'react-native';
 import { IOScrollView, InView } from 'react-native-intersection-observer';
 import { HomeScreenProps } from '@/navigation/navigators/client/navigators';
-import { ProfileMenuModal, Slider, WeekCalendarWidget } from './components';
+import {
+  ProfileMenuModal,
+  Slider,
+  WeekCalendarWidget,
+  QuickTourModal,
+} from './components';
 import { useData } from './useData';
 import { getStyles } from './styles';
 import EmptyAnnouncementIcon from './assets/empty-announcement.svg';
@@ -23,6 +29,8 @@ import { Event } from '@/bus/event';
 import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useModalState } from '@/hooks';
+import { COPILOT_STEPS } from '@/components/onboarding/quickTour/types';
+import { WalkthroughableView } from '@/components/onboarding/quickTour/components';
 
 export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
   const [detailId, setDetailId] = useModalState({
@@ -45,6 +53,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     LIMIT,
     isEventsInView,
     setIsEventsInView,
+    shouldShowQuickTour,
+    startTour,
+    skipTour,
   } = useData();
 
   const count = useMemo(
@@ -72,32 +83,48 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
 
   return (
     <SafeAreaView style={styles.wrapper}>
+      <QuickTourModal
+        visible={shouldShowQuickTour && isEventsInView}
+        onSkipTour={skipTour}
+        onStartTour={startTour}
+      />
       <Container gap="small">
         <Header
           leftIcon={
-            <IconButton onPress={() => setIsOpenedMenu(true)}>
-              <BurgerIcon color={palette.text.default} />
-            </IconButton>
+            <CopilotStep text="Menu step" order={3} name={COPILOT_STEPS.MENU}>
+              <WalkthroughableView>
+                <IconButton onPress={() => setIsOpenedMenu(true)}>
+                  <BurgerIcon color={palette.text.default} />
+                </IconButton>
+              </WalkthroughableView>
+            </CopilotStep>
           }
           rightIcon={
-            <IconButton
-              padding={4}
-              onPress={() => navigation.navigate(Routes.FRIEND_NAVIGATOR)}
-              style={badgeStyles.wrapper}>
-              <View style={badgeStyles.content}>
-                <FriendsIcon />
-                {!!count && (
-                  <View style={badgeStyles.badge}>
-                    <Typography
-                      type="badge"
-                      color="white"
-                      style={{ lineHeight: 16.5 }}>
-                      {count}
-                    </Typography>
+            <CopilotStep
+              text="Profile step"
+              order={1}
+              name={COPILOT_STEPS.PROFILE}>
+              <WalkthroughableView>
+                <IconButton
+                  padding={4}
+                  onPress={() => navigation.navigate(Routes.FRIEND_NAVIGATOR)}
+                  style={badgeStyles.wrapper}>
+                  <View style={badgeStyles.content}>
+                    <FriendsIcon />
+                    {!!count && (
+                      <View style={badgeStyles.badge}>
+                        <Typography
+                          type="badge"
+                          color="white"
+                          style={{ lineHeight: 16.5 }}>
+                          {count}
+                        </Typography>
+                      </View>
+                    )}
                   </View>
-                )}
-              </View>
-            </IconButton>
+                </IconButton>
+              </WalkthroughableView>
+            </CopilotStep>
           }
         />
       </Container>
