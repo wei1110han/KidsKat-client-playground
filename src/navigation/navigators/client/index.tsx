@@ -77,7 +77,7 @@ export const ClientNavigator = () => {
                     text="Invites step"
                     order={2}
                     name={COPILOT_STEPS.INVITES}>
-                    <WalkthroughableView>
+                    <WalkthroughableView style={{ flex: 1 }}>
                       <PlusButton {...props} />
                     </WalkthroughableView>
                   </CopilotStep>

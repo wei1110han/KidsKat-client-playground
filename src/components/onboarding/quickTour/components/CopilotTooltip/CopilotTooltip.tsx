@@ -3,15 +3,15 @@ import { SecondaryButton } from '@/components/buttons';
 import { ContentCard } from '@/components/cards';
 import { useMemo } from 'react';
 import { View } from 'react-native';
-import { TooltipProps, useCopilot } from 'react-native-copilot';
-import ArrowIconRight from '../../assets/quick-tour-arrow-right.svg';
-import ArrowIconLeft from '../../assets/quick-tour-arrow-left.svg';
-import ArrowIconDown from '../../assets/quick-tour-arrow-down.svg';
+import { useCopilot } from 'react-native-copilot';
+import ArrowIconRight from '@/assets/icons/quick-tour-arrow-right.svg';
+import ArrowIconLeft from '@/assets/icons/quick-tour-arrow-left.svg';
+import ArrowIconDown from '@/assets/icons/quick-tour-arrow-down.svg';
 import { COPILOT_STEPS } from '../../types';
 import { styles as tooltipStyles } from './styles';
 import { useCopilotStep } from '../../hooks/useCopilotStep';
 
-export const CopilotTooltip = ({}: TooltipProps) => {
+export const CopilotTooltip = () => {
   const { goToNext, stop, isLastStep, currentStep } = useCopilot();
   const stepName = currentStep?.name as COPILOT_STEPS;
   const { text, buttonText, styles } = useCopilotStep(stepName);
@@ -25,29 +25,22 @@ export const CopilotTooltip = ({}: TooltipProps) => {
     [stepName, isLastStep, goToNext, stop],
   );
 
-  const IconComponent = useMemo(() => {
-    if (stepName === COPILOT_STEPS.PROFILE) {
-      return ArrowIconRight;
-    }
-
-    if (stepName === COPILOT_STEPS.MENU) {
-      return ArrowIconLeft;
-    }
-
-    if (stepName === COPILOT_STEPS.INVITES) {
-      return ArrowIconDown;
-    }
-
-    return null;
-  }, [stepName]);
-
   const ArrowContainer = useMemo(() => {
-    return IconComponent ? (
+    let Icon;
+    if (stepName === COPILOT_STEPS.PROFILE) {
+      Icon = ArrowIconRight;
+    } else if (stepName === COPILOT_STEPS.MENU) {
+      Icon = ArrowIconLeft;
+    } else {
+      Icon = ArrowIconDown;
+    }
+
+    return (
       <View style={[tooltipStyles.arrowContainer, styles.arrowContainer]}>
-        <IconComponent style={styles.arrowIcon} />
+        <Icon style={styles.arrowIcon} />
       </View>
-    ) : null;
-  }, [stepName]);
+    );
+  }, [stepName, styles.arrowContainer, styles.arrowIcon]);
 
   return (
     <Container gap="xLarge">
