@@ -25,21 +25,17 @@ export const circleSvgPath: CopilotProps['svgMaskPath'] = ({
   const centerY = initialY + sizeY / 2;
 
   return `
-    M0,0
-    H${canvasSize.x}
-    V${canvasSize.y}
-    H0
-    V0
-    Z
-    M${centerX},${centerY}
-    m-${CIRCLE_MASK_RADIUS},0
-    a${CIRCLE_MASK_RADIUS},${CIRCLE_MASK_RADIUS} 0 1,0 ${
-    CIRCLE_MASK_RADIUS * 2
-  },0
-    a${CIRCLE_MASK_RADIUS},${CIRCLE_MASK_RADIUS} 0 1,0 -${
-    CIRCLE_MASK_RADIUS * 2
-  },0
-  `;
+		M0,0
+		H${canvasSize.x}
+		V${canvasSize.y}
+		H0
+		V0
+		Z
+		M${centerX},${centerY}
+		m-${CIRCLE_MASK_RADIUS},0
+		a${CIRCLE_MASK_RADIUS},${CIRCLE_MASK_RADIUS} 0 1,0 ${CIRCLE_MASK_RADIUS * 2},0
+		a${CIRCLE_MASK_RADIUS},${CIRCLE_MASK_RADIUS} 0 1,0 -${CIRCLE_MASK_RADIUS * 2},0
+	`;
 };
 
 export const roundedRectSvgPath: CopilotProps['svgMaskPath'] = ({
@@ -60,23 +56,19 @@ export const roundedRectSvgPath: CopilotProps['svgMaskPath'] = ({
   const y = centerY - MASK_SIZES.height / 2;
 
   return `
-	  M0,0H${canvasSize.x}V${canvasSize.y}H0V0Z
-	  M${x + MASK_RADIUS},${y}
-	  H${x + MASK_SIZES.width - MASK_RADIUS}
-	  A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${x + MASK_SIZES.width},${
-    y + MASK_RADIUS
-  }
-	  V${y + MASK_SIZES.height - MASK_RADIUS}
-	  A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${x + MASK_SIZES.width - MASK_RADIUS},${
+		M0,0H${canvasSize.x}V${canvasSize.y}H0V0Z
+		M${x + MASK_RADIUS},${y}
+		H${x + MASK_SIZES.width - MASK_RADIUS}
+		A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${x + MASK_SIZES.width},${y + MASK_RADIUS}
+		V${y + MASK_SIZES.height - MASK_RADIUS}
+		A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${x + MASK_SIZES.width - MASK_RADIUS},${
     y + MASK_SIZES.height
   }
-	  H${x + MASK_RADIUS}
-	  A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${x},${
-    y + MASK_SIZES.height - MASK_RADIUS
-  }
-	  V${y + MASK_RADIUS}
-	  A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${x + MASK_RADIUS},${y}
-	  Z
+		H${x + MASK_RADIUS}
+		A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${x},${y + MASK_SIZES.height - MASK_RADIUS}
+		V${y + MASK_RADIUS}
+		A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${x + MASK_RADIUS},${y}
+		Z
 	`;
 };
 

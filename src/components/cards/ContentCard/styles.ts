@@ -21,7 +21,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-start',
   },
-  buttonContainer: { width: '100%', gap: 10 },
+  buttonContainer: {
+    width: '100%',
+    gap: 10,
+  },
   borderDefaults: {
     borderWidth: 1,
     borderColor: palette.icon.strokeLight,
