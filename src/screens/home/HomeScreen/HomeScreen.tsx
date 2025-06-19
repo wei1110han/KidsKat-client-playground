@@ -55,7 +55,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     setIsEventsInView,
     shouldShowQuickTour,
     startTour,
-    skipTour,
+    setShowQuickTourViewed,
   } = useData();
 
   const count = useMemo(
@@ -85,7 +85,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     <SafeAreaView style={styles.wrapper}>
       <QuickTourModal
         visible={shouldShowQuickTour && isEventsInView}
-        onSkipTour={skipTour}
+        onSkipTour={setShowQuickTourViewed}
         onStartTour={startTour}
       />
       <Container gap="small">

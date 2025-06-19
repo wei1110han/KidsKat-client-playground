@@ -52,10 +52,6 @@ export const useData = () => {
     dispatch(onboardingActions.showQuickTour(false));
   }, [dispatch]);
 
-  const skipTour = useCallback(() => {
-    setShowQuickTourViewed();
-  }, [setShowQuickTourViewed]);
-
   const startTour = useCallback(() => {
     start();
     setShowQuickTourViewed();
@@ -134,7 +130,7 @@ export const useData = () => {
     isEventsInView,
     setIsEventsInView,
     shouldShowQuickTour,
-    skipTour,
+    setShowQuickTourViewed,
     startTour,
   };
 };
