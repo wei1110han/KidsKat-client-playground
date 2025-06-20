@@ -18,6 +18,7 @@ export enum Fonts {
   regular = 'Poppins-Regular',
   semiBold = 'Poppins-SemiBold',
   poorStoryRegular = 'PoorStory-Regular',
+  jakartaSemiBold = 'PlusJakartaSans-SemiBold',
 }
 
 type ThemesItem = {

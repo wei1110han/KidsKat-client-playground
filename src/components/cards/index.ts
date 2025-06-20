@@ -11,3 +11,4 @@ export * from './ChildOptionCard';
 export * from './NotificationCard';
 export * from './GroupCard';
 export * from './ShareGroupCard';
+export * from './ContentCard';
