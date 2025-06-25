@@ -1,7 +1,7 @@
 import { Container, Typography } from '@/components/base';
 import { SecondaryButton } from '@/components/buttons';
 import { ContentCard } from '@/components/cards';
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { View } from 'react-native';
 import { useCopilot } from 'react-native-copilot';
 import ArrowIconRight from '@/assets/icons/quick-tour-arrow-right.svg';
@@ -10,15 +10,26 @@ import ArrowIconDown from '@/assets/icons/quick-tour-arrow-down.svg';
 import { COPILOT_STEPS } from '../../types';
 import { styles as tooltipStyles } from './styles';
 import { useCopilotStep } from '../../hooks/useCopilotStep';
+import { useStatusBar } from '@/hooks';
+import { StatusBarBackgroundColor } from '@/contexts';
 
 export const CopilotTooltip = () => {
   const { goToNext, stop, isLastStep, currentStep } = useCopilot();
+  const { setStatusBar } = useStatusBar();
   const stepName = currentStep?.name as COPILOT_STEPS;
   const { text, buttonText, styles } = useCopilotStep(stepName);
 
+  const finishQuickTour = useCallback(() => {
+    stop();
+    setStatusBar({
+      backgroundColor: StatusBarBackgroundColor.Transparent,
+      statusBarStyle: 'dark-content',
+    });
+  }, [stop, setStatusBar]);
+
   const buttons = useMemo(
     () => [
-      <SecondaryButton onPress={isLastStep ? stop : goToNext}>
+      <SecondaryButton onPress={isLastStep ? finishQuickTour : goToNext}>
         <Typography type="jakartaSemibold">{buttonText}</Typography>
       </SecondaryButton>,
     ],

@@ -1,6 +1,11 @@
 import { eventActions, eventSelectors } from '@/bus/event';
 import { uiSelectors } from '@/bus/ui';
-import { useAppDispatch, useModalState, useQueryRefresh } from '@/hooks';
+import {
+  useAppDispatch,
+  useModalState,
+  useQueryRefresh,
+  useStatusBar,
+} from '@/hooks';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { familyActions, familySelectors } from '@/bus/family';
@@ -12,12 +17,14 @@ import { notificationSelectors } from '@/bus/notification';
 import { groupEventsByDate } from '@/helpers';
 import { onboardingActions, onboardingSelectors } from '@/bus/onboarding';
 import { useCopilot } from 'react-native-copilot';
+import { StatusBarBackgroundColor } from '@/contexts';
 
 const LIMIT = 5;
 
 export const useData = () => {
   const dispatch = useAppDispatch();
   const { start } = useCopilot();
+  const { setStatusBar } = useStatusBar();
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [isEventsInView, setIsEventsInView] = useState(false);
@@ -57,9 +64,26 @@ export const useData = () => {
     setShowQuickTourViewed();
   }, [start, setShowQuickTourViewed]);
 
+  const skipTour = useCallback(() => {
+    setStatusBar({
+      backgroundColor: StatusBarBackgroundColor.Transparent,
+      statusBarStyle: 'dark-content',
+    });
+    setShowQuickTourViewed();
+  }, [setStatusBar, setShowQuickTourViewed]);
+
   useEffect(() => {
     setActive(today);
   }, [today]);
+
+  useEffect(() => {
+    if (shouldShowQuickTour) {
+      setStatusBar({
+        statusBarStyle: 'dark-content',
+        backgroundColor: StatusBarBackgroundColor.Backdrop,
+      });
+    }
+  }, [shouldShowQuickTour]);
 
   useQueryRefresh({
     fetcher: eventActions.fetchNewItemsAsync,
@@ -130,7 +154,7 @@ export const useData = () => {
     isEventsInView,
     setIsEventsInView,
     shouldShowQuickTour,
-    setShowQuickTourViewed,
     startTour,
+    skipTour,
   };
 };

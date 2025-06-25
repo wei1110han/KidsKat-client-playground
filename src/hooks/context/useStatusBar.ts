@@ -1,27 +1,32 @@
+import { useContext, useCallback } from 'react';
 import { StatusBarContext, TStatusBarContextValueArgs } from '@/contexts';
-import { useFocusEffect } from '@react-navigation/native';
-import { useCallback, useContext } from 'react';
 import { StatusBarStyle } from 'react-native';
 
-export const useStatusBar = (value: TStatusBarContextValueArgs) => {
+export const useStatusBar = () => {
   const context = useContext(StatusBarContext);
 
-  const onChangeStatusBar = useCallback(() => {
-    if (context) {
-      context.setValue({ ...context.value, ...value });
-    }
-  }, [context?.setValue]);
+  if (!context) {
+    throw new Error('useStatusBar must be used within a StatusBarProvider');
+  }
 
-  useFocusEffect(onChangeStatusBar);
+  const { value, setValue } = context;
 
-  const onSetContentColor = useCallback(
-    (value: StatusBarStyle) => {
-      if (context) {
-        context.setValue({ ...context.value, statusBarStyle: value });
-      }
+  const setStatusBar = useCallback(
+    (newValue: TStatusBarContextValueArgs) => {
+      setValue({ ...value, ...newValue });
     },
-    [context],
+    [setValue, value],
   );
 
-  return { onSetContentColor };
+  const setContentColor = useCallback(
+    (style: StatusBarStyle) => {
+      setValue({ ...value, statusBarStyle: style });
+    },
+    [setValue, value],
+  );
+
+  return {
+    setStatusBar,
+    setContentColor,
+  };
 };

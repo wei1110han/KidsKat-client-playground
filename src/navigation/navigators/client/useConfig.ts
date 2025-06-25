@@ -26,6 +26,11 @@ const SKIP_TAB_BAR = [
   Routes.SUBSCRIPTION_CONTROL,
 ];
 
+const STYLES = {
+  ANDROID_MARGIN_BOTTOM: 20,
+  IOS_MARGIN_BOTTOM: 8,
+};
+
 export const useConfig = (): BottomTabNavigationOptions => {
   const { bottom } = useSafeAreaInsets();
 
@@ -42,12 +47,19 @@ export const useConfig = (): BottomTabNavigationOptions => {
       height: 48,
 
       paddingBottom: 0,
-      marginBottom: bottom + 8,
+      marginBottom:
+        bottom +
+        (Platform.OS === 'ios'
+          ? STYLES.IOS_MARGIN_BOTTOM
+          : STYLES.ANDROID_MARGIN_BOTTOM),
 
       shadowColor: Platform.OS === 'ios' ? palette.system.shadow : undefined,
       shadowOpacity: 1,
       shadowRadius: 4,
-      shadowOffset: { width: 0, height: 4 },
+      shadowOffset: {
+        width: 0,
+        height: 4,
+      },
       elevation: 4,
 
       display: SKIP_TAB_BAR.includes(

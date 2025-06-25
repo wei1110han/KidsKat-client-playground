@@ -16,7 +16,9 @@ export const QuickTourModal = ({ visible, onStartTour, onSkipTour }: Props) => {
       <Typography type="jakartaSemibold">Quick tour</Typography>
     </SecondaryButton>,
     <TertiaryButton onPress={onSkipTour}>
-      <Typography type="hintMedium">Skip</Typography>
+      <Typography type="hintMedium" color="tertiary">
+        Skip
+      </Typography>
     </TertiaryButton>,
   ];
 

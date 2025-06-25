@@ -10,6 +10,6 @@ export const copilotProviderProps: CopilotProps = {
   tooltipStyle: styles.tooltipDefaultStyles,
   tooltipComponent: CopilotTooltip,
   stepNumberComponent: () => null,
-  backdropColor: palette.background.overlay,
+  backdropColor: palette.background.backdrop,
   arrowSize: 0,
 };
