@@ -19,5 +19,5 @@ export type TStatusBarContext = {
 
 export const StatusBarBackgroundColor = {
   Transparent: 'transparent',
-  Backdrop: palette.background.overlay,
+  Backdrop: palette.background.backdrop,
 } as const;
