@@ -8,9 +8,6 @@ import { useSelector } from 'react-redux';
 
 export const useData = () => {
   const user = useSelector(userSelectors.getMe);
-  const wasOnBoarded = useSelector(
-    onboardingSelectors.getWasOnBoarded(user?.id || 0),
-  );
   const subscriptions = useSelector(subscriptionSelectors.getItems);
 
   const subscription = useMemo(() => {
@@ -43,5 +40,5 @@ export const useData = () => {
     };
   }, [subscriptions]);
 
-  return { user, wasOnBoarded, subscription };
+  return { user, subscription };
 };

@@ -11,7 +11,7 @@ import {
 } from '@react-navigation/stack';
 
 import { AuthNavigator } from './AuthNavigator';
-import { AuthFriendListScreen, OnboardingScreen } from '@/screens';
+import { AuthFriendListScreen } from '@/screens';
 import { useSelector } from 'react-redux';
 import { userSelectors } from '@/bus/user';
 import { ClientNavigator } from './client';
@@ -73,9 +73,6 @@ const Navigator = () => {
       screenOptions={OPTIONS}
       initialRouteName={user ? Routes.CLIENT_NAVIGATOR : Routes.AUTH_NAVIGATOR}>
       <AppStack.Screen name={Routes.AUTH_NAVIGATOR} component={AuthNavigator} />
-
-      <AppStack.Screen name={Routes.ONBOARDING} component={OnboardingScreen} />
-
       {!!user && (
         <AppStack.Screen
           name={Routes.CLIENT_NAVIGATOR}
