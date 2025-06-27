@@ -46,6 +46,30 @@ If everything is set up _correctly_, you should see your new app running in your
 
 This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
 
+### iOS Bitcode Validation
+
+If you encounter an error related to **Bitcode validation** when archiving your app in **Xcode**, you might need to manually run a helper script.
+
+#### How to fix it:
+
+1. Open a terminal in the **root** of your project.
+2. Run the following commands:
+
+```bash
+cd ios
+chmod +x handle_bitcode.sh
+./handle_bitcode.sh
+
+# Alternatively, you can use the script defined in package.json:
+# using npm
+npm run handle-bitcode
+
+# OR using Yarn
+yarn handle-bitcode
+```
+
+3. Re-archive your app in Xcode. The Bitcode validation error should be resolved.
+
 ## Step 3: Modifying your App
 
 Now that you have successfully run the app, let's modify it.
