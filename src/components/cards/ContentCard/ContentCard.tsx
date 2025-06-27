@@ -44,11 +44,13 @@ export const ContentCard = ({
           <Typography type="poorStoryRegular">{text}</Typography>
         )}
       </View>
-      <View style={styles.buttonContainer}>
-        {buttons.map((button, index) => (
-          <React.Fragment key={index}>{button}</React.Fragment>
-        ))}
-      </View>
+      {!!buttons.length && (
+        <View style={styles.buttonContainer}>
+          {buttons.map((button, index) => (
+            <React.Fragment key={index}>{button}</React.Fragment>
+          ))}
+        </View>
+      )}
     </View>
   );
 };

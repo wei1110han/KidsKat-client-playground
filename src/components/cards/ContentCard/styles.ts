@@ -15,7 +15,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 22,
-    marginBottom: 40,
   },
   horizontalWrapper: {
     flexDirection: 'row',
@@ -24,6 +23,7 @@ export const styles = StyleSheet.create({
   buttonContainer: {
     width: '100%',
     gap: 10,
+    marginTop: 40,
   },
   borderDefaults: {
     borderWidth: 1,
