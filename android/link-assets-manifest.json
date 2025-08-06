@@ -2,6 +2,10 @@
   "migIndex": 1,
   "data": [
     {
+      "path": "src/assets/fonts/PlusJakartaSans-SemiBold.ttf",
+      "sha1": "0143b34e6d22d8aa927cff19019f6b3e01087103"
+    },
+    {
       "path": "src/assets/fonts/PoorStory-Regular.ttf",
       "sha1": "7afbc1c2b3d0bd61566e67aa304f651632b8aad9"
     },

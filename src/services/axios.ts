@@ -18,11 +18,6 @@ export const init = () => {
   axios.defaults.baseURL = `${API_BASE_PROD}/api/v1`;
   // axios.defaults.baseURL = `${API_BASE_STAGE}/api/v1`;
 
-  // axios.defaults.baseURL = `${'http://192.168.50.107:9000'}/api/v1`;
-
-  // axios.defaults.baseURL = `${'http://localhost:9000'}/api/v1`;
-  // axios.defaults.baseURL = `${'http://192.168.31.194:9000'}/api/v1`;
-
   axios.defaults.timeout = 12000;
 
   axios.interceptors.request.use(
@@ -32,9 +27,6 @@ export const init = () => {
 
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;
-
-          // config.headers.Authorization = `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEyLCJmYW1pbHlJZCI6MTYsImlhdCI6MTcxNzQxMDQxNSwiZXhwIjoxNzQ4OTQ2NDE1fQ.3x5lgdOynTjdFFl3IuLReqpILounuW-pCYmTGnY1brs`;
-          // config.headers.Authorization = `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjUsImZhbWlseUlkIjo5LCJpYXQiOjE3MTc0MTAxMjEsImV4cCI6MTc0ODk0NjEyMX0.8B9SADgY1o5pYwBAIvf13g2fL49B1Fi9UJeFIiMjWKI`;
         }
 
         config.headers['timezoneOffset'] = new Date().getTimezoneOffset() / 60;
@@ -54,7 +46,7 @@ export const init = () => {
       return response;
     },
     function (error: AxiosError) {
-      console.log(error.code);
+      console.error(error.code);
 
       if (error.code === 'ERR_NETWORK' || error.response?.status === 502) {
         store.dispatch(appActions.toggleIsAPIConnected(false));
@@ -71,7 +63,7 @@ export const init = () => {
       }
 
       if (error.response?.status !== 401) {
-        console.log(
+        console.error(
           'url: ',
           error.config?.url,
           '\n',

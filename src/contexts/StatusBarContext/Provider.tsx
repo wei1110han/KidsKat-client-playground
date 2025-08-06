@@ -1,29 +1,36 @@
 import { FC, PropsWithChildren, useState } from 'react';
 import React from 'react';
 
-import { StatusBar, View } from 'react-native';
-import { TStatusBarContextValue } from './types';
+import { Animated, StatusBar } from 'react-native';
+import { StatusBarBackgroundColor, TStatusBarContextValue } from './types';
 import { StatusBarContext } from './context';
 
 import { styles } from './styles';
+import { useAnimation } from './useAnimation';
 
 export const StatusBarProvider: FC<PropsWithChildren> = ({ children }) => {
   const [value, setValue] = useState<TStatusBarContextValue>({
-    backgroundColor: 'transparent',
+    backgroundColor: StatusBarBackgroundColor.Transparent,
     statusBarStyle: 'dark-content',
   });
 
+  const { backgroundColor } = useAnimation({ value });
+
   return (
-    <View style={styles.wrapper}>
+    <Animated.View
+      style={{
+        ...styles.wrapper,
+        backgroundColor: backgroundColor,
+      }}>
       <StatusBar
         animated
-        backgroundColor={value.backgroundColor}
+        backgroundColor={StatusBarBackgroundColor.Transparent}
         barStyle={value.statusBarStyle}
-        translucent={value.backgroundColor === 'transparent'}
+        translucent
       />
       <StatusBarContext.Provider value={{ value, setValue }}>
         {children}
       </StatusBarContext.Provider>
-    </View>
+    </Animated.View>
   );
 };

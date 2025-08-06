@@ -1,3 +1,4 @@
+import palette from '@/themes/palettes/light.palette';
 import { StatusBarStyle } from 'react-native';
 
 export type TStatusBarContextValue = {
@@ -15,3 +16,8 @@ export type TStatusBarContext = {
 
   setValue: (value: TStatusBarContextValue) => void;
 };
+
+export const StatusBarBackgroundColor = {
+  Transparent: 'transparent',
+  Backdrop: palette.background.backdrop,
+} as const;

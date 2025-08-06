@@ -19,7 +19,7 @@ import { SUBSCRIPTION_POLICY_URL } from '@env';
 export const FinishSignUpScreen = ({
   navigation,
 }: AuthScreenProps<Routes.FINISH_SIGN_UP>) => {
-  const { wasOnBoarded, subscription } = useData();
+  const { subscription } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -47,10 +47,6 @@ export const FinishSignUpScreen = ({
         <View style={styles.footer}>
           <PrimaryButton
             onPress={() => {
-              if (!wasOnBoarded) {
-                return navigation.navigate(Routes.ONBOARDING);
-              }
-
               navigation.reset({
                 index: 0,
                 routes: [{ name: Routes.CLIENT_NAVIGATOR }],
@@ -59,7 +55,7 @@ export const FinishSignUpScreen = ({
             rightIcon={props => (
               <ChevronIcon {...props} height={16} width={16} />
             )}>
-            Next
+            Home page
           </PrimaryButton>
         </View>
       </Container>

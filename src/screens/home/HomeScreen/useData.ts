@@ -1,7 +1,12 @@
 import { eventActions, eventSelectors } from '@/bus/event';
 import { uiSelectors } from '@/bus/ui';
-import { useAppDispatch, useModalState, useQueryRefresh } from '@/hooks';
-import { useEffect, useMemo, useState } from 'react';
+import {
+  useAppDispatch,
+  useModalState,
+  useQueryRefresh,
+  useStatusBar,
+} from '@/hooks';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { familyActions, familySelectors } from '@/bus/family';
 import { Invite, inviteActions } from '@/bus/invite';
@@ -10,14 +15,20 @@ import moment from 'moment-timezone';
 import { refreshSelectors } from '@/bus/refresh';
 import { notificationSelectors } from '@/bus/notification';
 import { groupEventsByDate } from '@/helpers';
+import { useCopilot } from 'react-native-copilot';
+import { StatusBarBackgroundColor } from '@/contexts';
+import { userActions, userSelectors } from '@/bus/user';
 
 const LIMIT = 5;
 
 export const useData = () => {
   const dispatch = useAppDispatch();
+  const { start, copilotEvents } = useCopilot();
+  const { setStatusBar } = useStatusBar();
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [isEventsInView, setIsEventsInView] = useState(false);
+  const [isQuickTourModalVisible, setIsQuickTourModalVisible] = useState(false);
 
   const isLoading = useSelector(
     uiSelectors.getLoadings(['event_by_day', 'new_event']),
@@ -39,11 +50,51 @@ export const useData = () => {
     notificationSelectors.getFriendshipItems,
   );
 
+  const shouldShowQuickTour = useSelector(
+    userSelectors.getHasCompletedOnboarding,
+  );
+
   const eventsByDate = useMemo(() => groupEventsByDate(subItems), [subItems]);
+
+  const updateTourCompletionStatus = useCallback(() => {
+    dispatch(userActions.updateShowQuickTour(true));
+  }, [dispatch]);
+
+  const startTour = useCallback(() => {
+    setIsQuickTourModalVisible(false);
+    void start();
+  }, [start]);
+
+  const skipTour = useCallback(() => {
+    setIsQuickTourModalVisible(false);
+    setStatusBar({
+      backgroundColor: StatusBarBackgroundColor.Transparent,
+      statusBarStyle: 'dark-content',
+    });
+    updateTourCompletionStatus();
+  }, [setStatusBar, updateTourCompletionStatus]);
+
+  useEffect(() => {
+    setIsQuickTourModalVisible(shouldShowQuickTour);
+  }, [shouldShowQuickTour]);
+
+  useEffect(() => {
+    copilotEvents.on('stop', updateTourCompletionStatus);
+    return () => copilotEvents.off('stop', updateTourCompletionStatus);
+  }, [copilotEvents, updateTourCompletionStatus]);
 
   useEffect(() => {
     setActive(today);
   }, [today]);
+
+  useEffect(() => {
+    if (!shouldShowQuickTour) {
+      setStatusBar({
+        statusBarStyle: 'dark-content',
+        backgroundColor: StatusBarBackgroundColor.Backdrop,
+      });
+    }
+  }, [!shouldShowQuickTour]);
 
   useQueryRefresh({
     fetcher: eventActions.fetchNewItemsAsync,
@@ -113,5 +164,8 @@ export const useData = () => {
     LIMIT,
     isEventsInView,
     setIsEventsInView,
+    isQuickTourModalVisible,
+    startTour,
+    skipTour,
   };
 };

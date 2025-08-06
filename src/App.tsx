@@ -18,6 +18,7 @@ import { init } from '@/services/axios';
 
 import { withIAPContext } from 'react-native-iap';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { CopilotProvider } from '@/components/onboarding/quickTour/components';
 
 init();
 
@@ -30,7 +31,9 @@ export const App = withIAPContext(() => {
             <StatusBarProvider>
               <ModalCommandsProvider>
                 <KeyboardContextProvider>
-                  <AppNavigator />
+                  <CopilotProvider>
+                    <AppNavigator />
+                  </CopilotProvider>
                 </KeyboardContextProvider>
               </ModalCommandsProvider>
               <ToastLayout />

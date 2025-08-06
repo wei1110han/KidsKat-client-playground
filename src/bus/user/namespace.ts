@@ -5,6 +5,7 @@ export namespace User {
     phoneNumber: string;
     name: string;
     id: number;
+    hasCompletedOnboarding: boolean;
     notificationSettings: {
       eventReminderOneDayBefore: boolean;
       eventReminderOneHourBefore: boolean;
@@ -59,4 +60,5 @@ export namespace User {
     eventReplyReceived: boolean;
   };
   export type ReqUpdateSettings = UpdateSettingsForm;
+  export type ReqUpdateShowQuickTour = { hasCompletedOnboarding: boolean };
 }

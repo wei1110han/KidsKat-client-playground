@@ -47,4 +47,10 @@ export const apiUser = {
       method: 'patch',
       data,
     }),
+  updateShowQuickTour: (data: User.ReqUpdateShowQuickTour) =>
+    axios({
+      url: '/parents/onboarding',
+      method: 'patch',
+      data,
+    }),
 };

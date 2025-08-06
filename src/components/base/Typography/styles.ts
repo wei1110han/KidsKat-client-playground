@@ -165,4 +165,16 @@ export const styles = StyleSheet.create({
     lineHeight: 22,
     fontFamily: Fonts.bold,
   },
+  poorStoryRegular: {
+    fontSize: 20,
+    fontWeight: '400',
+    fontFamily: Fonts.poorStoryRegular,
+    lineHeight: 28,
+  },
+  jakartaSemibold: {
+    fontSize: 14,
+    fontWeight: '600',
+    fontFamily: Fonts.jakartaSemiBold,
+    lineHeight: 21,
+  },
 });
