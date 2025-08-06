@@ -14,8 +14,8 @@ const AUTH_ROUTES = [
 ];
 
 export const init = () => {
-  axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
-  // axios.defaults.baseURL = `${API_BASE_PROD}/api/v1`;
+  // axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
+  axios.defaults.baseURL = `${API_BASE_PROD}/api/v1`;
   // axios.defaults.baseURL = `${API_BASE_STAGE}/api/v1`;
 
   axios.defaults.timeout = 12000;
