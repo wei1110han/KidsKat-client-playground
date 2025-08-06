@@ -15,19 +15,20 @@ import moment from 'moment-timezone';
 import { refreshSelectors } from '@/bus/refresh';
 import { notificationSelectors } from '@/bus/notification';
 import { groupEventsByDate } from '@/helpers';
-import { onboardingActions, onboardingSelectors } from '@/bus/onboarding';
 import { useCopilot } from 'react-native-copilot';
 import { StatusBarBackgroundColor } from '@/contexts';
+import { userActions, userSelectors } from '@/bus/user';
 
 const LIMIT = 5;
 
 export const useData = () => {
   const dispatch = useAppDispatch();
-  const { start } = useCopilot();
+  const { start, copilotEvents } = useCopilot();
   const { setStatusBar } = useStatusBar();
 
   const [isExpanded, setIsExpanded] = useState(false);
   const [isEventsInView, setIsEventsInView] = useState(false);
+  const [isQuickTourModalVisible, setIsQuickTourModalVisible] = useState(false);
 
   const isLoading = useSelector(
     uiSelectors.getLoadings(['event_by_day', 'new_event']),
@@ -50,40 +51,50 @@ export const useData = () => {
   );
 
   const shouldShowQuickTour = useSelector(
-    onboardingSelectors.getShouldShowQuickTour,
+    userSelectors.getHasCompletedOnboarding,
   );
 
   const eventsByDate = useMemo(() => groupEventsByDate(subItems), [subItems]);
 
-  const setShowQuickTourViewed = useCallback(() => {
-    dispatch(onboardingActions.showQuickTour(false));
+  const updateTourCompletionStatus = useCallback(() => {
+    dispatch(userActions.updateShowQuickTour(true));
   }, [dispatch]);
 
   const startTour = useCallback(() => {
-    start();
-    setShowQuickTourViewed();
-  }, [start, setShowQuickTourViewed]);
+    setIsQuickTourModalVisible(false);
+    void start();
+  }, [start]);
 
   const skipTour = useCallback(() => {
+    setIsQuickTourModalVisible(false);
     setStatusBar({
       backgroundColor: StatusBarBackgroundColor.Transparent,
       statusBarStyle: 'dark-content',
     });
-    setShowQuickTourViewed();
-  }, [setStatusBar, setShowQuickTourViewed]);
+    updateTourCompletionStatus();
+  }, [setStatusBar, updateTourCompletionStatus]);
+
+  useEffect(() => {
+    setIsQuickTourModalVisible(shouldShowQuickTour);
+  }, [shouldShowQuickTour]);
+
+  useEffect(() => {
+    copilotEvents.on('stop', updateTourCompletionStatus);
+    return () => copilotEvents.off('stop', updateTourCompletionStatus);
+  }, [copilotEvents, updateTourCompletionStatus]);
 
   useEffect(() => {
     setActive(today);
   }, [today]);
 
   useEffect(() => {
-    if (shouldShowQuickTour) {
+    if (!shouldShowQuickTour) {
       setStatusBar({
         statusBarStyle: 'dark-content',
         backgroundColor: StatusBarBackgroundColor.Backdrop,
       });
     }
-  }, [shouldShowQuickTour]);
+  }, [!shouldShowQuickTour]);
 
   useQueryRefresh({
     fetcher: eventActions.fetchNewItemsAsync,
@@ -153,7 +164,7 @@ export const useData = () => {
     LIMIT,
     isEventsInView,
     setIsEventsInView,
-    shouldShowQuickTour,
+    isQuickTourModalVisible,
     startTour,
     skipTour,
   };

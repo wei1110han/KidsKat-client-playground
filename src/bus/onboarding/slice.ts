@@ -5,7 +5,6 @@ import type { OnboardingState } from './types';
 
 const initialState: OnboardingState = {
   items: {},
-  shoudShowQuickTour: true,
 };
 
 const slice = createSlice({
@@ -17,9 +16,6 @@ const slice = createSlice({
         ...state.items,
         [action.payload]: true,
       };
-    },
-    showQuickTour: (state, action: PayloadAction<boolean>) => {
-      state.shoudShowQuickTour = action.payload;
     },
   },
 });

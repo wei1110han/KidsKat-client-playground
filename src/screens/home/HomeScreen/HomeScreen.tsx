@@ -53,7 +53,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     LIMIT,
     isEventsInView,
     setIsEventsInView,
-    shouldShowQuickTour,
+    isQuickTourModalVisible,
     startTour,
     skipTour,
   } = useData();
@@ -84,7 +84,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
   return (
     <SafeAreaView style={styles.wrapper}>
       <QuickTourModal
-        visible={shouldShowQuickTour && isEventsInView}
+        visible={isQuickTourModalVisible && isEventsInView}
         onSkipTour={skipTour}
         onStartTour={startTour}
       />

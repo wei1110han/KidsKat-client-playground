@@ -4,6 +4,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { apiUser } from '../api';
 import { User } from '../namespace';
 import { familyActions } from '@/bus/family';
+import { userActions } from '../slice';
 
 export const updateItem = createAsyncThunk(
   'users/updateItem',
@@ -48,6 +49,24 @@ export const updateSettings = createAsyncThunk(
       return payload;
     } catch (e) {
       console.log('error update user settings', e);
+
+      return getTypedError(e);
+    }
+  },
+);
+
+export const updateShowQuickTour = createAsyncThunk(
+  'users/updateShowQuickTour',
+  async (payload: boolean, { dispatch }) => {
+    try {
+      await Promise.all([
+        apiUser.updateShowQuickTour({ hasCompletedOnboarding: payload }),
+        dispatch(userActions.fetchMeAsync()),
+      ]);
+
+      return payload;
+    } catch (e) {
+      console.log('error update hasCompletedOnboarding', e);
 
       return getTypedError(e);
     }

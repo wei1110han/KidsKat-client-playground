@@ -8,6 +8,7 @@ import {
   updateDeviceToken,
   updateItem,
   updateSettings,
+  updateShowQuickTour,
 } from './thunk';
 import { isApiError } from '@/guards';
 import { User } from './namespace';
@@ -64,4 +65,5 @@ export const userActions = {
   removeItemAsync: removeItem,
   updateDeviceTokenAsync: updateDeviceToken,
   updateSettingsAsync: updateSettings,
+  updateShowQuickTour,
 };
