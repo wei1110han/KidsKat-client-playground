@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, InteractionManager } from 'react-native';
 import { ExtendedItem, SelectedItem } from './types';
 import { Group } from '@/bus/group';
 
@@ -67,15 +67,20 @@ export const useData = ({
 
   const handleFocus = useCallback(
     (index: number) => {
-      if (flatListRef.current && isGroups) {
-        flatListRef.current.scrollToIndex({
+      if (!isGroups) return;
+
+      const itemsCount = data.length;
+      if (index < 0 || index >= itemsCount) return;
+
+      InteractionManager.runAfterInteractions(() => {
+        flatListRef.current?.scrollToIndex({
           animated: true,
-          index: index,
+          index,
           viewPosition: 0.5,
         });
-      }
+      });
     },
-    [isGroups],
+    [isGroups, data],
   );
 
   const handleClick = useCallback(
