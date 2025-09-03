@@ -4,6 +4,7 @@ import { ActionSheetLayout } from '@/components/layouts';
 import DuplicateIcon from '@/assets/icons/copy-from.svg';
 import CalendarIcon from '@/assets/icons/navigation/calendar.svg';
 import ShareIcon from '@/assets/icons/share.svg';
+import MessageIcon from '@/assets/icons/message.svg';
 import { Container, Typography } from '@/components/base';
 import { styles } from './styles';
 import { View } from 'react-native';
@@ -16,9 +17,15 @@ interface Props {
   isMine: boolean;
 
   onDuplicate: () => void;
+  onRemind: () => void;
 }
 
-export const EventActionsModal = ({ isMine, onDuplicate, ...rest }: Props) => {
+export const EventActionsModal = ({
+  isMine,
+  onDuplicate,
+  onRemind,
+  ...rest
+}: Props) => {
   const handler = (callback: () => void) => () => {
     rest.onClose();
     callback();
@@ -28,11 +35,18 @@ export const EventActionsModal = ({ isMine, onDuplicate, ...rest }: Props) => {
     <ActionSheetLayout {...rest} title="">
       <Container style={styles.wrapper}>
         {isMine && (
-          <SecondaryButton
-            rightIcon={DuplicateIcon}
-            onPress={useActionMiddleware(handler(onDuplicate))}>
-            Duplicate
-          </SecondaryButton>
+          <>
+            <SecondaryButton
+              rightIcon={MessageIcon}
+              onPress={handler(onRemind)}>
+              Send a gentle reminder
+            </SecondaryButton>
+            <SecondaryButton
+              rightIcon={DuplicateIcon}
+              onPress={useActionMiddleware(handler(onDuplicate))}>
+              Duplicate
+            </SecondaryButton>
+          </>
         )}
         <SecondaryButton
           rightIcon={props => (

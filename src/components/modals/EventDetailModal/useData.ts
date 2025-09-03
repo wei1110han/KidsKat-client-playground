@@ -20,7 +20,8 @@ type ModalTypes =
   | 'hosts'
   | 'note'
   | 'location'
-  | 'subscription-limit';
+  | 'subscription-limit'
+  | 'remind';
 
 export const useData = ({ id, onClose }: Props) => {
   const dispatch = useAppDispatch();
@@ -31,8 +32,64 @@ export const useData = ({ id, onClose }: Props) => {
   const [isChildrenSet, setIsChildrenSet] = useState(false);
 
   const isLoading = useSelector(uiSelectors.getLoading('event_detail'));
+  const isLoadingActions = useSelector(uiSelectors.getLoading('event_actions'));
   const detail = useSelector(eventSelectors.getDetail);
   const myFamily = useSelector(familySelectors.getMyDetail);
+
+  const onUpdateNote = useActionMiddleware(async (note: string) => {
+    if (!id || !detail) return;
+
+    const emails =
+      detail.eventEmailInvitations?.map(({ email, id }) => ({
+        value: email,
+        id,
+      })) || [];
+
+    const response = await dispatch(
+      eventActions.updateItemAsync({
+        id,
+        data: {
+          capacity: detail?.capacity || 0,
+          eventIcon: detail?.eventIcon ?? 1,
+          guestKids: detail?.guestKids.map(({ id }) => id) || [],
+          hostKids: detail?.hostKids?.map(({ id }) => id) || [],
+          invitationEmails: [
+            ...new Set(
+              emails.filter(({ value }) => value).map(({ value }) => value),
+            ),
+          ],
+          location: detail?.location,
+          type: detail?.type,
+          note,
+        },
+      }),
+    ).unwrap();
+
+    if (isApiError(response)) {
+      return showToast({
+        title: response.error.message,
+        type: 'error',
+        props: {
+          icon: response.error.isInternalError ? 'dog' : 'excited_face',
+        },
+      });
+    }
+
+    if (response.event.id) {
+      _setId(response.event.id);
+    }
+    setModalType('');
+
+    setTimeout(() => {
+      showToast({
+        title: 'Update sent to your friends',
+        type: 'info',
+        props: {
+          icon: 'funny_face',
+        },
+      });
+    }, 100);
+  });
 
   const isMine = useMemo(
     () => detail?.hostFamily === myFamily?.id,
@@ -140,6 +197,7 @@ export const useData = ({ id, onClose }: Props) => {
   return {
     onAccept,
     isLoading: isLoading && detail?.id !== id,
+    isLoadingActions,
     detail,
     isMine,
     selectedChildren,
@@ -149,5 +207,6 @@ export const useData = ({ id, onClose }: Props) => {
     modalType,
     setModalType,
     newId: _id,
+    onUpdateNote,
   };
 };

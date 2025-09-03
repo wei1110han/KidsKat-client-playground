@@ -19,6 +19,7 @@ import EditIcon from '@/assets/icons/edit.svg';
 import ShareIcon from '@/assets/icons/share.svg';
 import OffIcon from '@/assets/icons/off.svg';
 import DuplicateIcon from '@/assets/icons/copy-from.svg';
+import MeatballsIcon from '@/assets/icons/meatballs.svg';
 
 import { EventFormModal } from '../EventFormModal';
 import { getNewArr, groupKidsByFamily } from '@/helpers';
@@ -31,6 +32,8 @@ import { refreshSelectors } from '@/bus/refresh';
 import { FamilyDetailModal } from '../FamilyDetailModal';
 import { useActionMiddleware, useModalState, useSubscription } from '@/hooks';
 import { GetUnlimitedModal } from '../GetUnlimitedModal';
+import { RemindGuestsModal } from '../RemindGuestsModal';
+import { NoteModal } from '../EventFormModal/forms/BaseInfoForm/component';
 
 interface Props {
   visible: boolean;
@@ -49,6 +52,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
   const {
     isLoading,
+    isLoadingActions,
     detail,
     isMine,
     selectedChildren,
@@ -59,6 +63,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     modalType,
     setModalType,
     newId,
+    onUpdateNote,
   } = useData({ id, onClose });
 
   const today = useSelector(refreshSelectors.getDate);
@@ -105,7 +110,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   return (
     <ActionSheetLayout
       isLastInStack={!modalType && !familyId}
-      isLoading={isLoading || newId !== detail?.id}
+      isLoading={isLoading || newId !== detail?.id || isLoadingActions}
       title=""
       onClose={onClose}
       visible={visible}>
@@ -206,7 +211,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
               )}
               {(!isEnded || isMine) && (
                 <SecondaryButton
-                  rightIcon={isEnded ? DuplicateIcon : ShareIcon}
+                  rightIcon={isEnded ? DuplicateIcon : MeatballsIcon}
                   onPress={onDuplicate}
                   wrapperStyle={styles.button}>
                   {isEnded ? 'Duplicate' : ''}
@@ -232,7 +237,27 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
           }
           setModalType('subscription-limit');
         }}
+        onRemind={() => {
+          setModalType('remind');
+        }}
         visible={modalType === 'actions'}
+      />
+
+      <RemindGuestsModal
+        visible={modalType === 'remind'}
+        onClose={() => {
+          setModalType('');
+        }}
+        onEdit={() => {
+          setModalType('note');
+        }}
+      />
+
+      <NoteModal
+        onClose={() => setModalType('')}
+        visible={modalType === 'note'}
+        note={detail?.note || ''}
+        onChange={onUpdateNote}
       />
 
       <FamilyDetailModal

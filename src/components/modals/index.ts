@@ -13,3 +13,4 @@ export * from './GetUnlimitedModal';
 export * from './FamilyDetailModal';
 export * from './GroupFormModal';
 export * from './BackdropModal';
+export * from './RemindGuestsModal';
