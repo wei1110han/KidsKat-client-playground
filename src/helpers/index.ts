@@ -16,3 +16,4 @@ export { isString } from './isString';
 export { isEmptyObj } from './isEmptyObj';
 export { checkNotificationPermissions } from './checkNotificationPermissions';
 export { openSystemNotifications } from './openSystemNotifications';
+export { groupGuestNotesByFamilyId } from './groupGuestNotesByFamilyId';

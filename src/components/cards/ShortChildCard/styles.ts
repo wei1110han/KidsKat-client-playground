@@ -6,4 +6,8 @@ export const getStyles = (isActive: boolean) =>
       alignItems: 'center',
       gap: 4,
     },
+    guestNoteWrapper: {
+      paddingVertical: 12,
+      alignItems: 'center',
+    },
   });

@@ -11,6 +11,8 @@ import {
   updateItem,
   acceptItem,
   viewItem,
+  createNote,
+  updateNote,
 } from './thunk';
 import { isApiError } from '@/guards';
 import { fetchFriendsItems } from './thunk/fetch.thunk';
@@ -234,6 +236,29 @@ const slice = createSlice({
         state.detail = data.event;
       }
     });
+    builder.addCase(createNote.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        if (Array.isArray(state.detail?.guestNotes)) {
+          state.detail?.guestNotes.push(data.event);
+        } else if (state.detail) {
+          state.detail.guestNotes = [data.event];
+        }
+      }
+    });
+    builder.addCase(updateNote.fulfilled, (state, action) => {
+      const data = action.payload;
+
+      if (!isApiError(data)) {
+        if (Array.isArray(state.detail?.guestNotes)) {
+          const note = state.detail.guestNotes.find(n => n.id === data.noteId);
+          if (note) {
+            Object.assign(note, data.event);
+          }
+        }
+      }
+    });
   },
 });
 
@@ -252,4 +277,6 @@ export const eventActions = {
   updateItemAsync: updateItem,
   viewItemAsync: viewItem,
   acceptItemAsync: acceptItem,
+  createNoteAsync: createNote,
+  updateNoteAsync: updateNote,
 };

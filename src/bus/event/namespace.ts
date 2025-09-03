@@ -10,6 +10,15 @@ export namespace Event {
     status: 'PENDING' | 'ACCEPTED' | 'REJECTED';
   };
 
+  export type GuestNote = {
+    id: number;
+    eventId: number;
+    familyId: number;
+    note: string;
+    createdAt: string;
+    updatedAt: string;
+  };
+
   export type Item = {
     id: number;
     type: Types;
@@ -34,6 +43,7 @@ export namespace Event {
     cancelNote?: string;
 
     eventEmailInvitations: ItemEmail[];
+    guestNotes?: GuestNote[];
   };
 
   export type ItemsObject = {
@@ -69,6 +79,18 @@ export namespace Event {
     invitationEmails: string[];
   };
   export type ResCreateItem = Item;
+
+  export type ReqCreateNote = {
+    eventId: number;
+    note: string;
+  };
+
+  export type ReqUpdateNote = {
+    noteId: number;
+    note: string;
+  };
+
+  export type ResNote = GuestNote;
 
   export type ReqUpdateItem = {
     id: number;

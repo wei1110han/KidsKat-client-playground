@@ -15,14 +15,20 @@ export namespace Notification {
     | 'INVITATION_REPLIED'
     | 'EVENT_NOTE_UPDATED'
     | 'GROUP_JOINED'
+    | 'GUEST_NOTE_CREATED'
+    | 'GUEST_NOTE_UPDATED'
 
     //Internal
     | 'EVENT_REMINDER';
 
+  export type NotificationEvent = Event.Item & {
+    guestNoteText?: string;
+  };
+
   export type Item = {
     id: number;
     type: Types;
-    event: Event.Item | null;
+    event: NotificationEvent | null;
     friendship: Friend.Item;
     receiverFamily: Family.Item;
     senderFamily: Family.Item;

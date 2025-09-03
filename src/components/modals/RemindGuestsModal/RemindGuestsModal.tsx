@@ -4,6 +4,7 @@ import { styles } from './styles';
 import { SecondaryButton } from '@/components/buttons';
 import EditIcon from '@/assets/icons/edit.svg';
 import ExcitedFace from '@/assets/icons/toast/excited-face.svg';
+import { useCallback } from 'react';
 
 interface Props {
   onClose: () => void;
@@ -12,10 +13,13 @@ interface Props {
 }
 
 export const RemindGuestsModal = ({ onEdit, ...rest }: Props) => {
-  const handler = (callback: () => void) => () => {
-    rest.onClose();
-    callback();
-  };
+  const handler = useCallback(
+    (callback: () => void) => () => {
+      rest.onClose();
+      callback();
+    },
+    [rest.onClose],
+  );
   return (
     <ActionSheetLayout {...rest} title="">
       <Container style={styles.wrapper}>

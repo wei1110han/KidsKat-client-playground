@@ -16,21 +16,18 @@ import { PrimaryButton, SecondaryButton } from '@/components/buttons';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import EditIcon from '@/assets/icons/edit.svg';
-import ShareIcon from '@/assets/icons/share.svg';
 import OffIcon from '@/assets/icons/off.svg';
 import DuplicateIcon from '@/assets/icons/copy-from.svg';
+import NoteIcon from '@/assets/icons/note.svg';
 import MeatballsIcon from '@/assets/icons/meatballs.svg';
 
 import { EventFormModal } from '../EventFormModal';
-import { getNewArr, groupKidsByFamily } from '@/helpers';
+import { getNewArr } from '@/helpers';
 import { EventHostsModal } from '../EventHostsModal';
-import moment from 'moment-timezone';
 import palette from '@/themes/palettes/light.palette';
 import { EventActionsModal } from '../EventActionsModal';
-import { useSelector } from 'react-redux';
-import { refreshSelectors } from '@/bus/refresh';
 import { FamilyDetailModal } from '../FamilyDetailModal';
-import { useActionMiddleware, useModalState, useSubscription } from '@/hooks';
+import { useModalState } from '@/hooks';
 import { GetUnlimitedModal } from '../GetUnlimitedModal';
 import { RemindGuestsModal } from '../RemindGuestsModal';
 import { NoteModal } from '../EventFormModal/forms/BaseInfoForm/component';
@@ -43,8 +40,6 @@ interface Props {
 }
 
 export const EventDetailModal = ({ onClose, visible, id }: Props) => {
-  const { isSubscribed, isTrial } = useSubscription();
-
   const [familyId, setFamilyId] = useModalState<number>({
     defaultValue: 0,
     close: () => 0,
@@ -56,56 +51,28 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     detail,
     isMine,
     selectedChildren,
-    onAccept,
+    kids,
     setSelectedChildren,
     isUpdated,
     setId,
     modalType,
     setModalType,
     newId,
+    isEnded,
+    isCanEdited,
+    hasAccess,
+    onAccept,
+    onDuplicate,
     onUpdateNote,
+    onCreateNoteToHost,
+    onUpdateNoteToHost,
+    guestNoteFromMyFamily,
   } = useData({ id, onClose });
-
-  const today = useSelector(refreshSelectors.getDate);
-
-  const onDuplicate = useActionMiddleware(() => {
-    if (!isEnded) {
-      return setModalType('actions');
-    }
-
-    if (isSubscribed || isTrial) {
-      return setModalType('form_duplicate');
-    }
-
-    setModalType('subscription-limit');
-  });
-
-  const kids = useMemo(() => {
-    if (!detail || !detail?.hostKids) return [];
-
-    return [
-      ...(groupKidsByFamily(detail.guestKids || []).map(child => ({
-        ...child,
-        isAccepted: child.status === 'COMING',
-      })) || []),
-    ];
-  }, [detail]);
 
   const _id = useMemo(
     () => (modalType === 'form' ? newId : undefined),
     [modalType, newId],
   );
-  const isCanEdited = useMemo(() => {
-    if (!detail) return null;
-
-    return !moment(new Date(detail.endDate)).isBefore();
-  }, [detail]);
-
-  const isEnded = useMemo(() => {
-    if (!detail) return '';
-
-    return moment().isAfter(moment(detail.endDate));
-  }, [today, detail]);
 
   return (
     <ActionSheetLayout
@@ -154,6 +121,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                         onPress={() => setFamilyId(item.familyId || 0)}
                         isActive={item.isAccepted}
                         child={item}
+                        withGuestNote
                       />
                     )}
                   />
@@ -211,7 +179,9 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
               )}
               {(!isEnded || isMine) && (
                 <SecondaryButton
-                  rightIcon={isEnded ? DuplicateIcon : MeatballsIcon}
+                  rightIcon={
+                    isEnded ? DuplicateIcon : isMine ? MeatballsIcon : NoteIcon
+                  }
                   onPress={onDuplicate}
                   wrapperStyle={styles.button}>
                   {isEnded ? 'Duplicate' : ''}
@@ -232,25 +202,19 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
         isMine={isMine}
         onClose={() => setModalType('')}
         onDuplicate={() => {
-          if (isSubscribed || isTrial) {
+          if (hasAccess) {
             return setModalType('form_duplicate');
           }
           setModalType('subscription-limit');
         }}
-        onRemind={() => {
-          setModalType('remind');
-        }}
+        onRemind={() => setModalType('remind')}
         visible={modalType === 'actions'}
       />
 
       <RemindGuestsModal
         visible={modalType === 'remind'}
-        onClose={() => {
-          setModalType('');
-        }}
-        onEdit={() => {
-          setModalType('note');
-        }}
+        onClose={() => setModalType('')}
+        onEdit={() => setModalType('note')}
       />
 
       <NoteModal
@@ -258,6 +222,16 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
         visible={modalType === 'note'}
         note={detail?.note || ''}
         onChange={onUpdateNote}
+      />
+
+      <NoteModal
+        onClose={() => setModalType('')}
+        visible={modalType === 'note-to-host'}
+        note={guestNoteFromMyFamily?.note || ''}
+        onChange={
+          guestNoteFromMyFamily ? onUpdateNoteToHost : onCreateNoteToHost
+        }
+        isNoteToHost
       />
 
       <FamilyDetailModal

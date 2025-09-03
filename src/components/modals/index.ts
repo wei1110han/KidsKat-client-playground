@@ -14,3 +14,5 @@ export * from './FamilyDetailModal';
 export * from './GroupFormModal';
 export * from './BackdropModal';
 export * from './RemindGuestsModal';
+export * from './NoteToHostInfoModal';
+export * from './NoteFromGuestModal';

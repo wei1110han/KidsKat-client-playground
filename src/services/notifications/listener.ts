@@ -160,6 +160,16 @@ export const notificationListenerService = new (class Listener {
             notification.event as Event.Item,
           )}`,
         };
+      case 'GUEST_NOTE_CREATED':
+      case 'GUEST_NOTE_UPDATED':
+        return {
+          title: 'Guest note',
+          body: `from ${notification.senderFamily.nickname}\n"${(
+            notification.event?.guestNoteText || ''
+          ).slice(0, 20)}${
+            (notification.event?.guestNoteText.length || 0) > 20 ? '...' : ''
+          }"`,
+        };
     }
   };
 
@@ -237,6 +247,13 @@ export const notificationListenerService = new (class Listener {
         case 'EVENT_CANCELED': {
           if (!notification.event) return;
 
+          return this.dispatch(
+            refreshActions.callActionsAsync({ type: 'event' }),
+          );
+        }
+        case 'GUEST_NOTE_UPDATED':
+        case 'GUEST_NOTE_CREATED': {
+          if (!notification.event) return;
           return this.dispatch(
             refreshActions.callActionsAsync({ type: 'event' }),
           );

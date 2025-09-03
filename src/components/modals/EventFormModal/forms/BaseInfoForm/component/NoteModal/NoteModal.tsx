@@ -1,47 +1,41 @@
 import { Container, ExtendedScrollView } from '@/components/base';
 import { MultilineInput } from '@/components/inputs';
 import { ActionSheetLayout } from '@/components/layouts';
-import { useEffect, useRef, useState } from 'react';
 
 import CheckMark from '@/assets/icons/check-mark.svg';
+import InfoIcon from '@/assets/icons/info.svg';
 import { PrimaryButton } from '@/components/buttons';
 import { styles } from './styles';
-import { ScrollView, TextInput } from 'react-native';
-import { useKeyboardContext } from '@/hooks';
+import { Pressable } from 'react-native';
+import { NoteToHostInfoModal } from '../../../../../NoteToHostInfoModal';
+import palette from '@/themes/palettes/light.palette';
+import { useData } from './useData';
+import { Props } from './types';
 
-interface Props {
-  visible: boolean;
-  onClose: () => void;
-
-  note: string;
-  onChange: (value: string) => void;
-}
-
-export const NoteModal = ({ note, onChange, ...rest }: Props) => {
-  const ref = useRef<TextInput>(null);
-
-  const [value, setValue] = useState(note);
-
-  const { isOpened } = useKeyboardContext();
-
-  useEffect(() => {
-    setValue(note);
-  }, [note]);
-
-  useEffect(() => {
-    if (rest.visible) {
-      ref.current?.focus();
-    }
-  }, [rest.visible]);
-
-  useEffect(() => {
-    if (!isOpened) {
-      rest.onClose();
-    }
-  }, [isOpened]);
+export const NoteModal = (props: Props) => {
+  const {
+    ref,
+    value,
+    shouldShowInfoModal,
+    title,
+    buttonTitle,
+    setValue,
+    setShouldShowInfoModal,
+    handleSubmitNote,
+  } = useData(props);
 
   return (
-    <ActionSheetLayout {...rest} title="Note to your guests">
+    <ActionSheetLayout
+      visible={props.visible}
+      onClose={props.onClose}
+      title={title}
+      rightIcon={
+        props.isNoteToHost ? (
+          <Pressable onPress={() => setShouldShowInfoModal(true)}>
+            <InfoIcon color={palette.text.darkDisabled} />
+          </Pressable>
+        ) : undefined
+      }>
       <ExtendedScrollView scrollEnabled={false}>
         <Container>
           <MultilineInput
@@ -50,7 +44,7 @@ export const NoteModal = ({ note, onChange, ...rest }: Props) => {
             style={styles.input}
             wrapperStyle={styles.inputWrapper}
             value={value}
-            placeholder="Note to your guests"
+            placeholder={title}
             onChangeText={setValue}
             maxChars={500}
             shouldNotDisplayError
@@ -61,13 +55,16 @@ export const NoteModal = ({ note, onChange, ...rest }: Props) => {
       <Container>
         <PrimaryButton
           rightIcon={props => <CheckMark {...props} width={12} height={12} />}
-          onPress={() => {
-            onChange(value);
-            rest.onClose();
-          }}>
-          Save
+          onPress={handleSubmitNote}
+          disabled={!value.length}>
+          {buttonTitle}
         </PrimaryButton>
       </Container>
+
+      <NoteToHostInfoModal
+        visible={shouldShowInfoModal}
+        onClose={() => setShouldShowInfoModal(false)}
+      />
     </ActionSheetLayout>
   );
 };

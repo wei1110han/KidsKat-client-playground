@@ -16,3 +16,7 @@ export const getFriendsItems = (state: RootState) =>
 export const getList = (state: RootState) => state.event.list;
 export const getDetailFormList = (id: number) =>
   createSelector([getList], items => items.find(item => item.id === id));
+export const getGuestNoteByFamily = (familyId?: number) =>
+  createSelector([getDetail], detail =>
+    detail?.guestNotes?.find(note => note.familyId === familyId),
+  );

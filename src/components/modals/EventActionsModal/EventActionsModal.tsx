@@ -9,6 +9,7 @@ import { Container, Typography } from '@/components/base';
 import { styles } from './styles';
 import { View } from 'react-native';
 import { useActionMiddleware } from '@/hooks';
+import { useCallback } from 'react';
 
 interface Props {
   visible: boolean;
@@ -26,10 +27,15 @@ export const EventActionsModal = ({
   onRemind,
   ...rest
 }: Props) => {
-  const handler = (callback: () => void) => () => {
-    rest.onClose();
-    callback();
-  };
+  const handler = useCallback(
+    (callback: () => void) => () => {
+      rest.onClose();
+      callback();
+    },
+    [rest.onClose],
+  );
+
+  const duplicateHandler = useActionMiddleware(handler(onDuplicate));
 
   return (
     <ActionSheetLayout {...rest} title="">
@@ -43,7 +49,7 @@ export const EventActionsModal = ({
             </SecondaryButton>
             <SecondaryButton
               rightIcon={DuplicateIcon}
-              onPress={useActionMiddleware(handler(onDuplicate))}>
+              onPress={duplicateHandler}>
               Duplicate
             </SecondaryButton>
           </>

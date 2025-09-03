@@ -93,4 +93,28 @@ export const apiEvent = {
       method: 'patch',
       data,
     }),
+
+  createNoteToHost: ({
+    eventId,
+    note,
+  }: Event.ReqCreateNote): AxiosPromise<Event.GuestNote> =>
+    axios({
+      url: `/events/${eventId}/notes-to-host`,
+      method: 'post',
+      data: {
+        note,
+      },
+    }),
+
+  updateNoteToHost: ({
+    noteId,
+    note,
+  }: Event.ReqUpdateNote): AxiosPromise<Event.GuestNote> =>
+    axios({
+      url: `/events/notes-to-host/${noteId}`,
+      method: 'patch',
+      data: {
+        note,
+      },
+    }),
 };

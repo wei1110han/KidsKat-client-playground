@@ -13,14 +13,22 @@ import { EventDate } from '../components';
 
 interface Props {
   notification: Notification.Item;
+  isGuestNote?: boolean;
   onPress: () => void;
 
   onRemove: () => void;
 }
 
-export const NoteUpdating = ({ notification, onPress, onRemove }: Props) => {
+export const NoteUpdating = ({
+  notification,
+  isGuestNote = false,
+  onPress,
+  onRemove,
+}: Props) => {
   const name = useMemo(() => {
     if (!notification.event) return;
+
+    if (isGuestNote) return notification.senderFamily.nickname;
 
     return (
       <>
@@ -29,6 +37,13 @@ export const NoteUpdating = ({ notification, onPress, onRemove }: Props) => {
       </>
     );
   }, [notification]);
+
+  const note = useMemo(() => {
+    if (notification?.event?.note && !isGuestNote) {
+      return notification.event.note;
+    }
+    return null;
+  }, [notification?.event?.note, isGuestNote]);
 
   return (
     <Layout onPress={onPress}>
@@ -47,7 +62,7 @@ export const NoteUpdating = ({ notification, onPress, onRemove }: Props) => {
           style={styles.subTitle}
           type="smallCaption"
           color="tertiary">
-          sent a host note
+          {isGuestNote ? 'sent a guest note' : 'sent a host note'}
         </Typography>
 
         <IconButton onPress={onRemove}>
@@ -60,9 +75,9 @@ export const NoteUpdating = ({ notification, onPress, onRemove }: Props) => {
         endDate={notification.event?.endDate}
       />
 
-      {!!notification?.event?.note && (
+      {note && (
         <Typography style={styles.note} type="bodySmall">
-          {notification?.event?.note}
+          {note}
         </Typography>
       )}
     </Layout>
