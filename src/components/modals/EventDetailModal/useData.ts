@@ -67,9 +67,18 @@ export const useData = ({ id, onClose }: Props) => {
 
     const groupedGuestKids = groupKidsByFamily(detail.guestKids || []);
 
-    const kidsWithGuestNote = groupedGuestKids.map((child, index) => {
+    const seenFamilies = new Set<number>();
+
+    const kidsWithGuestNote = groupedGuestKids.map(child => {
+      const isFirstInFamily =
+        child.familyId && !seenFamilies.has(child.familyId);
+
+      if (child.familyId) {
+        seenFamilies.add(child.familyId);
+      }
+
       const guestNote =
-        index === 0 && child.familyId
+        isFirstInFamily && child.familyId
           ? guestNotesByFamilyId[child.familyId]
           : '';
 
