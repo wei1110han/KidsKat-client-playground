@@ -49,7 +49,7 @@ export const ShortChildCard = ({
           style={styles.guestNoteWrapper}
           activeOpacity={0.8}
           onPress={() => setShouldShowNoteFromGuest(true)}>
-          <NoteIcon color={palette.text.darkDisabled} />
+          <NoteIcon color={palette.text.tertiary} />
         </TouchableOpacity>
       )}
 
