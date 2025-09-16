@@ -1,18 +1,23 @@
 import { Subscription } from '../subscription';
 
 export namespace User {
+  export type ReminderSettings = {
+    eventReminderOneDayBefore: boolean;
+    eventReminderOneHourBefore: boolean;
+    eventReminderOneWeekBefore: boolean;
+  };
+
+  export type NotificationSettings = ReminderSettings & {
+    eventInvitationReceived: boolean;
+    eventReplyReceived: boolean;
+  };
+
   export type Detail = {
     phoneNumber: string;
     name: string;
     id: number;
     hasCompletedOnboarding: boolean;
-    notificationSettings: {
-      eventReminderOneDayBefore: boolean;
-      eventReminderOneHourBefore: boolean;
-      eventReminderOneWeekBefore: boolean;
-      eventInvitationReceived: boolean;
-      eventReplyReceived: boolean;
-    };
+    notificationSettings: NotificationSettings;
     family: {
       id: number;
     };

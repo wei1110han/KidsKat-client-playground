@@ -4,8 +4,16 @@ import { useEffect, useMemo, useState } from 'react';
 import { useAppStateListener } from '@/hooks';
 import { useSelector } from 'react-redux';
 import { checkNotificationPermissions } from '@/helpers';
-import { DEFAULT_VALUES, DEFAULT_ENABLED_VALUES } from './constants';
-import { getForm, calculateIsOpenedReminders } from './helpers';
+import {
+  DEFAULT_VALUES,
+  DEFAULT_ENABLED_VALUES,
+  REMINDER_SETTINGS_KEYS,
+} from './constants';
+import {
+  getForm,
+  calculateIsOpenedReminders,
+  areReminderSettingsDisabled,
+} from './helpers';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -50,8 +58,12 @@ export const useData = () => {
   }, []);
 
   useEffect(() => {
-    setIsOpenReminder(calculateIsOpenedReminders(form));
-  }, [form]);
+    const hasOpenReminder = calculateIsOpenedReminders(form);
+    if (!hasOpenReminder && isOpenReminder) {
+      saveCurrentReminderSettings();
+    }
+    setIsOpenReminder(hasOpenReminder);
+  }, [form, isOpenReminder]);
 
   const onChange = (key: keyof User.UpdateSettingsForm) => (value: boolean) => {
     if (!isPermissionsGranted) {
@@ -67,13 +79,61 @@ export const useData = () => {
       return;
     }
 
-    setIsOpenReminder(!isOpenReminder);
+    toggleReminderState();
+  };
 
-    if (isOpenReminder) {
-      onChange('eventReminderOneWeekBefore')(false);
-      onChange('eventReminderOneDayBefore')(false);
-      onChange('eventReminderOneHourBefore')(false);
+  const toggleReminderState = () => {
+    setIsOpenReminder(prevState => {
+      if (prevState) {
+        saveCurrentReminderSettings();
+        disableAllReminders();
+      } else {
+        restorePreviousReminderSettings();
+      }
+      return !prevState;
+    });
+  };
+
+  const saveCurrentReminderSettings = () => {
+    dispatch(
+      userActions.savePreviousReminderSettings({
+        eventReminderOneDayBefore: form.eventReminderOneDayBefore,
+        eventReminderOneHourBefore: form.eventReminderOneHourBefore,
+        eventReminderOneWeekBefore: form.eventReminderOneWeekBefore,
+      }),
+    );
+  };
+
+  const disableAllReminders = () => {
+    onChange('eventReminderOneWeekBefore')(false);
+    onChange('eventReminderOneDayBefore')(false);
+    onChange('eventReminderOneHourBefore')(false);
+  };
+
+  const restorePreviousReminderSettings = () => {
+    if (!user?.previousReminderSettings) {
+      setForm(prev => ({
+        ...prev,
+        eventReminderOneDayBefore: true,
+        eventReminderOneHourBefore: true,
+        eventReminderOneWeekBefore: true,
+      }));
+      return;
     }
+
+    const allDisabledInReminderSettings = areReminderSettingsDisabled(
+      user.previousReminderSettings,
+    );
+
+    const updatedForm = { ...form };
+
+    REMINDER_SETTINGS_KEYS.forEach(key => {
+      updatedForm[key] = allDisabledInReminderSettings
+        ? true
+        : user.previousReminderSettings?.[key] ?? false;
+    });
+
+    setForm(updatedForm);
   };
 
   const initialCheckAndUpdatePermissions = async () => {

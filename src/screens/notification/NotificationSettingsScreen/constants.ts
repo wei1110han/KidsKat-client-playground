@@ -15,3 +15,9 @@ export const DEFAULT_ENABLED_VALUES: User.UpdateSettingsForm = {
   eventReminderOneDayBefore: true,
   eventReminderOneWeekBefore: true,
 };
+
+export const REMINDER_SETTINGS_KEYS: (keyof User.ReminderSettings)[] = [
+  'eventReminderOneHourBefore',
+  'eventReminderOneDayBefore',
+  'eventReminderOneWeekBefore',
+];

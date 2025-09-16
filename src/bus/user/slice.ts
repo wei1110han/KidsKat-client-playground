@@ -23,7 +23,20 @@ const slice = createSlice({
   initialState,
   reducers: {
     saveMe: (state, action: PayloadAction<User.Detail | null>) => {
-      state.me = action.payload;
+      state.me = action.payload
+        ? {
+            ...action.payload,
+            previousReminderSettings: state.me?.previousReminderSettings,
+          }
+        : null;
+    },
+    savePreviousReminderSettings: (
+      state,
+      action: PayloadAction<User.ReminderSettings | undefined>,
+    ) => {
+      if (state.me) {
+        state.me.previousReminderSettings = action.payload;
+      }
     },
     clearDetail: state => {
       state.detail = null;
@@ -42,7 +55,10 @@ const slice = createSlice({
       const payload = action.payload;
 
       if (!isApiError(payload)) {
-        state.me = payload;
+        state.me = {
+          ...payload,
+          previousReminderSettings: state.me?.previousReminderSettings,
+        };
       }
     });
     builder.addCase(fetchDetail.fulfilled, (state, action) => {

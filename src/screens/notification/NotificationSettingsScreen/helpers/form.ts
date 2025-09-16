@@ -1,4 +1,5 @@
 import { User } from '@/bus/user';
+import { REMINDER_SETTINGS_KEYS } from '../constants';
 
 export const getForm = (
   user: User.Detail | null,
@@ -17,11 +18,11 @@ export const getForm = (
 export const calculateIsOpenedReminders = (
   settings: User.UpdateSettingsForm,
 ) => {
-  const keys: (keyof User.UpdateSettingsForm)[] = [
-    'eventReminderOneDayBefore',
-    'eventReminderOneHourBefore',
-    'eventReminderOneWeekBefore',
-  ];
+  return REMINDER_SETTINGS_KEYS.some(key => settings[key]);
+};
 
-  return keys.some(key => settings[key]);
+export const areReminderSettingsDisabled = (
+  settings: User.ReminderSettings,
+) => {
+  return REMINDER_SETTINGS_KEYS.every(key => !settings[key]);
 };
