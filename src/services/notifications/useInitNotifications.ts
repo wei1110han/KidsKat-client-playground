@@ -1,4 +1,4 @@
-import notifee, { EventType } from '@notifee/react-native';
+import notifee, { AuthorizationStatus, EventType } from '@notifee/react-native';
 import messaging from '@react-native-firebase/messaging';
 
 import { useCallback, useEffect } from 'react';
@@ -16,6 +16,7 @@ import { eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
 import { FRIENDSHIP_TYPES } from '@/bus/notification/constants';
 import { showToast } from '@/helpers';
+import { isAndroid, isIos } from '@/constants';
 
 export const useInitNotifications = () => {
   const dispatch = useAppDispatch();
@@ -26,9 +27,28 @@ export const useInitNotifications = () => {
     try {
       if (!logged) return;
 
-      const permission = await messaging().requestPermission();
+      if (isAndroid) {
+        const settings = await notifee.requestPermission();
+        console.info('notifee permission', settings);
 
-      if (permission !== 1) return;
+        if (settings.authorizationStatus < AuthorizationStatus.AUTHORIZED) {
+          console.info('Notifications are not allowed on Android');
+          return;
+        }
+      }
+
+      if (isIos) {
+        const permission = await messaging().requestPermission();
+        console.info('messaging permission', permission);
+
+        if (
+          permission === messaging.AuthorizationStatus.DENIED ||
+          permission === messaging.AuthorizationStatus.NOT_DETERMINED
+        ) {
+          console.info('Notifications are not allowed on iOS');
+          return;
+        }
+      }
 
       const token = await messaging().getToken();
 

@@ -162,19 +162,18 @@ export const notificationListenerService = new (class Listener {
         };
       case 'GUEST_NOTE_CREATED':
       case 'GUEST_NOTE_UPDATED':
+        const note = notification.event?.guestNoteText ?? '';
         return {
           title: 'Guest note',
-          body: `from ${notification.senderFamily.nickname}\n"${(
-            notification.event?.guestNoteText || ''
-          ).slice(0, 20)}${
-            (notification.event?.guestNoteText.length || 0) > 20 ? '...' : ''
-          }"`,
+          body: `from ${notification.senderFamily.nickname}\n"${note.slice(
+            0,
+            20,
+          )}${(note.length || 0) > 20 ? '...' : ''}"`,
         };
     }
   };
 
   showNotification = async (data: FirebaseMessagingTypes.RemoteMessage) => {
-    await notifee.requestPermission();
     const channelId = await notifee.createChannel({
       id: 'kidskat',
       name: 'KidsKat',

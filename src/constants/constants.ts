@@ -3,6 +3,9 @@ import { CountryCode as CountryCodeLib } from 'libphonenumber-js';
 
 export const BEHAVIOR = Platform.OS === 'ios' ? 'padding' : 'height';
 
+export const isIos = Platform.OS === 'ios';
+export const isAndroid = Platform.OS === 'android';
+
 export type CountryCode = {
   name: string;
   code: string;
