@@ -19,6 +19,7 @@ export const useData = () => {
   const dispatch = useAppDispatch();
 
   const user = useSelector(userSelectors.getMe);
+  const [didInit, setDidInit] = useState(false);
 
   const [form, setForm] = useState<User.UpdateSettingsForm>({
     ...DEFAULT_VALUES,
@@ -139,6 +140,7 @@ export const useData = () => {
   const initialCheckAndUpdatePermissions = async () => {
     const isPermissionsGrantedCheck = await checkNotificationPermissions();
     setPermissionsGranted(isPermissionsGrantedCheck);
+    setDidInit(true);
     if (!isPermissionsGrantedCheck) {
       onOpenModal();
       setForm({ ...DEFAULT_VALUES });
@@ -149,7 +151,7 @@ export const useData = () => {
     onCloseModal();
     const isPermissionsGrantedCheck = await checkNotificationPermissions();
 
-    if (isPermissionsGranted && isPermissionsGrantedCheck) {
+    if ((isPermissionsGranted && isPermissionsGrantedCheck) || !didInit) {
       return;
     }
 
