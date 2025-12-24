@@ -1,8 +1,9 @@
 #import "AppDelegate.h"
 #import <React/RCTBundleURLProvider.h>
+#import <ReactAppDependencyProvider/RCTAppDependencyProvider.h>
 #import <Firebase.h>
 #import <React/RCTLinkingManager.h>
-#import <RNBootSplash.h> // Add this import
+#import <RNBootSplash.h>
 
 @implementation AppDelegate
 
@@ -16,6 +17,7 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
   self.moduleName = @"KidsKat";
+  self.dependencyProvider = [RCTAppDependencyProvider new];
   [[UIApplication sharedApplication] registerForRemoteNotifications];
   [FIRApp configure];
 
@@ -23,15 +25,14 @@
   // They will be passed down to the ViewController used by React Native.
   self.initialProps = @{};
 
-  [super application:application didFinishLaunchingWithOptions:launchOptions];
+  BOOL result = [super application:application didFinishLaunchingWithOptions:launchOptions];
 
   [RNBootSplash initWithStoryboard:@"BootSplash" rootView:self.window.rootViewController.view];
 
-
-  return YES;
+  return result;
 }
 
-- (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
+- (NSURL *)bundleURL
 {
 #if DEBUG
   return [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index"];

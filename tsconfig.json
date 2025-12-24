@@ -1,12 +1,15 @@
 {
-  "extends": "@tsconfig/react-native/tsconfig.json",     /* Recommended React Native TSConfig base */
+  "extends": "@react-native/typescript-config/tsconfig.json",
   "include": [
     "src/**/*",
   ],
 
   "compilerOptions": {
+    "jsx": "react",
     /* Visit https://aka.ms/tsconfig.json to read more about this file */
-    "rootDirs": ["src", "stories"],
+    "rootDirs": ["src"],
+    "target": "ES2020",
+    "lib": ["ES2020"],
     /* Completeness */
     "skipLibCheck": true,                                 /* Skip type checking all .d.ts files. */
     "baseUrl": "./",                          /* Base directory to resolve non-absolute module names. */
@@ -14,6 +17,7 @@
       "@/*": ["./src/*"],
       "@/components/*": ["./src/components/*"],
       "@/navigation/*": ["./src/navigation/*"],
-    },  
+    },
+    "customConditions": ["react-native-strict-api"]
   }
 }

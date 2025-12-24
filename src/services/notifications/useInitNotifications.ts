@@ -1,5 +1,5 @@
 import notifee, { AuthorizationStatus, EventType } from '@notifee/react-native';
-import messaging from '@react-native-firebase/messaging';
+import { getMessaging, AuthorizationStatus as FirebaseAuthorizationStatus } from '@react-native-firebase/messaging';
 
 import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
@@ -38,19 +38,19 @@ export const useInitNotifications = () => {
       }
 
       if (isIos) {
-        const permission = await messaging().requestPermission();
+        const permission = await getMessaging().requestPermission();
         console.info('messaging permission', permission);
 
         if (
-          permission === messaging.AuthorizationStatus.DENIED ||
-          permission === messaging.AuthorizationStatus.NOT_DETERMINED
+          permission === FirebaseAuthorizationStatus.DENIED ||
+          permission === FirebaseAuthorizationStatus.NOT_DETERMINED
         ) {
           console.info('Notifications are not allowed on iOS');
           return;
         }
       }
 
-      const token = await messaging().getToken();
+      const token = await getMessaging().getToken();
 
       if (!token) return;
 
@@ -58,7 +58,7 @@ export const useInitNotifications = () => {
 
       dispatch(userActions.updateDeviceTokenAsync({ token }));
 
-      messaging().onTokenRefresh(token => {
+      getMessaging().onTokenRefresh((token: string) => {
         dispatch(userActions.updateDeviceTokenAsync({ token }));
       });
     } catch (e) {
@@ -134,7 +134,7 @@ export const useInitNotifications = () => {
   }, [eventListener]);
 
   const setEvents = useCallback(() => {
-    messaging().onNotificationOpenedApp(({ data }) =>
+    getMessaging().onNotificationOpenedApp(({ data }) =>
       eventListener(data as Notification.Data),
     );
   }, [eventListener]);
@@ -159,6 +159,6 @@ export const useInitNotifications = () => {
   }, [setEvents]);
 
   useEffect(() => {
-    return messaging().onMessage(notificationListenerService.frontListener);
+    return getMessaging().onMessage(notificationListenerService.frontListener);
   }, []);
 };

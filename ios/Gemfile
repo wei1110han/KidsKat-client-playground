@@ -1,0 +1,9 @@
+source 'https://rubygems.org'
+
+# You may use http://rbenv.org/ or https://rvm.io/ to install and use this version
+# Ruby 3.4+ has issues with CocoaPods, use 3.3.x
+ruby '>= 2.6.10', '< 3.4'
+
+# Cocoapods 1.15 is required for React Native 0.73+
+gem 'cocoapods', '~> 1.15'
+gem 'activesupport', '>= 6.1.7.5', '< 7.1.0'

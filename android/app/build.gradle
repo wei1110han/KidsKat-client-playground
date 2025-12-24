@@ -1,4 +1,5 @@
 apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
@@ -50,6 +51,9 @@ react {
     //
     //   The list of flags to pass to the Hermes compiler. By default is "-O", "-output-source-map"
     // hermesFlags = ["-O", "-output-source-map"]
+
+    /* Autolinking */
+    autolinkLibrariesWithApp()
 }
 
 /**
@@ -76,6 +80,11 @@ android {
     compileSdkVersion rootProject.ext.compileSdkVersion
 
     namespace "com.kidskat"
+
+    buildFeatures {
+        buildConfig true
+    }
+
     defaultConfig {
         applicationId "com.kidskat"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -84,6 +93,17 @@ android {
         versionName "1.0"
 
         missingDimensionStrategy "store", "play"
+
+        ndk {
+            abiFilters "arm64-v8a", "armeabi-v7a", "x86", "x86_64"
+        }
+    }
+
+    packagingOptions {
+        pickFirst 'lib/x86/libc++_shared.so'
+        pickFirst 'lib/x86_64/libc++_shared.so'
+        pickFirst 'lib/armeabi-v7a/libc++_shared.so'
+        pickFirst 'lib/arm64-v8a/libc++_shared.so'
     }
     signingConfigs {
         release {
@@ -123,7 +143,11 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
-    implementation platform('com.google.firebase:firebase-bom:28.2.1')
+
+    // Required for Firebase Sessions on SDK 35 - MUST be before BOM
+    implementation "androidx.datastore:datastore-preferences:1.2.0" 
+
+    implementation platform('com.google.firebase:firebase-bom:33.7.0')
     implementation "com.android.billingclient:billing-ktx:7.0.0"
 
     implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0"
@@ -142,4 +166,3 @@ dependencies {
     }
 }
 
-apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
