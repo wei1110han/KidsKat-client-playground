@@ -12,11 +12,11 @@ import {
 import {
   KeyboardAvoidingView,
   Linking,
-  SafeAreaView,
   ScrollView,
   Text,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import CheckMark from '@/assets/icons/check-mark.svg';

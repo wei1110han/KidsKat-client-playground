@@ -4,7 +4,8 @@ import {
   Typography,
   SecondaryButton,
 } from '@/components';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import LogoIcon from './assets/logo.svg';
 import ChevronIcon from '@/assets/icons/chevron.svg';

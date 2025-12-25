@@ -6,7 +6,8 @@ import {
   MenuCard,
   Typography,
 } from '@/components';
-import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { Linking, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import TrashIcon from '@/assets/icons/trash.svg';

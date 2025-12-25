@@ -8,10 +8,10 @@ import {
 } from '@/components';
 import {
   FlatList,
-  SafeAreaView,
   useWindowDimensions,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import FaceIcon from '@/assets/icons/toast/calm-face.svg';

@@ -7,10 +7,10 @@ import {
 } from '@/components';
 import {
   Linking,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 
 import palette from '@/themes/palettes/light.palette';

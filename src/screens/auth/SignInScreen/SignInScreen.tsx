@@ -12,9 +12,9 @@ import palette from '@/themes/palettes/light.palette';
 import {
   Animated,
   KeyboardAvoidingView,
-  SafeAreaView,
   ScrollView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import { useData } from './useData';

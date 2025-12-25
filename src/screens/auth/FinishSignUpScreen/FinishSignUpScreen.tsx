@@ -1,4 +1,5 @@
-import { Linking, SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { Linking, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Icon from './assets/icon.svg';
 import ChevronIcon from '@/assets/icons/chevron.svg';

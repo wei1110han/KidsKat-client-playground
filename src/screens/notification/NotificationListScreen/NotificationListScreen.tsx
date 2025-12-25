@@ -10,10 +10,10 @@ import {
 } from '@/components';
 import {
   FlatList,
-  SafeAreaView,
   View,
   useWindowDimensions,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import TrashIcon from '@/assets/icons/trash.svg';
 import EmptyIcon from './assets/icon.svg';

@@ -9,7 +9,8 @@ import {
 } from '@/components';
 
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
-import { KeyboardAvoidingView, SafeAreaView, ScrollView } from 'react-native';
+import { KeyboardAvoidingView, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';

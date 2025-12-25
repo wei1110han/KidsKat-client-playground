@@ -3,7 +3,6 @@ import {
   Modal,
   ModalProps,
   Platform,
-  SafeAreaView,
   StyleProp,
   TouchableOpacity,
   View,
@@ -13,7 +12,7 @@ import {
 import { BlurView } from '@react-native-community/blur';
 import { getStyles } from './styles';
 import palette from '@/themes/palettes/light.palette';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Container, Typography, Loader } from '../../base';
 import { IconButton } from '../../buttons';
 import CloseIcon from '@/assets/icons/close.svg';
@@ -61,7 +60,12 @@ export const ActionSheetLayout = ({
   const styles = getStyles({ bottom, height, top, keyboardHeight });
 
   return (
-    <Modal {...rest} onRequestClose={onClose} animationType="slide" transparent>
+    <Modal
+      {...rest}
+      onRequestClose={onClose}
+      animationType="slide"
+      transparent
+      statusBarTranslucent>
       <BlurView
         style={styles.blur}
         overlayColor={palette.background.overlay}

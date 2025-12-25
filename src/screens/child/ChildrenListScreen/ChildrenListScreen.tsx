@@ -8,7 +8,8 @@ import {
   SecondaryButton,
   TertiaryButton,
 } from '@/components';
-import { FlatList, SafeAreaView, View } from 'react-native';
+import { FlatList, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChildScreenProps } from '@/navigation';
 import palette from '@/themes/palettes/light.palette';
 

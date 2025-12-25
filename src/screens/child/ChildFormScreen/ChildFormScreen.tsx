@@ -1,10 +1,10 @@
 import {
   KeyboardAvoidingView,
   Platform,
-  SafeAreaView,
   ScrollView,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useData } from './useData';
 import { ChildScreenProps } from '@/navigation';
 import {

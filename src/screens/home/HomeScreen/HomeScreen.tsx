@@ -8,7 +8,7 @@ import {
   Typography,
 } from '@/components';
 import { CopilotStep } from 'react-native-copilot';
-import { SafeAreaView, View, useWindowDimensions } from 'react-native';
+import { View, useWindowDimensions } from 'react-native';
 import { IOScrollView, InView } from 'react-native-intersection-observer';
 import { HomeScreenProps } from '@/navigation/navigators/client/navigators';
 import {
@@ -31,6 +31,7 @@ import { Routes } from '@/navigation/helpers/Routes';
 import { useModalState } from '@/hooks';
 import { COPILOT_STEPS } from '@/components/onboarding/quickTour/types';
 import { WalkthroughableView } from '@/components/onboarding/quickTour/components';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
   const [detailId, setDetailId] = useModalState({

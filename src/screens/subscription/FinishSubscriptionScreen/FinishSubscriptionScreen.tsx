@@ -5,7 +5,8 @@ import {
   PrimaryButton,
   Typography,
 } from '@/components';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import Icon from './assets/icon.svg';
 

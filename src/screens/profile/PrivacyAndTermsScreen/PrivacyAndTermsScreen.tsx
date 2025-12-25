@@ -2,7 +2,8 @@ import { Container, Header, IconButton, Typography } from '@/components';
 
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 import palette from '@/themes/palettes/light.palette';
-import { SafeAreaView, ScrollView } from 'react-native';
+import { ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import { styles } from './styles';

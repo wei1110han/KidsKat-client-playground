@@ -7,7 +7,8 @@ import {
   IconButton,
   Typography,
 } from '@/components';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import FriendsIcon from '@/assets/icons/friends.svg';
 

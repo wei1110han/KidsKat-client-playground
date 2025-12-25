@@ -1,4 +1,5 @@
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import PlusIcon from '@/assets/icons/plus.svg';
 import Icon from './assets/icon.svg';
