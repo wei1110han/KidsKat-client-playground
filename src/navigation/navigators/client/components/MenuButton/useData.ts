@@ -1,4 +1,4 @@
-import { useModalState } from "@/hooks";
+import { useModalState } from '@/hooks';
 
 export const useData = () => {
   const [isOpened, setIsOpened] = useModalState<boolean>({
