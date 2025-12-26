@@ -1,13 +1,6 @@
-import {
-  ActionSheetLayout,
-  Container,
-  MenuCard,
-  PersonCard,
-  Typography,
-} from '@/components';
-import { ScrollView, View } from 'react-native';
+import { ActionSheetLayout, Container, MenuCard } from '@/components';
+import { View } from 'react-native';
 import { styles } from './styles';
-import { Dispatch, SetStateAction } from 'react';
 
 interface Props {
   isOpened: boolean;

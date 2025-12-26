@@ -5,8 +5,6 @@ import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useAppDispatch, useUpdateEventView } from '@/hooks';
 import { userActions } from '@/bus/user';
-import { Routes } from '@/navigation/helpers/Routes';
-import { uiActions } from '@/bus/ui';
 
 import { getToken } from '@/bus/auth/selectors';
 import { notificationListenerService } from './listener';

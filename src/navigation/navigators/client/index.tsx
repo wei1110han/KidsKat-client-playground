@@ -5,7 +5,7 @@ import { TABS } from './constants';
 import { useConfig } from './useConfig';
 
 import { TouchableOpacity } from 'react-native';
-import { PlusButton } from './components';
+import { MenuButton, PlusButton } from './components';
 
 import { useSelector } from 'react-redux';
 import { uiActions, uiSelectors } from '@/bus/ui';
@@ -31,6 +31,7 @@ export type ClientTabParamList = {
   [Routes.NOTIFICATION_LIST]: {
     eventId?: number;
   };
+  [COPILOT_STEPS.MENU]: {};
 };
 export interface ClientScreenProps<Route extends keyof ClientTabParamList>
   extends StackScreenProps<ClientTabParamList, Route> {}
@@ -67,10 +68,10 @@ export const ClientNavigator = () => {
       <Loader visible={isGlobalLoading} />
 
       <ClientTab.Navigator screenOptions={config}>
-        {TABS.map(({ component, icon, name, isAdd, hasBadge, mainScreen }) => (
+        {TABS.map(({ component, icon: Icon, name, isAdd, hasBadge, isMenu, mainScreen }) => (
           <ClientTab.Screen
             options={{
-              tabBarIcon: icon,
+              tabBarIcon: ({ color }) => <Icon color={color} />,
               tabBarButton: props =>
                 isAdd ? (
                   <CopilotStep
@@ -83,6 +84,8 @@ export const ClientNavigator = () => {
                   </CopilotStep>
                 ) : hasBadge ? (
                   <BadgeButton {...props} />
+                ) : isMenu ? (
+                  <MenuButton {...props} />
                 ) : (
                   <TouchableOpacity
                     {...props}

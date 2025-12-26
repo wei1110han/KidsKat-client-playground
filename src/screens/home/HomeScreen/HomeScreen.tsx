@@ -1,18 +1,14 @@
 import {
   Container,
   EventDetailModal,
-  Header,
-  IconButton,
   PlateEventCard,
   ShrinkButton,
   Typography,
 } from '@/components';
-import { CopilotStep } from 'react-native-copilot';
 import { View, useWindowDimensions } from 'react-native';
 import { IOScrollView, InView } from 'react-native-intersection-observer';
 import { HomeScreenProps } from '@/navigation/navigators/client/navigators';
 import {
-  ProfileMenuModal,
   Slider,
   WeekCalendarWidget,
   QuickTourModal,
@@ -21,16 +17,10 @@ import { useData } from './useData';
 import { getStyles } from './styles';
 import EmptyAnnouncementIcon from './assets/empty-announcement.svg';
 import EmptyScheduledIcon from './assets/question.svg';
-import FriendsIcon from '@/assets/icons/friends.svg';
-import BurgerIcon from '@/assets/icons/burger.svg';
-import palette from '@/themes/palettes/light.palette';
 import { useMemo } from 'react';
 import { Event } from '@/bus/event';
-import { badgeStyles } from '@/themes/badgeStyles';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useModalState } from '@/hooks';
-import { COPILOT_STEPS } from '@/components/onboarding/quickTour/types';
-import { WalkthroughableView } from '@/components/onboarding/quickTour/components';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
@@ -44,7 +34,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
     setActive,
     isOpenedMenu,
     setIsOpenedMenu,
-
     eventsByDate,
     newEvents,
     myFamily,
@@ -89,46 +78,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
         onSkipTour={skipTour}
         onStartTour={startTour}
       />
-      <Container gap="small">
-        <Header
-          leftIcon={
-            <CopilotStep text="Menu step" order={3} name={COPILOT_STEPS.MENU}>
-              <WalkthroughableView>
-                <IconButton onPress={() => setIsOpenedMenu(true)}>
-                  <BurgerIcon color={palette.text.default} />
-                </IconButton>
-              </WalkthroughableView>
-            </CopilotStep>
-          }
-          rightIcon={
-            <CopilotStep
-              text="Profile step"
-              order={1}
-              name={COPILOT_STEPS.PROFILE}>
-              <WalkthroughableView>
-                <IconButton
-                  padding={4}
-                  onPress={() => navigation.navigate(Routes.FRIEND_NAVIGATOR)}
-                  style={badgeStyles.wrapper}>
-                  <View style={badgeStyles.content}>
-                    <FriendsIcon />
-                    {!!count && (
-                      <View style={badgeStyles.badge}>
-                        <Typography
-                          type="badge"
-                          color="white"
-                          style={{ lineHeight: 16.5 }}>
-                          {count}
-                        </Typography>
-                      </View>
-                    )}
-                  </View>
-                </IconButton>
-              </WalkthroughableView>
-            </CopilotStep>
-          }
-        />
-      </Container>
       <IOScrollView>
         {newEvents.length ? (
           <Slider
@@ -200,18 +149,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps<Routes.HOME>) => {
           </ShrinkButton>
         )}
       </Container>
-      <ProfileMenuModal
-        onOpenFamilyDetail={() =>
-          navigation.navigate(Routes.FAMILY_NAVIGATOR, { id: 0 })
-        }
-        onOpenSettings={() =>
-          navigation.navigate(Routes.PROFILE_NAVIGATOR, {
-            screen: Routes.PROFILE_SETTINGS,
-          })
-        }
-        isOpened={isOpenedMenu}
-        onClose={() => setIsOpenedMenu(false)}
-      />
 
       <EventDetailModal
         id={detailId}
