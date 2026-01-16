@@ -2,29 +2,9 @@ import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  capacityWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-
-    paddingHorizontal: 8,
-  },
-  content: {
-    marginTop: 12,
-  },
-  capacityTitle: {
-    marginBottom: 10,
-
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 2,
-  },
-  capacityInput: {
-    flex: 1,
-  },
   childrenWrapper: {
     paddingHorizontal: 8,
-    marginVertical: 16,
+    marginBottom: 16,
   },
   header: {
     flexDirection: 'row',
@@ -73,6 +53,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
 
-    marginBottom: 12,
+    marginBottom: 24,
   },
 });

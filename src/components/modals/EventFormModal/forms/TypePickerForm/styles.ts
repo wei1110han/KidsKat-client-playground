@@ -3,12 +3,17 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   content: {
     gap: 25,
-
-    paddingHorizontal: 8,
+    paddingVertical: 16,
+    paddingHorizontal: 10,
   },
-  row: {
-    marginTop: 8,
+  cardsContainer: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 25,
+    justifyContent: 'center',
+  },
+  button: {
+    paddingVertical: 12,
+    textAlign: 'center',
   },
 });

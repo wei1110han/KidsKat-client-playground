@@ -3,9 +3,8 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   calendar: {
-    height: 410,
-
-    marginBottom: 16,
+    marginBottom: 24,
+    alignSelf: 'center',
   },
 
   row: {

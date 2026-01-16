@@ -6,15 +6,23 @@ export const getStyles = (width: number) =>
       width,
       gap: 40,
     },
-    description: {
-      marginTop: 8,
-    },
-    slide: {
-      alignItems: 'center',
-      justifyContent: 'center',
+    eventPic: {
+      alignSelf: 'center',
     },
     dots: {
-      alignItems: 'center',
-      marginTop: 40,
+      marginTop: 30,
+    },
+    col25: {
+      gap: 25,
+    },
+    col5: {
+      gap: 5,
+    },
+    row10: {
+      flexDirection: 'row',
+      gap: 10,
+    },
+    shrink: {
+      flexShrink: 1,
     },
   });

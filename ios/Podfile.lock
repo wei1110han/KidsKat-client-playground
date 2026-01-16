@@ -1820,7 +1820,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - RNDateTimePicker (8.5.1):
+  - RNDateTimePicker (8.0.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -2457,7 +2457,7 @@ SPEC CHECKSUMS:
   RNBootSplash: 55e424dd1f3794e556c157a43d06f641a4966cbe
   RNCAsyncStorage: 58688c66076453d4d5799057f8f236e099dc5690
   RNCClipboard: 9f7b908de4bf4353871fb454c15fc03db4917b88
-  RNDateTimePicker: 4b86d63ef87ede65c85fafd067ec4ddfa1de5b18
+  RNDateTimePicker: 1038dca37c9492ca70b152e227bd77d27a0ee26a
   RNFBApp: 6e0c3ee6cfbc76b5d1237ebf37240cd48a55c6e2
   RNFBCrashlytics: 9d896c62d4830e013bc18f2e7923e1bbc9848ee6
   RNFBMessaging: e25c512cfcf4718bcecb65090608c9c570f51826

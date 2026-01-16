@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { Typography } from '@/components/base';
 import {
   INVITE_EVENT_ICONS,
@@ -21,9 +21,12 @@ export const InviteIconButton: React.FC<IconProps> = ({
   onPress,
 }) => (
   <TouchableOpacity style={styles.item} onPress={() => onPress(iconName)}>
-    {active
-      ? INVITE_EVENT_ICONS[iconName]
-      : DISABLED_INVITE_EVENT_ICONS[iconName]}
+    <View style={styles.icon}>
+      {active
+        ? INVITE_EVENT_ICONS[iconName]
+        : DISABLED_INVITE_EVENT_ICONS[iconName]}
+    </View>
+
     <Typography
       type="smallerCaption"
       style={styles.textUnderIcon}

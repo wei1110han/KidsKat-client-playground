@@ -22,6 +22,7 @@ interface Props {
   onClose: () => void;
 
   isStartDate?: boolean;
+  type?: 'date' | 'dateTime';
 }
 
 const isAndroid = Platform.OS === 'android';
@@ -36,6 +37,7 @@ export const PickerModal = ({
   onChange,
   onClose,
   isStartDate,
+  type = 'dateTime',
 }: Props) => {
   const [selectedDate, setSelectedDate] = useState(date);
 
@@ -104,14 +106,18 @@ export const PickerModal = ({
               </Typography>
             </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.button}
-              activeOpacity={0.6}
-              onPress={() => setPickerState(prev => ({ ...prev, time: true }))}>
-              <Typography type="button">
-                {moment(selectedDate).format('hh:mm a')}
-              </Typography>
-            </TouchableOpacity>
+            {type !== 'date' && (
+              <TouchableOpacity
+                style={styles.button}
+                activeOpacity={0.6}
+                onPress={() =>
+                  setPickerState(prev => ({ ...prev, time: true }))
+                }>
+                <Typography type="button">
+                  {moment(selectedDate).format('hh:mm a')}
+                </Typography>
+              </TouchableOpacity>
+            )}
           </View>
           {renderAndroid}
 
@@ -134,7 +140,7 @@ export const PickerModal = ({
     <ActionSheetLayout isLastInStack visible onClose={onClose} title="">
       <NativePicker
         value={selectedDate}
-        mode="datetime"
+        mode={type === 'date' ? 'date' : 'datetime'}
         locale="en"
         display="inline"
         style={styles.calendar}

@@ -1,34 +1,32 @@
-import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
+import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES } from '@/bus/event';
 import { Typography } from '@/components/base';
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, ViewStyle } from 'react-native';
 import { styles } from './styles';
+import { Event } from '@/bus/event';
 
 interface Props {
-  onPress: () => void;
+  onPress?: () => void;
+  style?: ViewStyle;
   type: Event.Types;
-
-  flex?: number;
 }
 
-export const EventTypeButton = ({ onPress, type, flex }: Props) => {
-  const icon = EVENT_ICONS[type];
+export const EventTypeButton = ({ onPress, type, style }: Props) => {
+  const Icon = () => EVENT_ICONS[type];
+
+  const title = EVENT_TITLES[type];
+
+  const color = EVENT_COLORS[type];
 
   return (
     <TouchableOpacity
-      style={[styles.wrapper, !!flex && { flex }]}
+      style={[styles.wrapper, style]}
       activeOpacity={0.6}
+      disabled={!onPress}
       onPress={onPress}>
-      {icon}
-      <View
-        style={[
-          styles.plate,
-          { backgroundColor: EVENT_COLORS[type] },
-          type === 'HEADING_TO' && { marginTop: -6 },
-        ]}>
-        <Typography style={{ lineHeight: 20 }} color="white" type="bodyBold">
-          {EVENT_TITLES[type]}
-        </Typography>
-      </View>
+      <Icon />
+      <Typography type="bodyBold" style={{ color }}>
+        {title}
+      </Typography>
     </TouchableOpacity>
   );
 };

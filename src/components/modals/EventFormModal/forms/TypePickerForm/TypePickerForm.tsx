@@ -1,21 +1,17 @@
-import { Event } from '@/bus/event';
-import { Container } from '@/components/base';
-import { IconButton, TertiaryButton } from '@/components/buttons';
+import { Typography } from '@/components/base';
 import { ActionSheetLayout } from '@/components/layouts';
-
-import InfoIcon from '@/assets/icons/info.svg';
 
 import { styles } from './styles';
 
-import { useState } from 'react';
 import { EventTypeButton, HintModal } from './components';
 import { View } from 'react-native';
 import { useModalState } from '@/hooks';
+import { TYPES } from './constants';
+import { Event } from '@/bus/event';
 
 interface Props {
   visible: boolean;
   onClose: () => void;
-
   onNext: (type: Event.Types) => void;
   onOpenCopy: () => void;
 }
@@ -27,33 +23,24 @@ export const TypePickerForm = ({ onNext, onOpenCopy, ...rest }: Props) => {
   });
 
   return (
-    <ActionSheetLayout
-      {...rest}
-      isLastInStack={!isOpenedHints}
-      title="Create new">
-      <Container>
-        <Container gap="small" style={styles.content}>
-          <View style={styles.row}>
+    <ActionSheetLayout {...rest} isLastInStack={!isOpenedHints} title="Add">
+      <View style={styles.content}>
+        <View style={styles.cardsContainer}>
+          {TYPES.map(type => (
             <EventTypeButton
-              onPress={() => onNext('OPEN_HOUSE')}
-              type="OPEN_HOUSE"
-              flex={1}
+              key={type}
+              onPress={() => onNext(type)}
+              type={type}
             />
-            <EventTypeButton
-              onPress={() => onNext('HEADING_TO')}
-              type="HEADING_TO"
-              flex={1}
-            />
-          </View>
-          <EventTypeButton onPress={() => onNext('INVITE')} type="INVITE" />
-
-          <TertiaryButton
-            onPress={() => setIsOpenedHints(true)}
-            rightIcon={props => <InfoIcon {...props} width={20} height={20} />}>
-            Which one to use?
-          </TertiaryButton>
-        </Container>
-      </Container>
+          ))}
+        </View>
+        <Typography
+          type="button"
+          style={styles.button}
+          onPress={() => setIsOpenedHints(true)}>
+          Which one to use?
+        </Typography>
+      </View>
 
       <HintModal
         visible={isOpenedHints}

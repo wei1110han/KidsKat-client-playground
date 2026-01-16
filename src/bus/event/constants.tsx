@@ -1,13 +1,15 @@
 import palette from '@/themes/palettes/light.palette';
 
-import OpenHouseIcon from '@/assets/icons/events/open-house.svg';
-import HeadingToIcon from '@/assets/icons/events/heading-to.svg';
-import InviteIcon from '@/assets/icons/events/invite.svg';
 import BirthdayIcon from '@/assets/icons/events/birthday.svg';
 import ActivitiesIcon from '@/assets/icons/events/activities.svg';
 import PartyIcon from '@/assets/icons/events/party.svg';
 import HangoutIcon from '@/assets/icons/events/hangout.svg';
 import SleepoverIcon from '@/assets/icons/events/sleepover.svg';
+
+import SunIcon from '@/assets/icons/navigation/sun.svg';
+import HeadingIcon from '@/assets/icons/navigation/heading.svg';
+import CampIcon from '@/assets/icons/navigation/camp.svg';
+import InvitesIcon from '@/assets/icons/navigation/invites.svg';
 
 import DisabledOpenHouseIcon from '@/assets/icons/events/open-house-disabled.svg';
 import DisabledHeadingToIcon from '@/assets/icons/events/heading-to-disabled.svg';
@@ -24,16 +26,19 @@ export interface EventIcons {
 }
 
 export const EVENT_COLORS = {
-  HEADING_TO: palette.colors.yellow,
   OPEN_HOUSE: palette.colors.darkOrange,
+  HEADING_TO: palette.colors.yellow,
   INVITE: palette.colors.blue,
+  CAMP: palette.colors.pink,
   NOT_ACCEPTED: palette.text.disabled,
+  DISABLED: palette.text.tertiary,
 };
 
 export const EVENT_ICONS: EventIcons = {
-  HEADING_TO: <HeadingToIcon />,
-  OPEN_HOUSE: <OpenHouseIcon />,
-  INVITE: <InviteIcon />,
+  HEADING_TO: <HeadingIcon color={EVENT_COLORS.HEADING_TO} />,
+  OPEN_HOUSE: <SunIcon color={EVENT_COLORS.OPEN_HOUSE} />,
+  INVITE: <InvitesIcon color={EVENT_COLORS.INVITE} />,
+  CAMP: <CampIcon color={EVENT_COLORS.CAMP} />,
 };
 
 export const DISABLED_EVENT_ICONS: EventIcons = {
@@ -43,7 +48,7 @@ export const DISABLED_EVENT_ICONS: EventIcons = {
 };
 
 export const INVITE_EVENT_ICONS: EventIcons = {
-  1: <InviteIcon />,
+  1: <InvitesIcon color={EVENT_COLORS.INVITE} />,
   2: <BirthdayIcon />,
   3: <ActivitiesIcon />,
   4: <SleepoverIcon />,
@@ -52,7 +57,7 @@ export const INVITE_EVENT_ICONS: EventIcons = {
 };
 
 export const DISABLED_INVITE_EVENT_ICONS: EventIcons = {
-  1: <DisabledInviteIcon />,
+  1: <InvitesIcon color={EVENT_COLORS.DISABLED} />,
   2: <DisabledBirthdayIcon />,
   3: <DisabledActivitiesIcon />,
   4: <DisabledSleepoverIcon />,
@@ -61,7 +66,8 @@ export const DISABLED_INVITE_EVENT_ICONS: EventIcons = {
 };
 
 export const EVENT_TITLES = {
-  OPEN_HOUSE: 'Open house',
+  OPEN_HOUSE: 'Available',
   HEADING_TO: 'Heading to',
   INVITE: 'Invite',
+  CAMP: 'Camp',
 };

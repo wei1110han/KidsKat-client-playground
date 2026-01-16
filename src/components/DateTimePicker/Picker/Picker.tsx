@@ -1,30 +1,37 @@
 import { Typography } from '@/components/base';
 import moment from 'moment-timezone';
 import { styles } from './styles';
-import { Pressable, View } from 'react-native';
+import { Pressable } from 'react-native';
 
 import { PickerModal } from './PickerModal';
 import { useModalState } from '@/hooks';
+import { FORMAT_BY_TYPE } from './constants';
 
 interface Props {
   value: Date;
   onChange: (date: Date) => void;
   isStartDate?: boolean;
+  type?: 'date' | 'dateTime';
 }
 
-export const Picker = ({ onChange, value, isStartDate }: Props) => {
+export const Picker = ({
+  onChange,
+  value,
+  isStartDate,
+  type = 'dateTime',
+}: Props) => {
   const [isOpened, setIsOpened] = useModalState<boolean>({
     defaultValue: false,
     close: () => false,
   });
 
+  const formatString = FORMAT_BY_TYPE[type];
+
   return (
-    <View style={styles.wrapper}>
-      <Pressable onPress={() => setIsOpened(true)}>
-        <Typography type="button">
-          {moment(value).format('MMM D  h:mm a')}
-        </Typography>
-      </Pressable>
+    <Pressable onPress={() => setIsOpened(true)} style={styles.wrapper}>
+      <Typography type="button">
+        {moment(value).format(formatString)}
+      </Typography>
 
       {isOpened && (
         <PickerModal
@@ -32,8 +39,9 @@ export const Picker = ({ onChange, value, isStartDate }: Props) => {
           date={value}
           onChange={onChange}
           isStartDate={isStartDate}
+          type={type}
         />
       )}
-    </View>
+    </Pressable>
   );
 };

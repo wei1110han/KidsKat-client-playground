@@ -2,7 +2,6 @@ import { Text, View } from 'react-native';
 
 import { styles } from './styles';
 import { Picker } from './Picker';
-import { Typography } from '../base';
 import moment from 'moment-timezone';
 
 interface Props {
@@ -12,9 +11,15 @@ interface Props {
   };
   error?: string;
   onChange: (value: Props['value']) => void;
+  type?: 'date' | 'dateTime';
 }
 
-export const DateTimePicker = ({ value, onChange, error }: Props) => {
+export const DateTimePicker = ({
+  value,
+  onChange,
+  error,
+  type = 'dateTime',
+}: Props) => {
   const onChangeStartDate = (startDate: Date) => {
     const isNotAllowed = moment(startDate).isAfter(value.endDate);
 
@@ -62,15 +67,16 @@ export const DateTimePicker = ({ value, onChange, error }: Props) => {
     <View>
       <View style={styles.wrapper}>
         <Picker
+          type={type}
           isStartDate
           onChange={onChangeStartDate}
           value={value.startDate}
         />
-        <Typography>-</Typography>
-        <Picker onChange={onChangeEndDate} value={value.endDate} />
+        <View style={styles.dash} />
+        <Picker type={type} onChange={onChangeEndDate} value={value.endDate} />
       </View>
 
-      {<Text style={styles.error}>{error}</Text>}
+      <Text style={styles.error}>{error}</Text>
     </View>
   );
 };

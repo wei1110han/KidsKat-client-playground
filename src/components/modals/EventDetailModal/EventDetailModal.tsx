@@ -225,13 +225,13 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
       />
 
       <NoteModal
+        type="noteToHost"
         onClose={() => setModalType('')}
         visible={modalType === 'note-to-host'}
         note={guestNoteFromMyFamily?.note || ''}
         onChange={
           guestNoteFromMyFamily ? onUpdateNoteToHost : onCreateNoteToHost
         }
-        isNoteToHost
       />
 
       <FamilyDetailModal

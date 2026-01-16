@@ -38,14 +38,13 @@ export const InviteIconModal = ({
       onClose={onClose}>
       <View style={styles.iconGridContainer}>
         {iconsData.map(({ iconName, label }) => (
-          <View style={styles.column} key={iconName}>
-            <InviteIconButton
-              iconName={iconName}
-              label={label}
-              active={activeIcon === iconName}
-              onPress={handleIconPress}
-            />
-          </View>
+          <InviteIconButton
+            key={iconName}
+            iconName={iconName}
+            label={label}
+            active={activeIcon === iconName}
+            onPress={handleIconPress}
+          />
         ))}
       </View>
     </ActionSheetLayout>

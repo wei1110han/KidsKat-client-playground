@@ -1,7 +1,7 @@
 import { Child } from '../child';
 
 export namespace Event {
-  export type Types = 'OPEN_HOUSE' | 'HEADING_TO' | 'INVITE';
+  export type Types = 'OPEN_HOUSE' | 'HEADING_TO' | 'INVITE' | 'CAMP';
   export type Statuses = 'CREATED' | 'CANCELED';
 
   export type ItemEmail = {

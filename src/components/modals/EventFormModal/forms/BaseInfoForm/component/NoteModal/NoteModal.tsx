@@ -30,7 +30,7 @@ export const NoteModal = (props: Props) => {
       onClose={props.onClose}
       title={title}
       rightIcon={
-        props.isNoteToHost ? (
+        props.type === 'noteToHost' ? (
           <Pressable onPress={() => setShouldShowInfoModal(true)}>
             <InfoIcon color={palette.text.darkDisabled} />
           </Pressable>

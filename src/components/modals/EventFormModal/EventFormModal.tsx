@@ -85,25 +85,27 @@ export const EventFormModal = ({
               onClose={() => onClose(0)}
               onOpenCopy={() => setStep(3)}
             />
-            <BaseInfoForm
-              type={value}
-              control={control}
-              visible={isStep(2)}
-              onClose={() => {
-                onClose(0);
-                setDefault();
-              }}
-              isValid={isValid}
-              onSubmit={onSubmit}
-              isLoading={isLoading}
-              confirmModalState={confirmModalState}
-              setConfirmModalState={setConfirmModalState}
-              watch={watch}
-              getValues={getValues}
-              onGlobalClose={onGlobalClose}
-              id={id}
-              isDirty={isDirty}
-            />
+            {value && (
+              <BaseInfoForm
+                type={value}
+                control={control}
+                visible={isStep(2)}
+                onClose={() => {
+                  onClose(0);
+                  setDefault();
+                }}
+                isValid={isValid}
+                onSubmit={onSubmit}
+                isLoading={isLoading}
+                confirmModalState={confirmModalState}
+                setConfirmModalState={setConfirmModalState}
+                watch={watch}
+                getValues={getValues}
+                onGlobalClose={onGlobalClose}
+                id={id}
+                isDirty={isDirty}
+              />
+            )}
           </>
         )}
       />

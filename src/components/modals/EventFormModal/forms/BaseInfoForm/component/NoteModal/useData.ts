@@ -1,14 +1,15 @@
 import { useKeyboardContext } from '@/hooks';
-import { useRef, useState, useCallback, useEffect, useMemo } from 'react';
+import { useRef, useState, useCallback, useEffect } from 'react';
 import { TextInput } from 'react-native';
 import { Props } from './types';
+import { NOTE_CONFIG } from './constants';
 
 export const useData = ({
   note,
   onChange,
   onClose,
   visible,
-  isNoteToHost,
+  type = 'noteToGuests',
 }: Props) => {
   const ref = useRef<TextInput>(null);
   const [value, setValue] = useState(note);
@@ -16,15 +17,7 @@ export const useData = ({
 
   const { isOpened } = useKeyboardContext();
 
-  const title = useMemo(
-    () => (isNoteToHost ? 'Note to host' : 'Note to your guests'),
-    [isNoteToHost],
-  );
-
-  const buttonTitle = useMemo(
-    () => (isNoteToHost ? 'Send' : 'Save'),
-    [isNoteToHost],
-  );
+  const { title, buttonTitle } = NOTE_CONFIG[type];
 
   const handleSubmitNote = useCallback(() => {
     onChange(value);

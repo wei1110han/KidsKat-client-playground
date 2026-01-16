@@ -33,6 +33,11 @@ import { ConfirmModal } from '@/components/modals/ConfirmModal';
 import moment from 'moment-timezone';
 import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 import { PickFriendsModal, CancelEventModal } from '@/components/modals';
+import {
+  LOCATION_PLACEHOLDERS,
+  NOTES_PLACEHOLDERS,
+  SHARE_TITLES,
+} from './constants';
 
 interface ConfirmModalState {
   type: ('date' | 'location')[];
@@ -43,7 +48,7 @@ interface Props {
   visible: boolean;
   onClose: () => void;
   control: Control<Event.Form>;
-  type: Event.Types | '';
+  type: Event.Types;
   isValid: boolean;
   onSubmit: () => void;
   isLoading?: boolean;
@@ -106,12 +111,10 @@ export const BaseInfoForm = ({
     visible,
   });
 
-  const typedType = type as Event.Types;
-
   const Icon =
-    typedType === 'INVITE'
+    type === 'INVITE'
       ? INVITE_EVENT_ICONS[watch('eventIcon') ?? 1]
-      : EVENT_ICONS[typedType];
+      : EVENT_ICONS[type];
 
   const _onSubmit =
     ({ endDate }: Event.Form['date']) =>
@@ -157,17 +160,13 @@ export const BaseInfoForm = ({
       onClose={onClose}
       leftIcon={Icon}
       onTitlePress={
-        typedType === 'INVITE'
-          ? () => setModalType('invite-icon-modal')
-          : undefined
+        type === 'INVITE' ? () => setModalType('invite-icon-modal') : undefined
       }
-      rightIcon={typedType === 'INVITE' && <EditIcon />}
-      titleColor={EVENT_COLORS[typedType]}
-      title={EVENT_TITLES[typedType]}>
+      rightIcon={type === 'INVITE' && <EditIcon />}
+      titleColor={EVENT_COLORS[type]}
+      title={EVENT_TITLES[type]}>
       {!!children.length && (
-        <ExtendedScrollView
-          keyboardShouldPersistTaps={'always'}
-          style={[styles.content]}>
+        <ExtendedScrollView keyboardShouldPersistTaps={'always'}>
           <Container gap="small">
             <Controller
               control={control}
@@ -177,6 +176,7 @@ export const BaseInfoForm = ({
                 fieldState: { error },
               }) => (
                 <DateTimePicker
+                  type={type === 'CAMP' ? 'date' : 'dateTime'}
                   error={error?.message || getError(error)?.message}
                   onChange={onChange}
                   value={value}
@@ -194,7 +194,7 @@ export const BaseInfoForm = ({
                 <Input
                   value={value}
                   error={error?.message}
-                  placeholder={type === 'OPEN_HOUSE' ? 'My place' : 'Location'}
+                  placeholder={LOCATION_PLACEHOLDERS[type]}
                   onChangeText={onChange}
                   maxChars={70}
                 />
@@ -254,7 +254,7 @@ export const BaseInfoForm = ({
                 <View style={styles.childrenWrapper}>
                   <View style={styles.header}>
                     <Typography color="tertiary" type="footnote">
-                      Share with:
+                      {SHARE_TITLES[type]}
                     </Typography>
 
                     {!!error && (
@@ -341,11 +341,12 @@ export const BaseInfoForm = ({
                     <Typography
                       type="bodySmall"
                       color={value ? 'default' : 'tertiary'}>
-                      {value || 'Note to your guests'}
+                      {value || NOTES_PLACEHOLDERS[type]}
                     </Typography>
                   </TouchableOpacity>
 
                   <NoteModal
+                    type={type === 'INVITE' ? 'noteToGuests' : 'noteToFriend'}
                     onClose={() => setModalType('')}
                     visible={modalType === 'note'}
                     note={value}

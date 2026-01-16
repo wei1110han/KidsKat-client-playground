@@ -22,4 +22,9 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 16,
   },
+  dash: {
+    backgroundColor: palette.text.default,
+    height: 1,
+    width: 10,
+  },
 });

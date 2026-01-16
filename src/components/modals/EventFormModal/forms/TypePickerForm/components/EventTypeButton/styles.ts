@@ -4,21 +4,13 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   wrapper: {
     borderWidth: 1,
-    borderColor: palette.text.secondary,
-    borderRadius: 40,
-
-    paddingHorizontal: 12,
-    paddingVertical: 32,
-
+    borderColor: palette.icon.strokeLight,
+    borderRadius: 20,
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 10,
-  },
-  plate: {
-    width: '100%',
-    alignItems: 'center',
-
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 5,
+    width: '40%',
+    maxWidth: 135,
+    height: 135,
   },
 });
