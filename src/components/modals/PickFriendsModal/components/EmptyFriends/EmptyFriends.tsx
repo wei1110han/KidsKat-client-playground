@@ -5,18 +5,17 @@ import LeftIcon from '@/assets/icons/left-down-arrow.svg';
 import SaveIcon from '@/assets/icons/check-mark.svg';
 import { Container, Typography } from '@/components/base';
 import { PrimaryButton } from '@/components/buttons';
-import { ContentViewMode } from '../../useData';
 import { styles } from './styles';
 
 interface Props {
   isSavedEmails: boolean;
-  onSwitchMode: (mode: ContentViewMode) => void;
+  addGuest: () => void;
   onSubmit: () => void;
 }
 
 export const EmptyFriends: FC<Props> = ({
   isSavedEmails,
-  onSwitchMode,
+  addGuest,
   onSubmit,
 }) => (
   <View style={styles.container}>
@@ -28,7 +27,7 @@ export const EmptyFriends: FC<Props> = ({
     <Container gap="small" style={styles.emptyButtons}>
       <PrimaryButton
         wrapperStyle={[styles.button, !isSavedEmails && styles.buttonPadding]}
-        onPress={() => onSwitchMode(ContentViewMode.EMAILS_MODE)}>
+        onPress={addGuest}>
         <Typography type="caption" color="blue">
           + guest with email
         </Typography>

@@ -9,4 +9,6 @@ export {
   EVENT_ICONS,
   EVENT_TITLES,
   DISABLED_EVENT_ICONS,
+  EVENT_DESCRIPTIONS,
+  INVITE_EVENT_ICONS,
 } from './constants';

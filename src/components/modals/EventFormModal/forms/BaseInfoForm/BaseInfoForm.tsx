@@ -295,6 +295,7 @@ export const BaseInfoForm = ({
                   </ScrollView>
 
                   <PickFriendsModal
+                    title={type === 'INVITE' ? undefined : 'Select friends'}
                     withTags
                     withGroups
                     value={value}

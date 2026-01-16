@@ -71,3 +71,10 @@ export const EVENT_TITLES = {
   INVITE: 'Invite',
   CAMP: 'Camp',
 };
+
+export const EVENT_DESCRIPTIONS = {
+  OPEN_HOUSE: 'is available',
+  HEADING_TO: 'is heading to',
+  INVITE: 'invited you to',
+  CAMP: 'goes to camp',
+};

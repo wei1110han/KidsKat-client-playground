@@ -12,6 +12,8 @@ interface Props {
   isActive: boolean;
   withGuestNote?: boolean;
   onPress?: () => void;
+  nameShown?: boolean;
+  size?: number;
 }
 
 export const ShortChildCard = ({
@@ -19,6 +21,8 @@ export const ShortChildCard = ({
   isActive,
   withGuestNote = false,
   onPress,
+  nameShown = true,
+  size = 44,
 }: Props) => {
   const styles = getStyles(isActive);
 
@@ -33,16 +37,18 @@ export const ShortChildCard = ({
         onPress={onPress}>
         <Avatar
           disabled={!isActive}
-          height={44}
-          width={44}
+          height={size}
+          width={size}
           type={child.type}
           variation={child.avatar}
         />
-        <Typography
-          color={isActive ? 'default' : 'tertiary'}
-          type="smallerCaption">
-          {child.name}
-        </Typography>
+        {nameShown && (
+          <Typography
+            color={isActive ? 'default' : 'tertiary'}
+            type="smallerCaption">
+            {child.name}
+          </Typography>
+        )}
       </TouchableOpacity>
 
       {withGuestNote && child.guestNote && (

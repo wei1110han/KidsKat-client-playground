@@ -19,6 +19,18 @@ export namespace Event {
     updatedAt: string;
   };
 
+  export type EventHost = {
+    createdAt: string;
+    familyId: number;
+    hasCompletedOnboarding: boolean;
+    id: number;
+    isMain: false;
+    name: string;
+    phoneNumber: string;
+    updatedAt: string;
+    verificationStatus: string;
+  };
+
   export type Item = {
     id: number;
     type: Types;
@@ -44,6 +56,7 @@ export namespace Event {
 
     eventEmailInvitations: ItemEmail[];
     guestNotes?: GuestNote[];
+    createdByUser?: EventHost;
   };
 
   export type ItemsObject = {

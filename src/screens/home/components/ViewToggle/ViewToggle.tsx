@@ -11,25 +11,22 @@ interface ViewToggleProps {
   onToggle: (mode: ViewMode) => void;
 }
 
-export const ViewToggle: FC<ViewToggleProps> = ({
+export const ViewToggle = ({
   activeTab,
   viewMode,
   onToggle,
-}) => {
-  const { handleToggle, currentTabColor, label } = useData({
+}: ViewToggleProps) => {
+  const { handleToggle, buttonColor, label } = useData({
     activeTab,
     viewMode,
     onToggle,
   });
-  const styles = getStyles();
+  const styles = getStyles(buttonColor);
 
   return (
     <View style={styles.wrapper}>
-      <TouchableOpacity
-        onPress={handleToggle}
-        style={styles.touchableOpacity}
-        activeOpacity={0.6}>
-        <Typography type="footnote" color={currentTabColor}>
+      <TouchableOpacity onPress={handleToggle} style={styles.touchableOpacity}>
+        <Typography type="footnote" style={styles.typography}>
           Show {label}
         </Typography>
       </TouchableOpacity>

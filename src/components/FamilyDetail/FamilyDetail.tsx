@@ -1,9 +1,8 @@
-import { Typography } from '@/components';
+import { PhoneActionsModal, Typography } from '@/components';
 
 import { useData } from './useData';
 
 import { styles } from './styles';
-import { PhoneActionsModal } from './components';
 
 import { ScrollView } from 'react-native-gesture-handler';
 import { View, ViewStyle } from 'react-native';
@@ -45,7 +44,12 @@ export const FamilyDetail = ({
       ))}
 
       {renderUnfriend}
-      <PhoneActionsModal phone={phone} setPhone={setPhone} />
+
+      <PhoneActionsModal
+        phone={phone}
+        visible={!!phone}
+        onClose={() => setPhone('')}
+      />
     </ScrollView>
   );
 };

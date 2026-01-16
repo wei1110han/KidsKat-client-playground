@@ -35,7 +35,9 @@ type ModalTypes =
   | 'note-to-host'
   | 'location'
   | 'subscription-limit'
-  | 'remind';
+  | 'remind'
+  | 'contact-friend'
+  | 'create-invite';
 
 export const useData = ({ id, onClose }: Props) => {
   const { isSubscribed, isTrial } = useSubscription();

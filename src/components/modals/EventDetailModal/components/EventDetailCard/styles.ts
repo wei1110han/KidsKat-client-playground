@@ -1,42 +1,35 @@
 import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
-  wrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-
-    gap: 8,
-
-    borderRadius: 40,
-    borderWidth: 1,
-    borderColor: palette.text.hints,
-
-    paddingHorizontal: 24,
-    paddingRight: 6,
-    paddingVertical: 20,
-  },
-
-  leftSection: {
-    flex: 0.5,
-    gap: 8,
-  },
-  rightSection: {
-    flex: 0.7,
-    gap: 8,
-  },
-
-  eventType: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-
-    gap: 4,
-  },
-  label: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: -12,
-    alignItems: 'center',
-  },
-});
+export const getStyles = ({ isMine }: { isMine: boolean }) =>
+  StyleSheet.create({
+    wrapper: {
+      position: 'relative',
+      gap: 20,
+      borderRadius: 20,
+      borderTopRightRadius: isMine ? 5 : undefined,
+      borderWidth: 1,
+      borderColor: isMine ? palette.text.secondary : palette.border.light,
+      padding: 24,
+      overflow: 'hidden',
+    },
+    label: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      backgroundColor: palette.text.secondary,
+      width: 55,
+      height: 22,
+      alignItems: 'center',
+      justifyContent: 'center',
+      borderBottomLeftRadius: 5,
+    },
+    centeredRow32: {
+      flexDirection: 'row',
+      gap: 32,
+      alignItems: 'center',
+    },
+    fullStretch: {
+      flex: 1,
+    },
+  });

@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-export const getStyles = () =>
+export const getStyles = (color: string) =>
   StyleSheet.create({
     wrapper: {
       width: '100%',
@@ -9,5 +9,8 @@ export const getStyles = () =>
     touchableOpacity: {
       alignSelf: 'flex-end',
       paddingHorizontal: 12,
+    },
+    typography: {
+      color,
     },
   });

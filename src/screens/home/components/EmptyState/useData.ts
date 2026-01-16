@@ -1,7 +1,7 @@
 import palette from '@/themes/palettes/light.palette';
 import { useMemo } from 'react';
 import { HomeScreenTabs } from '../../constants';
-import { TAB_COLORS, TABS } from '../TabBar/constants';
+import { TABS, TAB_COLORS } from '../constants';
 
 interface UseDataProps {
   activeTab: HomeScreenTabs;

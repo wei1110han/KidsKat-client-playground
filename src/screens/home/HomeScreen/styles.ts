@@ -7,10 +7,8 @@ export const getStyles = () =>
       flex: 1,
       backgroundColor: palette.colors.white,
       paddingBottom: 18,
-      paddingLeft: 16,
-      paddingRight: 16,
     },
-    content: {
+    tabBarContainer: {
       flex: 1,
     },
   });

@@ -1,16 +1,13 @@
 import { Event } from '@/bus/event';
-import {
-  EVENT_COLORS,
-  EVENT_ICONS,
-  EVENT_TITLES,
-  INVITE_EVENT_ICONS,
-} from '@/bus/event/constants';
-import { CardBadge, Typography } from '@/components/base';
+import { EVENT_DESCRIPTIONS, INVITE_EVENT_ICONS } from '@/bus/event';
+import { Typography, ShortChildCard } from '@/components';
 import { useMemo } from 'react';
 import { View } from 'react-native';
-import { styles } from './styles';
 
 import { DateView } from './components';
+import { getStyles } from './styles';
+import { NoteField } from '../NoteField';
+import { LOCATION_LENGTH } from './constants';
 
 interface Props {
   event: Event.Detail;
@@ -25,68 +22,69 @@ export const EventDetailCard = ({
   onOpenLocationModal,
   isMine,
 }: Props) => {
+  const styles = getStyles({ isMine });
+
   const inviteIcon = INVITE_EVENT_ICONS[event?.eventIcon ?? 1];
 
-  const eventIcon = EVENT_ICONS[event.type];
-  const icon = event.type === 'INVITE' ? inviteIcon : eventIcon;
+  const hostKids = useMemo(
+    () => [...(event?.hostKids ?? [])].sort((prev, curr) => prev.id - curr.id),
+    [event?.hostKids],
+  );
 
-  const name = useMemo(() => {
-    const hostKids = [...(event?.hostKids ?? [])].sort(
-      (prev, curr) => prev.id - curr.id,
-    );
-
-    return (
-      <Typography
-        onPress={onExpandHosts}
-        numberOfLines={1}
-        type="smallTitle"
-        color="secondary">
-        {hostKids?.[0]?.name}
-        {hostKids?.length > 1 && '...'}
-      </Typography>
-    );
-  }, [event.hostKids]);
-
-  const location = useMemo(() => {
-    const text = event?.location?.slice(0, 20) || '';
-
-    return (
-      <Typography
-        onPress={onOpenLocationModal}
-        disabled={event?.location?.length < 21}
-        type="footnoteMedium"
-        color="tertiary"
-        numberOfLines={1}>
-        {text}
-        {event?.location?.length > 20 && '...'}
-      </Typography>
-    );
-  }, [event]);
+  const location =
+    event?.location?.slice(0, LOCATION_LENGTH) +
+      (event?.location?.length > LOCATION_LENGTH ? '...' : '') || '';
 
   return (
     <View style={styles.wrapper}>
-      <View style={styles.leftSection}>
-        <View style={styles.eventType}>
-          {icon}
-          <Typography
-            type="hint"
-            style={[
-              { color: EVENT_COLORS[event.type] },
-              event.type === 'HEADING_TO' && { marginBottom: 4 },
-            ]}>
-            {EVENT_TITLES[event.type]}
+      <View style={styles.centeredRow32}>
+        {event.type === 'INVITE' ? (
+          inviteIcon
+        ) : (
+          <ShortChildCard
+            isActive={true}
+            child={hostKids?.[0]}
+            nameShown={false}
+            size={56}
+          />
+        )}
+
+        <View style={styles.fullStretch}>
+          <Typography type="hintMedium" color="secondary">
+            <Typography
+              onPress={onExpandHosts}
+              numberOfLines={1}
+              type="footnoteBold">
+              {hostKids?.[0]?.name}
+              {hostKids?.length > 1 && '...'}
+            </Typography>{' '}
+            {EVENT_DESCRIPTIONS[event.type]}
           </Typography>
+
+          <Typography
+            onPress={onOpenLocationModal}
+            disabled={event?.location?.length <= LOCATION_LENGTH}
+            type="hintMedium"
+            color="secondary"
+            numberOfLines={1}>
+            {location}
+          </Typography>
+
+          <DateView
+            showOnlyMonths={event.type === 'CAMP'}
+            startDate={event.startDate}
+            endDate={event.endDate}
+          />
         </View>
-        {name}
       </View>
-      <View style={styles.rightSection}>
-        <DateView startDate={event.startDate} endDate={event.endDate} />
-        {location}
-      </View>
+
+      <NoteField note={event?.note || ''} />
 
       {isMine && (
         <View style={styles.label}>
-          <CardBadge text="mine" />
+          <Typography type="smallerMediumCaption" color="white">
+            Mine
+          </Typography>
         </View>
       )}
     </View>

@@ -39,4 +39,9 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 4,
   },
+  row8: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
 });

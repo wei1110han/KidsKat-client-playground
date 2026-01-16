@@ -10,3 +10,4 @@ export * from './Dots';
 export * from './CardBadge';
 export * from './TagLabel';
 export * from './ExtendedScrollView';
+export * from './TabBar';

@@ -1,8 +1,6 @@
-import palette from '@/themes/palettes/light.palette';
 import { useMemo } from 'react';
 import { HomeScreenTabs, ViewMode } from '../../constants';
-import { TABS } from '../TabBar/constants';
-import { TOGGLE_MAP } from './constans';
+import { TABS, TAB_COLORS } from '../constants';
 
 interface UseDataProps {
   activeTab: HomeScreenTabs;
@@ -12,21 +10,22 @@ interface UseDataProps {
 
 export const useData = ({ activeTab, viewMode, onToggle }: UseDataProps) => {
   const handleToggle = () => {
-    const newMode = TOGGLE_MAP[viewMode];
+    const newMode =
+      viewMode === ViewMode.Mine ? ViewMode.Friends : ViewMode.Mine;
     onToggle(newMode);
   };
 
-  const label = useMemo(() => TOGGLE_MAP[viewMode], [viewMode]);
+  const label = viewMode === ViewMode.Mine ? ViewMode.Friends : ViewMode.Mine;
 
-  const currentTabColor = useMemo(() => {
-    const tabLabel = TABS[activeTab]?.label;
-    return (tabLabel as keyof typeof palette.text) || palette.text.secondary;
+  const buttonColor = useMemo(() => {
+    const tabLabel = TABS[activeTab]?.label as keyof typeof TAB_COLORS;
+    return TAB_COLORS[tabLabel] || TAB_COLORS.inactive;
   }, [activeTab]);
 
   return {
     viewMode,
     handleToggle,
-    currentTabColor,
+    buttonColor,
     label,
   };
 };

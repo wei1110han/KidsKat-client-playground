@@ -1,92 +1,26 @@
 import { Typography } from '@/components/base';
-import { getTimeRange } from '@/helpers';
-import moment from 'moment-timezone';
-import { useMemo } from 'react';
-import { View } from 'react-native';
-import { styles } from './styles';
+import { FC } from 'react';
+import { useData } from './useData';
 
 interface Props {
   startDate: string;
   endDate: string;
+  showOnlyMonths?: boolean;
 }
 
-export const DateView = ({ endDate, startDate }: Props) => {
-  const isDifferentDays = useMemo(() => {
-    const start = moment(startDate).format('YYYY-MM-DD');
-    const end = moment(endDate).format('YYYY-MM-DD');
-
-    return start !== end;
-  }, [endDate, startDate]);
-
-  const [startTime, endTime] = useMemo(
-    () => getTimeRange(startDate, endDate).split(' - '),
-    [startDate, endDate],
-  );
-
-  const [startDateFormatted, endDateFormatted] = useMemo(
-    () => getTimeRange(startDate, endDate, true).split(' - '),
-    [startDate, endDate],
-  );
+export const DateView: FC<Props> = ({
+  endDate,
+  startDate,
+  showOnlyMonths,
+}) => {
+  const { fullTimeRangeInMonths, fullTimeRange } = useData({
+    endDate,
+    startDate,
+  });
 
   return (
-    <View style={styles.wrapper}>
-      {isDifferentDays ? (
-        <>
-          <View style={styles.row}>
-            <Typography
-              style={styles.text}
-              type="footnoteMedium"
-              color="secondary">
-              {moment(startDate).format('hh:mm a')}
-            </Typography>
-            <Typography type="footnoteMedium" color="secondary">
-              {'    '}
-            </Typography>
-            <Typography
-              style={styles.text}
-              type="footnoteMedium"
-              color="secondary">
-              {endTime}
-            </Typography>
-          </View>
-
-          <View style={styles.minus}>
-            <Typography type="footnoteMedium" color="secondary">
-              -
-            </Typography>
-          </View>
-
-          <View style={styles.row}>
-            <Typography
-              style={styles.text}
-              type="footnoteMedium"
-              color="tertiary">
-              {startDateFormatted}
-            </Typography>
-            <Typography type="footnoteMedium" color="tertiary">
-              {'    '}
-            </Typography>
-            <Typography
-              style={styles.text}
-              type="footnoteMedium"
-              color="tertiary">
-              {endDateFormatted}
-            </Typography>
-          </View>
-        </>
-      ) : (
-        <>
-          <Typography style={styles.text} type="footnoteMedium">
-            {startTime} - {endTime}
-          </Typography>
-          <Typography
-            style={styles.text}
-            type="footnoteMedium"
-            color="tertiary">
-            {startDateFormatted}
-          </Typography>
-        </>
-      )}
-    </View>
+    <Typography type="hintMedium" color="secondary">
+      {showOnlyMonths ? fullTimeRangeInMonths : fullTimeRange}
+    </Typography>
   );
 };

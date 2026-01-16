@@ -5,9 +5,10 @@ interface Args {
   top: number;
   bottom: number;
   height: number;
+  title?: string;
 }
 
-export const getStyles = ({ bottom, top, height }: Args) =>
+export const getStyles = ({ bottom, top, height, title }: Args) =>
   StyleSheet.create({
     modalContent: {
       // 60% of the current screen height
@@ -72,5 +73,10 @@ export const getStyles = ({ bottom, top, height }: Args) =>
     },
     emptyGroupText: {
       marginTop: 21,
+    },
+    tabBar: {
+      marginHorizontal: 32,
+      marginBottom: 16,
+      display: title ? 'none' : 'flex',
     },
   });

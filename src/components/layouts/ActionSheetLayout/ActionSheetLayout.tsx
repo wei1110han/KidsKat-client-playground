@@ -26,7 +26,7 @@ import { useKeyboardContext } from '@/hooks';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
-interface Props extends Omit<ModalProps, Excluded> {
+export interface Props extends Omit<ModalProps, Excluded> {
   onClose: () => void;
   title?: string | JSX.Element;
 

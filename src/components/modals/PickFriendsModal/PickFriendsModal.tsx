@@ -1,14 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  View,
-  FlatList,
-  Pressable,
-  ScrollView,
-  useWindowDimensions,
-} from 'react-native';
+import { View, FlatList, ScrollView, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Container, Typography } from '@/components/base';
+import { Container, TabBar, Typography } from '@/components/base';
 import { ActionSheetLayout } from '@/components/layouts';
 import { FamilySelect } from '@/components/selects';
 import { PrimaryButton } from '@/components/buttons';
@@ -20,9 +14,12 @@ import { Tags } from '@/components/Tags';
 import { Groups } from '@/components/Groups';
 import { ChildOptionCard } from '@/components/cards';
 import { Input } from '@/components/inputs';
-import { useData, ContentViewMode } from './useData';
+import { useData } from './useData';
 import { getStyles } from './styles';
 import { EmptyFriends } from './components';
+import { TabView } from 'react-native-tab-view';
+import { RNTabViewProps } from '@/types';
+import { ROUTES } from './constants';
 
 interface Props {
   visible: boolean;
@@ -60,18 +57,15 @@ export const PickFriendsModal = ({
     focusRef,
     selectedItem,
     savedEmails,
-    contentViewMode,
     onUnFocus,
-    onSwitchMode,
     setSelectedItem,
     setSavedEmails,
-    getTypeAndColor,
   } = useData();
 
   const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
 
-  const styles = getStyles({ ...insets, height });
+  const styles = getStyles({ ...insets, height, title });
 
   useEffect(() => {
     if (visible) {
@@ -96,21 +90,13 @@ export const PickFriendsModal = ({
   };
 
   const isViewTags = useMemo(
-    () =>
-      !!withTags &&
-      !!tags?.length &&
-      contentViewMode === ContentViewMode.FRIENDS_MODE,
-    [withTags, tags?.length, contentViewMode],
+    () => !!withTags && !!tags?.length,
+    [withTags, tags?.length],
   );
 
   const isViewGroups = useMemo(
-    () => !!withGroups && contentViewMode === ContentViewMode.FRIENDS_MODE,
-    [withGroups, groups?.length, contentViewMode],
-  );
-
-  const isFriendMode = useMemo(
-    () => contentViewMode === ContentViewMode.FRIENDS_MODE,
-    [contentViewMode],
+    () => !!withGroups,
+    [withGroups, groups?.length],
   );
 
   const isGroupsSelected = useMemo(
@@ -121,24 +107,6 @@ export const PickFriendsModal = ({
   const isTagsSelected = useMemo(
     () => selectedItem?.type === 'tag',
     [selectedItem?.type],
-  );
-
-  const renderSwitchTitle = useMemo(
-    () => (
-      <View style={styles.switchButtonsBlock}>
-        <Pressable onPress={() => onSwitchMode(ContentViewMode.FRIENDS_MODE)}>
-          <Typography {...getTypeAndColor(ContentViewMode.FRIENDS_MODE)}>
-            Friend
-          </Typography>
-        </Pressable>
-        <Pressable onPress={() => onSwitchMode(ContentViewMode.EMAILS_MODE)}>
-          <Typography {...getTypeAndColor(ContentViewMode.EMAILS_MODE)}>
-            Email
-          </Typography>
-        </Pressable>
-      </View>
-    ),
-    [getTypeAndColor, onSwitchMode],
   );
 
   const renderSaveButton = useMemo(
@@ -154,43 +122,43 @@ export const PickFriendsModal = ({
     [onSubmit],
   );
 
-  return (
-    <ActionSheetLayout
-      visible={visible}
-      onClose={handleClose}
-      title={title ?? renderSwitchTitle}
-      contentStyle={isFriendMode && styles.modalContent}>
-      {(isViewTags || isViewGroups) && (
-        <View style={styles.itemsContent}>
-          {isViewGroups && (
-            <Groups
-              isShownAllBtn={hasFriends}
-              selected={selectedItem}
-              groups={groups}
-              onSelectGroup={group =>
-                setSelectedItem(group ? { id: group.id, type: 'group' } : null)
-              }
-              onFocus={focus => (focusRef.current = focus)}
-              containerStyle={{ marginVertical: 8 }}
-              size="small"
-            />
-          )}
+  const [activeIndex, setActiveIndex] = useState(0);
 
-          {hasFriends && isViewTags ? (
-            <Tags
-              onSelectTag={tag =>
-                setSelectedItem(tag ? { id: tag.id, type: 'tag' } : null)
-              }
-              onUnFocus={onUnFocus}
-              selected={selectedItem}
-              containerStyle={{ marginVertical: 8 }}
-              tags={tags}
-            />
-          ) : null}
-        </View>
-      )}
+  const renderFriendsTab = useCallback(
+    () => (
+      <>
+        {(isViewTags || isViewGroups) && (
+          <View style={styles.itemsContent}>
+            {isViewGroups && (
+              <Groups
+                isShownAllBtn={hasFriends}
+                selected={selectedItem}
+                groups={groups}
+                onSelectGroup={group =>
+                  setSelectedItem(
+                    group ? { id: group.id, type: 'group' } : null,
+                  )
+                }
+                onFocus={focus => (focusRef.current = focus)}
+                containerStyle={{ marginVertical: 8 }}
+                size="small"
+              />
+            )}
 
-      {contentViewMode === ContentViewMode.FRIENDS_MODE ? (
+            {hasFriends && isViewTags ? (
+              <Tags
+                onSelectTag={tag =>
+                  setSelectedItem(tag ? { id: tag.id, type: 'tag' } : null)
+                }
+                onUnFocus={onUnFocus}
+                selected={selectedItem}
+                containerStyle={{ marginVertical: 8 }}
+                tags={tags}
+              />
+            ) : null}
+          </View>
+        )}
+
         <FlatList
           style={styles.list}
           ListEmptyComponent={
@@ -207,7 +175,7 @@ export const PickFriendsModal = ({
             ) : (
               <EmptyFriends
                 isSavedEmails={!!savedEmails}
-                onSwitchMode={() => onSwitchMode(ContentViewMode.EMAILS_MODE)}
+                addGuest={() => setActiveIndex(1)}
                 onSubmit={onSubmit}
               />
             )
@@ -254,30 +222,79 @@ export const PickFriendsModal = ({
             )
           }
         />
-      ) : (
-        <ScrollView>
-          <Container gap="small">
-            <View style={styles.textArea}>
-              <View style={styles.textContent}>
-                <Input
-                  multiline
-                  maxChars={1000}
-                  style={styles.inputText}
-                  containerStyle={styles.inputContainer}
-                  autoCapitalize="none"
-                  placeholder={
-                    'one@email.com; two@email.com; ...\n(Please separate emails with comma\nor semicolon)'
-                  }
-                  value={savedEmails}
-                  onChangeText={setSavedEmails}
-                />
-              </View>
-            </View>
-          </Container>
-          {!items?.length && renderSaveButton}
-        </ScrollView>
-      )}
+      </>
+    ),
+    [
+      isViewTags,
+      isViewGroups,
+      hasFriends,
+      selectedItem,
+      groups,
+      tags,
+      focusRef,
+      onUnFocus,
+      items,
+      isGroupsSelected,
+      savedEmails,
+      setActiveIndex,
+      onSubmit,
+      children,
+      single,
+      onSingleSubmit,
+      setChildren,
+      ownerId,
+      styles,
+      getNewArr,
+    ],
+  );
 
+  const renderEmailsTab = useCallback(
+    () => (
+      <ScrollView>
+        <Container gap="small">
+          <View style={styles.textArea}>
+            <View style={styles.textContent}>
+              <Input
+                multiline
+                maxChars={1000}
+                style={styles.inputText}
+                containerStyle={styles.inputContainer}
+                autoCapitalize="none"
+                placeholder={
+                  'one@email.com; two@email.com; ...\n(Please separate emails with comma\nor semicolon)'
+                }
+                value={savedEmails}
+                onChangeText={setSavedEmails}
+              />
+            </View>
+          </View>
+        </Container>
+        {!items?.length && renderSaveButton}
+      </ScrollView>
+    ),
+    [savedEmails, items, renderSaveButton, setSavedEmails, styles],
+  );
+
+  const renderScene: RNTabViewProps['renderScene'] = useCallback(
+    ({ route }) =>
+      route.key === 'friends' ? renderFriendsTab() : renderEmailsTab(),
+    [renderFriendsTab, renderEmailsTab],
+  );
+
+  return (
+    <ActionSheetLayout
+      visible={visible}
+      onClose={handleClose}
+      title={title}
+      contentStyle={styles.modalContent}>
+      <TabView
+        swipeEnabled={false}
+        navigationState={{ index: activeIndex, routes: ROUTES }}
+        renderTabBar={props => <TabBar {...props} style={styles.tabBar} />}
+        renderScene={renderScene}
+        onIndexChange={setActiveIndex}
+        initialLayout={{ width }}
+      />
       {!single && !!items?.length && renderSaveButton}
       {!items?.length && isGroupsSelected && renderSaveButton}
     </ActionSheetLayout>

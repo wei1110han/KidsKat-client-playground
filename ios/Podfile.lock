@@ -1317,7 +1317,7 @@ PODS:
     - Yoga
   - react-native-drop-shadow (1.0.3):
     - React
-  - react-native-pager-view (6.9.1):
+  - react-native-pager-view (7.0.2):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -2421,7 +2421,7 @@ SPEC CHECKSUMS:
   React-microtasksnativemodule: 5a6ce850fb68e542a7b312f396d88aff0d978f67
   react-native-blur: 745703f35133ed6a1210d4bbff358a631911f002
   react-native-drop-shadow: aeb76e4b46c09924b4a8ee3d454dd00fdb5c62d9
-  react-native-pager-view: 9f70b7e25421b00907ae50a82906d9201d8c3bba
+  react-native-pager-view: f7d3fd7847ed2e61e99c9f3679b4bb294b873f15
   react-native-safe-area-context: 5b5d3eb6ec9ef848f16c064a4eab4a92c7d7895e
   react-native-slider: 1e655d76622a8611de2e6f403cd206f876acc16a
   react-native-worklets-core: 63685f608c12deae1c3f2d1e6772e9a46e159f27
