@@ -34,6 +34,8 @@ import { RefreshState } from '@/bus/refresh/types';
 import { refreshReducer } from '@/bus/refresh';
 import { groupReducer } from '@/bus/group';
 import { GroupState } from '@/bus/group/types';
+import { availabilityReducer } from '@/bus/availability';
+import { AvailabilityState } from '@/bus/availability/types';
 
 const rootReducer = combineReducers({
   app: appReducer,
@@ -51,6 +53,7 @@ const rootReducer = combineReducers({
   onboarding: createPersistReducer(onboardingReducer, 'ONBOARDING'),
   subscription: createPersistReducer(subscriptionReducer, 'SUBSCRIPTION'),
   group: createPersistReducer(groupReducer, 'GROUP'),
+  availability: availabilityReducer,
   date: dateReducer,
   refresh: refreshReducer,
 });
@@ -71,6 +74,7 @@ export type RootState = {
   onboarding: OnboardingState;
   subscription: SubscriptionState;
   group: GroupState;
+  availability: AvailabilityState;
   date: DateState;
   refresh: RefreshState;
 };

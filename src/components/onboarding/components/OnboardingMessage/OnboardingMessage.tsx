@@ -13,7 +13,7 @@ export const OnboardingMessage = ({ children, avatar, avatarType }: Props) => {
   const messageType = avatarType === 'KID';
   return (
     <View style={styles.wrapper}>
-      {messageType && <Avatar size={56} type={avatarType} variation={avatar} />}
+      {messageType && <Avatar height={56} width={56} type={avatarType} variation={avatar} />}
       <View
         style={[
           styles.content,
@@ -22,7 +22,7 @@ export const OnboardingMessage = ({ children, avatar, avatarType }: Props) => {
         {children}
       </View>
       {!messageType && (
-        <Avatar size={56} type={avatarType} variation={avatar} />
+        <Avatar height={56} width={56} type={avatarType} variation={avatar} />
       )}
     </View>
   );

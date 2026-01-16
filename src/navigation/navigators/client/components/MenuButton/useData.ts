@@ -8,3 +8,4 @@ export const useData = () => {
 
   return { isOpened, setIsOpened };
 };
+

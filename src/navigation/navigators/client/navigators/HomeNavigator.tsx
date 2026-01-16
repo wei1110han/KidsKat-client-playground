@@ -4,17 +4,10 @@ import {
   StackScreenProps,
   createStackNavigator,
 } from '@react-navigation/stack';
-import { ProfileNavigator } from './ProfileNavigator';
-import { FriendNavigator } from './FriendNavigator';
-import { FamilyNavigator } from './FamilyNavigator';
 import { Routes } from '@/navigation/helpers/Routes';
 
 export type HomeStackParamList = {
   [Routes.HOME]: undefined;
-  [Routes.FRIEND_NAVIGATOR]: undefined;
-  [Routes.PROFILE_NAVIGATOR]: {
-    screen: Routes.PROFILE_SETTINGS | Routes.SUBSCRIPTION_CONTROL;
-  };
   [Routes.FAMILY_NAVIGATOR]: { id: number; isChildFirst?: boolean };
 };
 
@@ -25,16 +18,10 @@ const HomeStack = createStackNavigator<HomeStackParamList>();
 
 export const HomeNavigator = () => {
   return (
-    <HomeStack.Navigator screenOptions={OPTIONS}>
+    <HomeStack.Navigator
+      screenOptions={OPTIONS}
+      initialRouteName={Routes.HOME}>
       <HomeStack.Screen name={Routes.HOME} component={HomeScreen} />
-      <HomeStack.Screen
-        name={Routes.PROFILE_NAVIGATOR}
-        component={ProfileNavigator}
-      />
-      <HomeStack.Screen
-        name={Routes.FRIEND_NAVIGATOR}
-        component={FriendNavigator}
-      />
     </HomeStack.Navigator>
   );
 };

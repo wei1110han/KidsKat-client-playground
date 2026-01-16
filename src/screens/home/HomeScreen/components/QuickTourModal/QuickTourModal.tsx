@@ -1,8 +1,8 @@
 import { Container, TertiaryButton, Typography } from '@/components';
 import { SecondaryButton } from '@/components/buttons/SecondaryButton';
 import { ContentCard } from '@/components/cards';
-import { styles } from './styles';
 import { BackdropModal } from '@/components/modals';
+import { styles } from './styles';
 
 interface Props {
   visible: boolean;

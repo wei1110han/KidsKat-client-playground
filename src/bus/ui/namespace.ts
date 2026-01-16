@@ -31,7 +31,8 @@ export namespace Ui {
     | 'subscription'
     | 'subscription_actions'
     | 'group'
-    | 'group_actions';
+    | 'group_actions'
+    | 'availability_slots';
 
   export type Loader = {
     name: FormName;

@@ -31,7 +31,7 @@ export const ContentCard = ({
           styles.wrapper,
           { ...(alignment === 'horizontal' ? styles.horizontalWrapper : {}) },
         ]}>
-        <Avatar size={60} type="KID" />
+        <Avatar height={60} width={60} type="KID" />
         {Array.isArray(text) ? (
           <View>
             {text.map(t => (

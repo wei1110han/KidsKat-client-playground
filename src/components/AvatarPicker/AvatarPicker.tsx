@@ -25,7 +25,7 @@ export const AvatarPicker = ({ value, type, onChange, ...rest }: Props) => {
   return (
     <View {...rest}>
       <View style={styles.content}>
-        <Avatar type={type} variation={value} size={80} />
+        <Avatar type={type} variation={value} height={80} width={80} />
 
         <View style={styles.buttonWrapper}>
           <IconButton onPress={() => setVisible(true)}>

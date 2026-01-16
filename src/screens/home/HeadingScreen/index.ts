@@ -1,0 +1,1 @@
+export { HeadingScreen } from './HeadingScreen';

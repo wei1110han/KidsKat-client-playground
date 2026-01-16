@@ -1,1 +1,0 @@
-export { WeekCalendarWidget } from './WeekCalendarWidget';

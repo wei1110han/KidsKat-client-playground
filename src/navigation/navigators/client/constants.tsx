@@ -29,7 +29,7 @@ export const TABS: Tab[] = [
     name: Routes.HOME_NAVIGATOR,
     component: HomeNavigator,
     icon: HomeIcon,
-    mainScreen: Routes.HOME,
+    mainScreen: Routes.HOME_AVAILABLE,
   },
   {
     name: Routes.CALENDAR_NAVIGATOR,

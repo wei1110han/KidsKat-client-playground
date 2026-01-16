@@ -67,7 +67,8 @@ export const EventCard = ({
         <View style={styles.avatarContainer}>
           <Avatar
             type={event.hostKids?.[0]?.type}
-            size={56}
+            height={56}
+            width={56}
             variation={event.hostKids?.[0]?.avatar}
           />
           <Typography type="footnoteMedium" color="secondary" numberOfLines={1}>

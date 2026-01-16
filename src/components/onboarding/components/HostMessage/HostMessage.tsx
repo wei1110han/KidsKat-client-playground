@@ -10,7 +10,7 @@ interface Props extends PropsWithChildren {
 export const HostMessage = ({ children, avatar }: Props) => {
   return (
     <View style={styles.wrapper}>
-      <Avatar size={56} type="KID" variation={avatar} />
+      <Avatar height={56} width={56} type="KID" variation={avatar} />
       <View style={styles.content}>
         <Typography color="tertiary" type="footnoteMedium">
           {children}

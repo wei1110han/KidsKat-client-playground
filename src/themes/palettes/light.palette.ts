@@ -34,6 +34,11 @@ const palette = {
     hints: '#AAAAAA',
     error: '#FF003D',
     pink: '#D70FDB',
+    // Tab colors
+    available: '#FF5A00',
+    heading: '#FEA900',
+    camp: '#D70FDB',
+    invites: '#096FFD',
   },
   border: {
     default: '#3C3C435C',

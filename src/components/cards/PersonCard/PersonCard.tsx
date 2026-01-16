@@ -27,7 +27,8 @@ export const PersonCard = ({ person, isActive, onPress }: Props) => {
       {person.avatar && (
         <View>
           <Avatar
-            size={40}
+            height={40}
+            width={40}
             type={person.avatar.type}
             variation={person.avatar.variant}
           />

@@ -42,7 +42,7 @@ export const ChildCard = ({
         onPress={onPress}
         disabled={!onPress}>
         <View style={styles.wrapper}>
-          <Avatar variation={child.avatar} size={40} type={child.type} />
+          <Avatar variation={child.avatar} height={40} width={40} type={child.type} />
           <View style={styles.content}>
             <Typography
               type="subHeadline"

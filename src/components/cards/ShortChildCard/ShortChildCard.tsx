@@ -33,7 +33,8 @@ export const ShortChildCard = ({
         onPress={onPress}>
         <Avatar
           disabled={!isActive}
-          size={44}
+          height={44}
+          width={44}
           type={child.type}
           variation={child.avatar}
         />

@@ -1,10 +1,10 @@
 import { StyleSheet } from 'react-native';
 
-export const getStyles = (size: number) =>
+export const getStyles = (height: number, width: number) =>
   StyleSheet.create({
     wrapper: {
-      height: size,
-      width: size,
+      height: height,
+      width: width,
 
       justifyContent: 'center',
       alignItems: 'center',

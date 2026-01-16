@@ -49,7 +49,7 @@ export const ParentCard = ({
 
   return (
     <View style={styles.wrapper}>
-      <Avatar variation={1} size={40} type={'PARENT'} />
+      <Avatar variation={1} height={40} width={40} type={'PARENT'} />
       <View style={styles.content}>
         <Typography
           style={{ lineHeight: 18 }}

@@ -1,1 +1,0 @@
-export { generateWeekDays } from './generateWeekDays';

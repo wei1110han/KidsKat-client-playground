@@ -19,7 +19,7 @@ export const ChildOptionCard = ({ child, isSelected, onPress }: Props) => {
         onPress={onPress}
         style={styles.wrapper}
         activeOpacity={0.6}>
-        <Avatar variation={child.avatar} size={40} type={child.type} />
+        <Avatar variation={child.avatar} height={40} width={40} type={child.type} />
         <View style={styles.content}>
           <Typography type="subHeadlineSemiBold" style={{ lineHeight: 18 }}>
             {child.name}

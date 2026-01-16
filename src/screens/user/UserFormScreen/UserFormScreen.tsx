@@ -101,7 +101,7 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
 
             <ExtendedScrollView style={styles.content} scrollEnabled>
               <View style={styles.avatar}>
-                <Avatar type={'PARENT'} variation={1} size={76} />
+                <Avatar type={'PARENT'} variation={1} height={76} width={76} />
                 {(user?.id === id || checkThatUserIsSubscriptionKeeper(id)) && (
                   <View style={styles.labels}>
                     {checkThatUserIsSubscriptionKeeper(id) && (
