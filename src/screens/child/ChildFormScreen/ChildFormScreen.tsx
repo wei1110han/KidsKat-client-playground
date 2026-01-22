@@ -1,9 +1,4 @@
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  View,
-} from 'react-native';
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useData } from './useData';
 import { ChildScreenProps } from '@/navigation';
@@ -16,6 +11,7 @@ import {
   Header,
   IconButton,
   Input,
+  KeyboardAvoidingView,
   Loader,
   PrimaryButton,
   TertiaryButton,
@@ -32,15 +28,13 @@ import { styles } from './styles';
 import { TYPES } from './constants';
 import { useAnimation } from './useAnimation';
 import { Routes } from '@/navigation/helpers/Routes';
-import { BEHAVIOR } from '@/constants';
 import { isUndefined } from '@/helpers/isUndefined';
+import { AgeNumberInput } from './components';
 
 interface Props extends ChildScreenProps<Routes.CHILD_FORM> {
   navigateTo?: keyof typeof Routes;
   isAuth?: boolean;
 }
-
-const Wrapper = Platform.OS === 'ios' ? KeyboardAvoidingView : View;
 
 export const ChildFormScreen = ({
   route,
@@ -66,8 +60,8 @@ export const ChildFormScreen = ({
   });
 
   return (
-    <Wrapper style={styles.wrapper} behavior={BEHAVIOR}>
-      <SafeAreaView style={styles.wrapper}>
+    <SafeAreaView style={styles.wrapper}>
+      <KeyboardAvoidingView style={styles.wrapper}>
         <Container gap="small">
           <Header
             leftIcon={
@@ -156,13 +150,11 @@ export const ChildFormScreen = ({
                 field: { onChange, value, onBlur },
                 fieldState: { error },
               }) => (
-                <Input
+                <AgeNumberInput
                   onChangeText={onChange}
                   value={`${value || ''}`}
                   error={error?.message}
                   onBlur={onBlur}
-                  placeholder="Age*"
-                  keyboardType="number-pad"
                 />
               )}
             />
@@ -210,7 +202,7 @@ export const ChildFormScreen = ({
           onSubmit={onRemove}
           title="Delete profile?"
         />
-      </SafeAreaView>
-    </Wrapper>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 };

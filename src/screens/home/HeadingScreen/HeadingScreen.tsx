@@ -1,10 +1,14 @@
 import { Container, Typography } from '@/components';
 import { EmptyState } from '../components/EmptyState';
-import { ViewMode } from '../constants';
+import { HomeScreenTabs, ViewMode } from '../constants';
 import { getStyles } from './styles';
-import { HeadingScreenProps } from './types';
+import { FC } from 'react';
 
-export const HeadingScreen = ({ viewMode, activeTab }: HeadingScreenProps) => {
+interface Props {
+  viewMode: ViewMode;
+}
+
+export const HeadingScreen: FC<Props> = ({ viewMode }) => {
   const styles = getStyles();
 
   return (
@@ -15,7 +19,7 @@ export const HeadingScreen = ({ viewMode, activeTab }: HeadingScreenProps) => {
           : 'I am heading to ...'}
       </Typography>
 
-      <EmptyState viewMode={viewMode} activeTab={activeTab} />
+      <EmptyState viewMode={viewMode} activeTab={HomeScreenTabs.HEADING} />
     </Container>
   );
 };

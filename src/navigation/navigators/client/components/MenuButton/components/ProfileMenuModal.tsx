@@ -1,6 +1,8 @@
 import { ActionSheetLayout, Container, MenuCard } from '@/components';
 import { View } from 'react-native';
 import { styles } from './styles';
+import { CLOSE_MODAL_TIMEOUT } from '@/constants';
+import { useRef } from 'react';
 
 interface Props {
   isOpened: boolean;
@@ -16,9 +18,19 @@ export const ProfileMenuModal = ({
   onOpenSettings,
   onOpenFamilyDetail,
 }: Props) => {
+  const timeoutRef = useRef<number | null>(null);
+
   const onOpen = (callback: () => void) => () => {
-    callback();
     onClose();
+
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
+
+    timeoutRef.current = setTimeout(() => {
+      callback();
+      timeoutRef.current = null;
+    }, CLOSE_MODAL_TIMEOUT);
   };
 
   return (

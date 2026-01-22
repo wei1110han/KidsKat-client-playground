@@ -1,17 +1,18 @@
 import { KeyboardContext } from './context';
 import { PropsWithChildren, useEffect, useState } from 'react';
 import { Keyboard, Platform } from 'react-native';
+import { KEYBOARD_EVENTS } from './constants';
 
 const useKeyboardHeight = (platforms: string[] = ['ios', 'android']) => {
   const [keyboardHeight, setKeyboardHeight] = useState<number>(0);
   useEffect(() => {
     if (isEventRequired(platforms)) {
       let keyboardShowEvent = Keyboard.addListener(
-        'keyboardWillShow',
+        KEYBOARD_EVENTS.show,
         keyboardDidShow,
       );
       let keyboardHideEvent = Keyboard.addListener(
-        'keyboardWillHide',
+        KEYBOARD_EVENTS.hide,
         keyboardDidHide,
       );
 

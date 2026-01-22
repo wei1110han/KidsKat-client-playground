@@ -18,18 +18,7 @@ import moment from 'moment-timezone';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useCopilot } from 'react-native-copilot';
 import { useSelector } from 'react-redux';
-import { RNTabBarProps, RNTabViewProps } from '@/types';
-import { TabBar } from '@/components/base';
-import { AvailableScreen } from '../AvailableScreen';
-import { CampScreen } from '../CampScreen';
-import { HeadingScreen } from '../HeadingScreen';
-import { InvitesScreen } from '../InvitesScreen';
 import { HomeScreenTabs, ViewMode } from '../constants';
-import SunIcon from '@/assets/icons/navigation/sun.svg';
-import HeadingIcon from '@/assets/icons/navigation/heading.svg';
-import CampIcon from '@/assets/icons/navigation/camp.svg';
-import InvitesIcon from '@/assets/icons/navigation/invites.svg';
-import palette from '@/themes/palettes/light.palette';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -41,16 +30,6 @@ export const useData = () => {
   const [isQuickTourModalVisible, setIsQuickTourModalVisible] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>(ViewMode.Mine);
   const [activeTabIndex, setActiveTabIndex] = useState(0);
-
-  const routes = useMemo(
-    () => [
-      { key: 'available', title: '' },
-      { key: 'heading', title: '' },
-      { key: 'camp', title: '' },
-      { key: 'invites', title: '' },
-    ],
-    [],
-  );
 
   const activeTab = useMemo(() => {
     switch (activeTabIndex) {
@@ -66,103 +45,6 @@ export const useData = () => {
         return HomeScreenTabs.AVAILABLE;
     }
   }, [activeTabIndex]);
-
-  const tabBarOptions = useMemo(
-    () => ({
-      available: {
-        icon: ({ focused, size }: { focused: boolean; size: number }) => (
-          <SunIcon
-            width={size}
-            height={size}
-            color={focused ? palette.colors.darkOrange : palette.text.secondary}
-          />
-        ),
-      },
-      heading: {
-        icon: ({ focused, size }: { focused: boolean; size: number }) => (
-          <HeadingIcon
-            width={size}
-            height={size}
-            color={focused ? palette.colors.yellow : palette.text.secondary}
-          />
-        ),
-      },
-      camp: {
-        icon: ({ focused, size }: { focused: boolean; size: number }) => (
-          <CampIcon
-            width={size}
-            height={size}
-            color={focused ? palette.colors.pink : palette.text.secondary}
-          />
-        ),
-      },
-      invites: {
-        icon: ({ focused, size }: { focused: boolean; size: number }) => (
-          <InvitesIcon
-            width={size}
-            height={size}
-            color={focused ? palette.colors.blue : palette.text.secondary}
-          />
-        ),
-      },
-    }),
-    [],
-  );
-
-  const renderTabBar: RNTabViewProps['renderTabBar'] = useCallback(
-    (props: RNTabBarProps) => (
-      <TabBar
-        {...props}
-        style={{
-          backgroundColor: palette.background.light,
-          marginHorizontal: 16,
-        }}
-        options={tabBarOptions}
-        hideTitle
-      />
-    ),
-    [tabBarOptions],
-  );
-
-  const renderScene: RNTabViewProps['renderScene'] = useCallback(
-    ({ route }) => {
-      switch (route.key) {
-        case 'available':
-          return (
-            <AvailableScreen
-              viewMode={viewMode}
-              activeTab={HomeScreenTabs.AVAILABLE}
-            />
-          );
-        case 'heading':
-          return (
-            <HeadingScreen
-              viewMode={viewMode}
-              activeTab={HomeScreenTabs.HEADING}
-            />
-          );
-        case 'camp':
-          return (
-            <CampScreen viewMode={viewMode} activeTab={HomeScreenTabs.CAMP} />
-          );
-        case 'invites':
-          return (
-            <InvitesScreen
-              viewMode={viewMode}
-              activeTab={HomeScreenTabs.INVITES}
-            />
-          );
-        default:
-          return (
-            <AvailableScreen
-              viewMode={viewMode}
-              activeTab={HomeScreenTabs.AVAILABLE}
-            />
-          );
-      }
-    },
-    [viewMode],
-  );
 
   const isLoading = useSelector(
     uiSelectors.getLoadings(['event_by_day', 'new_event']),
@@ -303,9 +185,6 @@ export const useData = () => {
     activeTab,
     activeTabIndex,
     setActiveTabIndex,
-    routes,
-    renderTabBar,
-    renderScene,
     viewMode,
     setViewMode,
   };

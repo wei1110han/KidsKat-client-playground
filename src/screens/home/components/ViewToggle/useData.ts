@@ -1,14 +1,14 @@
 import { useMemo } from 'react';
 import { HomeScreenTabs, ViewMode } from '../../constants';
-import { TABS, TAB_COLORS } from '../constants';
+import { EVENT_COLORS } from '@/bus/event';
 
-interface UseDataProps {
+interface Args {
   activeTab: HomeScreenTabs;
   viewMode: ViewMode;
   onToggle: (mode: ViewMode) => void;
 }
 
-export const useData = ({ activeTab, viewMode, onToggle }: UseDataProps) => {
+export const useData = ({ activeTab, viewMode, onToggle }: Args) => {
   const handleToggle = () => {
     const newMode =
       viewMode === ViewMode.Mine ? ViewMode.Friends : ViewMode.Mine;
@@ -18,8 +18,7 @@ export const useData = ({ activeTab, viewMode, onToggle }: UseDataProps) => {
   const label = viewMode === ViewMode.Mine ? ViewMode.Friends : ViewMode.Mine;
 
   const buttonColor = useMemo(() => {
-    const tabLabel = TABS[activeTab]?.label as keyof typeof TAB_COLORS;
-    return TAB_COLORS[tabLabel] || TAB_COLORS.inactive;
+    return EVENT_COLORS[activeTab] || EVENT_COLORS.INACTIVE;
   }, [activeTab]);
 
   return {

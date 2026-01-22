@@ -63,65 +63,59 @@ export const ActionSheetLayout = ({
   const styles = getStyles({ bottom, height, top, keyboardHeight });
 
   return (
-    rest.visible && (
-      <Modal
-        {...rest}
-        onRequestClose={onClose}
-        animationType="slide"
-        transparent
-        statusBarTranslucent>
-        <BlurView
-          style={styles.blur}
-          overlayColor={palette.background.overlay}
-          blurAmount={2}
-        />
+    <Modal
+      {...rest}
+      onRequestClose={onClose}
+      animationType="slide"
+      transparent
+      statusBarTranslucent>
+      <BlurView
+        style={styles.blur}
+        overlayColor={palette.background.overlay}
+        blurAmount={2}
+      />
 
-        <View style={styles.footer} />
-        <SafeAreaView style={styles.safeAreaView}>
-          <Loader visible={isLoading} />
-          <Wrapper behavior={BEHAVIOR} style={styles.avoiding}>
-            <View style={[styles.content, contentStyle]}>
-              <Container
-                gap="small"
-                style={[styles.header, !title && { paddingVertical: 12 }]}>
-                <TouchableOpacity
-                  activeOpacity={0.6}
-                  onPress={onTitlePress}
-                  disabled={!onTitlePress}>
-                  <View style={styles.titleWrapper}>
-                    {leftIcon}
-                    {!!title &&
-                      (typeof title === 'string' ? (
-                        <Typography
-                          type="smallTitle"
-                          style={[
-                            styles.title,
-                            !!titleColor && { color: titleColor },
-                          ]}>
-                          {title}
-                        </Typography>
-                      ) : (
-                        title
-                      ))}
-                    {rightIcon}
-                  </View>
-                </TouchableOpacity>
+      <View style={styles.footer} />
+      <SafeAreaView style={styles.safeAreaView}>
+        <Loader visible={isLoading} />
+        <Wrapper behavior={BEHAVIOR} style={styles.avoiding}>
+          <View style={[styles.content, contentStyle]}>
+            <Container
+              gap="small"
+              style={[styles.header, !title && { paddingVertical: 12 }]}>
+              <TouchableOpacity
+                activeOpacity={0.6}
+                onPress={onTitlePress}
+                disabled={!onTitlePress}>
+                <View style={styles.titleWrapper}>
+                  {leftIcon}
+                  {!!title &&
+                    (typeof title === 'string' ? (
+                      <Typography
+                        type="smallTitle"
+                        style={[
+                          styles.title,
+                          !!titleColor && { color: titleColor },
+                        ]}>
+                        {title}
+                      </Typography>
+                    ) : (
+                      title
+                    ))}
+                  {rightIcon}
+                </View>
+              </TouchableOpacity>
 
-                <IconButton onPress={onClose}>
-                  <CloseIcon
-                    width={16}
-                    height={16}
-                    color={palette.text.hints}
-                  />
-                </IconButton>
-              </Container>
+              <IconButton onPress={onClose}>
+                <CloseIcon width={16} height={16} color={palette.text.hints} />
+              </IconButton>
+            </Container>
 
-              {children}
-            </View>
-          </Wrapper>
-          {isLastInStack && <ToastLayout />}
-        </SafeAreaView>
-      </Modal>
-    )
+            {children}
+          </View>
+        </Wrapper>
+        {isLastInStack && <ToastLayout />}
+      </SafeAreaView>
+    </Modal>
   );
 };

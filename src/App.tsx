@@ -19,12 +19,13 @@ import { init } from '@/services/axios';
 import { withIAPContext } from 'react-native-iap';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { CopilotProvider } from '@/components/onboarding/quickTour/components';
+import React from 'react';
 
 init();
 
 export const App = withIAPContext(() => {
   return (
-    <SafeAreaProvider>
+    <SafeAreaProvider style={{ flex: 1 }}>
       <Provider store={store}>
         <PersistGate loading={null} persistor={persistor}>
           <Initializer>

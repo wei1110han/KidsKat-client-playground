@@ -7,13 +7,13 @@ import { getStyles } from './styles';
 import { useData } from './useData';
 import { Slot } from '@/bus/availability';
 
-interface SlotCardProps {
+interface Props {
   slot: Slot;
   onPress?: (slot: Slot) => void;
   variant?: ViewMode;
 }
 
-export const SlotCard: FC<SlotCardProps> = ({
+export const SlotCard: FC<Props> = ({
   slot,
   onPress,
   variant = ViewMode.Friends,
@@ -32,7 +32,7 @@ export const SlotCard: FC<SlotCardProps> = ({
       activeOpacity={0.6}>
       {showBadge && (
         <View style={styles.badge}>
-          <CardBadge text={ViewMode.Mine} variant={CardBadgeVariant.Corner} />
+          <CardBadge text="Mine" variant={CardBadgeVariant.Corner} />
         </View>
       )}
 

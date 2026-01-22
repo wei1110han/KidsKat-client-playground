@@ -1,15 +1,19 @@
-import { Container, ExtendedScrollView } from '@/components/base';
-import { Input } from '@/components/inputs';
-import { ActionSheetLayout } from '@/components/layouts';
-import { useData } from './useData';
-import { PrimaryButton } from '@/components/buttons';
+import {
+  Container,
+  ExtendedScrollView,
+  Input,
+  ActionSheetLayout,
+  PrimaryButton,
+} from '@/components';
 
-import CheckMark from '@/assets/icons/check-mark.svg';
+import { useData } from './useData';
+
 import { Event } from '@/bus/event';
 
 interface Props {
   visible: boolean;
   onClose: () => void;
+  onCloseParent: () => void;
   onGlobalClose: () => void;
 
   id?: number;
@@ -19,6 +23,7 @@ interface Props {
 
 export const CancelEventModal = ({
   onGlobalClose,
+  onCloseParent,
   onClose,
   visible,
   id,
@@ -31,6 +36,7 @@ export const CancelEventModal = ({
     date,
     type,
     onGlobalClose,
+    onCloseParent,
   });
 
   return (

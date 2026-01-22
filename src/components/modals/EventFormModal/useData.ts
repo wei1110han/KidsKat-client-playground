@@ -76,7 +76,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
   const {
     control,
     reset,
-    formState: { errors, isDirty },
+    formState: { isValid, isDirty },
     handleSubmit,
     watch,
     getValues,
@@ -104,7 +104,7 @@ export const useData = ({ onClose, visible, id }: Args) => {
     isLoading,
     control,
     onSubmit: handleSubmit(useActionMiddleware(id ? onUpdate : onCreate)),
-    isValid: !Object.keys(errors).length,
+    isValid,
     confirmModalState,
     setConfirmModalState,
     reset,

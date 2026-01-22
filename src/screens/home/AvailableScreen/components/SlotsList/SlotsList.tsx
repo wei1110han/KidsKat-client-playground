@@ -1,28 +1,20 @@
-import { ComponentType } from 'react';
 import { FlatList, ListRenderItem } from 'react-native';
 import { getStyles } from './styles';
 import { Slot } from '@/bus/availability';
-
-interface SlotCardComponentProps {
-  slot: Slot;
-  onPress?: (slot: Slot) => void;
-}
+import { ViewMode } from '@/screens/home/constants';
+import { SlotCard } from '../SlotCard';
 
 interface SlotsListProps {
   data: Slot[];
   onSlotPress?: (slot: Slot) => void;
-  CardComponent: ComponentType<SlotCardComponentProps>;
+  variant: ViewMode;
 }
 
-export const SlotsList = ({
-  data,
-  onSlotPress,
-  CardComponent,
-}: SlotsListProps) => {
+export const SlotsList = ({ data, onSlotPress, variant }: SlotsListProps) => {
   const styles = getStyles();
 
   const renderItem: ListRenderItem<Slot> = ({ item }) => (
-    <CardComponent slot={item} onPress={onSlotPress} />
+    <SlotCard slot={item} onPress={onSlotPress} variant={variant} />
   );
 
   return (

@@ -1,10 +1,14 @@
 import { Container, Typography } from '@/components';
 import { EmptyState } from '../components';
-import { ViewMode } from '../constants';
+import { HomeScreenTabs, ViewMode } from '../constants';
 import { getStyles } from './styles';
-import { CampScreenProps } from './types';
+import { FC } from 'react';
 
-export const CampScreen = ({ viewMode, activeTab }: CampScreenProps) => {
+interface Props {
+  viewMode: ViewMode;
+}
+
+export const CampScreen: FC<Props> = ({ viewMode }) => {
   const styles = getStyles();
 
   return (
@@ -13,7 +17,7 @@ export const CampScreen = ({ viewMode, activeTab }: CampScreenProps) => {
         {viewMode === ViewMode.Friends ? 'Where my friends Camp?' : 'My Camps'}
       </Typography>
 
-      <EmptyState viewMode={viewMode} activeTab={activeTab} />
+      <EmptyState viewMode={viewMode} activeTab={HomeScreenTabs.CAMP} />
     </Container>
   );
 };

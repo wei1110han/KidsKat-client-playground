@@ -1,11 +1,11 @@
 export enum HomeScreenTabs {
-  AVAILABLE = 'Available',
-  HEADING = 'Heading',
-  CAMP = 'Camp',
-  INVITES = 'Invites',
+  AVAILABLE = 'OPEN_HOUSE',
+  HEADING = 'HEADING_TO',
+  CAMP = 'CAMP',
+  INVITES = 'INVITE',
 }
 
 export enum ViewMode {
-  Mine = 'Mine',
-  Friends = 'Friends',
+  Mine = 'mine',
+  Friends = 'friends',
 }

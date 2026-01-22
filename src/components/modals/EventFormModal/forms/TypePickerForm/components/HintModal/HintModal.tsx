@@ -1,4 +1,10 @@
-import { ActionSheetLayout, Container, Dots, Typography } from '@/components';
+import {
+  ActionSheetLayout,
+  EventTypeButton,
+  Container,
+  Dots,
+  Typography,
+} from '@/components';
 import {
   NativeScrollEvent,
   NativeSyntheticEvent,
@@ -8,7 +14,6 @@ import {
 } from 'react-native';
 import { getStyles } from './styles';
 import { useCallback, useState } from 'react';
-import { EventTypeButton } from '../EventTypeButton';
 import { HINT_STEPS } from './constants';
 import palette from '@/themes/palettes/light.palette';
 
@@ -50,8 +55,10 @@ export const HintModal = ({ onClose, visible }: Props) => {
                   <View key={index} style={styles.row10}>
                     <Icon color={palette.text.default} width={20} height={20} />
                     <Typography style={styles.shrink}>
-                      {content.map(({ type, value }) => (
-                        <Typography type={type}>{value}</Typography>
+                      {content.map(({ type, value }, index) => (
+                        <Typography key={index} type={type}>
+                          {value}
+                        </Typography>
                       ))}
                     </Typography>
                   </View>

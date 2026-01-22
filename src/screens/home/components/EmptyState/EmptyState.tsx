@@ -1,9 +1,9 @@
-import { Container, Typography } from '@/components';
+import { Container, EventTypeButton, Typography } from '@/components';
 import { FC } from 'react';
 import { HomeScreenTabs, ViewMode } from '../../constants';
 import EmptyAnnouncementIcon from './assets/empty-announcement.svg';
 import { getStyles } from './styles';
-import { useData } from './useData';
+import { DESCRIPTIONS } from './constants';
 
 interface EmptyStateProps {
   viewMode: ViewMode;
@@ -11,7 +11,6 @@ interface EmptyStateProps {
 }
 
 export const EmptyState: FC<EmptyStateProps> = ({ viewMode, activeTab }) => {
-  const { TabIcon, tabLabel, currentTabColor } = useData({ activeTab });
   const styles = getStyles();
 
   return (
@@ -26,18 +25,10 @@ export const EmptyState: FC<EmptyStateProps> = ({ viewMode, activeTab }) => {
       ) : (
         <Container style={[styles.mineState, styles.container]}>
           <Typography type="footnote" color="tertiary">
-            Nothing shared yet
+            {DESCRIPTIONS[activeTab]}
           </Typography>
 
-          <Container style={styles.mineContainer}>
-            <TabIcon width={24} height={24} color={currentTabColor.icon} />
-            <Typography
-              type="bodyBold"
-              color={currentTabColor.text}
-              style={styles.tabLabel}>
-              {tabLabel}
-            </Typography>
-          </Container>
+          <EventTypeButton type={activeTab} style={styles.mineContainer} />
         </Container>
       )}
     </>

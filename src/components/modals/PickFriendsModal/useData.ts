@@ -1,45 +1,70 @@
 import { useSelector } from 'react-redux';
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { friendActions, friendSelectors } from '@/bus/friend';
 import { tagSelectors } from '@/bus/tag';
-import { uiSelectors } from '@/bus/ui';
 import { useQueryRefresh } from '@/hooks';
 import { groupActions, groupSelectors } from '@/bus/group';
 import { familySelectors } from '@/bus/family';
+import { SelectedItemState } from './types';
+import { Child } from '@/bus/child';
 
-interface SelectedItem {
-  id: number | null;
-  type: 'tag' | 'group' | null;
+interface Args {
+  onClose: () => void;
+  visible: boolean;
+  onChange: (children: Child.Item[]) => void;
+  onEmailsChange?: (emails: string) => void;
+  emailsString?: string;
+  value: Child.Item[];
 }
 
-type SelectedItemState = SelectedItem | null;
-
-const FIRST_INDEX = 1;
-
-export const useData = () => {
+export const useData = ({
+  onClose,
+  visible,
+  onChange,
+  onEmailsChange,
+  emailsString,
+  value,
+}: Args) => {
   const tags = useSelector(tagSelectors.getItems);
-
-  const focusRef = useRef<((index: number) => void) | null>(null);
-
   const fullItems = useSelector(friendSelectors.getFullItems);
   const myFamily = useSelector(familySelectors.getMyDetail);
   const groups = useSelector(groupSelectors.getItems);
-
-  const isLoading = useSelector(uiSelectors.getLoading('friend'));
 
   const [selectedItem, setSelectedItem] = useState<SelectedItemState>({
     id: null,
     type: null,
   });
+
   const [savedEmails, setSavedEmails] = useState<string>('');
 
-  const ownerId = useMemo(() => {
-    if (selectedItem?.type === 'group') {
-      return groups.find(({ id }) => id === selectedItem.id)?.ownerFamily.id;
+  const [children, setChildren] = useState<Child.Item[]>([]);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (visible) {
+      setChildren(value);
+      setSavedEmails(emailsString || '');
     }
-    return null;
-  }, [groups, selectedItem]);
+  }, [visible, emailsString]);
+
+  const handleClose = useCallback(() => {
+    setSelectedItem(null);
+    onClose();
+  }, [setSelectedItem, onClose]);
+
+  const onSubmit = useCallback(() => {
+    onChange(children);
+    onEmailsChange && onEmailsChange(savedEmails);
+    handleClose();
+  }, [onChange, onEmailsChange, handleClose, children, savedEmails]);
+
+  const onSingleSubmit = (child: Child.Item) => {
+    onChange([child]);
+  };
+
+  const isGroupsSelected = selectedItem?.type === 'group';
+  const isTagsSelected = selectedItem?.type === 'tag';
 
   useQueryRefresh({
     fetcher: groupActions.fetchItemsAsync,
@@ -50,26 +75,23 @@ export const useData = () => {
     fetcher: friendActions.fetchItemsAsync,
     params: useMemo(
       () =>
-        selectedItem && selectedItem.type === 'tag' && selectedItem.id
+        selectedItem && isTagsSelected && selectedItem.id
           ? { tagId: selectedItem.id }
           : {},
       [selectedItem],
     ),
   });
 
-  const onUnFocus = () =>
-    setTimeout(() => focusRef.current?.(FIRST_INDEX), 500);
-
   const items = useMemo(() => {
     if (!selectedItem?.type) {
       return fullItems;
     }
 
-    if (selectedItem.type === 'tag') {
+    if (isTagsSelected) {
       return tags.find(({ id }) => id === selectedItem.id)?.kids || [];
     }
 
-    if (selectedItem.type === 'group') {
+    if (isGroupsSelected) {
       const selectedGroup = groups.find(({ id }) => id === selectedItem.id);
 
       if (selectedGroup) {
@@ -87,23 +109,29 @@ export const useData = () => {
     }
 
     return [];
-  }, [selectedItem, fullItems, tags, groups, myFamily]);
-
-  const hasFriends = useMemo(() => !!fullItems?.length, [fullItems]);
+  }, [
+    selectedItem,
+    fullItems,
+    tags,
+    groups,
+    myFamily,
+    isTagsSelected,
+    isGroupsSelected,
+  ]);
 
   return {
-    tags,
     items,
-    hasFriends,
-    focusRef,
-    fullItems,
-    isLoading,
+    children,
+    activeIndex,
+    setChildren,
     selectedItem,
     savedEmails,
     setSelectedItem,
     setSavedEmails,
-    onUnFocus,
-    groups,
-    ownerId,
+    setActiveIndex,
+    handleClose,
+    onSingleSubmit,
+    onSubmit,
+    isGroupsSelected,
   };
 };

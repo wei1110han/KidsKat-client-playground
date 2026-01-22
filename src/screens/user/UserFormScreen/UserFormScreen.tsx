@@ -6,6 +6,7 @@ import {
   Header,
   IconButton,
   Input,
+  KeyboardAvoidingView,
   Loader,
   PhoneInput,
   PrimaryButton,
@@ -14,11 +15,7 @@ import {
 } from '@/components';
 
 import { UserScreenProps } from '@/navigation/navigators/client/navigators';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  View,
-} from 'react-native';
+import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
@@ -30,12 +27,9 @@ import { useData } from './useData';
 import { Controller } from 'react-hook-form';
 import { isPhoneError } from '@/guards';
 import { styles } from './styles';
-import { BEHAVIOR } from '@/constants';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useModalState, useSubscription } from '@/hooks';
 import { showToast } from '@/helpers';
-
-const Wrapper = Platform.OS === 'ios' ? KeyboardAvoidingView : View;
 
 interface Props extends UserScreenProps<Routes.USER_FORM> {
   id: number;
@@ -87,8 +81,8 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
     <>
       <Loader visible={isLoading} />
 
-      <Wrapper style={styles.wrapper} behavior={BEHAVIOR}>
-        <SafeAreaView style={styles.wrapper}>
+      <SafeAreaView style={styles.wrapper}>
+        <KeyboardAvoidingView style={styles.wrapper}>
           <Container gap="small" style={styles.container}>
             <Header
               leftIcon={
@@ -217,8 +211,8 @@ export const UserFormScreen = ({ id, navigation, route }: Props) => {
             buttonTitle="Yes"
             title="Delete account?"
           />
-        </SafeAreaView>
-      </Wrapper>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
     </>
   );
 };

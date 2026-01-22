@@ -20,17 +20,6 @@ export const getStyles = () =>
       gap: 20,
     },
     mineContainer: {
-      alignItems: 'center',
-      justifyContent: 'center',
       width: 135,
-      height: 135,
-      borderRadius: 20,
-      borderWidth: 1,
-      borderColor: palette.icon.strokeLight,
-      padding: 10,
-      gap: 10,
     },
-    tabLabel: {
-      textTransform: 'capitalize',
-    }
   });

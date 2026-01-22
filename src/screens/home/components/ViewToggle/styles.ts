@@ -5,6 +5,7 @@ export const getStyles = (color: string) =>
     wrapper: {
       width: '100%',
       paddingRight: 12,
+      paddingTop: 12,
     },
     touchableOpacity: {
       alignSelf: 'flex-end',

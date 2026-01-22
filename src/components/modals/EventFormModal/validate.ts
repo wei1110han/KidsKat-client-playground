@@ -13,7 +13,7 @@ import {
 
 export const schema = object({
   type: string().oneOf(
-    ['OPEN_HOUSE', 'HEADING_TO', 'INVITE'],
+    ['OPEN_HOUSE', 'HEADING_TO', 'INVITE', 'CAMP'],
     'Invalid event type',
   ),
   location: string()

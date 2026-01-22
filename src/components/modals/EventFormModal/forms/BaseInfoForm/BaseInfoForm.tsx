@@ -423,6 +423,7 @@ export const BaseInfoForm = ({
       <CancelEventModal
         onClose={() => setModalType('')}
         onGlobalClose={onGlobalClose}
+        onCloseParent={onClose}
         visible={modalType === 'cancel-event'}
         date={eventDate}
         id={id}

@@ -3,19 +3,15 @@ import { FC } from 'react';
 import { View } from 'react-native';
 import { EmptyState } from '../components';
 import { HomeScreenTabs, ViewMode } from '../constants';
-import { FriendSlotCard, SlotsList, UserSlotCard } from './components';
+import { SlotsList } from './components';
 import { getStyles } from './styles';
 import { useData } from './useData';
 
-interface AvailableScreenProps {
+interface Props {
   viewMode: ViewMode;
-  activeTab: HomeScreenTabs;
 }
 
-export const AvailableScreen: FC<AvailableScreenProps> = ({
-  viewMode,
-  activeTab,
-}) => {
+export const AvailableScreen: FC<Props> = ({ viewMode }) => {
   const styles = getStyles();
   const {
     friendSlots,
@@ -51,13 +47,13 @@ export const AvailableScreen: FC<AvailableScreenProps> = ({
       </View>
 
       {isEmpty ? (
-        <EmptyState viewMode={viewMode} activeTab={activeTab} />
+        <EmptyState viewMode={viewMode} activeTab={HomeScreenTabs.AVAILABLE} />
       ) : (
         <View style={styles.listContainer}>
           <SlotsList
             data={isFriendsViewMode ? friendSlots : userSlots}
             onSlotPress={handleSlotPress}
-            CardComponent={isFriendsViewMode ? FriendSlotCard : UserSlotCard}
+            variant={viewMode}
           />
         </View>
       )}

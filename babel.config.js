@@ -6,9 +6,10 @@ module.exports = {
     [
       'module-resolver',
       {
-        extensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
+        root: ['./src'],
+        extensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
         alias: {
-          '@': path.resolve(__dirname, 'src/'),
+          '@': './src',
         },
       },
     ],

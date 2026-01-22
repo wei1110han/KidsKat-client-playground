@@ -15,5 +15,7 @@ export * from './onboarding';
 export * from './Poll';
 export * from './selects';
 export * from './subscription';
+export * from './event';
 export * from './Tags';
 export * from './TypeSelectors';
+export * from './KeyboardAvoidingView';

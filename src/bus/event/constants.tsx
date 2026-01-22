@@ -32,6 +32,7 @@ export const EVENT_COLORS = {
   CAMP: palette.colors.pink,
   NOT_ACCEPTED: palette.text.disabled,
   DISABLED: palette.text.tertiary,
+  INACTIVE: palette.text.secondary,
 };
 
 export const EVENT_ICONS: EventIcons = {
