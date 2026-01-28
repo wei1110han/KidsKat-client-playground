@@ -7,5 +7,5 @@ export const getStyles = () =>
       alignItems: 'center',
       padding: 16,
       paddingTop: 24,
-    }
+    },
   });

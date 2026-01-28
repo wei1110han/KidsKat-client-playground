@@ -1757,7 +1757,7 @@ PODS:
     - React-logger (= 0.77.3)
     - React-perflogger (= 0.77.3)
     - React-utils (= 0.77.3)
-  - RNBootSplash (6.3.11):
+  - RNBootSplash (6.3.12):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -2454,7 +2454,7 @@ SPEC CHECKSUMS:
   ReactAppDependencyProvider: 31015410a4a53b9fd0a908ad4d6e3e2b9a25086a
   ReactCodegen: 09fce818e1bff09d32d8ff2a89f992caa2c0e11b
   ReactCommon: 06cde9e035d27f37e0e5d2bb23606e10aedd866b
-  RNBootSplash: 55e424dd1f3794e556c157a43d06f641a4966cbe
+  RNBootSplash: c4ccfaae898a20eeb3a5c9eeab64723577911e5d
   RNCAsyncStorage: 58688c66076453d4d5799057f8f236e099dc5690
   RNCClipboard: 9f7b908de4bf4353871fb454c15fc03db4917b88
   RNDateTimePicker: 1038dca37c9492ca70b152e227bd77d27a0ee26a

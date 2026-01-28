@@ -11,6 +11,7 @@ export const getStyles = () =>
       marginBottom: 30,
       flexDirection: 'row',
       justifyContent: 'center',
+      textAlign: 'center',
     },
     listContainer: {
       flex: 1,

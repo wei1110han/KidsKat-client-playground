@@ -8,6 +8,7 @@ export interface TypographyProps extends TextProps {
   type?: keyof typeof styles;
   color?: keyof typeof palette.text;
   error?: boolean;
+  selectable?: boolean;
 }
 
 export const Typography = ({
@@ -15,6 +16,7 @@ export const Typography = ({
   children,
   style,
   color = 'default',
+  selectable = true,
   ...rest
 }: TypographyProps) => {
   const { disabled, onPress, ...otherProps } = rest;
@@ -27,7 +29,7 @@ export const Typography = ({
       <Text
         disabled={disabled}
         onPress={onPress}
-        selectable
+        selectable={selectable}
         style={[
           styles.base,
           styles[type],
@@ -40,7 +42,7 @@ export const Typography = ({
     ),
     android: (
       <Text
-        selectable
+        selectable={selectable}
         onPress={
           onPress ? e => handleClick(() => onPress(e), !disabled) : undefined
         }

@@ -49,7 +49,7 @@ export const TABS: Tab[] = [
     icon: NotificationIcon,
     hasBadge: true,
   },
-    {
+  {
     name: COPILOT_STEPS.MENU,
     component: Empty,
     icon: BurgerIcon,
