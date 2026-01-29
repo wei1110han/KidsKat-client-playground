@@ -1,12 +1,12 @@
 import { FC, useCallback, useMemo } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList } from 'react-native';
 
 import { Container, Typography } from '@/components';
 import { EmptyState, CardItem } from '../components';
 
 import { HomeScreenTabs, ViewMode, VIEW_MODE_CONFIG } from '../constants';
 import { getStyles } from './styles';
-import { CampItem } from './mockData';
+import { MockItem } from '../mockData';
 import moment from 'moment';
 
 interface Props {
@@ -26,10 +26,11 @@ export const CampScreen: FC<Props> = ({ viewMode }) => {
   );
 
   const renderItem = useCallback(
-    ({ item }: { item: CampItem }) => {
+    ({ item }: { item: MockItem }) => {
       return (
         <CardItem
           onPress={() => {}}
+          type={HomeScreenTabs.CAMP}
           item={item}
           variant={viewMode}
           showBadge={showBadge}

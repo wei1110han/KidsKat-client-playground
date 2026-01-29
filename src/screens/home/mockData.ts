@@ -1,4 +1,4 @@
-export interface CampItem {
+export interface MockItem {
   id: string;
   name: string;
   avatar: string;
@@ -8,7 +8,7 @@ export interface CampItem {
   message?: string;
 }
 
-export const MOCK_FRIEND_CAMP: CampItem[] = [
+export const MOCK_FRIEND: MockItem[] = [
   {
     id: '1',
     name: 'Anna',
@@ -65,7 +65,7 @@ export const MOCK_FRIEND_CAMP: CampItem[] = [
   },
 ];
 
-export const MOCK_USER_CAMP: CampItem[] = [
+export const MOCK_USER: MockItem[] = [
   {
     id: '1',
     name: 'Emilia',

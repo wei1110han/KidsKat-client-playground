@@ -5,20 +5,27 @@ import { CardBadge, Avatar, Typography } from '@/components';
 import { CardBadgeVariant } from '@/components/base/CardBadge/CardBadge';
 import MessageIcon from '@/assets/icons/dot-message.svg';
 
-import { ViewMode, CARD_BADGE_LABEL } from '../../constants';
+import {
+  ViewMode,
+  CARD_BADGE_LABEL,
+  HomeScreenTabs,
+  CARD_TITLE,
+} from '../../constants';
 import { getStyles } from './styles';
 import { getPeriodLabel } from '@/helpers/getPeriodLabel';
-import { CampItem } from '../../CampScreen/mockData';
+import { MockItem } from '../../mockData';
 
 interface Props {
-  item: CampItem;
+  item: MockItem;
   onPress?: () => void;
   variant?: ViewMode;
   showBadge: boolean;
+  type: HomeScreenTabs.HEADING | HomeScreenTabs.CAMP;
 }
 
 export const CardItem: FC<Props> = ({
   item,
+  type,
   onPress,
   showBadge,
   variant = ViewMode.Friends,
@@ -49,8 +56,7 @@ export const CardItem: FC<Props> = ({
               {item.name}
             </Typography>
             <Typography type="footnote" color="secondary">
-              {' '}
-              goes to camp
+              {CARD_TITLE[type]}
             </Typography>
           </View>
           <Typography

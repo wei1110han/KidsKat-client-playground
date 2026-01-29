@@ -5,9 +5,9 @@ import { TouchableButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { Typography } from '../Typography';
 import { ICON_SIZE } from './constants';
-import { styles } from './styles';
 import { useAnimation } from './useAnimation';
 import { RNTabBarProps } from '@/types';
+import { getStyles } from './styles';
 
 interface Props extends RNTabBarProps {
   style?: ViewStyle;
@@ -24,6 +24,7 @@ export const TabBar: FC<Props> = ({
   options,
   hideTitle = false,
 }) => {
+  const styles = getStyles();
   const { animatedIndicatorStyle, handleTabsContainerLayout, isAnimating } =
     useAnimation({ navigationState, position });
 

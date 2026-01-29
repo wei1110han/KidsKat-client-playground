@@ -21,7 +21,7 @@ export const init = () => {
   axios.defaults.timeout = 12000;
 
   axios.interceptors.request.use(
-    async config => {
+    async (config) => {
       if (config.headers) {
         const token = authSelectors.getToken(store.getState());
 
@@ -34,7 +34,7 @@ export const init = () => {
 
       return config;
     },
-    error => {
+    (error) => {
       return Promise.reject(error);
     },
   );

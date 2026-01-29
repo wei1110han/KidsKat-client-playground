@@ -1,1 +1,0 @@
-export { QuickTourModal } from './QuickTourModal';

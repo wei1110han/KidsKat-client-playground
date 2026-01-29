@@ -4,8 +4,14 @@ export const getStyles = () =>
   StyleSheet.create({
     container: {
       flex: 1,
-      alignItems: 'center',
       padding: 16,
       paddingTop: 24,
+    },
+    title: {
+      textAlign: 'center',
+      marginBottom: 24,
+    },
+    listContainer: {
+      flexGrow: 1,
     },
   });
