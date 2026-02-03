@@ -177,4 +177,7 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.jakartaSemiBold,
     lineHeight: 21,
   },
+  underline: {
+    textDecorationLine: 'underline',
+  },
 });

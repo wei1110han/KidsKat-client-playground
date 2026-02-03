@@ -18,7 +18,7 @@ import moment from 'moment-timezone';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useCopilot } from 'react-native-copilot';
 import { useSelector } from 'react-redux';
-import { HomeScreenTabs, ViewMode } from '../constants';
+import { COMMON_EVENT_PARAMS, HomeScreenTabs, ViewMode } from '../constants';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -114,13 +114,7 @@ export const useData = () => {
 
   useQueryRefresh({
     fetcher: eventActions.fetchNewItemsAsync,
-    params: useMemo(
-      () => ({
-        offset: 0,
-        limit: 1000000,
-      }),
-      [],
-    ),
+    params: COMMON_EVENT_PARAMS,
   });
 
   useQueryRefresh({
@@ -156,7 +150,7 @@ export const useData = () => {
   const _newEvents = useMemo(
     () =>
       newEvents
-        ?.filter(event => !moment(new Date(event.endDate)).isBefore())
+        ?.filter((event) => !moment(new Date(event.endDate)).isBefore())
         .sort(
           (prev, curr) =>
             new Date(prev.startDate).getTime() -

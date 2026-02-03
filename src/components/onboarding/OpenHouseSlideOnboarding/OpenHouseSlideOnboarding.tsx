@@ -15,7 +15,7 @@ const EVENT: Event.Item = {
   startDate: new Date().toISOString(),
   eventIcon: 2,
   hostFamily: 0,
-  type: 'OPEN_HOUSE',
+  type: 'AVAILABLE',
   location: 'My place or nearby',
   id: 0,
   note: '',
@@ -40,7 +40,7 @@ export const OpenHouseSlideOnboarding = () => {
           Sending an “
           <Typography
             type="footnoteBold"
-            style={{ color: EVENT_COLORS.OPEN_HOUSE }}>
+            style={{ color: EVENT_COLORS.AVAILABLE }}>
             Open house
           </Typography>
           ”, so my friends can come by for a casual playdate, nothing too

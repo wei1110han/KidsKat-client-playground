@@ -9,14 +9,14 @@ export const getDetail = (state: RootState) => state.event.detail;
 
 export const getLastItems = (state: RootState) => state.event.lastItems;
 export const getLastItemsByType = (name: Event.Types) =>
-  createSelector([getLastItems], last => last[name] || []);
+  createSelector([getLastItems], (last) => last[name] || []);
 export const getFriendsItems = (state: RootState) =>
   state.event.friendsItems || {};
 
 export const getList = (state: RootState) => state.event.list;
 export const getDetailFormList = (id: number) =>
-  createSelector([getList], items => items.find(item => item.id === id));
+  createSelector([getList], (items) => items.find((item) => item.id === id));
 export const getGuestNoteByFamily = (familyId?: number) =>
-  createSelector([getDetail], detail =>
-    detail?.guestNotes?.find(note => note.familyId === familyId),
+  createSelector([getDetail], (detail) =>
+    detail?.guestNotes?.find((note) => note.familyId === familyId),
   );

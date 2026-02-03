@@ -1,7 +1,7 @@
 import { Animated, ViewProps } from 'react-native';
 import { getStyles } from './styles';
 
-type GapKeys = 'large' | 'small' | 'xLarge' | 'medium';
+type GapKeys = 'large' | 'small' | 'xLarge' | 'medium' | 'none';
 type Gaps = {
   [key in GapKeys]: number;
 };
@@ -16,6 +16,7 @@ const GAPS: Gaps = {
   large: 24,
   medium: 20,
   small: 16,
+  none: 0,
 };
 
 export const Container = ({

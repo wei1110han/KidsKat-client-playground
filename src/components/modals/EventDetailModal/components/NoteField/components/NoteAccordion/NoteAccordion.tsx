@@ -1,12 +1,18 @@
 import { Typography } from '@/components/base';
 import { useEffect, useState } from 'react';
-import { Pressable, TouchableOpacity, View } from 'react-native';
+import {
+  NativeSyntheticEvent,
+  TextLayoutEventData,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
 import NoteIcon from '@/assets/icons/note.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
+import { OPACITY } from '@/constants';
 
 interface Props {
   note: string;
@@ -21,35 +27,43 @@ export const NoteAccordion = ({ note }: Props) => {
     setLines(0);
   }, [note]);
 
+  const hasMoreThanOneLine = lines > 1;
+  const activeOpacity = hasMoreThanOneLine ? OPACITY.ACTIVE : OPACITY.NONE;
+
+  const onTextLayout = (event: NativeSyntheticEvent<TextLayoutEventData>) => {
+    const { lines } = event.nativeEvent;
+    setLines(lines.length);
+  };
+
   return (
     <View style={styles.wrapper}>
+      <Typography
+        style={[styles.text, styles.textMask]}
+        onTextLayout={onTextLayout}>
+        {note}
+      </Typography>
+
       <TouchableOpacity
-        onPress={() => setIsOpened(!isOpened)}
-        activeOpacity={0.6}
+        onPress={() => hasMoreThanOneLine && setIsOpened(!isOpened)}
+        activeOpacity={activeOpacity}
         style={styles.header}>
         <NoteIcon color={palette.text.secondary} />
-        {!isOpened && (
-          <Typography style={styles.text} type="bodyLight" numberOfLines={1}>
+
+        <View style={styles.text}>
+          <Typography
+            type="bodyLight"
+            selectable={false}
+            numberOfLines={isOpened ? undefined : 1}>
             {note}
           </Typography>
-        )}
-        <View style={isOpened && { transform: [{ rotate: '180deg' }] }}>
-          <ArrowIcon color={palette.text.secondary} />
         </View>
-      </TouchableOpacity>
 
-      {isOpened && (
-        <Typography
-          type="bodyLight"
-          numberOfLines={isOpened || !lines ? undefined : 1}
-          onTextLayout={({ nativeEvent: { lines: _lines } }) => {
-            if (!lines) {
-              setLines(_lines.length);
-            }
-          }}>
-          {note}
-        </Typography>
-      )}
+        {hasMoreThanOneLine && (
+          <View style={isOpened ? { transform: [{ rotate: '180deg' }] } : null}>
+            <ArrowIcon color={palette.text.secondary} />
+          </View>
+        )}
+      </TouchableOpacity>
     </View>
   );
 };

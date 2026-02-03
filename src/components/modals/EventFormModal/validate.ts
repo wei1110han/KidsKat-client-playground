@@ -13,12 +13,16 @@ import {
 
 export const schema = object({
   type: string().oneOf(
-    ['OPEN_HOUSE', 'HEADING_TO', 'INVITE', 'CAMP'],
+    ['AVAILABLE', 'HEADING_TO', 'INVITE', 'CAMP'],
     'Invalid event type',
   ),
   location: string()
     .max(70, 'Location is too long')
-    .required('Location is required'),
+    .when('type', {
+      is: (type: string) => type !== 'AVAILABLE',
+      then: (schema) => schema.required('Location is required'),
+      otherwise: (schema) => schema.notRequired(),
+    }),
   date: object({
     startDate: date().required('Start date is required'),
     endDate: date()
@@ -40,7 +44,7 @@ export const schema = object({
     function (value) {
       const type = this.resolve(ref('type'));
 
-      if (type !== 'OPEN_HOUSE') {
+      if (type !== 'AVAILABLE') {
         return true;
       }
 

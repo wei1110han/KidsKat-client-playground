@@ -148,7 +148,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                     <IncomingChildrenView
                       kids={kids}
                       detail={detail}
-                      onSelectChild={child =>
+                      onSelectChild={(child) =>
                         setSelectedChildren(
                           getNewArr({
                             entities: selectedChildren,
@@ -186,7 +186,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                     wrapperStyle={styles.button}>
                     Edit
                   </SecondaryButton>
-                ) : detail.type === 'OPEN_HOUSE' ? (
+                ) : detail.type === 'AVAILABLE' ? (
                   <SecondaryButton
                     onPress={() => setModalType('contact-friend')}
                     wrapperStyle={styles.button}>
@@ -195,7 +195,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 ) : (
                   <PrimaryButton
                     disabled={!isCanEdited || !isUpdated}
-                    rightIcon={props => (
+                    rightIcon={(props) => (
                       <CheckMarkIcon {...props} height={15} width={15} />
                     )}
                     onPress={onAccept}
@@ -232,7 +232,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                     onPress={onDuplicate}
                     wrapperStyle={styles.button}
                   />
-                ) : detail.type === 'OPEN_HOUSE' ? (
+                ) : detail.type === 'AVAILABLE' ? (
                   <PrimaryButton
                     rightIcon={HappyIcon}
                     onPress={() => setModalType('create-invite')}
@@ -299,7 +299,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
             setModalType('');
           }}
           visible={['form', 'form_duplicate'].includes(modalType)}
-          onClose={id => {
+          onClose={(id) => {
             if (id) {
               setId(id);
             }
@@ -326,7 +326,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
         )}
 
         <EventHostsModal
-          onPressOnChild={id => {
+          onPressOnChild={(id) => {
             setFamilyId(id);
             setModalType('');
           }}

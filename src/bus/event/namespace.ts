@@ -1,7 +1,7 @@
 import { Child } from '../child';
 
 export namespace Event {
-  export type Types = 'OPEN_HOUSE' | 'HEADING_TO' | 'INVITE' | 'CAMP';
+  export type Types = 'AVAILABLE' | 'HEADING_TO' | 'INVITE' | 'CAMP';
   export type Statuses = 'CREATED' | 'CANCELED';
 
   export type ItemEmail = {
@@ -71,7 +71,7 @@ export namespace Event {
 
   export type Form = {
     type: Types | '';
-    location: string;
+    location?: string;
     date: {
       startDate: Date;
       endDate: Date;

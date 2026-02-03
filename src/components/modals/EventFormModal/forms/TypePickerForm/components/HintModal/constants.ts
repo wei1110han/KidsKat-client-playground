@@ -71,7 +71,7 @@ const inviteList: ListItem[] = [
 
 export const HINT_STEPS: HintItem[] = [
   {
-    eventType: 'OPEN_HOUSE',
+    eventType: 'AVAILABLE',
     description:
       'Share your availability with friends and make it easier to plan playdates!',
     list: commonList,

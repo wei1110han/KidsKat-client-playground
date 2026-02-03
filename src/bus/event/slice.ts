@@ -28,7 +28,7 @@ const changeIsReactedEvent = (
   events: Event.Item[],
   newGuestKids: Event.Detail['guestKids'] = [],
 ) => {
-  const index = events.findIndex(event => event.id === id);
+  const index = events.findIndex((event) => event.id === id);
 
   if (index === -1) return events;
 
@@ -51,7 +51,7 @@ export const getEventDate = (event: Event.Item | null) => {
 const getNewUniqueArray = (events: Event.Item[], newEvents: Event.Item[]) => {
   const filteredArray: Event.Item[] = [];
 
-  [...newEvents, ...events].forEach(item => {
+  [...newEvents, ...events].forEach((item) => {
     if (!filteredArray.some(({ id }) => id === item.id)) {
       filteredArray.push(item);
     }
@@ -67,7 +67,8 @@ const initialState: EventState = {
   lastItems: {
     HEADING_TO: [],
     INVITE: [],
-    OPEN_HOUSE: [],
+    AVAILABLE: [],
+    CAMP: [],
   },
   friendsItems: [],
   detail: null,
@@ -79,7 +80,7 @@ const slice = createSlice({
   initialState,
   reducers: {
     reset: () => initialState,
-    clearDetail: state => {
+    clearDetail: (state) => {
       state.detail = null;
     },
 
@@ -109,7 +110,7 @@ const slice = createSlice({
       state.newItems = state.newItems.filter(excludeEvent(id));
     },
   },
-  extraReducers: builder => {
+  extraReducers: (builder) => {
     builder.addCase(cancelItem.fulfilled, (state, action) => {
       const data = action.payload;
 
@@ -154,7 +155,7 @@ const slice = createSlice({
           data.data.guestKids,
         );
 
-        state.newItems = state.newItems.filter(event => id !== event.id);
+        state.newItems = state.newItems.filter((event) => id !== event.id);
 
         if (state.detail?.id === id) {
           state.detail = {
@@ -252,7 +253,9 @@ const slice = createSlice({
 
       if (!isApiError(data)) {
         if (Array.isArray(state.detail?.guestNotes)) {
-          const note = state.detail.guestNotes.find(n => n.id === data.noteId);
+          const note = state.detail.guestNotes.find(
+            (n) => n.id === data.noteId,
+          );
           if (note) {
             Object.assign(note, data.event);
           }

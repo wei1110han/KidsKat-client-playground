@@ -27,6 +27,7 @@ export const getStyles = (variant: ViewMode) => {
     cardContent: {
       flexDirection: 'row',
       alignItems: 'center',
+      marginBottom: 8,
     },
     avatar: {
       width: 75,

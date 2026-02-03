@@ -88,6 +88,13 @@ export const COUNTRY_CODES: CountryCode[] = [
   },
 ];
 
+export const OPACITY = {
+  ACTIVE: 0.6,
+  NONE: 1,
+};
+
+export const MAX_LOCATION_CHARS = 70;
+
 // export const COUNTRY_CODES = [
 //   { name: 'Afghanistan', code: '+93' },
 //   { name: 'Albania', code: '+355' },

@@ -25,7 +25,7 @@ export const TypePickerForm = ({ onNext, onOpenCopy, ...rest }: Props) => {
     <ActionSheetLayout {...rest} isLastInStack={!isOpenedHints} title="Add">
       <View style={styles.content}>
         <View style={styles.cardsContainer}>
-          {TYPES.map(type => (
+          {TYPES.map((type) => (
             <EventTypeButton
               key={type}
               onPress={() => onNext(type)}

@@ -26,7 +26,7 @@ export interface EventIcons {
 }
 
 export const EVENT_COLORS = {
-  OPEN_HOUSE: palette.colors.darkOrange,
+  AVAILABLE: palette.colors.darkOrange,
   HEADING_TO: palette.colors.yellow,
   INVITE: palette.colors.blue,
   CAMP: palette.colors.pink,
@@ -37,14 +37,14 @@ export const EVENT_COLORS = {
 
 export const EVENT_ICONS: EventIcons = {
   HEADING_TO: <HeadingIcon color={EVENT_COLORS.HEADING_TO} />,
-  OPEN_HOUSE: <SunIcon color={EVENT_COLORS.OPEN_HOUSE} />,
+  AVAILABLE: <SunIcon color={EVENT_COLORS.AVAILABLE} />,
   INVITE: <InvitesIcon color={EVENT_COLORS.INVITE} />,
   CAMP: <CampIcon color={EVENT_COLORS.CAMP} />,
 };
 
 export const DISABLED_EVENT_ICONS: EventIcons = {
   HEADING_TO: <DisabledHeadingToIcon />,
-  OPEN_HOUSE: <DisabledOpenHouseIcon />,
+  AVAILABLE: <DisabledOpenHouseIcon />,
   INVITE: <DisabledInviteIcon />,
 };
 
@@ -67,14 +67,14 @@ export const DISABLED_INVITE_EVENT_ICONS: EventIcons = {
 };
 
 export const EVENT_TITLES = {
-  OPEN_HOUSE: 'Available',
+  AVAILABLE: 'Available',
   HEADING_TO: 'Heading to',
   INVITE: 'Invite',
   CAMP: 'Camp',
 };
 
 export const EVENT_DESCRIPTIONS = {
-  OPEN_HOUSE: 'is available',
+  AVAILABLE: 'is available',
   HEADING_TO: 'is heading to',
   INVITE: 'invited you to',
   CAMP: 'goes to camp',

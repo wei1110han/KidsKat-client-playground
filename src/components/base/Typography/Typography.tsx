@@ -9,6 +9,7 @@ export interface TypographyProps extends TextProps {
   color?: keyof typeof palette.text;
   error?: boolean;
   selectable?: boolean;
+  isUnderline?: boolean;
 }
 
 export const Typography = ({
@@ -17,6 +18,7 @@ export const Typography = ({
   style,
   color = 'default',
   selectable = true,
+  isUnderline = false,
   ...rest
 }: TypographyProps) => {
   const { disabled, onPress, ...otherProps } = rest;
@@ -34,6 +36,7 @@ export const Typography = ({
           styles.base,
           styles[type],
           { color: palette.text[color] },
+          isUnderline && styles.underline,
           style,
         ]}
         {...otherProps}>
@@ -44,12 +47,13 @@ export const Typography = ({
       <Text
         selectable={selectable}
         onPress={
-          onPress ? e => handleClick(() => onPress(e), !disabled) : undefined
+          onPress ? (e) => handleClick(() => onPress(e), !disabled) : undefined
         }
         style={[
           styles.base,
           styles[type],
           { color: palette.text[color] },
+          isUnderline && styles.underline,
           style,
         ]}
         {...otherProps}>

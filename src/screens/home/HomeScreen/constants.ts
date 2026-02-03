@@ -24,7 +24,7 @@ export const TAB_COMPONENTS = {
 };
 
 export const TAB_ICON_MAP = {
-  [HomeScreenTabs.AVAILABLE]: { Icon: SunIcon, color: EVENT_COLORS.OPEN_HOUSE },
+  [HomeScreenTabs.AVAILABLE]: { Icon: SunIcon, color: EVENT_COLORS.AVAILABLE },
   [HomeScreenTabs.HEADING]: {
     Icon: HeadingIcon,
     color: EVENT_COLORS.HEADING_TO,

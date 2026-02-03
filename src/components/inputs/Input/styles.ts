@@ -34,5 +34,8 @@ export const getStyles = (props: Partial<Props>) => {
       lineHeight: 16,
       height: 18,
     },
+    linkText: {
+      textDecorationLine: 'underline',
+    },
   });
 };

@@ -1,12 +1,12 @@
 import { Container, Typography } from '@/components';
 import { EmptyState } from '../components/EmptyState';
-import { HomeScreenTabs, VIEW_MODE_CONFIG, ViewMode } from '../constants';
-import { getStyles } from './styles';
-import { FC, useCallback, useMemo } from 'react';
-import { MockItem } from '../mockData';
-import moment from 'moment';
+import { HomeScreenTabs, ViewMode } from '../constants';
+import { getStyles } from '../styles';
+import { FC, useCallback } from 'react';
 import { FlatList } from 'react-native';
 import { CardItem } from '../components/CardItem';
+import { useEventsByType } from '../useEventsByType';
+import { Event } from '@/bus/event/namespace';
 
 interface Props {
   viewMode: ViewMode;
@@ -14,18 +14,13 @@ interface Props {
 
 export const HeadingScreen: FC<Props> = ({ viewMode }) => {
   const styles = getStyles();
-  const { data, title, showBadge } = VIEW_MODE_CONFIG[viewMode];
-
-  const sortedData = useMemo(
-    () =>
-      [...data].sort((a, b) => {
-        return moment.utc(a.startDate).diff(moment.utc(b.startDate));
-      }),
-    [viewMode],
-  );
+  const { data, title, showBadge } = useEventsByType({
+    viewMode,
+    type: HomeScreenTabs.HEADING,
+  });
 
   const renderItem = useCallback(
-    ({ item }: { item: MockItem }) => {
+    ({ item }: { item: Event.Item }) => {
       return (
         <CardItem
           onPress={() => {}}
@@ -40,11 +35,11 @@ export const HeadingScreen: FC<Props> = ({ viewMode }) => {
   );
 
   return (
-    <Container gap="small" style={styles.container}>
+    <Container gap="none" style={styles.container}>
       <FlatList
-        data={sortedData}
+        data={data}
         renderItem={renderItem}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContainer}
         ListHeaderComponent={

@@ -1,7 +1,7 @@
 import { Event } from '@/bus/event';
 
 export const TYPES: Event.Types[] = [
-  'OPEN_HOUSE',
+  'AVAILABLE',
   'HEADING_TO',
   'CAMP',
   'INVITE',

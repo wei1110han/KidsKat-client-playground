@@ -1,11 +1,11 @@
-import { Container, Loader, Typography } from '@/components';
-import { FC } from 'react';
-import { View } from 'react-native';
-import { EmptyState } from '../components';
+import { Container, Typography } from '@/components';
+import { FC, useCallback, useMemo } from 'react';
+import { FlatList } from 'react-native';
+import { CardItem, EmptyState } from '../components';
 import { HomeScreenTabs, ViewMode } from '../constants';
-import { SlotsList } from './components';
-import { getStyles } from './styles';
-import { useData } from './useData';
+import { getStyles } from '../styles';
+import { useEventsByType } from '../useEventsByType';
+import { Event } from '@/bus/event';
 
 interface Props {
   viewMode: ViewMode;
@@ -13,50 +13,46 @@ interface Props {
 
 export const AvailableScreen: FC<Props> = ({ viewMode }) => {
   const styles = getStyles();
-  const {
-    friendSlots,
-    userSlots,
-    isEmpty,
-    isLoading,
-    isFriendsViewMode,
-    title,
-    handleSlotPress,
-  } = useData({ viewMode });
+  const { data, title, showBadge } = useEventsByType({
+    viewMode,
+    type: HomeScreenTabs.AVAILABLE,
+  });
 
-  if (isLoading) {
-    return (
-      <Container gap="small" style={styles.container}>
-        <View style={styles.titleContainer}>
-          <Typography type="smallTitle" color="default">
-            {title}
-          </Typography>
-        </View>
-        <View style={styles.loadingContainer}>
-          <Loader visible={isLoading} />
-        </View>
-      </Container>
-    );
-  }
+  const renderItem = useCallback(
+    ({ item }: { item: Event.Item }) => {
+      return (
+        <CardItem
+          onPress={() => {}}
+          item={item}
+          variant={viewMode}
+          showBadge={showBadge}
+          type={HomeScreenTabs.AVAILABLE}
+        />
+      );
+    },
+    [viewMode],
+  );
 
   return (
-    <Container gap="small" style={styles.container}>
-      <View style={styles.titleContainer}>
-        <Typography type="smallTitle" color="default">
-          {title}
-        </Typography>
-      </View>
-
-      {isEmpty ? (
-        <EmptyState viewMode={viewMode} activeTab={HomeScreenTabs.AVAILABLE} />
-      ) : (
-        <View style={styles.listContainer}>
-          <SlotsList
-            data={isFriendsViewMode ? friendSlots : userSlots}
-            onSlotPress={handleSlotPress}
-            variant={viewMode}
+    <Container gap="none" style={styles.container}>
+      <FlatList
+        data={data}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.id.toString()}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.listContainer}
+        ListHeaderComponent={
+          <Typography type="smallTitle" color="default" style={styles.title}>
+            {title}
+          </Typography>
+        }
+        ListEmptyComponent={
+          <EmptyState
+            viewMode={viewMode}
+            activeTab={HomeScreenTabs.AVAILABLE}
           />
-        </View>
-      )}
+        }
+      />
     </Container>
   );
 };

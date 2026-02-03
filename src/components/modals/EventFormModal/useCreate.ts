@@ -13,8 +13,10 @@ export const useCreate = (onClose: (id: number) => void) => {
     emails,
     ...data
   }: Event.Form) => {
+    const { location, ...rest } = data;
     const newData = {
-      ...data,
+      ...rest,
+      ...(data.type !== 'AVAILABLE' && data.location && { location }),
       guestKids: guestKids.map(({ id }) => id),
       startDate: date.startDate.toISOString(),
       endDate: date.endDate.toISOString(),

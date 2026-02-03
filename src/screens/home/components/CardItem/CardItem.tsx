@@ -3,7 +3,6 @@ import { TouchableOpacity, View } from 'react-native';
 
 import { CardBadge, Avatar, Typography } from '@/components';
 import { CardBadgeVariant } from '@/components/base/CardBadge/CardBadge';
-import MessageIcon from '@/assets/icons/dot-message.svg';
 
 import {
   ViewMode,
@@ -12,15 +11,20 @@ import {
   CARD_TITLE,
 } from '../../constants';
 import { getStyles } from './styles';
-import { getPeriodLabel } from '@/helpers/getPeriodLabel';
+import {
+  getPeriodLabelWithTime,
+  getPeriodLabel,
+} from '@/helpers/getPeriodLabel';
 import { MockItem } from '../../mockData';
+import { Event } from '@/bus/event/namespace';
+import { NoteAccordion } from '@/components/modals/EventDetailModal/components/NoteField/components';
 
 interface Props {
-  item: MockItem;
+  item: Event.Item | MockItem;
   onPress?: () => void;
   variant?: ViewMode;
   showBadge: boolean;
-  type: HomeScreenTabs.HEADING | HomeScreenTabs.CAMP;
+  type: HomeScreenTabs.HEADING | HomeScreenTabs.CAMP | HomeScreenTabs.AVAILABLE;
 }
 
 export const CardItem: FC<Props> = ({
@@ -31,6 +35,11 @@ export const CardItem: FC<Props> = ({
   variant = ViewMode.Friends,
 }) => {
   const styles = getStyles(variant);
+
+  const timeLabel =
+    type === HomeScreenTabs.AVAILABLE
+      ? getPeriodLabelWithTime(item.startDate, item.endDate)
+      : getPeriodLabel(item.startDate, item.endDate);
 
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.6}>
@@ -45,15 +54,20 @@ export const CardItem: FC<Props> = ({
 
       <View style={styles.cardContent}>
         <View style={styles.avatar}>
-          {item.avatar && (
-            <Avatar variation={12} height={75} width={61} type="KID" />
+          {item.eventIcon && (
+            <Avatar
+              variation={item.eventIcon}
+              height={75}
+              width={61}
+              type="KID"
+            />
           )}
         </View>
 
         <View style={styles.textContent}>
           <View style={styles.nameTextContainer}>
             <Typography type="footnoteBold" color="default">
-              {item.name}
+              {item?.createdByUser?.name || 'Unknown'}
             </Typography>
             <Typography type="footnote" color="secondary">
               {CARD_TITLE[type]}
@@ -63,25 +77,15 @@ export const CardItem: FC<Props> = ({
             type="footnote"
             color="secondary"
             style={styles.subtitleText}>
-            {item.camp}
+            {item.location || 'Unknown'}
           </Typography>
           <Typography type="footnote" color="secondary">
-            {getPeriodLabel(item.startDate, item.endDate)}
+            {timeLabel}
           </Typography>
         </View>
       </View>
 
-      <View style={styles.messageContainer}>
-        <MessageIcon />
-        <Typography
-          type="bodySmall"
-          color="secondary"
-          style={styles.messageText}
-          numberOfLines={1}
-          selectable={false}>
-          {item.message}
-        </Typography>
-      </View>
+      {item.note && <NoteAccordion note={item.note} />}
     </TouchableOpacity>
   );
 };

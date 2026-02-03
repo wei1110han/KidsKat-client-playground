@@ -44,6 +44,7 @@ import {
   NOTES_PLACEHOLDERS,
   SHARE_TITLES,
 } from './constants';
+import { MAX_LOCATION_CHARS } from '@/constants';
 
 interface ConfirmModalState {
   type: ('date' | 'location')[];
@@ -78,7 +79,7 @@ type ModalTypes =
 const getError = (error: any): any => {
   if (error?.date?.date) return error?.date?.date;
 
-  const key = ['date', 'startTime', 'endTime'].find(key => error?.[key]);
+  const key = ['date', 'startTime', 'endTime'].find((key) => error?.[key]);
   if (!key) return null;
   return error[key as keyof typeof key];
 };
@@ -190,22 +191,25 @@ export const BaseInfoForm = ({
               )}
             />
 
-            <Controller
-              control={control}
-              name="location"
-              render={({
-                field: { value, onChange },
-                fieldState: { error },
-              }) => (
-                <Input
-                  value={value}
-                  error={error?.message}
-                  placeholder={LOCATION_PLACEHOLDERS[type]}
-                  onChangeText={onChange}
-                  maxChars={70}
-                />
-              )}
-            />
+            {type !== 'AVAILABLE' && (
+              <Controller
+                control={control}
+                name="location"
+                render={({
+                  field: { value, onChange },
+                  fieldState: { error },
+                }) => (
+                  <Input
+                    value={value}
+                    error={error?.message}
+                    placeholder={LOCATION_PLACEHOLDERS[type]}
+                    onChangeText={onChange}
+                    maxChars={MAX_LOCATION_CHARS}
+                    parseLinks
+                  />
+                )}
+              />
+            )}
 
             <Controller
               control={control}
@@ -230,7 +234,7 @@ export const BaseInfoForm = ({
                     contentContainerStyle={styles.children}
                     horizontal
                     showsHorizontalScrollIndicator={false}>
-                    {children.map(child => (
+                    {children.map((child) => (
                       <ShortChildCard
                         key={child.id}
                         child={child}
@@ -279,7 +283,7 @@ export const BaseInfoForm = ({
                       <PlusIcon color={palette.text.default} />
                     </IconButton>
 
-                    {groupKidsByFamily(value).map(child => (
+                    {groupKidsByFamily(value).map((child) => (
                       <View key={child.id} style={styles.receiver}>
                         <ShortChildCard child={child} isActive />
                         <IconButton
@@ -370,7 +374,7 @@ export const BaseInfoForm = ({
               render={({ field: { value } }) => (
                 <PrimaryButton
                   wrapperStyle={styles.button}
-                  rightIcon={props => (
+                  rightIcon={(props) => (
                     <CheckMarkIcon {...props} height={15} width={15} />
                   )}
                   disabled={!isValid || !isDirty}
@@ -384,7 +388,7 @@ export const BaseInfoForm = ({
               <SecondaryButton
                 wrapperStyle={styles.button}
                 onPress={() => setModalType('cancel-event')}
-                rightIcon={props => (
+                rightIcon={(props) => (
                   <CloseIcon {...props} width={12} height={12} />
                 )}>
                 Cancel event

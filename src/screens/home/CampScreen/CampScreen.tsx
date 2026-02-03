@@ -5,7 +5,7 @@ import { Container, Typography } from '@/components';
 import { EmptyState, CardItem } from '../components';
 
 import { HomeScreenTabs, ViewMode, VIEW_MODE_CONFIG } from '../constants';
-import { getStyles } from './styles';
+import { getStyles } from '../styles';
 import { MockItem } from '../mockData';
 import moment from 'moment';
 
@@ -15,7 +15,7 @@ interface Props {
 
 export const CampScreen: FC<Props> = ({ viewMode }) => {
   const styles = getStyles();
-  const { data, title, showBadge } = VIEW_MODE_CONFIG[viewMode];
+  const { data, title: getTitle, showBadge } = VIEW_MODE_CONFIG[viewMode];
 
   const sortedData = useMemo(
     () =>
@@ -41,7 +41,7 @@ export const CampScreen: FC<Props> = ({ viewMode }) => {
   );
 
   return (
-    <Container gap="small" style={styles.container}>
+    <Container gap="none" style={styles.container}>
       <FlatList
         data={sortedData}
         renderItem={renderItem}
@@ -50,7 +50,7 @@ export const CampScreen: FC<Props> = ({ viewMode }) => {
         contentContainerStyle={styles.listContainer}
         ListHeaderComponent={
           <Typography type="smallTitle" color="default" style={styles.title}>
-            {title}
+            {getTitle(HomeScreenTabs.CAMP)}
           </Typography>
         }
         ListEmptyComponent={

@@ -30,7 +30,7 @@ export const EventsSlideOnboarding = () => {
         </View>
         <View style={styles.typeWrapper}>
           <RightIcon />
-          <EventTypePlate type="OPEN_HOUSE" />
+          <EventTypePlate type="AVAILABLE" />
         </View>
       </View>
     </>
