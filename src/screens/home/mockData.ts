@@ -94,7 +94,7 @@ export const MOCK_USER: MockItem[] = [
     location: 'Kids stock',
     startDate: '2026-12-20T10:00:00Z',
     endDate: '2026-12-30T18:00:00Z',
-    note: "We're paying basketball, so feel free to join us!",
+    note: "We're paying basketball, so feel free to join us! We will be at the school ",
     eventIcon: 11,
     createdByUser: {
       name: 'Emilie',

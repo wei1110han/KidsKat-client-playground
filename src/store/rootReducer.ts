@@ -71,7 +71,6 @@ export type RootState = {
   onboarding: OnboardingState;
   subscription: SubscriptionState;
   group: GroupState;
-  availability: AvailabilityState;
   date: DateState;
   refresh: RefreshState;
 };

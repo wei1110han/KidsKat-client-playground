@@ -95,6 +95,8 @@ export const OPACITY = {
 
 export const MAX_LOCATION_CHARS = 70;
 
+export const CHARACTER_LIMIT = 40;
+
 // export const COUNTRY_CODES = [
 //   { name: 'Afghanistan', code: '+93' },
 //   { name: 'Albania', code: '+355' },

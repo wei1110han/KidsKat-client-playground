@@ -49,15 +49,17 @@ export const getEventDate = (event: Event.Item | null) => {
 };
 
 const getNewUniqueArray = (events: Event.Item[], newEvents: Event.Item[]) => {
-  const filteredArray: Event.Item[] = [];
+  const now = Date.now();
+  const seenIds = new Set<number>();
 
-  [...newEvents, ...events].forEach((item) => {
-    if (!filteredArray.some(({ id }) => id === item.id)) {
-      filteredArray.push(item);
-    }
+  return [...newEvents, ...events].filter(({ id, endDate, startDate }) => {
+    const eventTime = new Date(endDate || startDate).getTime();
+
+    if (eventTime < now || seenIds.has(id)) return false;
+
+    seenIds.add(id);
+    return true;
   });
-
-  return filteredArray;
 };
 
 const initialState: EventState = {
@@ -200,6 +202,7 @@ const slice = createSlice({
       const data = action.payload;
       if (!isApiError(data)) {
         state.list = getNewUniqueArray(state.list, data.data);
+
         state.newItems = data.offset
           ? [...state.newItems, ...data.data]
           : data.data;

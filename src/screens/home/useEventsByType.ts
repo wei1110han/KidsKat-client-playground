@@ -2,8 +2,6 @@ import { useSelector } from 'react-redux';
 import { HomeScreenTabs, VIEW_MODE_CONFIG, ViewMode } from './constants';
 import { getList } from '@/bus/event/selectors';
 import { userSelectors } from '@/bus/user';
-import moment from 'moment';
-import { Event } from '@/bus/event';
 import { filterAndSortEvents } from '@/helpers/filterAndSortEvents';
 
 interface Args {
