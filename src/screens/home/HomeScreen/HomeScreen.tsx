@@ -1,10 +1,10 @@
-import { Container, TabBar } from '@/components';
+import { TabBar } from '@/components';
 import { useCallback } from 'react';
 import { useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { TabView } from 'react-native-tab-view';
 import { ViewToggle } from '../components';
-import { getStyles } from './styles';
+import { styles } from './styles';
 import { useData } from './useData';
 
 import { RNTabBarProps, RNTabViewProps } from '@/types';
@@ -27,7 +27,6 @@ const TAB_BAR_OPTIONS: RNTabBarProps['options'] = Object.fromEntries(
 );
 
 export const HomeScreen = () => {
-  const styles = getStyles();
   const { width } = useWindowDimensions();
 
   const {
@@ -40,7 +39,14 @@ export const HomeScreen = () => {
 
   const renderTabBar: RNTabViewProps['renderTabBar'] = (
     props: RNTabBarProps,
-  ) => <TabBar {...props} options={TAB_BAR_OPTIONS} hideTitle />;
+  ) => (
+    <TabBar
+      {...props}
+      options={TAB_BAR_OPTIONS}
+      style={styles.tabBar}
+      hideTitle
+    />
+  );
 
   const renderScene: RNTabViewProps['renderScene'] = useCallback(
     ({ route }) => {
@@ -53,16 +59,14 @@ export const HomeScreen = () => {
 
   return (
     <SafeAreaView style={styles.wrapper} edges={['top']}>
-      <Container gap="small" style={styles.tabBarContainer}>
-        <TabView
-          swipeEnabled={false}
-          navigationState={{ index: activeTabIndex, routes: ROUTES }}
-          renderTabBar={renderTabBar}
-          renderScene={renderScene}
-          onIndexChange={setActiveTabIndex}
-          initialLayout={{ width }}
-        />
-      </Container>
+      <TabView
+        swipeEnabled={false}
+        navigationState={{ index: activeTabIndex, routes: ROUTES }}
+        renderTabBar={renderTabBar}
+        renderScene={renderScene}
+        onIndexChange={setActiveTabIndex}
+        initialLayout={{ width }}
+      />
 
       <ViewToggle
         activeTab={activeTab}

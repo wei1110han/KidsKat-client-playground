@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 
-import { CardBadge, Avatar, Typography } from '@/components';
+import { CardBadge, Avatar, Typography, NoteField } from '@/components';
 import { CardBadgeVariant } from '@/components/base/CardBadge/CardBadge';
 
 import {
@@ -17,7 +17,6 @@ import {
 } from '@/helpers/getPeriodLabel';
 import { MockItem } from '../../mockData';
 import { Event } from '@/bus/event/namespace';
-import { NoteAccordion } from '@/components/modals/EventDetailModal/components/NoteField/components';
 
 interface Props {
   item: Event.Item | MockItem;
@@ -85,7 +84,7 @@ export const CardItem: FC<Props> = ({
         </View>
       </View>
 
-      {item.note && <NoteAccordion note={item.note} />}
+      {item.note && <NoteField note={item.note} />}
     </TouchableOpacity>
   );
 };

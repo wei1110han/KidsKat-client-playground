@@ -51,7 +51,7 @@ export const CARD_TITLE: Record<HomeScreenTabs, string> = {
   [HomeScreenTabs.HEADING]: ` is heading to`,
   [HomeScreenTabs.CAMP]: ` goes to camp`,
   [HomeScreenTabs.AVAILABLE]: ` is available`,
-  [HomeScreenTabs.INVITES]: '',
+  [HomeScreenTabs.INVITES]: ` invited you to`,
 };
 
 export const UNKNOWN = 'Unknown';

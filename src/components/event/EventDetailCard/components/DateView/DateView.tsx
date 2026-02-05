@@ -1,17 +1,22 @@
-import { Typography } from '@/components/base';
+import { Typography, TypographyProps } from '@/components/base';
 import { FC } from 'react';
 import { useData } from './useData';
+import { styles } from './styles';
 
 interface Props {
   startDate: string;
   endDate: string;
   showOnlyMonths?: boolean;
+  type?: TypographyProps['type'];
+  color?: TypographyProps['color'];
 }
 
 export const DateView: FC<Props> = ({
   endDate,
   startDate,
   showOnlyMonths,
+  type = 'hintMedium',
+  color = 'secondary',
 }) => {
   const { fullTimeRangeInMonths, fullTimeRange } = useData({
     endDate,
@@ -19,7 +24,7 @@ export const DateView: FC<Props> = ({
   });
 
   return (
-    <Typography type="hintMedium" color="secondary">
+    <Typography type={type} color={color} style={styles.shrink}>
       {showOnlyMonths ? fullTimeRangeInMonths : fullTimeRange}
     </Typography>
   );

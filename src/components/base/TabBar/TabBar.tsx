@@ -1,7 +1,7 @@
 import { FC, useCallback } from 'react';
 import { Animated, View, ViewStyle } from 'react-native';
 
-import { TouchableButton } from '@/components/buttons';
+import { TouchableButton } from '@/components';
 import palette from '@/themes/palettes/light.palette';
 import { Typography } from '../Typography';
 import { ICON_SIZE } from './constants';
@@ -17,7 +17,6 @@ interface Props extends RNTabBarProps {
 export const TabBar: FC<Props> = ({
   navigationState,
   jumpTo,
-  position,
   style,
   activeColor = palette.text.blue,
   inactiveColor = palette.text.default,
@@ -26,7 +25,7 @@ export const TabBar: FC<Props> = ({
 }) => {
   const styles = getStyles();
   const { animatedIndicatorStyle, handleTabsContainerLayout, isAnimating } =
-    useAnimation({ navigationState, position });
+    useAnimation({ navigationState });
 
   const handleTabPress = useCallback(
     (routeKey: string) => {

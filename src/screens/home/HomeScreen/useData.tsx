@@ -19,6 +19,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useCopilot } from 'react-native-copilot';
 import { useSelector } from 'react-redux';
 import { COMMON_EVENT_PARAMS, HomeScreenTabs, ViewMode } from '../constants';
+import { EVENTS_FETCH_PARAMS } from './constants';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
@@ -28,7 +29,7 @@ export const useData = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isEventsInView, setIsEventsInView] = useState(false);
   const [isQuickTourModalVisible, setIsQuickTourModalVisible] = useState(false);
-  const [viewMode, setViewMode] = useState<ViewMode>(ViewMode.Mine);
+  const [viewMode, setViewMode] = useState<ViewMode>(ViewMode.Friends);
   const [activeTabIndex, setActiveTabIndex] = useState(0);
 
   const activeTab = useMemo(() => {
@@ -158,6 +159,11 @@ export const useData = () => {
         ),
     [newEvents],
   );
+
+  useQueryRefresh({
+    fetcher: eventActions.fetchMainItemsAsync,
+    params: EVENTS_FETCH_PARAMS,
+  });
 
   return {
     active,

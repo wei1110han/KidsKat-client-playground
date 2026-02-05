@@ -1,10 +1,14 @@
-import { LayoutChangeEvent, StyleProp, ViewStyle } from 'react-native';
-import { useEffect, useMemo, useState } from 'react';
-
-import { TIMEOUT } from './constants';
+import {
+  LayoutChangeEvent,
+  StyleProp,
+  ViewStyle,
+  Animated,
+} from 'react-native';
+import { useEffect, useRef, useState } from 'react';
 import { RNTabBarProps } from '@/types';
+import { TIMEOUT } from './constants';
 
-type AnimationProps = Pick<RNTabBarProps, 'navigationState' | 'position'>;
+type AnimationProps = Pick<RNTabBarProps, 'navigationState'>;
 
 type AnimationReturn = {
   animatedIndicatorStyle: StyleProp<ViewStyle>;
@@ -14,7 +18,6 @@ type AnimationReturn = {
 
 export const useAnimation = ({
   navigationState,
-  position,
 }: AnimationProps): AnimationReturn => {
   const [isAnimating, setIsAnimating] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(navigationState.index);
@@ -33,6 +36,7 @@ export const useAnimation = ({
   }, [navigationState.index, currentIndex]);
 
   const [containerWidth, setContainerWidth] = useState(0);
+  const translateX = useRef(new Animated.Value(0)).current;
 
   const handleTabsContainerLayout = (e: LayoutChangeEvent): void => {
     const { width } = e.nativeEvent.layout;
@@ -44,30 +48,21 @@ export const useAnimation = ({
 
   const tabWidth = containerWidth / tabCount;
 
-  const inputRange = navigationState.routes.map((_, i) => i);
+  useEffect(() => {
+    if (tabWidth === 0) return;
 
-  const outputRange = navigationState.routes.map((_, i) => i * tabWidth);
+    Animated.spring(translateX, {
+      toValue: navigationState.index * tabWidth,
+      useNativeDriver: true,
+      stiffness: 200,
+      damping: 25,
+    }).start();
+  }, [navigationState.index, tabWidth, translateX]);
 
-  const translateX = useMemo(
-    () =>
-      position.interpolate({
-        inputRange,
-        outputRange,
-      }),
-    [inputRange, outputRange, position],
-  );
-
-  const animatedIndicatorStyle = useMemo(
-    () => ({
-      width: tabWidth,
-      transform: [
-        {
-          translateX,
-        },
-      ],
-    }),
-    [tabWidth, translateX],
-  );
+  const animatedIndicatorStyle = {
+    width: tabWidth,
+    transform: [{ translateX }],
+  };
 
   return {
     animatedIndicatorStyle,

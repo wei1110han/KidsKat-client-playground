@@ -278,6 +278,8 @@ export const useData = ({ id, onClose }: Props) => {
     }
   }, [isChildrenSet, accepted, detail]);
 
+  const contactPhoneNumber = detail?.createdByUser?.phoneNumber;
+
   return {
     isLoading: isLoading && detail?.id !== id,
     isLoadingActions,
@@ -301,5 +303,6 @@ export const useData = ({ id, onClose }: Props) => {
     onUpdateNoteToHost,
     guestNoteFromMyFamily,
     guestNotesByFamilyId,
+    contactPhoneNumber,
   };
 };

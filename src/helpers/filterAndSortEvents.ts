@@ -1,5 +1,6 @@
 import { HomeScreenTabs, ViewMode } from '@/screens/home/constants';
 import { Event } from '@/bus/event';
+import moment from 'moment';
 
 export const filterAndSortEvents = (
   list: Event.Item[],
@@ -11,7 +12,10 @@ export const filterAndSortEvents = (
 
   return list
     .filter((item) => {
-      if (item.type !== type) return false;
+      const isPast = moment(item.endDate).isBefore();
+      const noSuchType = item.type !== type;
+
+      if (isPast || noSuchType) return false;
 
       const isMine = item.createdByUser?.id === userId;
 

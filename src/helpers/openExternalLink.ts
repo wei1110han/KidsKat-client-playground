@@ -6,6 +6,8 @@ export const openExternalLink = async (
   onSuccess?: () => void,
   customError?: string,
 ): Promise<void> => {
+  onSuccess?.();
+
   try {
     if (!link) {
       showToast({
@@ -18,7 +20,6 @@ export const openExternalLink = async (
     }
 
     await Linking.openURL(link);
-    onSuccess?.();
   } catch (error) {
     const message = customError ?? (error as Error).message;
 

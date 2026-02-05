@@ -1,11 +1,11 @@
 import { FC, useCallback, useMemo } from 'react';
 import { FlatList } from 'react-native';
 
-import { Container, Typography } from '@/components';
+import { Typography } from '@/components';
 import { EmptyState, CardItem } from '../components';
 
 import { HomeScreenTabs, ViewMode, VIEW_MODE_CONFIG } from '../constants';
-import { getStyles } from '../styles';
+import { commonStyles } from '../commonStyles';
 import { MockItem } from '../mockData';
 import moment from 'moment';
 
@@ -14,7 +14,6 @@ interface Props {
 }
 
 export const CampScreen: FC<Props> = ({ viewMode }) => {
-  const styles = getStyles();
   const { data, title: getTitle, showBadge } = VIEW_MODE_CONFIG[viewMode];
 
   const sortedData = useMemo(
@@ -41,22 +40,23 @@ export const CampScreen: FC<Props> = ({ viewMode }) => {
   );
 
   return (
-    <Container gap="none" style={styles.container}>
-      <FlatList
-        data={sortedData}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.id}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.listContainer}
-        ListHeaderComponent={
-          <Typography type="smallTitle" color="default" style={styles.title}>
-            {getTitle(HomeScreenTabs.CAMP)}
-          </Typography>
-        }
-        ListEmptyComponent={
-          <EmptyState viewMode={viewMode} activeTab={HomeScreenTabs.CAMP} />
-        }
-      />
-    </Container>
+    <FlatList
+      data={sortedData}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id}
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={commonStyles.listContainer}
+      ListHeaderComponent={
+        <Typography
+          type="smallTitle"
+          color="default"
+          style={commonStyles.title}>
+          {getTitle(HomeScreenTabs.CAMP)}
+        </Typography>
+      }
+      ListEmptyComponent={
+        <EmptyState viewMode={viewMode} activeTab={HomeScreenTabs.CAMP} />
+      }
+    />
   );
 };

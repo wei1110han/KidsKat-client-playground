@@ -1,4 +1,4 @@
-import { Typography } from '@/components/base';
+import { Typography, TypographyProps } from '@/components';
 import { useEffect, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 
@@ -11,9 +11,10 @@ import { CHARACTER_LIMIT, OPACITY } from '@/constants';
 
 interface Props {
   note: string;
+  type?: TypographyProps['type'];
 }
 
-export const NoteAccordion = ({ note }: Props) => {
+export const NoteAccordion = ({ note, type = 'bodyLight' }: Props) => {
   const [isOpened, setIsOpened] = useState(false);
 
   useEffect(() => {
@@ -29,11 +30,11 @@ export const NoteAccordion = ({ note }: Props) => {
         onPress={() => hasMoreThanOneLine && setIsOpened(!isOpened)}
         activeOpacity={activeOpacity}
         style={styles.header}>
-        <NoteIcon color={palette.text.secondary} />
+        <NoteIcon color={palette.text.tertiary} />
 
         <View style={styles.text}>
           <Typography
-            type="bodyLight"
+            type={type}
             selectable={false}
             numberOfLines={isOpened ? undefined : 1}>
             {note}

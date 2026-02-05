@@ -4,4 +4,11 @@ export interface Props {
   note: string;
   onChange: (value: string) => void;
   type?: 'noteToHost' | 'noteToFriend' | 'noteToGuests';
+  phoneNumber?: string;
+}
+
+export enum ModalType {
+  None = 'none',
+  ContactFriend = 'contact-friend',
+  HostInfo = 'host-info',
 }

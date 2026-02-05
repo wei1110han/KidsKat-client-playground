@@ -1,17 +1,18 @@
-import { ActionSheetLayout } from '@/components/layouts';
+import {
+  ActionSheetLayout,
+  Container,
+  Typography,
+  ShortChildCard,
+  PrimaryButton,
+  SecondaryButton,
+  EventDetailCard,
+  EventDetailCardVariants,
+} from '@/components';
 import { useData } from './useData';
-import { Container, Typography } from '@/components/base';
-import { ShortChildCard } from '@/components/cards';
 import { FlatList, ScrollView, View } from 'react-native';
 import { useMemo } from 'react';
 import { styles } from './styles';
-import {
-  Emails,
-  EventDetailCard,
-  IncomingChildrenView,
-  LocationModal,
-} from './components';
-import { PrimaryButton, SecondaryButton } from '@/components/buttons';
+import { Emails, IncomingChildrenView, LocationModal } from './components';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import EditIcon from '@/assets/icons/edit.svg';
@@ -69,6 +70,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     onCreateNoteToHost,
     onUpdateNoteToHost,
     guestNoteFromMyFamily,
+    contactPhoneNumber,
   } = useData({ id, onClose });
 
   const _id = useMemo(
@@ -102,6 +104,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
           <ScrollView showsVerticalScrollIndicator={false}>
             <Container gap="small">
               <EventDetailCard
+                variant={EventDetailCardVariants.Extended}
                 event={detail}
                 onExpandHosts={() => {
                   if (detail.hostKids.length > 1) {
@@ -189,6 +192,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 ) : detail.type === 'AVAILABLE' ? (
                   <SecondaryButton
                     onPress={() => setModalType('contact-friend')}
+                    disabled={!contactPhoneNumber}
                     wrapperStyle={styles.button}>
                     Contact Friend
                   </SecondaryButton>
@@ -282,6 +286,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
           onClose={() => setModalType('')}
           visible={modalType === 'note-to-host'}
           note={guestNoteFromMyFamily?.note || ''}
+          phoneNumber={contactPhoneNumber}
           onChange={
             guestNoteFromMyFamily ? onUpdateNoteToHost : onCreateNoteToHost
           }
@@ -340,9 +345,9 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
           visible={modalType === 'subscription-limit'}
         />
 
-        {detail?.createdByUser?.phoneNumber && (
+        {contactPhoneNumber && (
           <PhoneActionsModal
-            phone={detail.createdByUser.phoneNumber}
+            phone={contactPhoneNumber}
             visible={modalType === 'contact-friend'}
             onClose={() => setModalType('')}
           />

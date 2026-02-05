@@ -1,7 +1,7 @@
 export const NOTE_CONFIG = {
   noteToHost: {
     title: 'Note to host',
-    buttonTitle: 'Send',
+    buttonTitle: 'Send my note',
   },
   noteToFriend: {
     title: 'Note to your friends',

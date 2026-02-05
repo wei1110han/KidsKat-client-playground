@@ -1,27 +1,33 @@
-import { Container, ExtendedScrollView } from '@/components/base';
-import { MultilineInput } from '@/components/inputs';
-import { ActionSheetLayout } from '@/components/layouts';
+import {
+  Container,
+  ExtendedScrollView,
+  MultilineInput,
+  ActionSheetLayout,
+  PrimaryButton,
+  SecondaryButton,
+  PhoneActionsModal,
+  NoteToHostInfoModal,
+} from '@/components';
 
 import CheckMark from '@/assets/icons/check-mark.svg';
 import InfoIcon from '@/assets/icons/info.svg';
-import { PrimaryButton } from '@/components/buttons';
 import { styles } from './styles';
 import { Pressable } from 'react-native';
-import { NoteToHostInfoModal } from '../../../../../NoteToHostInfoModal';
 import palette from '@/themes/palettes/light.palette';
 import { useData } from './useData';
-import { Props } from './types';
+import { ModalType, Props } from './types';
 
 export const NoteModal = (props: Props) => {
   const {
     ref,
     value,
-    shouldShowInfoModal,
     title,
     buttonTitle,
     setValue,
-    setShouldShowInfoModal,
     handleSubmitNote,
+    modalType,
+    setModalType,
+    handleCloseModal,
   } = useData(props);
 
   return (
@@ -31,7 +37,7 @@ export const NoteModal = (props: Props) => {
       title={title}
       rightIcon={
         props.type === 'noteToHost' ? (
-          <Pressable onPress={() => setShouldShowInfoModal(true)}>
+          <Pressable onPress={() => setModalType(ModalType.HostInfo)}>
             <InfoIcon color={palette.text.darkDisabled} />
           </Pressable>
         ) : undefined
@@ -52,19 +58,35 @@ export const NoteModal = (props: Props) => {
         </Container>
       </ExtendedScrollView>
 
-      <Container>
+      <Container style={styles.footer}>
         <PrimaryButton
-          rightIcon={props => <CheckMark {...props} width={12} height={12} />}
+          rightIcon={(props) => <CheckMark {...props} width={12} height={12} />}
           onPress={handleSubmitNote}
           disabled={!value.length}>
           {buttonTitle}
         </PrimaryButton>
+
+        {props.type === 'noteToHost' && (
+          <SecondaryButton
+            disabled={!props?.phoneNumber}
+            onPress={() => setModalType(ModalType.ContactFriend)}>
+            Contact Friend
+          </SecondaryButton>
+        )}
       </Container>
 
       <NoteToHostInfoModal
-        visible={shouldShowInfoModal}
-        onClose={() => setShouldShowInfoModal(false)}
+        visible={modalType === ModalType.HostInfo}
+        onClose={handleCloseModal}
       />
+
+      {props?.phoneNumber && (
+        <PhoneActionsModal
+          phone={props.phoneNumber}
+          visible={modalType === ModalType.ContactFriend}
+          onClose={handleCloseModal}
+        />
+      )}
     </ActionSheetLayout>
   );
 };

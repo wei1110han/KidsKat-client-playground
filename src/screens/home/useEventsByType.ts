@@ -1,8 +1,9 @@
 import { useSelector } from 'react-redux';
 import { HomeScreenTabs, VIEW_MODE_CONFIG, ViewMode } from './constants';
-import { getList } from '@/bus/event/selectors';
 import { userSelectors } from '@/bus/user';
 import { filterAndSortEvents } from '@/helpers/filterAndSortEvents';
+import { eventSelectors } from '@/bus/event';
+import { useMemo } from 'react';
 
 interface Args {
   viewMode: ViewMode;
@@ -13,9 +14,12 @@ export const useEventsByType = ({ viewMode, type }: Args) => {
   const { showBadge, title: getTitle } = VIEW_MODE_CONFIG[viewMode];
 
   const user = useSelector(userSelectors.getMe);
-  const list = useSelector(getList);
+  const list = useSelector(eventSelectors.getMainItems);
 
-  const data = filterAndSortEvents(list, type, viewMode, user?.id);
+  const data = useMemo(
+    () => filterAndSortEvents(list, type, viewMode, user?.id),
+    [list, type, viewMode, user?.id],
+  );
 
   return {
     showBadge,

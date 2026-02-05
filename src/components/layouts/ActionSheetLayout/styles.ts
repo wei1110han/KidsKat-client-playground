@@ -1,5 +1,5 @@
 import palette from '@/themes/palettes/light.palette';
-import { Platform, StatusBar, StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 interface Props {
   bottom: number;
@@ -13,6 +13,8 @@ export const getStyles = ({ bottom, height, keyboardHeight, top }: Props) =>
     safeAreaView: {
       flex: 1,
       zIndex: 3,
+      paddingBottom: bottom,
+      paddingTop: top,
     },
     blur: {
       ...StyleSheet.absoluteFillObject,

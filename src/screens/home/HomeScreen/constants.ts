@@ -8,6 +8,7 @@ import HeadingIcon from '@/assets/icons/navigation/heading.svg';
 import CampIcon from '@/assets/icons/navigation/camp.svg';
 import InvitesIcon from '@/assets/icons/navigation/invites.svg';
 import { EVENT_COLORS } from '@/bus/event';
+import moment from 'moment';
 
 export const ROUTES = [
   { key: HomeScreenTabs.AVAILABLE, title: '' },
@@ -31,4 +32,10 @@ export const TAB_ICON_MAP = {
   },
   [HomeScreenTabs.CAMP]: { Icon: CampIcon, color: EVENT_COLORS.CAMP },
   [HomeScreenTabs.INVITES]: { Icon: InvitesIcon, color: EVENT_COLORS.INVITE },
+};
+
+export const EVENTS_FETCH_PARAMS = {
+  startDate: moment().toISOString(),
+  endDate: moment().add(1, 'month').toISOString(),
+  withoutLoading: true,
 };

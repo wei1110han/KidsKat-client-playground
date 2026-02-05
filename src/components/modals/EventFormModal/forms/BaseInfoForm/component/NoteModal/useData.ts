@@ -1,7 +1,7 @@
 import { useKeyboardContext } from '@/hooks';
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { TextInput } from 'react-native';
-import { Props } from './types';
+import { ModalType, Props } from './types';
 import { NOTE_CONFIG } from './constants';
 
 export const useData = ({
@@ -13,7 +13,9 @@ export const useData = ({
 }: Props) => {
   const ref = useRef<TextInput>(null);
   const [value, setValue] = useState(note);
-  const [shouldShowInfoModal, setShouldShowInfoModal] = useState(false);
+  const [modalType, setModalType] = useState<ModalType>(ModalType.None);
+
+  const handleCloseModal = () => setModalType(ModalType.None);
 
   const { isOpened } = useKeyboardContext();
 
@@ -43,11 +45,12 @@ export const useData = ({
   return {
     ref,
     value,
-    shouldShowInfoModal,
     title,
     buttonTitle,
     setValue,
     handleSubmitNote,
-    setShouldShowInfoModal,
+    modalType,
+    setModalType,
+    handleCloseModal,
   };
 };

@@ -1,0 +1,1 @@
+export { ExtendedView } from './ExtendedView';

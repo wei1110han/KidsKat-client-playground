@@ -46,13 +46,13 @@ export const Input = forwardRef<TextInput, Props>(
             .split('/')[0];
 
           return (
-            <Typography color="blue" isUnderline>
+            <Typography key={index} color="blue" isUnderline>
               {domain}
             </Typography>
           );
         }
 
-        return <Typography>{part}</Typography>;
+        return <Typography key={index}>{part}</Typography>;
       });
     };
 

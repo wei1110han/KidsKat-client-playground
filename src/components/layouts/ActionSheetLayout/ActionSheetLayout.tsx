@@ -1,8 +1,6 @@
 import {
-  KeyboardAvoidingView,
   Modal,
   ModalProps,
-  Platform,
   StyleProp,
   TouchableOpacity,
   View,
@@ -12,17 +10,14 @@ import {
 import { BlurView } from '@react-native-community/blur';
 import { getStyles } from './styles';
 import palette from '@/themes/palettes/light.palette';
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Container, Typography, Loader } from '../../base';
 import { IconButton } from '../../buttons';
 import CloseIcon from '@/assets/icons/close.svg';
 import { ReactNode } from 'react';
 import { ToastLayout } from '@/layouts';
-import { BEHAVIOR } from '@/constants';
 import { useKeyboardContext } from '@/hooks';
+import { KeyboardAvoidingView } from '@/components';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
@@ -40,8 +35,6 @@ export interface Props extends Omit<ModalProps, Excluded> {
   contentStyle?: StyleProp<ViewStyle>;
   isLastInStack?: boolean;
 }
-
-const Wrapper = Platform.OS === 'ios' ? KeyboardAvoidingView : View;
 
 export const ActionSheetLayout = ({
   children,
@@ -76,9 +69,9 @@ export const ActionSheetLayout = ({
       />
 
       <View style={styles.footer} />
-      <SafeAreaView style={styles.safeAreaView}>
+      <View style={styles.safeAreaView}>
         <Loader visible={isLoading} />
-        <Wrapper behavior={BEHAVIOR} style={styles.avoiding}>
+        <KeyboardAvoidingView style={styles.avoiding}>
           <View style={[styles.content, contentStyle]}>
             <Container
               gap="small"
@@ -113,9 +106,9 @@ export const ActionSheetLayout = ({
 
             {children}
           </View>
-        </Wrapper>
+        </KeyboardAvoidingView>
         {isLastInStack && <ToastLayout />}
-      </SafeAreaView>
+      </View>
     </Modal>
   );
 };
