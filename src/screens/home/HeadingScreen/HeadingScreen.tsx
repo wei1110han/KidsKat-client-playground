@@ -31,7 +31,7 @@ export const HeadingScreen: FC<Props> = ({ viewMode }) => {
         />
       );
     },
-    [viewMode],
+    [showBadge, viewMode],
   );
 
   return (

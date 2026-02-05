@@ -1,22 +1,33 @@
 module.exports = {
   root: true,
-  extends: '@react-native-community',
+  extends: [
+    '@react-native',
+    'plugin:@typescript-eslint/recommended',
+    'prettier',
+  ],
   parser: '@typescript-eslint/parser',
-  plugins: ['@typescript-eslint', 'jest'],
+  plugins: ['@typescript-eslint', 'jest', 'unused-imports'],
   env: {
     'jest/globals': true,
   },
-  overrides: [
-    {
-      files: ['*.ts', '*.tsx', '*.js'],
-      rules: {
-        '@typescript-eslint/no-shadow': 'off',
-        'no-shadow': 'off',
-        'no-undef': 'off',
-        '@typescript-eslint/no-unused-vars': 'off',
-        'react-native/no-inline-styles': 'off',
-        'react-hooks/exhaustive-deps': 'off',
-      },
-    },
-  ],
+  rules: {
+    // React in scope
+    'react/react-in-jsx-scope': 'off',
+    'react/jsx-uses-react': 'off',
+    // Turn on hook dependecies
+    'react-hooks/exhaustive-deps': 'warn',
+    'react-hooks/rules-of-hooks': 'error',
+
+    // Remove unused imports
+    'unused-imports/no-unused-imports': 'error',
+    '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
+
+    // clear console.log
+    'no-console': ['warn', { allow: ['warn', 'error'] }],
+
+    'no-shadow': 'off',
+    '@typescript-eslint/no-shadow': 'error',
+    '@typescript-eslint/func-call-spacing': 'off',
+    '@typescript-eslint/no-require-imports': 'off',
+  },
 };

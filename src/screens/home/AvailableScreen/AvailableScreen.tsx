@@ -1,5 +1,5 @@
 import { Container, Typography } from '@/components';
-import { FC, useCallback, useMemo } from 'react';
+import { FC, useCallback } from 'react';
 import { FlatList } from 'react-native';
 import { CardItem, EmptyState } from '../components';
 import { HomeScreenTabs, ViewMode } from '../constants';
@@ -30,7 +30,7 @@ export const AvailableScreen: FC<Props> = ({ viewMode }) => {
         />
       );
     },
-    [viewMode],
+    [showBadge, viewMode],
   );
 
   return (
