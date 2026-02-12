@@ -1,16 +1,16 @@
 import { useSelector } from 'react-redux';
-import { HomeScreenTabs, VIEW_MODE_CONFIG, ViewMode } from './constants';
 import { userSelectors } from '@/bus/user';
 import { filterAndSortEvents } from '@/helpers/filterAndSortEvents';
 import { eventSelectors } from '@/bus/event';
 import { useMemo } from 'react';
+import { HomeScreenTabs, VIEW_MODE_CONFIG, ViewMode } from '../../constants';
 
 interface Args {
   viewMode: ViewMode;
   type: HomeScreenTabs;
 }
 
-export const useEventsByType = ({ viewMode, type }: Args) => {
+export const useData = ({ viewMode, type }: Args) => {
   const { showBadge, title: getTitle } = VIEW_MODE_CONFIG[viewMode];
 
   const user = useSelector(userSelectors.getMe);

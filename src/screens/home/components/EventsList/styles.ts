@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-export const commonStyles = StyleSheet.create({
+export const styles = StyleSheet.create({
   title: {
     textAlign: 'center',
     marginBottom: 32,
