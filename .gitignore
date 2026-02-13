@@ -66,7 +66,8 @@ ios/Gemfile.lock
 # testing
 /coverage
 
-/.env
+.env*
+!.env.example
 
 # Yarn
 .yarn/*
@@ -75,3 +76,6 @@ ios/Gemfile.lock
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# AI context files
+CLAUDE.md
