@@ -62,7 +62,7 @@ export const NoteModal = (props: Props) => {
         <PrimaryButton
           rightIcon={(props) => <CheckMark {...props} width={12} height={12} />}
           onPress={handleSubmitNote}
-          disabled={!value.length}>
+          disabled={!!value?.length && !value?.trim()?.length}>
           {buttonTitle}
         </PrimaryButton>
 

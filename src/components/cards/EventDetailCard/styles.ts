@@ -12,15 +12,12 @@ export const getStyles = ({ isMine, isPreviouslyAccepted }: Args) => {
   return StyleSheet.create({
     wrapper: {
       position: 'relative',
-      gap: 20,
       borderRadius: 20,
       borderTopRightRadius: isMine || isPreviouslyAccepted ? 5 : undefined,
       borderWidth: 1,
       borderColor: accentColor,
-      paddingVertical: 20,
-      paddingHorizontal: 24,
       overflow: 'hidden',
-      width: '100%',
+      paddingHorizontal: 24,
     },
     label: {
       position: 'absolute',

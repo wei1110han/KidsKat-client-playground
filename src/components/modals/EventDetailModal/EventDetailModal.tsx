@@ -83,6 +83,10 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
     [detail],
   );
 
+  const isInvite = detail?.type === 'INVITE';
+  const isAvailable = detail?.type === 'AVAILABLE';
+  const canDuplicate = isEnded || (isMine && !isInvite);
+
   return (
     detail && (
       <ActionSheetLayout
@@ -117,7 +121,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                 onOpenLocationModal={() => setModalType('location')}
               />
 
-              {detail.type === 'INVITE' && (
+              {isInvite && (
                 <View
                   style={[
                     styles.children,
@@ -189,14 +193,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                     wrapperStyle={styles.button}>
                     Edit
                   </SecondaryButton>
-                ) : detail.type === 'AVAILABLE' ? (
-                  <SecondaryButton
-                    onPress={() => setModalType('contact-friend')}
-                    disabled={!contactPhoneNumber}
-                    wrapperStyle={styles.button}>
-                    Contact Friend
-                  </SecondaryButton>
-                ) : (
+                ) : isInvite ? (
                   <PrimaryButton
                     disabled={!isCanEdited || !isUpdated}
                     rightIcon={(props) => (
@@ -206,44 +203,40 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                     wrapperStyle={styles.button}>
                     Save
                   </PrimaryButton>
+                ) : (
+                  <SecondaryButton
+                    onPress={() => setModalType('contact-friend')}
+                    disabled={!contactPhoneNumber}
+                    wrapperStyle={styles.button}>
+                    Contact Friend
+                  </SecondaryButton>
                 )}
 
-                {isEnded ? (
+                {canDuplicate && (
                   <SecondaryButton
                     rightIcon={DuplicateIcon}
                     onPress={onDuplicate}
                     wrapperStyle={styles.button}>
                     Duplicate
                   </SecondaryButton>
-                ) : isMine ? (
-                  detail.type === 'INVITE' ? (
-                    <SecondaryButton
-                      rightIcon={MeatballsIcon}
-                      onPress={onDuplicate}
-                      wrapperStyle={styles.button}
-                    />
-                  ) : (
-                    <SecondaryButton
-                      rightIcon={DuplicateIcon}
-                      onPress={onDuplicate}
-                      wrapperStyle={styles.button}>
-                      Duplicate
-                    </SecondaryButton>
-                  )
-                ) : detail.type === 'INVITE' ? (
+                )}
+
+                {!isEnded && isInvite && (
                   <SecondaryButton
-                    rightIcon={NoteIcon}
+                    rightIcon={isMine ? MeatballsIcon : NoteIcon}
                     onPress={onDuplicate}
                     wrapperStyle={styles.button}
                   />
-                ) : detail.type === 'AVAILABLE' ? (
+                )}
+
+                {!isEnded && !isMine && isAvailable && (
                   <PrimaryButton
                     rightIcon={HappyIcon}
                     onPress={() => setModalType('create-invite')}
                     wrapperStyle={styles.button}>
                     Invite
                   </PrimaryButton>
-                ) : null}
+                )}
               </View>
             </Container>
           </ScrollView>

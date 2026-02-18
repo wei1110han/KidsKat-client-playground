@@ -36,14 +36,21 @@ export const fetchDetail = createAsyncThunk(
         getState() as RootState,
       );
 
-      if (detail) {
-        dispatch(eventActions.saveDetail(detail));
-
-        if (!isAPIConnected) {
-          return detail;
+      if (!detail && !withoutLoading) {
+        const currentDetail = eventSelectors.getDetail(
+          getState() as RootState,
+        );
+        if (currentDetail?.id !== payload.id) {
+          dispatch(eventActions.clearDetail());
         }
-      } else {
-        dispatch(eventActions.clearDetail());
+      }
+
+      if (detail && !withoutLoading) {
+        dispatch(eventActions.saveDetail(detail));
+      }
+
+      if (detail && !isAPIConnected) {
+        return detail;
       }
 
       if (!withoutLoading) {

@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
   subTitle: {
     fontSize: 20,
     fontWeight: '600',
-    lineHeight: 22,
+    lineHeight: 24,
     fontFamily: Fonts.semiBold,
   },
   headlineLower: {

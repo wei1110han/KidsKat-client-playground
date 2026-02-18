@@ -5,14 +5,9 @@ import {
   Header,
   IconButton,
   NotificationCard,
-  TertiaryButton,
   Typography,
 } from '@/components';
-import {
-  FlatList,
-  View,
-  useWindowDimensions,
-} from 'react-native';
+import { FlatList, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import TrashIcon from '@/assets/icons/trash.svg';
@@ -20,7 +15,7 @@ import EmptyIcon from './assets/icon.svg';
 
 import { useData } from './useData';
 import { getStyles } from './styles';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import { ClientScreenProps } from '@/navigation/navigators/client';
 import { Routes } from '@/navigation/helpers/Routes';

@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios';
-import { API_BASE_DEV, API_BASE_PROD, API_BASE_STAGE } from '@env';
+import { API_BASE_DEV } from '@env';
 import { store } from '@/store';
 import { authActions, authSelectors } from '@/bus/auth';
 import { isApiError } from '@/guards';
@@ -29,7 +29,7 @@ export const init = () => {
           config.headers.Authorization = `Bearer ${token}`;
         }
 
-        config.headers['timezoneOffset'] = new Date().getTimezoneOffset() / 60;
+        config.headers.timezoneOffset = new Date().getTimezoneOffset() / 60;
       }
 
       return config;

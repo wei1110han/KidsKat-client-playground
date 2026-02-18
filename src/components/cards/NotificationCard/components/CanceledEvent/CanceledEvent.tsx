@@ -9,16 +9,17 @@ import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { EVENT_COLORS, Event } from '@/bus/event';
 import { useMemo } from 'react';
-import { dateHandler } from '@/lib';
 import { EventDate } from '../components';
 
 interface Props {
   notification: Notification.Item;
 
   onRemove: () => void;
+
+  onPress: () => void;
 }
 
-export const CanceledEvent = ({ notification, onRemove }: Props) => {
+export const CanceledEvent = ({ notification, onRemove, onPress }: Props) => {
   const name = useMemo(() => {
     if (!notification.event) return;
 
@@ -31,7 +32,7 @@ export const CanceledEvent = ({ notification, onRemove }: Props) => {
   }, [notification]);
 
   return (
-    <Layout>
+    <Layout onPress={onPress}>
       <View style={styles.wrapper}>
         <Typography
           style={{

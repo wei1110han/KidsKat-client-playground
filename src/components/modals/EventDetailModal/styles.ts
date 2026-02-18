@@ -1,5 +1,4 @@
-import { Platform } from 'react-native';
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   wrapper: {
@@ -22,7 +21,7 @@ export const styles = StyleSheet.create({
     gap: 16,
   },
   footer: {
-    marginVertical: 16,
+    marginTop: 28,
     marginBottom: Platform.OS === 'ios' ? 16 : 32,
   },
   buttons: {

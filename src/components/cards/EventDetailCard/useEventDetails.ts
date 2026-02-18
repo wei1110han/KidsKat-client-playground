@@ -9,6 +9,7 @@ import {
   TEXT_TYPE_CONFIG,
 } from './constants';
 import { TypographyProps } from '@/components';
+import { getMe } from '@/bus/user/selectors';
 
 interface Args {
   event: Event.Detail;
@@ -39,6 +40,7 @@ export const useEventDetails: UseEventDetails = ({
   const textType = TEXT_TYPE_CONFIG[variant];
 
   const myFamily = useSelector(familySelectors.getMyDetail);
+  const user = useSelector(getMe);
 
   const myFamilyIsComing = useMemo(
     () =>
@@ -61,7 +63,9 @@ export const useEventDetails: UseEventDetails = ({
 
   const hostName = hostKids?.[0]?.name;
 
-  const phoneInfo = `${event.createdByUser?.name} ${event.createdByUser?.phoneNumber}`;
+  const name = event.createdByUser?.name ?? user?.name;
+  const phone = event.createdByUser?.phoneNumber ?? user?.phoneNumber;
+  const phoneInfo = [name, phone].filter(Boolean).join(' ');
 
   const location = useMemo(() => {
     if (!event?.location) return '';

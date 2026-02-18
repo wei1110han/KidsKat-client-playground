@@ -49,7 +49,7 @@ export const NotificationCard = ({
       case 'EVENT_UPDATED':
         return <UpdatedEvent {...props} onPress={handleOnPress} />;
       case 'EVENT_CANCELED':
-        return <CanceledEvent {...props} />;
+        return <CanceledEvent {...props} onPress={handleOnPress} />;
       case 'GROUP_JOINED':
         return <JoinedGroup {...props} />;
       case 'GUEST_NOTE_CREATED':

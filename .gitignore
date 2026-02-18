@@ -76,6 +76,3 @@ ios/Gemfile.lock
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
-
-# AI context files
-CLAUDE.md

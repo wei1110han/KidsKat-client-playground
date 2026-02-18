@@ -1,5 +1,5 @@
 import { NoteModal, Typography, TypographyProps } from '@/components';
-import { TouchableOpacity } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 
 import NoteIcon from '@/assets/icons/note.svg';
@@ -20,7 +20,7 @@ export const NoteField = ({ note, type = 'bodyLight' }: Props) => {
   });
 
   return (
-    <>
+    <View style={styles.wrapper}>
       {!!note &&
         (note.length < 150 ? (
           <NoteAccordion note={note} type={type} />
@@ -46,6 +46,6 @@ export const NoteField = ({ note, type = 'bodyLight' }: Props) => {
         onClose={() => setIsOpened(false)}
         visible={isOpened}
       />
-    </>
+    </View>
   );
 };

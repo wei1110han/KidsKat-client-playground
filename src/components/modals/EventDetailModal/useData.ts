@@ -265,7 +265,9 @@ export const useData = ({ id, onClose }: Props) => {
   }, [id]);
 
   useEffect(() => {
-    dispatch(eventActions.clearDetail());
+    if (!id) {
+      dispatch(eventActions.clearDetail());
+    }
     setIsChildrenSet(false);
   }, [id]);
 

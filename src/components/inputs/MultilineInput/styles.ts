@@ -29,6 +29,7 @@ export const getStyles = (props: Partial<Props>) => {
       flex: 1,
 
       paddingBottom: 7,
+      textAlignVertical: 'top',
     },
     error: {
       marginHorizontal: 16,

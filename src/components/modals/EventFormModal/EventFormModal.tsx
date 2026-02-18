@@ -15,6 +15,7 @@ interface Props {
   id?: number;
 
   copyFrom?: Event.Detail;
+  initialType?: Event.Types;
 }
 
 export const EventFormModal = ({
@@ -23,6 +24,7 @@ export const EventFormModal = ({
   id,
   copyFrom,
   onGlobalClose,
+  initialType,
 }: Props) => {
   const {
     control,
@@ -42,6 +44,7 @@ export const EventFormModal = ({
     onClose,
     visible,
     id,
+    initialType,
   });
 
   const isStep = (index: number) => index === step;

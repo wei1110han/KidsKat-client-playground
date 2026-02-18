@@ -35,9 +35,10 @@ interface Args {
   visible: boolean;
   onClose: (id: number) => void;
   id?: number;
+  initialType?: Event.Types;
 }
 
-export const useData = ({ onClose, visible, id }: Args) => {
+export const useData = ({ onClose, visible, id, initialType }: Args) => {
   const [step, setStep] = useState(0);
   const dateFromCalendar = useSelector(dateSelectors.getCalendar);
   const dateFromHome = useSelector(dateSelectors.getHome);
@@ -53,18 +54,16 @@ export const useData = ({ onClose, visible, id }: Args) => {
     if (currentRoute === Routes.CALENDAR) return dateFromCalendar;
 
     return '';
-  }, [visible, dateFromCalendar, dateFromHome]);
-
-  const date = useMemo(() => getDate(selectedDate), [selectedDate]);
+  }, [dateFromCalendar, dateFromHome]);
 
   const { onCreate } = useCreate(onClose);
   const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =
     useUpdate({ onClose, id });
 
   const DEFAULT_VALUES: Event.Form = {
-    type: '',
+    type: initialType || '',
     location: '',
-    date,
+    date: getDate(selectedDate),
     capacity: 100,
     note: '',
     hostKids: children[0] ? [children[0].id] : [],
@@ -94,11 +93,11 @@ export const useData = ({ onClose, visible, id }: Args) => {
     if (visible) {
       setDefault();
     }
-  }, [visible, defaultValues, id, date]);
+  }, [visible, defaultValues, id]);
 
   useEffect(() => {
-    setStep(visible ? (id ? 2 : 1) : 0);
-  }, [visible, id]);
+    setStep(visible ? (id || initialType ? 2 : 1) : 0);
+  }, [visible, id, initialType]);
 
   return {
     isLoading,

@@ -24,9 +24,9 @@ export const useData = ({ startDate, endDate }: Props) => {
     isDifferentDays ? endDateFormatted + ' ' : ''
   }${endTime}`;
 
-  const startMonth = startDateFormatted.split(' ')[1];
+  const startMonth = moment(startDate).format('ddd M/D');
 
-  const endMonth = endDateFormatted.split(' ')[1];
+  const endMonth = moment(endDate).format('ddd M/D');
 
   const fullTimeRangeInMonths = `${startMonth} - ${endMonth}`;
 

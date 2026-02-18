@@ -5,6 +5,7 @@ import { EventDetailCardVariants, LOCATION_LENGTH } from '../../constants';
 import { DateView } from '../DateView';
 import { styles } from './styles';
 import { useEventDetails } from '../../useEventDetails';
+import { cloneElement, ReactElement } from 'react';
 
 interface Props {
   event: Event.Detail;
@@ -28,10 +29,15 @@ export const CompactView = ({
 
   return (
     <>
-      <View style={styles.wrapper}>
+      <View style={[styles.wrapper, !event.note && styles.additionalIndents]}>
         <View style={styles.iconWrapper}>
           {event.type === 'INVITE' ? (
-            inviteIcon
+            <View>
+              {cloneElement(inviteIcon as ReactElement, {
+                width: 46,
+                height: 46,
+              })}
+            </View>
           ) : (
             <ShortChildCard
               isActive={true}
@@ -54,14 +60,16 @@ export const CompactView = ({
             {EVENT_DESCRIPTIONS[event.type]}
           </Typography>
 
-          <Typography
-            onPress={onOpenLocationModal}
-            disabled={event?.location?.length <= LOCATION_LENGTH}
-            type="hintMedium"
-            color="secondary"
-            numberOfLines={1}>
-            {location}
-          </Typography>
+          {location && (
+            <Typography
+              onPress={onOpenLocationModal}
+              disabled={event?.location?.length <= LOCATION_LENGTH}
+              type="hintMedium"
+              color="secondary"
+              numberOfLines={1}>
+              {location}
+            </Typography>
+          )}
 
           <DateView
             showOnlyMonths={event.type === 'CAMP'}
@@ -73,7 +81,7 @@ export const CompactView = ({
         </View>
       </View>
 
-      <NoteField note={event?.note || ''} />
+      {event?.note && <NoteField note={event.note} />}
     </>
   );
 };
