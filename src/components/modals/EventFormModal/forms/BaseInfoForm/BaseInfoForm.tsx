@@ -4,6 +4,7 @@ import {
   Control,
   Controller,
   UseFormGetValues,
+  UseFormTrigger,
   UseFormWatch,
 } from 'react-hook-form';
 
@@ -57,6 +58,7 @@ interface Props {
   confirmModalState: ConfirmModalState | undefined;
   watch: UseFormWatch<Event.Form>;
   getValues: UseFormGetValues<Event.Form>;
+  trigger?: UseFormTrigger<Event.Form>;
   onGlobalClose?: () => void;
   id?: number;
   isDirty: boolean;
@@ -90,6 +92,7 @@ export const BaseInfoForm = ({
   setConfirmModalState,
   watch,
   getValues,
+  trigger,
   onGlobalClose = () => {},
   id = 0,
   isDirty,
@@ -108,6 +111,7 @@ export const BaseInfoForm = ({
   } = useData({
     control,
     getValues,
+    trigger,
     onClose,
     visible,
   });

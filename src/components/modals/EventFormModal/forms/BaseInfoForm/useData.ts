@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Control, useFieldArray, type UseFormGetValues } from 'react-hook-form';
+import {
+  Control,
+  useFieldArray,
+  UseFormTrigger,
+  type UseFormGetValues,
+} from 'react-hook-form';
 import { useSelector } from 'react-redux';
 import moment from 'moment-timezone';
 
@@ -15,12 +20,19 @@ interface Args {
   onClose: () => void;
   control: Control<Event.Form>;
   getValues: UseFormGetValues<Event.Form>;
+  trigger?: UseFormTrigger<Event.Form>;
   visible: boolean;
 }
 
 const MAX_AMOUNT_PARSE_EMAILS = 50;
 
-export const useData = ({ onClose, visible, control, getValues }: Args) => {
+export const useData = ({
+  onClose,
+  visible,
+  control,
+  getValues,
+  trigger,
+}: Args) => {
   const family = useSelector(familySelectors.getMyDetail);
   const detail = useSelector(eventSelectors.getDetail);
   const children = useMemo(() => family?.kids || [], [family]);
@@ -87,19 +99,21 @@ export const useData = ({ onClose, visible, control, getValues }: Args) => {
   }, [detail]);
 
   const checkThatHostKidIsSelected = useCallback(
-    (id: number) => !!detail?.hostKids.some(kid => kid.id === id),
+    (id: number) => !!detail?.hostKids.some((kid) => kid.id === id),
     [detail],
   );
 
   const checkThatGuestKidIsSelected = useCallback(
     (id: number) =>
-      !!detail?.guestKids.some(kid => kid.status === 'COMING' && kid.id === id),
+      !!detail?.guestKids.some(
+        (kid) => kid.status === 'COMING' && kid.id === id,
+      ),
     [detail],
   );
 
   const splitEmailsString = (emailsStr: string) => {
     if (!emailsStr) return [];
-    return emailsStr.split(/[,; ]\s*/).filter(e => e.trim().length > 0);
+    return emailsStr.split(/[,; ]\s*/).filter((e) => e.trim().length > 0);
   };
 
   const populateEmails = useCallback(
@@ -113,15 +127,21 @@ export const useData = ({ onClose, visible, control, getValues }: Args) => {
         prepend({ value: email });
       });
     },
-    [remove, prepend, showTooMuchEmailsError],
+    [remove, prepend],
   );
+
+  useEffect(() => {
+    if (fields.length) {
+      trigger?.('emails');
+    }
+  }, [fields.length, trigger]);
 
   const stringifyEmails = useCallback(() => {
     let emailsStr = '';
     getValues('emails')
       .slice()
       .reverse()
-      .forEach(field => (emailsStr += `${field.value}; `));
+      .forEach((field) => (emailsStr += `${field.value}; `));
     setStringEmails(emailsStr.trim());
   }, [getValues]);
 

@@ -75,6 +75,7 @@ export const useData = ({ onClose, visible, id, initialType }: Args) => {
   const {
     control,
     reset,
+    trigger,
     formState: { isValid, isDirty },
     handleSubmit,
     watch,
@@ -112,6 +113,7 @@ export const useData = ({ onClose, visible, id, initialType }: Args) => {
     setDefault,
     watch,
     getValues,
+    trigger,
     isDirty: !id || isDirty,
   };
 };

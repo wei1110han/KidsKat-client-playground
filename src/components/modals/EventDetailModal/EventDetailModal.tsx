@@ -85,7 +85,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
 
   const isInvite = detail?.type === 'INVITE';
   const isAvailable = detail?.type === 'AVAILABLE';
-  const canDuplicate = isEnded || (isMine && !isInvite);
+  const canDuplicate = isMine && (isEnded || !isInvite);
 
   return (
     detail && (

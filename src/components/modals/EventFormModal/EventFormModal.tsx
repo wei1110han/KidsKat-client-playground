@@ -39,6 +39,7 @@ export const EventFormModal = ({
     setDefault,
     watch,
     getValues,
+    trigger,
     isDirty,
   } = useData({
     onClose,
@@ -104,6 +105,7 @@ export const EventFormModal = ({
                 setConfirmModalState={setConfirmModalState}
                 watch={watch}
                 getValues={getValues}
+                trigger={trigger}
                 onGlobalClose={onGlobalClose}
                 id={id}
                 isDirty={isDirty}
