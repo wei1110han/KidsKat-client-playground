@@ -9,13 +9,13 @@ import { useUpdate } from './useUpdate';
 
 import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
-import { dateSelectors } from '@/bus/date';
-
+import { dateActions, dateSelectors } from '@/bus/date';
 import { Routes } from '@/navigation/helpers/Routes';
 import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
 import moment from 'moment';
 import { familySelectors } from '@/bus/family';
-import { useActionMiddleware } from '@/hooks';
+import { refreshSelectors } from '@/bus/refresh';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 
 const START_TIME = '13:00:00';
 const END_TIME = '15:00:00';
@@ -39,22 +39,18 @@ interface Args {
 }
 
 export const useData = ({ onClose, visible, id, initialType }: Args) => {
+  const dispatch = useAppDispatch();
   const [step, setStep] = useState(0);
-  const dateFromCalendar = useSelector(dateSelectors.getCalendar);
-  const dateFromHome = useSelector(dateSelectors.getHome);
+  const today = useSelector(refreshSelectors.getDate);
   const family = useSelector(familySelectors.getMyDetail);
+  const currentRoute = getCurrentRoute();
+  const selectedDate = useSelector(
+    dateSelectors.getSelectedDate(currentRoute ?? Routes.EMPTY),
+  );
 
   const isLoading = useSelector(uiSelectors.getLoading('event_actions'));
 
   const children = useMemo(() => family?.kids || [], [family]);
-  const selectedDate = useMemo(() => {
-    const currentRoute = getCurrentRoute();
-
-    if (currentRoute === Routes.HOME) return dateFromHome;
-    if (currentRoute === Routes.CALENDAR) return dateFromCalendar;
-
-    return '';
-  }, [dateFromCalendar, dateFromHome]);
 
   const { onCreate } = useCreate(onClose);
   const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =
@@ -93,6 +89,8 @@ export const useData = ({ onClose, visible, id, initialType }: Args) => {
   useEffect(() => {
     if (visible) {
       setDefault();
+    } else {
+      dispatch(dateActions.saveCalendar(today));
     }
   }, [visible, defaultValues, id]);
 
