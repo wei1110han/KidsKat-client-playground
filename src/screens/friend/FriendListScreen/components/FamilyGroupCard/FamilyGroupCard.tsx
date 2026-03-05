@@ -8,6 +8,7 @@ import CloseIcon from '@/assets/icons/close.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { Group } from '@/bus/group';
+import { OPACITY } from '@/constants';
 
 interface Props {
   family: Group.OwnerFamily;
@@ -25,7 +26,10 @@ export const FamilyGroupCard = ({
   isMe,
 }: Props) => {
   return (
-    <TouchableOpacity activeOpacity={0.6} disabled={!onPress} onPress={onPress}>
+    <TouchableOpacity
+      activeOpacity={OPACITY.ACTIVE}
+      disabled={!onPress}
+      onPress={onPress}>
       <Container gap="small" style={styles.wrapper}>
         <View style={styles.content}>
           <Typography numberOfLines={1} type="subHeadlineSemiBold">

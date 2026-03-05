@@ -9,11 +9,12 @@ import Icon from './assets/icon.svg';
 import { useMemo } from 'react';
 import moment from 'moment-timezone';
 import { Linking, TouchableOpacity } from 'react-native';
-import { SUBSCRIPTION_POLICY_URL } from '@env';
+import Config from 'react-native-config';
 import { styles } from './styles';
 
 import { deepLinkToSubscriptions } from 'react-native-iap';
 import { SUBSCRIPTIONS } from '@/bus/subscription';
+import { OPACITY } from '@/constants';
 
 interface Props {
   visible: boolean;
@@ -44,8 +45,8 @@ export const UnsubscribeModal = ({ endDate, onBack, ...rest }: Props) => {
         </Typography>
 
         <TouchableOpacity
-          activeOpacity={0.6}
-          onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}
+          activeOpacity={OPACITY.ACTIVE}
+          onPress={() => Linking.openURL(Config.SUBSCRIPTION_POLICY_URL)}
           style={styles.policy}>
           <Typography type="button" color="tertiary">
             Subscription Policy

@@ -17,11 +17,11 @@ import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 
 import { useData } from './useData';
 import { styles } from './styles';
-import { useState } from 'react';
 
-import { PRIVACY_POLICY_URL, HOW_TO_DELETE_USER_URL } from '@env';
+import Config from 'react-native-config';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useActionMiddleware, useModalState, useSubscription } from '@/hooks';
+import { OPACITY } from '@/constants';
 
 export const ProfileSettingsScreen = ({
   navigation,
@@ -76,7 +76,7 @@ export const ProfileSettingsScreen = ({
 
           <TouchableOpacity
             style={styles.signOut}
-            activeOpacity={0.6}
+            activeOpacity={OPACITY.ACTIVE}
             onPress={() => setIsOpened(true)}>
             <Typography type="footnoteMedium">Sign out</Typography>
           </TouchableOpacity>
@@ -84,8 +84,8 @@ export const ProfileSettingsScreen = ({
 
         <View style={styles.footer}>
           <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={() => Linking.openURL(HOW_TO_DELETE_USER_URL)}
+            activeOpacity={OPACITY.ACTIVE}
+            onPress={() => Linking.openURL(Config.HOW_TO_DELETE_USER_URL)}
             style={styles.button}>
             <TrashIcon color={palette.text.tertiary} />
             <Typography color="tertiary" type="footnoteMedium">
@@ -94,8 +94,8 @@ export const ProfileSettingsScreen = ({
           </TouchableOpacity>
 
           <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
+            activeOpacity={OPACITY.ACTIVE}
+            onPress={() => Linking.openURL(Config.PRIVACY_POLICY_URL)}
             style={styles.button}>
             <Typography color="tertiary" type="footnoteMedium">
               Privacy and Terms

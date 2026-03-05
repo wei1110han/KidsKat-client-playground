@@ -11,6 +11,7 @@ import { useMemo } from 'react';
 import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 import { useEventDate } from '@/hooks';
 import palette from '@/themes/palettes/light.palette';
+import { OPACITY } from '@/constants';
 
 interface Props {
   event: Event.Item;
@@ -52,11 +53,11 @@ export const EventCard = ({
         {hostKids?.length > 1 && <Text onPress={onExpandHosts}>...</Text>}
       </>
     );
-  }, [event.hostKids]);
+  }, [event.hostKids, onExpandHosts]);
 
   return (
     <TouchableOpacity
-      activeOpacity={0.6}
+      activeOpacity={OPACITY.ACTIVE}
       style={[
         styles.wrapper,
         !!staticDate && { borderColor: palette.text.hints },

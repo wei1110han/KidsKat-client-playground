@@ -1,13 +1,9 @@
-import { StyleSheet } from 'react-native';
+import palette from '@/themes/palettes/light.palette';
+import { commonStyles } from '../commonStyles';
 
-export const styles = StyleSheet.create({
-  wrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-
-  subTitle: {
-    flex: 1,
+export const getStyles = (isActive: boolean) => ({
+  ...commonStyles,
+  icon: {
+    color: isActive ? palette.text.blue : palette.text.darkDisabled,
   },
 });

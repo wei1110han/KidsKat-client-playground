@@ -39,7 +39,7 @@ import {
   NOTES_PLACEHOLDERS,
   SHARE_TITLES,
 } from './constants';
-import { MAX_LOCATION_CHARS } from '@/constants';
+import { MAX_LOCATION_CHARS, OPACITY } from '@/constants';
 
 interface ConfirmModalState {
   type: ('date' | 'location')[];
@@ -218,7 +218,7 @@ export const BaseInfoForm = ({
               }) => (
                 <View style={styles.childrenWrapper}>
                   <View style={styles.header}>
-                    <Typography color={'tertiary'} type="footnote">
+                    <Typography color="tertiary" type="footnote">
                       From:
                     </Typography>
                     {!!error && (
@@ -304,6 +304,7 @@ export const BaseInfoForm = ({
 
                   <PickFriendsModal
                     title={type === 'INVITE' ? undefined : 'Select friends'}
+                    isInvite={type === 'INVITE'}
                     withTags
                     withGroups
                     value={value}
@@ -345,7 +346,7 @@ export const BaseInfoForm = ({
                 <>
                   <TouchableOpacity
                     style={styles.noteWrapper}
-                    activeOpacity={0.6}
+                    activeOpacity={OPACITY.ACTIVE}
                     onPress={() => setModalType('note')}>
                     <Typography
                       type="bodySmall"

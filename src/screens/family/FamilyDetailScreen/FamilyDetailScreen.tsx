@@ -24,6 +24,7 @@ import { NewMemberTypeModal } from './components';
 import { useState } from 'react';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useActionMiddleware } from '@/hooks';
+import { OPACITY } from '@/constants';
 
 interface Props extends FamilyScreenProps<Routes.FAMILY_DETAIL> {
   id: number;
@@ -77,7 +78,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
               family?.nickname !== undefined && (
                 <TouchableOpacity
                   style={styles.nickname}
-                  activeOpacity={0.6}
+                  activeOpacity={OPACITY.ACTIVE}
                   onPress={onOpenNicknameEditForm}>
                   <Typography type="subHeadlineSemiBold">
                     {family?.nickname}
@@ -90,7 +91,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
               !!id && (
                 <View style={styles.footer}>
                   <TouchableOpacity
-                    activeOpacity={0.6}
+                    activeOpacity={OPACITY.ACTIVE}
                     style={styles.unfriend}
                     onPress={() => onOpenModal('unfriend')}>
                     <Typography type="button">Unfriend</Typography>

@@ -2,6 +2,10 @@ import { TabBarProps, TabViewProps } from 'react-native-tab-view';
 
 type TabRoute = { key: string; title: string };
 
-export interface RNTabBarProps extends Omit<TabBarProps<TabRoute>, 'style'> {}
+export type RNTabBarProps = Omit<
+  TabBarProps<TabRoute>,
+  'style' | 'layout' | 'position'
+> &
+  Partial<Pick<TabBarProps<TabRoute>, 'layout' | 'position'>>;
 
-export interface RNTabViewProps extends TabViewProps<TabRoute> {}
+export type RNTabViewProps = TabViewProps<TabRoute>;

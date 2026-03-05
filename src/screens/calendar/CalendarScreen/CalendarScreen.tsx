@@ -1,40 +1,37 @@
 import {
-  Container,
-  Header,
-  TypeSelectors,
   Calendar,
   EventDetailModal,
-  IconButton,
   Typography,
+  PickFriendsModal,
+  EventDetailCard,
+  ListEmptyState,
 } from '@/components';
-import { View } from 'react-native';
+import { View, FlatList, TouchableOpacity, ListRenderItem } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useCallback } from 'react';
+import ChevronIcon from '@/assets/icons/chevron.svg';
 
-import FriendsIcon from '@/assets/icons/friends.svg';
+import { FullDayScheduleModal, WeekCalendarWidget } from './components';
+import FilterIcon from '@/assets/icons/filter.svg';
 
-import { styles } from './styles';
-
-import { FriendsCalendarModal, FullDayScheduleModal } from './components';
 import { useData } from './useData';
-import { useMemo } from 'react';
-
+import { getStyles } from './styles';
 import { Event } from '@/bus/event';
-import { badgeStyles } from '@/themes/badgeStyles';
-import { Routes } from '@/navigation/helpers/Routes';
-import { CalendarScreenProps } from '@/navigation/navigators/client/navigators';
-import { dateHandler } from '@/lib';
 import { useModalState } from '@/hooks';
+import { CalendarViewMode } from '@/types';
+import { CALENDAR_LABEL } from './constants';
+import { HIT_SLOP } from '@/constants';
 
-type ModalTypes = 'friends-calendar';
+type ModalTypes = 'friends-filter';
 
 interface FullSchedule {
   events: Event.Item[];
   date: string;
 }
 
-interface Props extends CalendarScreenProps<Routes.CALENDAR> {}
+export const CalendarScreen = () => {
+  const styles = getStyles();
 
-export const CalendarScreen = ({ navigation }: Props) => {
   const [modalType, setModalType] = useModalState<ModalTypes | ''>({
     defaultValue: '',
     close: () => '',
@@ -49,87 +46,108 @@ export const CalendarScreen = ({ navigation }: Props) => {
   });
 
   const {
-    kids,
-    selectedChild,
-    setSelectedChild,
     events,
     month,
     setCurrentDate,
-    notifications,
-    currentDate,
+    active,
+    setActive,
+    eventsByDate,
+    userId,
+    selectedFriends,
+    setSelectedFriends,
+    switchMode,
+    setSwitchMode,
+    openedEventId,
+    setOpenedEventId,
+    monthTitle,
+    handlePrevMonth,
+    handleNextMonth,
   } = useData();
 
-  const count = useMemo(
-    () => (notifications.length > 99 ? '99+' : notifications.length),
-    [notifications],
+  const renderItem: ListRenderItem<Event.Item> = useCallback(
+    ({ item }) => {
+      const isMine = item.createdByUser?.id === userId;
+
+      return (
+        <EventDetailCard
+          event={item}
+          isMine={isMine}
+          style={styles.card}
+          onPress={() => setOpenedEventId(item.id)}
+        />
+      );
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [userId, setOpenedEventId],
   );
 
-  const title = useMemo(() => {
-    if (
-      dateHandler.format(currentDate, 'YYYY') ===
-      dateHandler.format(new Date(), 'YYYY')
-    ) {
-      return dateHandler.format(currentDate, 'MMMM');
-    }
-
-    return dateHandler.format(currentDate, 'MMMM YYYY');
-  }, [currentDate]);
-
   return (
-    <SafeAreaView style={styles.wrapper}>
-      <Container gap="small">
-        <Header
-          rightIcon={
-            <IconButton
-              padding={4}
-              onPress={() => navigation.navigate(Routes.FRIEND_NAVIGATOR)}
-              style={badgeStyles.wrapper}>
-              <View style={badgeStyles.content}>
-                <FriendsIcon />
-                {!!count && (
-                  <View style={badgeStyles.badge}>
-                    <Typography type="badge" color="white">
-                      {count}
-                    </Typography>
-                  </View>
-                )}
-              </View>
-            </IconButton>
-          }>
-          {title}
-        </Header>
-      </Container>
-      <Container gap="small">
-        <TypeSelectors
-          options={kids}
-          titleKey="name"
-          selected={selectedChild}
-          scrollable
-          onSelect={item => {
-            if (item.id === -1) return setModalType('friends-calendar');
+    <SafeAreaView style={styles.wrapper} edges={['top']}>
+      {switchMode === CalendarViewMode.Week && (
+        <>
+          <WeekCalendarWidget
+            active={active}
+            setActive={setActive}
+            events={eventsByDate}
+          />
 
-            setSelectedChild(item);
-          }}
-          idKey="id"
-        />
-      </Container>
+          <FlatList
+            data={eventsByDate[active] || []}
+            renderItem={renderItem}
+            keyExtractor={(item) => item.id.toString()}
+            contentContainerStyle={styles.contentContainerStyles}
+            ListEmptyComponent={<ListEmptyState label="Nothing planned yet" />}
+          />
+        </>
+      )}
 
-      <View style={styles.content}>
-        <Calendar
-          onOpenFullSchedule={setFullSchedule}
-          subtrahend={222}
-          month={month}
-          events={events}
-          onPressOnEvent={setDetailId}
-          setCurrentDate={setCurrentDate}
-          withoutTitle
-        />
+      {switchMode === CalendarViewMode.Month && (
+        <View style={styles.content}>
+          <View style={styles.monthHeader}>
+            <TouchableOpacity onPress={handlePrevMonth} hitSlop={HIT_SLOP}>
+              <ChevronIcon
+                color={styles.arrow.color}
+                style={styles.chevronLeft}
+                width={24}
+                height={24}
+              />
+            </TouchableOpacity>
+
+            <Typography type="headlineBold">{monthTitle}</Typography>
+
+            <TouchableOpacity onPress={handleNextMonth} hitSlop={HIT_SLOP}>
+              <ChevronIcon color={styles.arrow.color} width={24} height={24} />
+            </TouchableOpacity>
+          </View>
+
+          <Calendar
+            onOpenFullSchedule={setFullSchedule}
+            subtrahend={222}
+            month={month}
+            events={events}
+            onPressOnEvent={setDetailId}
+            setCurrentDate={setCurrentDate}
+            withoutTitle
+          />
+        </View>
+      )}
+
+      <View style={styles.switchLabel}>
+        <TouchableOpacity
+          hitSlop={HIT_SLOP}
+          onPress={() => setSwitchMode(CALENDAR_LABEL[switchMode].label)}>
+          <Typography type="footnote" color={CALENDAR_LABEL[switchMode].color}>
+            {CALENDAR_LABEL[switchMode].label}
+          </Typography>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => setModalType('friends-filter')}
+          hitSlop={HIT_SLOP}>
+          <FilterIcon width={18} height={18} />
+        </TouchableOpacity>
       </View>
 
-      <FriendsCalendarModal
-        visible={modalType === 'friends-calendar'}
-        onClose={() => setModalType('')}
-      />
       <FullDayScheduleModal
         visible={!!fullSchedule}
         events={fullSchedule?.events || []}
@@ -141,8 +159,22 @@ export const CalendarScreen = ({ navigation }: Props) => {
         onClose={() => setDetailId(0)}
         visible={!!detailId}
       />
-
-      {/* <Loader visible={isLoading} /> */}
+      <PickFriendsModal
+        title="Filter by Friend"
+        saveButtonLabel="Apply"
+        singleSelect
+        withTags
+        withGroups
+        value={selectedFriends}
+        visible={modalType === 'friends-filter'}
+        onClose={() => setModalType('')}
+        onChange={(item) => setSelectedFriends(item)}
+      />
+      <EventDetailModal
+        id={openedEventId || 0}
+        visible={!!openedEventId}
+        onClose={() => setOpenedEventId(null)}
+      />
     </SafeAreaView>
   );
 };

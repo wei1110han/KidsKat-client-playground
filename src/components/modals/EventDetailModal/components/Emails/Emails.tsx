@@ -5,6 +5,7 @@ import { styles } from './styles';
 import { TouchableOpacity } from 'react-native';
 import { Typography } from '@/components/base';
 import { EmailCard } from './components';
+import { OPACITY } from '@/constants';
 
 interface Props {
   eventType: Event.Types;
@@ -45,7 +46,7 @@ export const Emails = ({ emails, isMine, eventType }: Props) => {
             <TouchableOpacity
               style={styles.showLessMore}
               onPress={() => setIsExpanded(true)}
-              activeOpacity={0.6}>
+              activeOpacity={OPACITY.ACTIVE}>
               <Typography
                 type="footnote"
                 style={{ color: EVENT_COLORS[eventType] }}>
@@ -58,7 +59,7 @@ export const Emails = ({ emails, isMine, eventType }: Props) => {
 
       {isExpanded && (
         <View style={styles.content}>
-          {sorted.map(email => (
+          {sorted.map((email) => (
             <EmailCard key={email.id} email={email} type={eventType} />
           ))}
         </View>
@@ -67,7 +68,7 @@ export const Emails = ({ emails, isMine, eventType }: Props) => {
         <TouchableOpacity
           style={styles.showLessMore}
           onPress={() => setIsExpanded(false)}
-          activeOpacity={0.6}>
+          activeOpacity={OPACITY.ACTIVE}>
           <Typography
             type="footnote"
             style={{ color: EVENT_COLORS[eventType] }}>

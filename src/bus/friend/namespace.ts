@@ -9,7 +9,7 @@ export namespace Friend {
     kids: Child.Item[];
     nickname: 'Qweweweewe';
     parents: User.Detail[];
-
+    note?: string;
     friendshipStatus: Invite.Statuses;
   };
 

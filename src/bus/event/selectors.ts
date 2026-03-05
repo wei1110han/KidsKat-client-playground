@@ -1,6 +1,7 @@
 import { RootState } from '@/store/rootReducer';
 import { Event } from './namespace';
 import { createSelector } from '@reduxjs/toolkit';
+import { groupEventsByDate } from '@/helpers';
 
 export const getMainItems = (state: RootState) => state.event.mainItems || {};
 export const getSubItems = (state: RootState) => state.event.subItems || {};
@@ -20,3 +21,6 @@ export const getGuestNoteByFamily = (familyId?: number) =>
   createSelector([getDetail], (detail) =>
     detail?.guestNotes?.find((note) => note.familyId === familyId),
   );
+export const getEventsByDate = createSelector([getSubItems], (events) =>
+  groupEventsByDate(events),
+);

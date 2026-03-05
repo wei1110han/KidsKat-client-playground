@@ -5,7 +5,7 @@ import { FlatList, ListRenderItem } from 'react-native';
 import { Event } from '@/bus/event';
 import { styles } from './styles';
 import { useData } from './useData';
-import { HomeScreenTabs, ViewMode } from '../../constants';
+import { HomeScreenTabs, ViewMode } from '@/types';
 
 interface Props {
   viewMode: ViewMode;

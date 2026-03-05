@@ -12,6 +12,7 @@ export const getStyles = ({ height }: Args) =>
     },
     listContainer: {
       gap: 8,
+      flexGrow: 1,
     },
     containerRemover: {
       marginHorizontal: -16,

@@ -18,6 +18,7 @@
 		336895B590D2489C8349277F /* Poppins-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8326B04E53BF40A5917F8DF5 /* Poppins-SemiBold.ttf */; };
 		353071642AF0DFEA0084231D /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 353071632AF0DFEA0084231D /* StoreKit.framework */; };
 		355F3B4E2AE24B650023FECB /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 355F3B4D2AE24B650023FECB /* GoogleService-Info.plist */; };
+		55331F0284E34475A3A75C6E /* Config.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = 63E28F201E1748448CCBB333 /* Config.xcconfig */; };
 		5B42ECE261DC4AF28B736976 /* Poppins-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 68FD9BA034A94EFDABD95D6A /* Poppins-ExtraLight.ttf */; };
 		75D6BBEED5224E749E0F713B /* PlusJakartaSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 971627315175488294B5D685 /* PlusJakartaSans-SemiBold.ttf */; };
 		7D9403899E03F56CDD52516A /* Pods_KidsKat.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DFF5A4A5D934218ECB373024 /* Pods_KidsKat.framework */; };
@@ -60,6 +61,7 @@
 		3CFAF9928C9A461EA9420EA5 /* Poppins-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-Bold.ttf"; path = "../src/assets/fonts/Poppins-Bold.ttf"; sourceTree = "<group>"; };
 		48B5A87CE839444E9E55F14E /* PoorStory-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "PoorStory-Regular.ttf"; path = "../src/assets/fonts/PoorStory-Regular.ttf"; sourceTree = "<group>"; };
 		5FA923853085DB7B2F0785B9 /* Pods_KidsKat_KidsKatTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_KidsKat_KidsKatTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		63E28F201E1748448CCBB333 /* Config.xcconfig */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		64878E671B64DAD2FC66A01B /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = KidsKat/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		68FD9BA034A94EFDABD95D6A /* Poppins-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Poppins-ExtraLight.ttf"; path = "../src/assets/fonts/Poppins-ExtraLight.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = KidsKat/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -168,6 +170,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				63E28F201E1748448CCBB333 /* Config.xcconfig */,
 				3576E8D62AE9208E0025EF74 /* StoreKit.storekit */,
 				355F3B4D2AE24B650023FECB /* GoogleService-Info.plist */,
 				13B07FAE1A68108700A75B9A /* KidsKat */,
@@ -300,6 +303,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				55331F0284E34475A3A75C6E /* Config.xcconfig in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				F9C84BBC5AAC4A48A62EEC05 /* Poppins-Bold.ttf in Resources */,
@@ -615,7 +619,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.042;
+				MARKETING_VERSION = 1.045;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -647,7 +651,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.042;
+				MARKETING_VERSION = 1.045;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -663,6 +667,7 @@
 		};
 		83CBBA201A601CBA00E9B192 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 63E28F201E1748448CCBB333 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -768,6 +773,7 @@
 		};
 		83CBBA211A601CBA00E9B192 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 63E28F201E1748448CCBB333 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;

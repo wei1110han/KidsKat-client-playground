@@ -1,5 +1,11 @@
 import { Platform } from 'react-native';
 import { CountryCode as CountryCodeLib } from 'libphonenumber-js';
+import { HomeScreenTabs } from '@/types';
+import { EVENT_COLORS } from '@/bus/event';
+import SunIcon from '@/assets/icons/navigation/sun.svg';
+import HeadingIcon from '@/assets/icons/navigation/heading.svg';
+import CampIcon from '@/assets/icons/navigation/camp.svg';
+import InvitesIcon from '@/assets/icons/navigation/invites.svg';
 
 export const BEHAVIOR = Platform.OS === 'ios' ? 'padding' : 'height';
 
@@ -98,6 +104,32 @@ export const MAX_LOCATION_CHARS = 70;
 export const CHARACTER_LIMIT = 40;
 
 export const UNKNOWN = 'Unknown';
+
+export const HIT_SLOP = {
+  top: 8,
+  bottom: 8,
+  left: 8,
+  right: 8,
+};
+
+export const ICON_MAP = {
+  [HomeScreenTabs.AVAILABLE]: {
+    Icon: SunIcon,
+    color: EVENT_COLORS.AVAILABLE,
+  },
+  [HomeScreenTabs.HEADING]: {
+    Icon: HeadingIcon,
+    color: EVENT_COLORS.HEADING_TO,
+  },
+  [HomeScreenTabs.CAMP]: {
+    Icon: CampIcon,
+    color: EVENT_COLORS.CAMP,
+  },
+  [HomeScreenTabs.INVITES]: {
+    Icon: InvitesIcon,
+    color: EVENT_COLORS.INVITE,
+  },
+};
 
 // export const COUNTRY_CODES = [
 //   { name: 'Afghanistan', code: '+93' },

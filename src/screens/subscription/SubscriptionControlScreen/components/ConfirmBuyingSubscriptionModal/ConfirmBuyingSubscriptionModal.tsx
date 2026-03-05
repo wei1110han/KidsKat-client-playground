@@ -9,9 +9,10 @@ import ExcitedFave from '@/assets/icons/toast/excited-face.svg';
 import { useSubscription } from '@/hooks';
 import { TouchableOpacity } from 'react-native';
 import { Linking } from 'react-native';
-import { SUBSCRIPTION_POLICY_URL } from '@env';
+import Config from 'react-native-config';
 import { styles } from './styles';
 import { View } from 'react-native';
+import { OPACITY } from '@/constants';
 
 interface Props {
   visible: boolean;
@@ -53,8 +54,8 @@ export const ConfirmBuyingSubscriptionModal = ({
             Subscribe to Unlimited now
           </ColouredBackgroundButton>
           <TouchableOpacity
-            activeOpacity={0.6}
-            onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}
+            activeOpacity={OPACITY.ACTIVE}
+            onPress={() => Linking.openURL(Config.SUBSCRIPTION_POLICY_URL)}
             style={styles.select}>
             <Typography type="button" color="tertiary">
               Subscription Policy

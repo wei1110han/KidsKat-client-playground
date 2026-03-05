@@ -18,6 +18,7 @@ interface Args {
   setChildren: (item: Child.Item[]) => void;
   withTags?: boolean;
   withGroups?: boolean;
+  singleSelect?: boolean;
 }
 
 export const useData = ({
@@ -29,6 +30,7 @@ export const useData = ({
   setChildren,
   withTags,
   withGroups,
+  singleSelect,
 }: Args) => {
   const tags = useSelector(tagSelectors.getItems);
   const fullItems = useSelector(friendSelectors.getFullItems);
@@ -56,17 +58,25 @@ export const useData = ({
     setSelectedItem(item ? { id: item.id, type } : null);
 
   const onSelectItem = useCallback(
-    (item: Child.Item) =>
-      single
-        ? onSingleSubmit(item)
-        : setChildren(
-            getNewArr({
-              entities: children,
-              entity: item,
-              key: 'id',
-            }),
-          ),
-    [single, onSingleSubmit, setChildren, children],
+    (item: Child.Item) => {
+      if (single) {
+        return onSingleSubmit(item);
+      }
+
+      if (singleSelect) {
+        const isAlreadySelected = children.some(({ id }) => id === item.id);
+        return setChildren(isAlreadySelected ? [] : [item]);
+      }
+
+      setChildren(
+        getNewArr({
+          entities: children,
+          entity: item,
+          key: 'id',
+        }),
+      );
+    },
+    [single, singleSelect, onSingleSubmit, setChildren, children],
   );
 
   const isViewTags = !!withTags && !!tags?.length;

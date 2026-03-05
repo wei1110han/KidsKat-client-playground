@@ -15,7 +15,8 @@ import { AuthScreenProps } from '@/navigation';
 import { useData } from './useData';
 
 import { Routes } from '@/navigation/helpers/Routes';
-import { SUBSCRIPTION_POLICY_URL } from '@env';
+import Config from 'react-native-config';
+import { OPACITY } from '@/constants';
 
 export const FinishSignUpScreen = ({
   navigation,
@@ -39,8 +40,8 @@ export const FinishSignUpScreen = ({
             </Typography>
 
             <TouchableOpacity
-              activeOpacity={0.6}
-              onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}>
+              activeOpacity={OPACITY.ACTIVE}
+              onPress={() => Linking.openURL(Config.SUBSCRIPTION_POLICY_URL)}>
               <SubscriptionDivider price={subscription?.price} />
             </TouchableOpacity>
           </View>
@@ -53,7 +54,7 @@ export const FinishSignUpScreen = ({
                 routes: [{ name: Routes.CLIENT_NAVIGATOR }],
               });
             }}
-            rightIcon={props => (
+            rightIcon={(props) => (
               <ChevronIcon {...props} height={16} width={16} />
             )}>
             Home page

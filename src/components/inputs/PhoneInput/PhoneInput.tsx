@@ -12,7 +12,7 @@ import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 
 import palette from '@/themes/palettes/light.palette';
 import { useAnimation } from './useAnimation';
-import { COUNTRY_CODES } from '@/constants';
+import { COUNTRY_CODES, OPACITY } from '@/constants';
 import { Dispatch, SetStateAction, useEffect, useMemo } from 'react';
 import { Typography } from '../../base';
 
@@ -50,7 +50,7 @@ export const PhoneInput = ({
     setIsOpened(false);
   };
 
-  const onChangeCountryNumber: MaskInputProps['onChangeText'] = formatted => {
+  const onChangeCountryNumber: MaskInputProps['onChangeText'] = (formatted) => {
     onChange(true)({ ...value, number: formatted });
   };
 
@@ -62,7 +62,7 @@ export const PhoneInput = ({
     <View>
       <View style={styles.wrapper}>
         <TouchableOpacity
-          activeOpacity={0.6}
+          activeOpacity={OPACITY.ACTIVE}
           style={styles.countryCode}
           onPress={() => setIsOpened(!isOpened)}>
           <Typography type="footnote">{currentCode?.code}</Typography>
@@ -95,7 +95,7 @@ export const PhoneInput = ({
               ]}
               key={id}>
               <TouchableOpacity
-                activeOpacity={0.6}
+                activeOpacity={OPACITY.ACTIVE}
                 style={styles.touchable}
                 onPress={onChangeCountryCode(id)}>
                 <Typography type="bodySmall">

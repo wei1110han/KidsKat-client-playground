@@ -7,6 +7,7 @@ import NoteIcon from '@/assets/icons/note.svg';
 import palette from '@/themes/palettes/light.palette';
 import { NoteAccordion } from './components';
 import { useModalState } from '@/hooks';
+import { OPACITY } from '@/constants';
 
 interface Props {
   note: string;
@@ -29,7 +30,7 @@ export const NoteField = ({ note, type = 'bodyLight' }: Props) => {
             disabled={note.length <= 150}
             onPress={() => setIsOpened(true)}
             style={styles.noteWrapper}
-            activeOpacity={0.6}>
+            activeOpacity={OPACITY.ACTIVE}>
             <NoteIcon color={palette.text.tertiary} />
             <Typography
               style={styles.note}

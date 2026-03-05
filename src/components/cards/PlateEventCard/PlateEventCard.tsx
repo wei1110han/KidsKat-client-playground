@@ -16,6 +16,7 @@ import {
 } from '@/bus/event/constants';
 import moment from 'moment-timezone';
 import { useUpdateEventView } from '@/hooks';
+import { OPACITY } from '@/constants';
 
 interface Props {
   event: Event.Item;
@@ -41,7 +42,7 @@ export const PlateEventCard = ({
   const { styles } = getStyles({ width });
 
   const myGuests = useMemo(
-    () => event.guestKids?.filter(kid => familyId === kid.familyId) || [],
+    () => event.guestKids?.filter((kid) => familyId === kid.familyId) || [],
     [event, familyId],
   );
 
@@ -101,7 +102,7 @@ export const PlateEventCard = ({
     <TouchableOpacity
       style={[styles.wrapper, isGrayColor && styles.isNotReacted, wrapperStyle]}
       disabled={!pressable}
-      activeOpacity={0.6}
+      activeOpacity={OPACITY.ACTIVE}
       onPress={() => onClickCard(event)}>
       <View style={styles.header}>{icon}</View>
       <View style={styles.footer}>

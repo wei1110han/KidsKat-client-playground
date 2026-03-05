@@ -7,19 +7,25 @@ import CloseIcon from '@/assets/icons/close.svg';
 import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
+import { formatDateMonth } from '@/helpers';
 
 interface Props {
   notification: Notification.Item;
-
   onRemove: () => void;
 }
 
-export const RequestAccepted = ({ notification, onRemove }: Props) => {
+export const RequestAccepted = ({
+  notification = {} as Notification.Item,
+  onRemove,
+}: Props) => {
+  const { createdAt, updatedAt, senderFamily } = notification;
+  const nickname = senderFamily?.nickname ?? '';
+
   return (
     <Layout>
       <View style={styles.wrapper}>
-        <Typography numberOfLines={1} style={styles.title} type="headline">
-          {notification.senderFamily?.nickname}
+        <Typography numberOfLines={1} type="headline">
+          {nickname}
         </Typography>
         <Typography
           style={styles.subTitle}
@@ -28,9 +34,18 @@ export const RequestAccepted = ({ notification, onRemove }: Props) => {
           Request accepted
         </Typography>
 
-        <IconButton onPress={onRemove}>
-          <CloseIcon height={16} width={16} color={palette.text.hints} />
-        </IconButton>
+        <View>
+          <IconButton onPress={onRemove}>
+            <CloseIcon height={16} width={16} color={palette.text.hints} />
+          </IconButton>
+
+          <Typography
+            style={styles.subTitle}
+            type="smallCaption"
+            color="darkDisabled">
+            {formatDateMonth(updatedAt || createdAt)}
+          </Typography>
+        </View>
       </View>
     </Layout>
   );

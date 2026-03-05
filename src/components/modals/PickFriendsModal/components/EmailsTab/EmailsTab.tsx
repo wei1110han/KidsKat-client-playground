@@ -36,7 +36,7 @@ export const EmailsTab: FC<Props> = ({
           </View>
         </View>
       </Container>
-      {showSaveButton && <SaveButton onPress={onSubmit} />}
+      {showSaveButton && <SaveButton onPress={onSubmit} gap="xLarge" />}
     </ScrollView>
   );
 };

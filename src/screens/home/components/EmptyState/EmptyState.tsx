@@ -3,11 +3,11 @@ import {
   EventFormModal,
   EventTypeButton,
   GetUnlimitedModal,
+  ListEmptyState,
   Typography,
 } from '@/components';
 import { FC } from 'react';
-import { HomeScreenTabs, ViewMode } from '../../constants';
-import EmptyAnnouncementIcon from './assets/empty-announcement.svg';
+import { HomeScreenTabs, ViewMode } from '@/types';
 import { getStyles } from './styles';
 import { DESCRIPTIONS } from './constants';
 import { useSelector } from 'react-redux';
@@ -53,12 +53,7 @@ export const EmptyState: FC<EmptyStateProps> = ({ viewMode, activeTab }) => {
   return (
     <>
       {viewMode === ViewMode.Friends ? (
-        <Container gap="small" style={[styles.friendsState, styles.container]}>
-          <EmptyAnnouncementIcon />
-          <Typography type="footnote" color="tertiary">
-            Waiting for new announces..
-          </Typography>
-        </Container>
+        <ListEmptyState label="Waiting for new announces.." />
       ) : (
         <Container style={[styles.mineState, styles.container]}>
           <Typography type="footnote" color="tertiary">

@@ -2,11 +2,11 @@ import { View } from 'react-native';
 import { Layout } from '../Layout';
 import { Notification } from '@/bus/notification';
 import { Typography } from '@/components/base';
-
 import CloseIcon from '@/assets/icons/close.svg';
 import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
+import { formatDateMonth } from '@/helpers';
 
 interface Props {
   notification: Notification.Item;
@@ -14,13 +14,17 @@ interface Props {
   onRemove: () => void;
 }
 
-export const RequestNotAccepted = ({ notification, onRemove }: Props) => {
+export const RequestNotAccepted = ({
+  notification = {} as Notification.Item,
+  onRemove,
+}: Props) => {
+  const { createdAt, updatedAt, senderFamily } = notification || {};
+  const nickname = senderFamily?.nickname ?? '';
+
   return (
     <Layout>
       <View style={styles.wrapper}>
-        <Typography type="headline">
-          {notification.senderFamily?.nickname}
-        </Typography>
+        <Typography type="headline">{nickname}</Typography>
         <Typography
           style={styles.subTitle}
           type="smallCaption"
@@ -28,9 +32,18 @@ export const RequestNotAccepted = ({ notification, onRemove }: Props) => {
           Request not accepted
         </Typography>
 
-        <IconButton onPress={onRemove}>
-          <CloseIcon height={16} width={16} color={palette.text.hints} />
-        </IconButton>
+        <View>
+          <IconButton onPress={onRemove}>
+            <CloseIcon height={16} width={16} color={palette.text.hints} />
+          </IconButton>
+
+          <Typography
+            style={styles.subTitle}
+            type="smallCaption"
+            color="darkDisabled">
+            {formatDateMonth(updatedAt || createdAt)}
+          </Typography>
+        </View>
       </View>
     </Layout>
   );

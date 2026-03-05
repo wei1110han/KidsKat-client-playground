@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { getStyles } from './styles';
 import palette from '@/themes/palettes/light.palette';
+import { OPACITY } from '@/constants';
 
 interface Props extends PropsWithChildren {
   isActive: boolean;
@@ -46,7 +47,7 @@ export const Option = ({
       style={styles.wrapper}
       onPress={onPress}
       disabled={isActive}
-      activeOpacity={0.8}>
+      activeOpacity={OPACITY.ACTIVE}>
       <Animated.View style={[styles.content, { backgroundColor }]}>
         <Typography
           color={isActive ? 'white' : 'default'}

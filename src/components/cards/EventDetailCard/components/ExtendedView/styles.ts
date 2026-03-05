@@ -19,6 +19,7 @@ export const styles = StyleSheet.create({
   },
   heading: {
     marginBottom: 16,
+    marginRight: 12,
   },
   bottomGap: {
     marginBottom: 32,

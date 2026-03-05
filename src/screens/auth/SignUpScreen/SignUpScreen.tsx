@@ -29,7 +29,7 @@ import { isPhoneError } from '@/guards';
 import { BEHAVIOR } from '@/constants';
 import { AuthScreenProps } from '@/navigation';
 
-import { PRIVACY_POLICY_URL, TERMS_OF_USAGE_URL } from '@env';
+import Config from 'react-native-config';
 import { Routes } from '@/navigation/helpers/Routes';
 
 export const SignUpScreen = ({
@@ -133,13 +133,13 @@ export const SignUpScreen = ({
                     I accept{' '}
                     <Text
                       style={styles.highlight}
-                      onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}>
+                      onPress={() => Linking.openURL(Config.PRIVACY_POLICY_URL)}>
                       Privacy Policy
                     </Text>{' '}
                     and{' '}
                     <Text
                       style={styles.highlight}
-                      onPress={() => Linking.openURL(TERMS_OF_USAGE_URL)}>
+                      onPress={() => Linking.openURL(Config.TERMS_OF_USAGE_URL)}>
                       Terms
                     </Text>
                   </Typography>

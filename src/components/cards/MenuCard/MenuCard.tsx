@@ -6,6 +6,7 @@ import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
+import { OPACITY } from '@/constants';
 
 interface Props {
   title: string;
@@ -18,7 +19,7 @@ export const MenuCard = ({ onPress, title, successful, disabled }: Props) => {
   return (
     <TouchableOpacity
       onPress={onPress}
-      activeOpacity={0.6}
+      activeOpacity={OPACITY.ACTIVE}
       disabled={disabled || successful}
       style={styles.wrapper}>
       <Typography style={styles.title} type="footnoteMedium">

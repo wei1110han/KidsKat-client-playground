@@ -4,13 +4,13 @@ import { uiActions } from '@/bus/ui';
 import { apiChild } from '../api';
 import { getTypedError } from '@/helpers';
 import { familyActions } from '@/bus/family';
-import { childSelectors } from '..';
+import { getDetail } from '../selectors';
 import { RootState } from '@/store/rootReducer';
 
 export const removeItem = createAsyncThunk(
   'child/removeItem',
   async (payload: Child.ReqRemoveItem, { dispatch, getState }) => {
-    const detail = childSelectors.getDetail(getState() as RootState);
+    const detail = getDetail(getState() as RootState);
 
     try {
       dispatch(
@@ -25,9 +25,9 @@ export const removeItem = createAsyncThunk(
     } catch (e) {
       console.log('error remove child item thunk', e);
 
-      const childName = `${detail?.name[0].toUpperCase()}${detail?.name.slice(
-        1,
-      )}`;
+      const childName = detail?.name
+        ? `${detail.name[0].toUpperCase()}${detail.name.slice(1)}`
+        : 'This kid';
 
       return getTypedError(
         e,

@@ -29,5 +29,6 @@ module.exports = {
     '@typescript-eslint/no-shadow': 'error',
     '@typescript-eslint/func-call-spacing': 'off',
     '@typescript-eslint/no-require-imports': 'off',
+    '@typescript-eslint/no-namespace': 'off',
   },
 };

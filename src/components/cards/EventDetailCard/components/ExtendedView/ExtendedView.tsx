@@ -43,8 +43,8 @@ export const ExtendedView: FC<Props> = ({
           {event.type === 'INVITE' ? (
             <View style={styles.heading}>
               {cloneElement(inviteIcon as ReactElement, {
-                width: 46,
-                height: 46,
+                width: 36,
+                height: 36,
               })}
             </View>
           ) : (

@@ -1,9 +1,9 @@
+import { Child } from '@/bus/child';
 import { dateActions } from '@/bus/date';
 import { eventActions, eventSelectors } from '@/bus/event';
-import { familySelectors } from '@/bus/family';
-import { notificationSelectors } from '@/bus/notification';
 import { refreshSelectors } from '@/bus/refresh';
 import { uiSelectors } from '@/bus/ui';
+import { getMe } from '@/bus/user/selectors';
 
 import {
   generateCalendarDays,
@@ -15,6 +15,11 @@ import moment from 'moment';
 
 import { useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { CalendarViewMode } from '@/types';
+import {
+  buildSelectedFriendIds,
+  filterEventsByFriendIds,
+} from '@/helpers/filterEventsByFriendIds';
 
 const ALL = { name: 'All', id: 0 };
 
@@ -22,37 +27,24 @@ export const useData = () => {
   const dispatch = useAppDispatch();
 
   const today = useSelector(refreshSelectors.getDate);
-  const isLoading = useSelector(uiSelectors.getLoading('event'));
+  const isLoadingEvent = useSelector(uiSelectors.getLoading('event'));
+  const isLoadingEventByDate = useSelector(
+    uiSelectors.getLoadings(['event_by_day', 'new_event']),
+  );
+  const isLoading = isLoadingEvent || isLoadingEventByDate;
   const events = useSelector(eventSelectors.getMainItems);
+  const user = useSelector(getMe);
+  const eventsByDate = useSelector(eventSelectors.getEventsByDate);
 
-  const notifications = useSelector(notificationSelectors.getFriendshipItems);
-
-  const [selectedChild, setSelectedChild] = useState(ALL);
   const [currentDate, setCurrentDate] = useState(moment().local());
-
-  const family = useSelector(familySelectors.getMyDetail);
-
-  const kids = useMemo(
-    () => [ALL, ...(family?.kids || []), { name: 'Friends', id: -1 }],
-    [family],
+  const [active, setActive] = useState(today);
+  const [selectedFriends, setSelectedFriends] = useState<Child.Item[]>([]);
+  const [switchMode, setSwitchMode] = useState<CalendarViewMode>(
+    CalendarViewMode.Week,
   );
+  const [openedEventId, setOpenedEventId] = useState<number | null>(null);
 
-  const filteredEvents = useMemo(
-    () =>
-      !selectedChild.id
-        ? events
-        : events.filter(
-            ({ hostKids, guestKids }) =>
-              guestKids.some(({ id }) => id === selectedChild.id) ||
-              hostKids.some(({ id }) => id === selectedChild.id),
-          ),
-    [events, selectedChild],
-  );
-
-  const eventsObject = useMemo(
-    () => groupEventsByDate(filteredEvents),
-    [filteredEvents],
-  );
+  const eventsObject = useMemo(() => groupEventsByDate(events), [events]);
 
   const range = useMemo(
     () => getDateRange(currentDate.toISOString()),
@@ -69,7 +61,7 @@ export const useData = () => {
       () => ({
         ...range,
       }),
-      [range, selectedChild],
+      [range],
     ),
   });
 
@@ -80,15 +72,43 @@ export const useData = () => {
     };
   }, [currentDate]);
 
+  const monthTitle = useMemo(() => {
+    const isSameYear = currentDate.isSame(new Date(), 'year');
+    return currentDate.format(isSameYear ? 'MMMM' : 'MMMM YYYY');
+  }, [currentDate]);
+
+  const handlePrevMonth = () => setCurrentDate(prev => prev.clone().subtract(1, 'month'));
+  const handleNextMonth = () => setCurrentDate(prev => prev.clone().add(1, 'month'));
+
+  const selectedFriendIds = useMemo(
+    () => buildSelectedFriendIds(selectedFriends),
+    [selectedFriends],
+  );
+
+  const filteredEventsByFriends = useMemo(() => {
+    const sourceEvents =
+      switchMode === CalendarViewMode.Week ? eventsByDate : eventsObject;
+
+    return filterEventsByFriendIds(sourceEvents, selectedFriendIds);
+  }, [eventsByDate, eventsObject, selectedFriendIds, switchMode]);
+
   return {
-    kids,
-    selectedChild,
-    setSelectedChild,
     isLoading,
-    events: eventsObject,
+    events: filteredEventsByFriends,
     setCurrentDate,
-    currentDate,
     month,
-    notifications,
+    eventsByDate: filteredEventsByFriends,
+    active,
+    setActive,
+    userId: user?.id,
+    selectedFriends,
+    setSelectedFriends,
+    switchMode,
+    setSwitchMode,
+    openedEventId,
+    setOpenedEventId,
+    monthTitle,
+    handlePrevMonth,
+    handleNextMonth,
   };
 };

@@ -8,6 +8,7 @@ import { PrimaryButton } from '@/components/buttons';
 import CheckMark from '@/assets/icons/check-mark.svg';
 import { useMemo, useState } from 'react';
 import { Child } from '@/bus/child';
+import { OPACITY } from '@/constants';
 
 interface Props {
   onClose: () => void;
@@ -49,7 +50,7 @@ export const AvatarPickerModal = ({
             <TouchableOpacity
               key={index}
               style={styles.button}
-              activeOpacity={0.6}
+              activeOpacity={OPACITY.ACTIVE}
               onPress={() => setSelectedIndex(index)}>
               <Avatar
                 type={type}
@@ -67,7 +68,7 @@ export const AvatarPickerModal = ({
               <TouchableOpacity
                 key={index}
                 style={styles.button}
-                activeOpacity={0.6}
+                activeOpacity={OPACITY.ACTIVE}
                 onPress={() => setSelectedIndex(index + 4)}>
                 <Avatar
                   type={type}
@@ -83,7 +84,7 @@ export const AvatarPickerModal = ({
         <Container gap="small">
           <PrimaryButton
             onPress={onSelect}
-            rightIcon={props => (
+            rightIcon={(props) => (
               <CheckMark {...props} height={16} width={16} />
             )}>
             Save

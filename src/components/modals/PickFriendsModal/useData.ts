@@ -102,7 +102,7 @@ export const useData = ({
           ...participatedFamilies,
         ];
 
-        return updatedParticipatedFamilies.filter(f => f.id !== myFamily?.id);
+        return updatedParticipatedFamilies.filter((f) => f.id !== myFamily?.id);
       }
 
       return [];

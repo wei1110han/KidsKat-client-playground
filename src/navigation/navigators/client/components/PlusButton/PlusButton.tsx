@@ -10,6 +10,7 @@ import { userSelectors } from '@/bus/user';
 import { useModalState, useSubscription } from '@/hooks';
 import { appSelectors } from '@/bus/app';
 import { showToast } from '@/helpers';
+import { OPACITY } from '@/constants';
 
 interface Props extends BottomTabBarButtonProps {}
 
@@ -45,7 +46,7 @@ export const PlusButton = ({ children, ...rest }: Props) => {
       <TouchableOpacity
         {...rest}
         onPress={onOpen}
-        activeOpacity={0.6}
+        activeOpacity={OPACITY.ACTIVE}
         style={[rest.style, styles.wrapper]}>
         <View style={styles.content}>
           <PlusIcon color={palette.colors.black} />

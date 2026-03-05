@@ -11,6 +11,7 @@ import { UnknownChildrenModal } from './components';
 import moment from 'moment-timezone';
 import { Typography } from '@/components/base';
 import { useModalState } from '@/hooks';
+import { OPACITY } from '@/constants';
 
 interface Props {
   detail: Event.Detail;
@@ -31,12 +32,12 @@ export const IncomingChildrenView = ({
     useModalState<boolean>({ defaultValue: false, close: () => false });
 
   const myChildren = useMemo(
-    () => (kids ?? []).filter(item => item.familyId === family?.id) || [],
+    () => (kids ?? []).filter((item) => item.familyId === family?.id) || [],
     [kids, family],
   );
 
   const restChildren = useMemo(
-    () => (kids ?? []).filter(item => item.familyId !== family?.id) || [],
+    () => (kids ?? []).filter((item) => item.familyId !== family?.id) || [],
     [kids, family],
   );
 
@@ -52,7 +53,7 @@ export const IncomingChildrenView = ({
       ).length ||
       [...(detail?.guestKids ?? [])].some(
         ({ id, status }) =>
-          !myChildren.find(child => child.id === id) && status === 'COMING',
+          !myChildren.find((child) => child.id === id) && status === 'COMING',
       ),
     [],
   );
@@ -63,7 +64,7 @@ export const IncomingChildrenView = ({
       horizontal
       contentContainerStyle={styles.container}
       style={styles.wrapper}>
-      {myChildren.map(child => (
+      {myChildren.map((child) => (
         <ShortChildCard
           key={child.id}
           child={child}
@@ -76,7 +77,7 @@ export const IncomingChildrenView = ({
       {hasUnknown && (
         <TouchableOpacity
           onPress={() => setIsOpenedUnknownModal(true)}
-          activeOpacity={0.6}
+          activeOpacity={OPACITY.ACTIVE}
           style={styles.others}>
           <View
             style={[

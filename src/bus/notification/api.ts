@@ -10,19 +10,20 @@ export const apiNotification = {
       url: '/notifications',
       params,
     }),
-  removeItems: (
-    params: Notification.ReqRemoveItems,
-  ): AxiosPromise<Notification.ResRemoveItems> =>
-    axios({
-      url: '/notifications',
-      method: 'delete',
-    }),
 
   removeItem: ({
     id,
   }: Notification.ReqRemoveItem): AxiosPromise<Notification.ResRemoveItem> =>
     axios({
       url: `/notifications/${id}`,
+      method: 'delete',
+    }),
+
+  removeByCategory: (
+    category: Notification.NotificationCategory,
+  ): AxiosPromise<void> =>
+    axios({
+      url: `/notifications/category/${category}`,
       method: 'delete',
     }),
 };

@@ -49,7 +49,7 @@ export const DISABLED_EVENT_ICONS: EventIcons = {
 };
 
 export const INVITE_EVENT_ICONS: EventIcons = {
-  1: <InvitesIcon color={EVENT_COLORS.INVITE} />,
+  1: <InvitesIcon color={EVENT_COLORS.INVITE} height={32} width={30} />,
   2: <BirthdayIcon />,
   3: <ActivitiesIcon />,
   4: <SleepoverIcon />,
@@ -58,7 +58,7 @@ export const INVITE_EVENT_ICONS: EventIcons = {
 };
 
 export const DISABLED_INVITE_EVENT_ICONS: EventIcons = {
-  1: <InvitesIcon color={EVENT_COLORS.DISABLED} />,
+  1: <InvitesIcon color={EVENT_COLORS.DISABLED} height={30} width={30} />,
   2: <DisabledBirthdayIcon />,
   3: <DisabledActivitiesIcon />,
   4: <DisabledSleepoverIcon />,

@@ -1,0 +1,14 @@
+import { Dimensions } from 'react-native';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
+
+const CONTAINER_MARGIN = 16;
+const CONTAINER_PADDING = 6;
+const DAYS_IN_WEEK = 7;
+
+const TOTAL_HORIZONTAL_MARGIN = CONTAINER_MARGIN * 2;
+const TOTAL_HORIZONTAL_PADDING = CONTAINER_PADDING * 2;
+
+export const DAY_WIDTH =
+  (SCREEN_WIDTH - TOTAL_HORIZONTAL_MARGIN - TOTAL_HORIZONTAL_PADDING) /
+  DAYS_IN_WEEK;

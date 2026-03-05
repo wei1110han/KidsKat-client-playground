@@ -10,6 +10,7 @@ import { useEffect } from 'react';
 import { User } from '@/bus/user';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import palette from '@/themes/palettes/light.palette';
+import { OPACITY } from '@/constants';
 
 interface Props {
   isActive: boolean;
@@ -39,7 +40,7 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
       <View style={styles.content}>
         <TouchableOpacity
           style={styles.button}
-          activeOpacity={0.6}
+          activeOpacity={OPACITY.ACTIVE}
           onPress={() =>
             onToggle('eventReminderOneHourBefore')(
               !state.eventReminderOneHourBefore,
@@ -61,7 +62,7 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
         <View style={[styles.center]}>
           <TouchableOpacity
             style={styles.button}
-            activeOpacity={0.6}
+            activeOpacity={OPACITY.ACTIVE}
             onPress={() =>
               onToggle('eventReminderOneDayBefore')(
                 !state.eventReminderOneDayBefore,
@@ -83,7 +84,7 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
         </View>
         <TouchableOpacity
           style={styles.button}
-          activeOpacity={0.6}
+          activeOpacity={OPACITY.ACTIVE}
           onPress={() =>
             onToggle('eventReminderOneWeekBefore')(
               !state.eventReminderOneWeekBefore,

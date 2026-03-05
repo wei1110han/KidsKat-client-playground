@@ -1,13 +1,12 @@
 import { Event } from '@/bus/event';
 import {
   ActionSheetLayout,
-  Container,
   EventDetailModal,
-  PlateEventCard,
+  EventDetailCard,
 } from '@/components';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo } from 'react';
 import { styles } from './styles';
-import { ScrollView } from 'react-native';
+import { ListRenderItem, FlatList } from 'react-native';
 import { useSelector } from 'react-redux';
 import { familySelectors } from '@/bus/family';
 import moment from 'moment';
@@ -32,7 +31,6 @@ export const FullDayScheduleModal = ({
   });
 
   const myFamily = useSelector(familySelectors.getMyDetail);
-  const isMyEvent = (event: Event.Item) => event.hostFamily === myFamily?.id;
 
   const restEvents = useMemo(
     () =>
@@ -44,6 +42,17 @@ export const FullDayScheduleModal = ({
     [events],
   );
 
+  const renderItem: ListRenderItem<Event.Detail> = useCallback(
+    ({ item }) => (
+      <EventDetailCard
+        event={item}
+        isMine={item.hostFamily === myFamily?.id}
+        onPress={() => setDetailId(item.id)}
+      />
+    ),
+    [myFamily?.id, setDetailId],
+  );
+
   return (
     <>
       <ActionSheetLayout
@@ -51,22 +60,15 @@ export const FullDayScheduleModal = ({
         title={date && moment(`${date}T00:00:00`).local().format('MMM DD')}
         onClose={onClose}
         visible={!detailId && visible}>
-        <ScrollView showsVerticalScrollIndicator={false}>
-          <Container gap="small" style={styles.restEvents}>
-            {restEvents.map(event => (
-              <PlateEventCard
-                familyId={myFamily?.id || 0}
-                pressable
-                onPress={() => setDetailId(event.id)}
-                key={event.id}
-                event={event}
-                viewed={isMyEvent(event) || event.viewed}
-                isMine={event.hostFamily === myFamily?.id}
-              />
-            ))}
-          </Container>
-        </ScrollView>
+        <FlatList
+          showsVerticalScrollIndicator={false}
+          data={restEvents || []}
+          keyExtractor={({ id }) => id.toString()}
+          contentContainerStyle={styles.contentContainer}
+          renderItem={renderItem}
+        />
       </ActionSheetLayout>
+
       <EventDetailModal
         onClose={() => {
           onClose();

@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
 import { useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { TabBar, ActionSheetLayout } from '@/components';
 import { Child } from '@/bus/child';
@@ -22,6 +21,9 @@ interface Props {
   single?: boolean;
   withTags?: boolean;
   withGroups?: boolean;
+  isInvite?: boolean;
+  saveButtonLabel?: string;
+  singleSelect?: boolean;
 }
 
 export const PickFriendsModal = ({
@@ -35,11 +37,13 @@ export const PickFriendsModal = ({
   single,
   withTags,
   withGroups,
+  isInvite,
+  saveButtonLabel,
+  singleSelect,
 }: Props) => {
-  const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
 
-  const styles = getStyles({ ...insets, height, title });
+  const styles = getStyles({ height });
 
   const {
     items,
@@ -71,6 +75,7 @@ export const PickFriendsModal = ({
           single={single}
           withTags={withTags}
           withGroups={withGroups}
+          isInvite={isInvite}
           children={children}
           setChildren={setChildren}
           onSubmit={onSubmit}
@@ -80,6 +85,7 @@ export const PickFriendsModal = ({
           setSelectedItem={setSelectedItem}
           savedEmails={savedEmails}
           items={items}
+          singleSelect={singleSelect}
         />
       </>
     ),
@@ -87,6 +93,7 @@ export const PickFriendsModal = ({
       single,
       withTags,
       withGroups,
+      isInvite,
       children,
       setChildren,
       onSubmit,
@@ -96,6 +103,7 @@ export const PickFriendsModal = ({
       setSelectedItem,
       savedEmails,
       items,
+      singleSelect,
     ],
   );
 
@@ -119,21 +127,31 @@ export const PickFriendsModal = ({
   const showSaveButton =
     (!single && !!items?.length) || (!items?.length && isGroupsSelected);
 
+  const titleContent = title || (
+    <TabBar
+      navigationState={{ index: activeIndex, routes: ROUTES }}
+      jumpTo={(key) => setActiveIndex(ROUTES.findIndex((r) => r.key === key))}
+      style={styles.tabBar}
+    />
+  );
+
   return (
     <ActionSheetLayout
       visible={visible}
       onClose={handleClose}
-      title={title}
+      title={titleContent}
       contentStyle={styles.modalContent}>
       <TabView
         swipeEnabled={false}
         navigationState={{ index: activeIndex, routes: ROUTES }}
-        renderTabBar={props => <TabBar {...props} style={styles.tabBar} />}
+        renderTabBar={() => null}
         renderScene={renderScene}
         onIndexChange={setActiveIndex}
         initialLayout={{ width }}
       />
-      {showSaveButton && <SaveButton onPress={onSubmit} />}
+      {showSaveButton && (
+        <SaveButton label={saveButtonLabel} onPress={onSubmit} />
+      )}
     </ActionSheetLayout>
   );
 };

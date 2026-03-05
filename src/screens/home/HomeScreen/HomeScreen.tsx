@@ -7,15 +7,16 @@ import { ViewToggle } from '../components';
 import { styles } from './styles';
 import { useData } from './useData';
 
-import { RNTabBarProps, RNTabViewProps } from '@/types';
-import { ROUTES, TAB_COMPONENTS, TAB_ICON_MAP } from './constants';
+import { RNTabBarProps, RNTabViewProps, IconProps } from '@/types';
+import { ROUTES, TAB_COMPONENTS } from './constants';
+import { ICON_MAP } from '@/constants';
 import { EVENT_COLORS } from '@/bus/event';
 
 const TAB_BAR_OPTIONS: RNTabBarProps['options'] = Object.fromEntries(
-  Object.entries(TAB_ICON_MAP).map(([key, { Icon, color }]) => [
+  Object.entries(ICON_MAP).map(([key, { Icon, color }]) => [
     key,
     {
-      icon: ({ focused, size }: { focused: boolean; size: number }) => (
+      icon: ({ focused, size }: IconProps) => (
         <Icon
           width={size}
           height={size}
@@ -43,8 +44,8 @@ export const HomeScreen = () => {
     <TabBar
       {...props}
       options={TAB_BAR_OPTIONS}
-      style={styles.tabBar}
       hideTitle
+      style={styles.tabBar}
     />
   );
 

@@ -6,6 +6,7 @@ import NoteIcon from '@/assets/icons/note.svg';
 import palette from '@/themes/palettes/light.palette';
 import { NoteFromGuestModal } from '@/components/modals';
 import { useState } from 'react';
+import { OPACITY } from '@/constants';
 
 interface Props {
   child: Child.Item & { guestNote?: string };
@@ -32,7 +33,7 @@ export const ShortChildCard = ({
     <View>
       <TouchableOpacity
         style={styles.wrapper}
-        activeOpacity={0.8}
+        activeOpacity={OPACITY.ACTIVE}
         disabled={!onPress}
         onPress={onPress}>
         <Avatar
@@ -54,7 +55,7 @@ export const ShortChildCard = ({
       {withGuestNote && child.guestNote && (
         <TouchableOpacity
           style={styles.guestNoteWrapper}
-          activeOpacity={0.8}
+          activeOpacity={OPACITY.ACTIVE}
           onPress={() => setShouldShowNoteFromGuest(true)}>
           <NoteIcon color={palette.text.tertiary} />
         </TouchableOpacity>

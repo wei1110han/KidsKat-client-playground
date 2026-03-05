@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios';
-import { API_BASE_DEV } from '@env';
+import Config from 'react-native-config';
 import { store } from '@/store';
 import { authActions, authSelectors } from '@/bus/auth';
 import { isApiError } from '@/guards';
@@ -14,9 +14,7 @@ const AUTH_ROUTES = [
 ];
 
 export const init = () => {
-  axios.defaults.baseURL = `${API_BASE_DEV}/api/v1`;
-  // axios.defaults.baseURL = `${API_BASE_PROD}/api/v1`;
-  // axios.defaults.baseURL = `${API_BASE_STAGE}/api/v1`;
+  axios.defaults.baseURL = `${Config.API_BASE}/api/v1`;
 
   axios.defaults.timeout = 12000;
 

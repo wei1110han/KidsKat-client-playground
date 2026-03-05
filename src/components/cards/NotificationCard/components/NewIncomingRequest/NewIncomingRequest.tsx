@@ -2,44 +2,54 @@ import { View } from 'react-native';
 import { Layout } from '../Layout';
 import { Notification } from '@/bus/notification';
 import { Typography } from '@/components/base';
-
 import CloseIcon from '@/assets/icons/close.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
-
-import { IconButton, SecondaryButton } from '@/components/buttons';
-import palette from '@/themes/palettes/light.palette';
+import { SecondaryButton } from '@/components/buttons';
 import { styles } from './styles';
 import { useData } from './useData';
+import { formatDateMonth } from '@/helpers';
 
 interface Props {
   notification: Notification.Item;
-
   onRemove: () => void;
 }
 
-export const NewIncomingRequest = ({ notification, onRemove }: Props) => {
+export const NewIncomingRequest = ({
+  notification = {} as Notification.Item,
+  onRemove,
+}: Props) => {
   const { onAccept, onDecline } = useData({ notification });
+  const { createdAt, updatedAt, senderFamily } = notification;
+  const nickname = senderFamily?.nickname ?? '';
 
   return (
     <Layout>
       <View style={styles.wrapper}>
-        <Typography numberOfLines={1} style={styles.title} type="headline">
-          {notification.senderFamily?.nickname}
-        </Typography>
-        <Typography type="smallCaption" color="tertiary">
-          Want to be your friend
-        </Typography>
+        <View style={styles.name}>
+          <Typography numberOfLines={1} type="headline">
+            {nickname}
+          </Typography>
+          <Typography type="smallCaption" color="tertiary">
+            Want to be your friend
+          </Typography>
+        </View>
 
-        <IconButton onPress={onRemove}>
-          <CloseIcon height={16} width={16} color={palette.text.hints} />
-        </IconButton>
+        <Typography type="smallCaption" color="tertiary">
+          {formatDateMonth(updatedAt || createdAt)}
+        </Typography>
       </View>
-      <Typography type="bodySmall">{notification.friendship?.note}</Typography>
+
+      {notification.friendship?.note && (
+        <Typography type="bodySmall">
+          {notification.friendship?.note}
+        </Typography>
+      )}
+
       <View style={styles.footer}>
         <SecondaryButton
           wrapperStyle={styles.button}
           onPress={onAccept}
-          rightIcon={props => (
+          rightIcon={(props) => (
             <CheckMarkIcon {...props} height={15} width={15} />
           )}>
           Accept
@@ -48,7 +58,9 @@ export const NewIncomingRequest = ({ notification, onRemove }: Props) => {
         <SecondaryButton
           wrapperStyle={styles.button}
           onPress={onDecline}
-          rightIcon={props => <CloseIcon {...props} height={14} width={14} />}>
+          rightIcon={(props) => (
+            <CloseIcon {...props} height={14} width={14} />
+          )}>
           Decline
         </SecondaryButton>
       </View>

@@ -5,11 +5,7 @@ import {
   SubscriptionPlan,
   Typography,
 } from '@/components';
-import {
-  Linking,
-  ScrollView,
-  TouchableOpacity,
-} from 'react-native';
+import { Linking, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 
@@ -19,11 +15,12 @@ import { useData } from './useData';
 import { useMemo, useState } from 'react';
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
 
-import { SUBSCRIPTION_POLICY_URL } from '@env';
+import Config from 'react-native-config';
 import { Routes } from '@/navigation/helpers/Routes';
 
 import { ConfirmBuyingSubscriptionModal, UnsubscribeModal } from './components';
 import { useActionMiddleware } from '@/hooks';
+import { OPACITY } from '@/constants';
 
 type ModalTypes = 'unsubscribe' | 'confirm-buying' | '';
 
@@ -112,8 +109,8 @@ export const SubscriptionControlScreen = ({
 
       <Container gap="small">
         <TouchableOpacity
-          activeOpacity={0.6}
-          onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}
+          activeOpacity={OPACITY.ACTIVE}
+          onPress={() => Linking.openURL(Config.SUBSCRIPTION_POLICY_URL)}
           style={styles.select}>
           <Typography type="button" color="tertiary">
             Subscription Policy

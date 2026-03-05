@@ -6,8 +6,9 @@ import palette from '@/themes/palettes/light.palette';
 import { Typography } from '../Typography';
 import { ICON_SIZE } from './constants';
 import { useAnimation } from './useAnimation';
-import { RNTabBarProps } from '@/types';
+import { NotificationScreenTabs, RNTabBarProps } from '@/types';
 import { getStyles } from './styles';
+import { BadgeButton } from '@/navigation/navigators/client/components';
 
 interface Props extends RNTabBarProps {
   style?: ViewStyle;
@@ -53,8 +54,19 @@ export const TabBar: FC<Props> = ({
               key={route.key}
               onPress={() => handleTabPress(route.key)}
               style={styles.tab}>
-              {renderIcon &&
-                renderIcon({ route, focused, color, size: ICON_SIZE })}
+              {renderIcon && (
+                <View pointerEvents="none">
+                  {renderIcon({ route, focused, color, size: ICON_SIZE })}
+
+                  {route.key === NotificationScreenTabs.MESSAGES && (
+                    <BadgeButton type="general" style={styles.badge} />
+                  )}
+
+                  {route.key === NotificationScreenTabs.FRIENDS && (
+                    <BadgeButton type="friends" style={styles.badge} />
+                  )}
+                </View>
+              )}
               {!hideTitle && (
                 <Typography type="smallTitle" style={{ color }}>
                   {route.title}

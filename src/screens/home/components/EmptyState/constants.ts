@@ -1,4 +1,4 @@
-import { HomeScreenTabs } from '../../constants';
+import { HomeScreenTabs } from '@/types';
 
 export const DESCRIPTIONS = {
   [HomeScreenTabs.AVAILABLE]: 'Nothing shared yet',

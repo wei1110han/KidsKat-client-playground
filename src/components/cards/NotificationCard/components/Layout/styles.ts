@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: palette.icon.stroke,
     borderRadius: 12,
-
-    padding: 16,
+    padding: 14,
   },
 });

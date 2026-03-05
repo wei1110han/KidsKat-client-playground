@@ -93,7 +93,9 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
   }, [isValid, isDirty, onSubmit, handleSubmit, id, isHaveChildren]);
 
   const onRemove = useActionMiddleware(async () => {
-    if (id) {
+    if (!id) return;
+
+    try {
       const response = await dispatch(
         childActions.removeItemAsync({ id }),
       ).unwrap();
@@ -109,9 +111,17 @@ export const useData = ({ id, navigateTo, isAuth }: Args) => {
         });
       }
 
-      navigateTo
+      return navigateTo
         ? navigation.navigate(navigateTo as never)
         : navigation.goBack();
+    } catch (e) {
+      showToast({
+        title:
+          'We are sorry that something went wrong on our end. Please try again later.',
+        type: 'error',
+        position: 'bottom',
+        props: { icon: 'dog' },
+      });
     }
   });
 

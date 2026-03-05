@@ -4,20 +4,18 @@ import { Notification } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiNotification } from '../api';
 
-export const removeItems = createAsyncThunk(
-  'notification/removeItems',
-  async (payload: Notification.ReqRemoveItems, { dispatch }) => {
+export const removeByCategory = createAsyncThunk(
+  'notification/removeByCategory',
+  async (category: Notification.NotificationCategory, { dispatch }) => {
     try {
       dispatch(
         uiActions.toggleLoader({ name: 'notification_actions', loading: true }),
       );
 
-      const response = await apiNotification.removeItems(payload);
+      await apiNotification.removeByCategory(category);
 
-      return [];
+      return category;
     } catch (e) {
-      console.log('error remove notification items', e);
-
       return getTypedError(e);
     } finally {
       dispatch(

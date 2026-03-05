@@ -3,8 +3,9 @@ import { Container, Typography } from '@/components/base';
 import { ActionSheetLayout } from '@/components/layouts';
 import { Linking, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
-import { SUBSCRIPTION_POLICY_URL } from '@env';
+import Config from 'react-native-config';
 import { useSubscription } from '@/hooks';
+import { OPACITY } from '@/constants';
 
 interface Props {
   visible: boolean;
@@ -46,8 +47,8 @@ export const GetUnlimitedModal = ({ ...rest }: Props) => {
 
       <Container style={styles.footer}>
         <TouchableOpacity
-          activeOpacity={0.6}
-          onPress={() => Linking.openURL(SUBSCRIPTION_POLICY_URL)}>
+          activeOpacity={OPACITY.ACTIVE}
+          onPress={() => Linking.openURL(Config.SUBSCRIPTION_POLICY_URL)}>
           <Typography type="button" color="tertiary">
             Subscription Policy
           </Typography>

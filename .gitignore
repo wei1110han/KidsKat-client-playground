@@ -66,6 +66,7 @@ ios/Gemfile.lock
 # testing
 /coverage
 
+# env
 .env*
 !.env.example
 
@@ -76,3 +77,6 @@ ios/Gemfile.lock
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# react-native-config codegen
+ios/tmp.xcconfig

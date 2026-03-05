@@ -14,6 +14,7 @@ import { useSelector } from 'react-redux';
 import { refreshSelectors } from '@/bus/refresh';
 import { showToast } from '@/helpers';
 import { useModalState } from '@/hooks';
+import { OPACITY } from '@/constants';
 
 interface Props {
   date: Date;
@@ -99,8 +100,10 @@ export const PickerModal = ({
           <View style={styles.row}>
             <TouchableOpacity
               style={[styles.button, styles.date]}
-              activeOpacity={0.6}
-              onPress={() => setPickerState(prev => ({ ...prev, date: true }))}>
+              activeOpacity={OPACITY.ACTIVE}
+              onPress={() =>
+                setPickerState((prev) => ({ ...prev, date: true }))
+              }>
               <Typography type="button">
                 {moment(selectedDate).format('YYYY, ddd DD/MM')}
               </Typography>
@@ -109,9 +112,9 @@ export const PickerModal = ({
             {type !== 'date' && (
               <TouchableOpacity
                 style={styles.button}
-                activeOpacity={0.6}
+                activeOpacity={OPACITY.ACTIVE}
                 onPress={() =>
-                  setPickerState(prev => ({ ...prev, time: true }))
+                  setPickerState((prev) => ({ ...prev, time: true }))
                 }>
                 <Typography type="button">
                   {moment(selectedDate).format('hh:mm a')}
@@ -122,7 +125,7 @@ export const PickerModal = ({
           {renderAndroid}
 
           <PrimaryButton
-            rightIcon={props => (
+            rightIcon={(props) => (
               <CheckMarkIcon {...props} height={12} width={12} />
             )}
             onPress={() => {
@@ -154,7 +157,7 @@ export const PickerModal = ({
 
       <Container gap="small">
         <PrimaryButton
-          rightIcon={props => (
+          rightIcon={(props) => (
             <CheckMarkIcon {...props} height={12} width={12} />
           )}
           onPress={() => {

@@ -19,11 +19,12 @@ export const getStyles = ({ bottom, height, keyboardHeight, top }: Props) =>
     blur: {
       ...StyleSheet.absoluteFillObject,
     },
-
+    titleArea: {
+      flex: 1,
+    },
     titleWrapper: {
       flexDirection: 'row',
       alignItems: 'center',
-
       gap: 8,
     },
     title: {
@@ -56,6 +57,9 @@ export const getStyles = ({ bottom, height, keyboardHeight, top }: Props) =>
 
       paddingVertical: 16,
       paddingTop: 16,
+    },
+    additionalHeaderStyle: {
+      paddingVertical: 12,
     },
     footer: {
       backgroundColor: palette.background.default,

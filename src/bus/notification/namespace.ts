@@ -2,7 +2,6 @@ import { Event } from '../event';
 import { Family } from '../family';
 import { Friend } from '../friend';
 import { Group } from '../group';
-import { User } from '../user';
 
 export namespace Notification {
   export type Types =
@@ -21,6 +20,11 @@ export namespace Notification {
     //Internal
     | 'EVENT_REMINDER';
 
+  export enum NotificationCategory {
+    FRIENDS = 'FRIENDS',
+    EVENTS = 'EVENTS',
+  }
+
   export type NotificationEvent = Event.Item & {
     guestNoteText?: string;
   };
@@ -33,8 +37,9 @@ export namespace Notification {
     receiverFamily: Family.Item;
     senderFamily: Family.Item;
     group: Group.Item;
-
     reminderType?: 'HOUR' | 'WEEK' | 'DAY';
+    createdAt: string;
+    updatedAt: string;
   };
 
   export type Data = {
@@ -51,9 +56,6 @@ export namespace Notification {
   export type ResFetchItems = {
     data: Item[];
   };
-
-  export type ReqRemoveItems = {};
-  export type ResRemoveItems = {};
 
   export type ReqRemoveItem = { id: number };
   export type ResRemoveItem = {};

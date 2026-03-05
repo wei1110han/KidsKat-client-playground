@@ -1,0 +1,1 @@
+export { displayJoinedName } from './displayJoinedName';

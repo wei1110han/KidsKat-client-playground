@@ -3,6 +3,7 @@ import { Typography } from '@/components/base';
 import { TouchableOpacity, ViewStyle } from 'react-native';
 import { styles } from './styles';
 import { Event } from '@/bus/event';
+import { OPACITY } from '@/constants';
 
 interface Props {
   onPress?: () => void;
@@ -20,7 +21,7 @@ export const EventTypeButton = ({ onPress, type, style }: Props) => {
   return (
     <TouchableOpacity
       style={[styles.wrapper, style]}
-      activeOpacity={0.6}
+      activeOpacity={OPACITY.ACTIVE}
       disabled={!onPress}
       onPress={onPress}>
       <Icon />

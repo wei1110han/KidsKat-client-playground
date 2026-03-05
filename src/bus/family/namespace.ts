@@ -11,6 +11,8 @@ export namespace Family {
     kids: Child.Item[];
     parents: User.Detail[];
     friendshipStatus: Statuses | null;
+    updatedAt: string;
+    createdAt: string;
   };
   export type Detail = {
     id: number;

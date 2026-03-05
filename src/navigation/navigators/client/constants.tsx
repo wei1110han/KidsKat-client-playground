@@ -8,7 +8,7 @@ import PlusIcon from '@/assets/icons/plus.svg';
 import BurgerIcon from '@/assets/icons/navigation/burger.svg';
 import NotificationIcon from '@/assets/icons/navigation/notification.svg';
 import { CalendarNavigator, HomeNavigator } from './navigators';
-import { NotificationListScreen } from '@/screens';
+import { NotificationScreen } from '@/screens';
 import { Routes } from '@/navigation/helpers/Routes';
 import { COPILOT_STEPS } from '@/components/onboarding/quickTour/types';
 
@@ -44,8 +44,8 @@ export const TABS: Tab[] = [
     isAdd: true,
   },
   {
-    name: Routes.NOTIFICATION_LIST,
-    component: NotificationListScreen as Tab['component'],
+    name: Routes.NOTIFICATIONS,
+    component: NotificationScreen as Tab['component'],
     icon: NotificationIcon,
     hasBadge: true,
   },

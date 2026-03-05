@@ -79,7 +79,15 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
   );
 
   const prefilledInvite = useMemo(
-    () => (detail ? { ...detail, type: 'INVITE' as Event.Types } : undefined),
+    () =>
+      detail
+        ? {
+            ...detail,
+            type: 'INVITE' as Event.Types,
+            hostKids: [],
+            guestKids: detail.hostKids,
+          }
+        : undefined,
     [detail],
   );
 
@@ -118,6 +126,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                   }
                 }}
                 isMine={isMine}
+                withSharedKids
                 onOpenLocationModal={() => setModalType('location')}
               />
 
@@ -127,9 +136,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
                     styles.children,
                     isMine && !kids.length && { minHeight: undefined },
                   ]}>
-                  <Typography
-                    type="subHeadlineSemiBold"
-                    style={styles.comingTitle}>
+                  <Typography type="subHeadlineSemiBold">
                     {isMine ? 'Who’s coming:' : 'Select who’s going:'}
                   </Typography>
                   {isMine ? (

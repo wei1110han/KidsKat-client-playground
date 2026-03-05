@@ -1,4 +1,4 @@
-import { HomeScreenTabs, ViewMode } from '@/screens/home/constants';
+import { HomeScreenTabs, ViewMode } from '@/types';
 import { Event } from '@/bus/event';
 import moment from 'moment';
 

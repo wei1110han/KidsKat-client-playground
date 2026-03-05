@@ -23,7 +23,7 @@ react {
     //   The list of variants to that are debuggable. For those we're going to
     //   skip the bundling of the JS bundle and the assets. By default is just 'debug'.
     //   If you add flavors like lite, prod, etc. you'll have to list your debuggableVariants.
-    // debuggableVariants = ["liteDebug", "prodDebug"]
+    debuggableVariants = ["debug", "productionDebug"]
 
     /* Bundling */
     //   A list containing the node command and its flags. Default is just 'node'.
@@ -74,6 +74,15 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'org.webkit:android-jsc:+'
 
+project.ext.envConfigFiles = [
+    debug: ".env.development",
+    release: ".env.development",
+    productiondebug: ".env.production",
+    productionrelease: ".env.production",
+]
+
+apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
+
 android {
     ndkVersion rootProject.ext.ndkVersion
 
@@ -90,7 +99,7 @@ android {
         applicationId "com.kidskat"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1079
+        versionCode 1082
         versionName "1.0"
 
         missingDimensionStrategy "store", "play"
@@ -136,7 +145,14 @@ android {
             signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
-
+        }
+        productionDebug {
+            initWith buildTypes.debug
+            matchingFallbacks = ['debug']
+        }
+        productionRelease {
+            initWith buildTypes.release
+            matchingFallbacks = ['release']
         }
     }
 }
@@ -166,4 +182,3 @@ dependencies {
         implementation jscFlavor
     }
 }
-

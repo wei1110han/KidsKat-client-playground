@@ -3,13 +3,13 @@ import { Notification } from '@/bus/notification';
 import {
   CanceledEvent,
   JoinedGroup,
-  CreatedEvent,
   NewIncomingRequest,
   NoteUpdating,
-  RepliedEvent,
   RequestAccepted,
   RequestNotAccepted,
   UpdatedEvent,
+  RepliedEvent,
+  CreatedEvent,
 } from './components';
 import { useUpdateEventView } from '@/hooks';
 
@@ -30,7 +30,7 @@ export const NotificationCard = ({
 
   const handleOnPress = useCallback(() => {
     onViewEventItem(props.notification?.event, onPressOnEvent);
-  }, [onPressOnEvent, onViewEventItem]);
+  }, [onPressOnEvent, onViewEventItem, props.notification?.event]);
 
   return useMemo(() => {
     switch (notification.type) {
@@ -58,5 +58,5 @@ export const NotificationCard = ({
       default:
         return <></>;
     }
-  }, [props]);
+  }, [props, handleOnPress]);
 };

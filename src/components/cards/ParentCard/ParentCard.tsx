@@ -7,7 +7,7 @@ import { IconButton } from '@/components/buttons';
 import EditIcon from '@/assets/icons/edit.svg';
 import { useMemo } from 'react';
 import { parse } from 'libphonenumber-js';
-import { COUNTRY_CODES } from '@/constants';
+import { COUNTRY_CODES, OPACITY } from '@/constants';
 import { formatWithMask } from 'react-native-mask-input';
 
 interface Props {
@@ -60,7 +60,7 @@ export const ParentCard = ({
 
         <TouchableOpacity
           onPress={() => onPhoneAction(phone)}
-          activeOpacity={0.6}>
+          activeOpacity={OPACITY.ACTIVE}>
           <Typography
             style={{ lineHeight: 14 }}
             color="tertiary"

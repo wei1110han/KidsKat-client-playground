@@ -19,3 +19,4 @@ export { openSystemNotifications } from './openSystemNotifications';
 export { groupGuestNotesByFamilyId } from './groupGuestNotesByFamilyId';
 export { openExternalLink } from './openExternalLink';
 export { formattedPhoneNumber } from './formattedPhoneNumber';
+export { formatDateMonth } from './formatDateMonth';

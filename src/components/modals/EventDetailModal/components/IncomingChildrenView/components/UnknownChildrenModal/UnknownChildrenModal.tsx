@@ -2,7 +2,7 @@ import { Child } from '@/bus/child';
 import { Container, Typography } from '@/components/base';
 import { ShortChildCard } from '@/components/cards';
 import { ActionSheetLayout } from '@/components/layouts';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { ScrollView } from 'react-native';
 import { CountCard } from '../CountCard';
 import { EVENT_COLORS, Event } from '@/bus/event';
@@ -10,6 +10,7 @@ import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
 import { FamilyDetailModal } from '@/components/modals/FamilyDetailModal';
 import { useModalState } from '@/hooks';
+import { UNKNOWN } from '@/constants';
 
 interface Props {
   visible: boolean;
@@ -56,7 +57,7 @@ export const UnknownChildrenModal = ({
       notComing: 0,
     };
 
-    (children ?? []).forEach(item => {
+    (children ?? []).forEach((item) => {
       const key = item.status === 'COMING' ? 'coming' : 'notComing';
 
       (item.isFriend ? known : unknown)[key].push(item);
@@ -64,10 +65,10 @@ export const UnknownChildrenModal = ({
 
     [...(emails ?? [])].forEach(({ status }) => {
       if (status === 'ACCEPTED') {
-        return (emailsObject['coming'] += 1);
+        return (emailsObject.coming += 1);
       }
 
-      emailsObject['notComing'] += 1;
+      emailsObject.notComing += 1;
     });
 
     return {
@@ -87,7 +88,7 @@ export const UnknownChildrenModal = ({
       </Container>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <Container style={styles.content}>
-          {known.coming.map(child => (
+          {known.coming.map((child) => (
             <ShortChildCard
               key={child.id}
               child={child}
@@ -100,12 +101,12 @@ export const UnknownChildrenModal = ({
               textColor="white"
               color={EVENT_COLORS[type]}
               number={comingAmount}
-              title="Unknown"
+              title={UNKNOWN}
             />
           )}
 
           {type === 'INVITE' &&
-            known.notComing.map(child => (
+            known.notComing.map((child) => (
               <ShortChildCard
                 key={child.id}
                 child={child}
@@ -118,7 +119,7 @@ export const UnknownChildrenModal = ({
               textColor="white"
               color={palette.text.disabled}
               number={notComingAmount}
-              title="Unknown"
+              title={UNKNOWN}
             />
           )}
         </Container>

@@ -88,6 +88,73 @@ You've successfully run and modified your React Native App. :partying_face:
 - If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
 - If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
 
+# Environment Configuration
+
+The project uses [`react-native-config`](https://github.com/lugg/react-native-config) to manage environment variables across `development` and `production` environments.
+
+## Environment Files
+
+Environment files are **not committed to the repository** (listed in `.gitignore`). You need to create them manually in the project root before building.
+
+Create the following two files:
+
+**`.env.development`**
+```
+API_BASE=https://dev.apikidskat.com
+PRIVACY_POLICY_URL=https://www.kidskat.net/more/privacy-policy
+TERMS_OF_USAGE_URL=https://www.kidskat.net/more/terms-of-service
+SUBSCRIPTION_POLICY_URL=https://www.kidskat.net/more/subscription-policy
+HOW_TO_DELETE_USER_URL=https://www.kidskat.net/more/delete-account
+APNS=<your_apns_key>
+```
+
+**`.env.production`**
+```
+API_BASE=https://apikidskat.com
+PRIVACY_POLICY_URL=https://www.kidskat.net/more/privacy-policy
+TERMS_OF_USAGE_URL=https://www.kidskat.net/more/terms-of-service
+SUBSCRIPTION_POLICY_URL=https://www.kidskat.net/more/subscription-policy
+HOW_TO_DELETE_USER_URL=https://www.kidskat.net/more/delete-account
+APNS=<your_apns_key>
+```
+
+## Running via CLI (package.json scripts)
+
+| Command | Platform | Environment | Mode |
+|---|---|---|---|
+| `yarn android` | Android | Development | Debug (Metro) |
+| `yarn android:prod` | Android | Production | Debug (Metro) |
+| `yarn ios` | iOS | Development | Debug (Metro) |
+| `yarn ios:prod` | iOS | Production | Debug (Metro) |
+| `yarn build-android-bundle` | Android | Development | Release (bundled) |
+| `yarn build-android-bundle:prod` | Android | Production | Release (bundled) |
+| `yarn build-ios` | iOS | Development | Release archive |
+| `yarn build-ios:prod` | iOS | Production | Release archive |
+
+## Running via IDE
+
+### iOS — Xcode
+
+Open `ios/KidsKat.xcworkspace` in Xcode, then select the scheme from the toolbar:
+
+- **`KidsKat`** — development environment
+- **`KidsKat-Production`** — production environment
+
+Each scheme has a Pre-Action that copies the appropriate `.env` file before the build. Select **Debug** or **Release** configuration as needed, then run or archive.
+
+### Android — Android Studio
+
+Open the `android/` folder in Android Studio. Select the build variant from **Build → Select Build Variant**:
+
+| Variant | Environment | Mode |
+|---|---|---|
+| `debug` | Development | Debug (Metro) |
+| `release` | Development | Release (bundled) |
+| `productionDebug` | Production | Debug (Metro) |
+| `productionRelease` | Production | Release (bundled) |
+
+To run: select the desired variant, then click **Run** or use **Build → Generate Signed Bundle/APK**.
+
 # Troubleshooting
 
 If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.

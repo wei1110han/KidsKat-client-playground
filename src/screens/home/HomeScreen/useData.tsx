@@ -18,8 +18,9 @@ import moment from 'moment-timezone';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useCopilot } from 'react-native-copilot';
 import { useSelector } from 'react-redux';
-import { COMMON_EVENT_PARAMS, HomeScreenTabs, ViewMode } from '../constants';
+import { COMMON_EVENT_PARAMS } from '../constants';
 import { EVENTS_FETCH_PARAMS } from './constants';
+import { HomeScreenTabs, ViewMode } from '@/types';
 
 export const useData = () => {
   const dispatch = useAppDispatch();

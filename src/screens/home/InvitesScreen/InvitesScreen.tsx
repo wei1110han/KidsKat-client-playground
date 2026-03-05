@@ -1,5 +1,5 @@
 import { EventsList } from '../components';
-import { HomeScreenTabs, ViewMode } from '../constants';
+import { HomeScreenTabs, ViewMode } from '@/types';
 import { FC } from 'react';
 
 interface Props {

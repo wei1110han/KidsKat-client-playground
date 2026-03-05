@@ -5,6 +5,7 @@ import { styles } from './styles';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import palette from '@/themes/palettes/light.palette';
+import { OPACITY } from '@/constants';
 
 interface Props {
   child: Child.Item;
@@ -18,8 +19,13 @@ export const ChildOptionCard = ({ child, isSelected, onPress }: Props) => {
       <TouchableOpacity
         onPress={onPress}
         style={styles.wrapper}
-        activeOpacity={0.6}>
-        <Avatar variation={child.avatar} height={40} width={40} type={child.type} />
+        activeOpacity={OPACITY.ACTIVE}>
+        <Avatar
+          variation={child.avatar}
+          height={40}
+          width={40}
+          type={child.type}
+        />
         <View style={styles.content}>
           <Typography type="subHeadlineSemiBold" style={{ lineHeight: 18 }}>
             {child.name}

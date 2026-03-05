@@ -40,4 +40,9 @@ export const getStyles = () =>
       flexDirection: 'row',
       gap: 5,
     },
+    badge: {
+      position: 'absolute',
+      right: -6,
+      top: -4,
+    },
   });

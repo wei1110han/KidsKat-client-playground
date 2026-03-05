@@ -16,6 +16,7 @@ import { dateActions, dateSelectors } from '@/bus/date';
 import { useAppDispatch } from '@/hooks';
 import { dateHandler } from '@/lib';
 import { refreshSelectors } from '@/bus/refresh';
+import { OPACITY } from '@/constants';
 
 interface Props {
   day: DayInterface;
@@ -83,7 +84,7 @@ export const Day = ({
 
   return (
     <TouchableOpacity
-      activeOpacity={0.6}
+      activeOpacity={OPACITY.ACTIVE}
       onPress={() => {
         !isPast && dispatch(dateActions.saveCalendar(day.date));
         if (cutEvents.length) {
@@ -103,7 +104,7 @@ export const Day = ({
         </Typography>
 
         <View style={styles.events}>
-          {cutEvents.map(event => (
+          {cutEvents.map((event) => (
             <View
               key={`${event.id}-${day.date}`}
               style={[

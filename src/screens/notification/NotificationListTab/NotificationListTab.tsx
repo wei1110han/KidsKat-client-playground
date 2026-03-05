@@ -1,35 +1,35 @@
+import { FlatList, View, useWindowDimensions } from 'react-native';
+import EmptyIcon from './assets/icon.svg';
 import {
   ConfirmModal,
-  Container,
   EventDetailModal,
-  Header,
-  IconButton,
   NotificationCard,
   Typography,
 } from '@/components';
-import { FlatList, View, useWindowDimensions } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import TrashIcon from '@/assets/icons/trash.svg';
-import EmptyIcon from './assets/icon.svg';
-
 import { useData } from './useData';
 import { getStyles } from './styles';
 import { useEffect } from 'react';
-
-import { ClientScreenProps } from '@/navigation/navigators/client';
+import {
+  ClientScreenProps,
+  ClientTabParamList,
+} from '@/navigation/navigators/client';
 import { Routes } from '@/navigation/helpers/Routes';
-import palette from '@/themes/palettes/light.palette';
-import { useActionMiddleware, useModalState } from '@/hooks';
+import { useModalState } from '@/hooks';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { Notification } from '@/bus/notification';
 
-export const NotificationListScreen = ({
-  route,
-  navigation,
-}: ClientScreenProps<Routes.NOTIFICATION_LIST>) => {
-  const [isOpenedWarning, setIsOpenedWarning] = useModalState({
-    defaultValue: false,
-    close: () => false,
-  });
+interface Props {
+  items: Notification.Item[];
+  isLoading: boolean;
+}
+
+export const NotificationListTab = ({ items, isLoading }: Props) => {
+  const navigation =
+    useNavigation<ClientScreenProps<Routes.NOTIFICATIONS>['navigation']>();
+  const route = useRoute<RouteProp<ClientTabParamList, Routes.NOTIFICATIONS>>();
+  const { height } = useWindowDimensions();
+  const styles = getStyles(height);
+
   const [detailId, setDetailId] = useModalState({
     defaultValue: route.params?.eventId || 0,
     close: () => route.params?.eventId || 0,
@@ -39,33 +39,17 @@ export const NotificationListScreen = ({
     close: () => false,
   });
 
-  const { isLoading, items, onClearAll, onRemove, onOpenEvent } = useData();
+  const { onRemove, onOpenEvent } = useData();
 
   useEffect(() => {
     if (route.params?.eventId) {
       setDetailId(route.params.eventId);
     }
-  }, [route.params?.eventId]);
-
-  const { height } = useWindowDimensions();
-  const styles = getStyles(height);
+  }, [route.params?.eventId, setDetailId]);
 
   return (
-    <SafeAreaView style={styles.wrapper}>
-      <Container gap="small">
-        <Header
-          rightIcon={
-            <IconButton
-              onPress={useActionMiddleware(() => setIsOpenedWarning(true))}>
-              <TrashIcon color={palette.text.default} />
-            </IconButton>
-          }>
-          Notifications
-        </Header>
-      </Container>
-
+    <View style={styles.wrapper}>
       <FlatList
-        style={styles.list}
         contentContainerStyle={styles.listContainer}
         data={items}
         keyExtractor={({ id }) => `${id}`}
@@ -92,12 +76,6 @@ export const NotificationListScreen = ({
         )}
       />
 
-      <ConfirmModal
-        visible={isOpenedWarning}
-        onClose={() => setIsOpenedWarning(false)}
-        onSubmit={onClearAll}
-        title="Clear all notifications?"
-      />
       <EventDetailModal
         visible={!!detailId}
         id={detailId}
@@ -113,6 +91,6 @@ export const NotificationListScreen = ({
         onClose={() => setIsOpenedAlert(false)}
         buttonTitle="Ok"
       />
-    </SafeAreaView>
+    </View>
   );
 };

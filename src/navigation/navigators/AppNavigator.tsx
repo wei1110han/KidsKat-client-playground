@@ -99,7 +99,7 @@ const Navigator = () => {
       )}
       {!!user && (
         <AppStack.Screen name={Routes.AUTH_FRIEND_LIST}>
-          {props => <AuthFriendListScreen {...props} isClient />}
+          {(props) => <AuthFriendListScreen {...props} isClient />}
         </AppStack.Screen>
       )}
     </AppStack.Navigator>
@@ -111,7 +111,7 @@ export const AppNavigator = () => {
 
   const linking: LinkingOptions<any> = {
     prefixes: ['kidskat://'],
-    subscribe: listener => {
+    subscribe: (listener) => {
       const onReceiveURL = ({ url }: { url: string }) => {
         setShouldBeClosed(true);
         listener(url);
@@ -126,7 +126,7 @@ export const AppNavigator = () => {
         [Routes.CLIENT_NAVIGATOR]: {
           path: 'client',
           screens: {
-            [Routes.NOTIFICATION_LIST]: {
+            [Routes.NOTIFICATIONS]: {
               path: 'notifications/:eventId',
               parse: {
                 eventId: (param: string) => (Number.isNaN(+param) ? 0 : +param),

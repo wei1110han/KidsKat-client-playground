@@ -3,7 +3,8 @@ import { userSelectors } from '@/bus/user';
 import { filterAndSortEvents } from '@/helpers/filterAndSortEvents';
 import { eventSelectors } from '@/bus/event';
 import { useMemo } from 'react';
-import { HomeScreenTabs, VIEW_MODE_CONFIG, ViewMode } from '../../constants';
+import { VIEW_MODE_CONFIG } from '../../constants';
+import { HomeScreenTabs, ViewMode } from '@/types';
 
 interface Args {
   viewMode: ViewMode;

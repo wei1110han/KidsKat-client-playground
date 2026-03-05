@@ -1,14 +1,4 @@
-export enum HomeScreenTabs {
-  AVAILABLE = 'AVAILABLE',
-  HEADING = 'HEADING_TO',
-  CAMP = 'CAMP',
-  INVITES = 'INVITE',
-}
-
-export enum ViewMode {
-  Mine = 'mine',
-  Friends = 'friends',
-}
+import { HomeScreenTabs, ViewMode } from '@/types';
 
 const VIEW_MODE_TITLES: Record<ViewMode, Record<HomeScreenTabs, string>> = {
   [ViewMode.Mine]: {

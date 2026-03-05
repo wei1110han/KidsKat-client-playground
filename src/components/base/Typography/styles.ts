@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
   headline: {
     fontSize: 17,
     fontWeight: '500',
-
+    lineHeight: 20,
     fontFamily: Fonts.medium,
   },
   headlineSmall: {
@@ -97,11 +97,16 @@ export const styles = StyleSheet.create({
   bodySemiBold: { fontSize: 16, fontWeight: '500', fontFamily: Fonts.medium },
   bodyLight: { fontSize: 16, fontWeight: '300', fontFamily: Fonts.light },
 
-  bodySmall: { fontSize: 14 },
+  bodySmall: { fontSize: 14, lineHeight: 20 },
   bodySmallBold: { fontSize: 14, fontWeight: '700', fontFamily: Fonts.bold },
 
   footnote: { fontSize: 13 },
-  footnoteMedium: { fontSize: 13, fontWeight: '500', fontFamily: Fonts.medium },
+  footnoteMedium: {
+    fontSize: 13,
+    fontWeight: '500',
+    lineHeight: 16,
+    fontFamily: Fonts.medium,
+  },
   footnoteBold: {
     fontSize: 13,
     fontWeight: '700',
@@ -112,8 +117,18 @@ export const styles = StyleSheet.create({
     fontWeight: '700',
     fontFamily: Fonts.bold,
   },
-  caption: { fontSize: 12, fontWeight: '500', fontFamily: Fonts.medium },
-  smallCaption: { fontSize: 12, fontWeight: '400', fontFamily: Fonts.medium },
+  caption: {
+    fontSize: 12,
+    fontWeight: '500',
+    fontFamily: Fonts.medium,
+    lineHeight: 16,
+  },
+  smallCaption: {
+    fontSize: 12,
+    fontWeight: '400',
+    lineHeight: 16,
+    fontFamily: Fonts.medium,
+  },
   smallerCaption: {
     fontSize: 11,
     fontWeight: '400',
@@ -152,7 +167,12 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.regular,
   },
 
-  button: { fontSize: 14, fontWeight: '500', fontFamily: Fonts.medium },
+  button: {
+    fontSize: 14,
+    fontWeight: '500',
+    lineHeight: 20,
+    fontFamily: Fonts.medium,
+  },
   boldText: {
     fontSize: 14,
     fontWeight: '700',

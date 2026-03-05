@@ -126,8 +126,9 @@ export const useData = ({
         }
         prepend({ value: email });
       });
+      setTimeout(() => trigger?.('emails'), 0);
     },
-    [remove, prepend],
+    [remove, prepend, trigger],
   );
 
   useEffect(() => {

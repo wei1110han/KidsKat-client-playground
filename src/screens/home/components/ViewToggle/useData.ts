@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { HomeScreenTabs, ViewMode } from '../../constants';
+import { HomeScreenTabs, ViewMode } from '@/types';
 import { EVENT_COLORS } from '@/bus/event';
 
 interface Args {

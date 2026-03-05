@@ -5,6 +5,7 @@ import { styles } from './styles';
 
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import palette from '@/themes/palettes/light.palette';
+import { OPACITY } from '@/constants';
 
 interface Props {
   person: {
@@ -22,7 +23,7 @@ export const PersonCard = ({ person, isActive, onPress }: Props) => {
   return (
     <TouchableOpacity
       onPress={onPress}
-      activeOpacity={0.6}
+      activeOpacity={OPACITY.ACTIVE}
       style={styles.wrapper}>
       {person.avatar && (
         <View>

@@ -22,19 +22,21 @@ import { ReminderScreen } from '@/screens';
 import { CopilotStep } from 'react-native-copilot';
 import { COPILOT_STEPS } from '@/components/onboarding/quickTour/types';
 import { WalkthroughableView } from '@/components/onboarding/quickTour/components';
+import { OPACITY } from '@/constants';
 
 export type ClientTabParamList = {
   [Routes.FAMILY_NAVIGATOR]: { id: number; isChildFirst?: boolean };
   [Routes.HOME_NAVIGATOR]: { screen?: Routes.HOME };
-  [Routes.CALENDAR_NAVIGATOR]: {};
-  [Routes.EVENT_CREATE_NAVIGATOR]: {};
-  [Routes.NOTIFICATION_LIST]: {
+  [Routes.CALENDAR_NAVIGATOR]: undefined;
+  [Routes.EVENT_CREATE_NAVIGATOR]: undefined;
+  [Routes.NOTIFICATIONS]: {
     eventId?: number;
   };
-  [COPILOT_STEPS.MENU]: {};
+  [COPILOT_STEPS.MENU]: undefined;
 };
-export interface ClientScreenProps<Route extends keyof ClientTabParamList>
-  extends StackScreenProps<ClientTabParamList, Route> {}
+
+export type ClientScreenProps<Route extends keyof ClientTabParamList> =
+  StackScreenProps<ClientTabParamList, Route>;
 
 const ClientTab = createBottomTabNavigator<ClientTabParamList>();
 
@@ -68,44 +70,54 @@ export const ClientNavigator = () => {
       <Loader visible={isGlobalLoading} />
 
       <ClientTab.Navigator screenOptions={config}>
-        {TABS.map(({ component, icon: Icon, name, isAdd, hasBadge, isMenu, mainScreen }) => (
-          <ClientTab.Screen
-            options={{
-              tabBarIcon: ({ color }) => <Icon color={color} />,
-              tabBarButton: props =>
-                isAdd ? (
-                  <CopilotStep
-                    text="Invites step"
-                    order={2}
-                    name={COPILOT_STEPS.INVITES}>
-                    <WalkthroughableView style={{ flex: 1 }}>
-                      <PlusButton {...props} />
-                    </WalkthroughableView>
-                  </CopilotStep>
-                ) : hasBadge ? (
-                  <BadgeButton {...props} />
-                ) : isMenu ? (
-                  <MenuButton {...props} />
-                ) : (
-                  <TouchableOpacity
-                    {...props}
-                    onPress={
-                      mainScreen
-                        ? () =>
-                            navigation.navigate(name, {
-                              screen: mainScreen,
-                            } as any)
-                        : props.onPress
-                    }
-                    activeOpacity={0.6}
-                  />
-                ),
-            }}
-            key={name}
-            name={name}
-            component={component}
-          />
-        ))}
+        {TABS.map(
+          ({
+            component,
+            icon: Icon,
+            name,
+            isAdd,
+            hasBadge,
+            isMenu,
+            mainScreen,
+          }) => (
+            <ClientTab.Screen
+              options={{
+                tabBarIcon: ({ color }) => <Icon color={color} />,
+                tabBarButton: (props) =>
+                  isAdd ? (
+                    <CopilotStep
+                      text="Invites step"
+                      order={2}
+                      name={COPILOT_STEPS.INVITES}>
+                      <WalkthroughableView style={{ flex: 1 }}>
+                        <PlusButton {...props} />
+                      </WalkthroughableView>
+                    </CopilotStep>
+                  ) : hasBadge && !props.accessibilityState?.selected ? (
+                    <BadgeButton {...props} />
+                  ) : isMenu ? (
+                    <MenuButton {...props} />
+                  ) : (
+                    <TouchableOpacity
+                      {...props}
+                      onPress={
+                        mainScreen
+                          ? () =>
+                              navigation.navigate(name, {
+                                screen: mainScreen,
+                              } as any)
+                          : props.onPress
+                      }
+                      activeOpacity={OPACITY.ACTIVE}
+                    />
+                  ),
+              }}
+              key={name}
+              name={name}
+              component={component}
+            />
+          ),
+        )}
       </ClientTab.Navigator>
       <ReminderScreen />
     </>

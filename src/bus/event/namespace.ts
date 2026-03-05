@@ -1,8 +1,9 @@
 import { Child } from '../child';
+import { HomeScreenTabs } from '@/types';
 
 export namespace Event {
   export type Types = 'AVAILABLE' | 'HEADING_TO' | 'INVITE' | 'CAMP';
-  export type Statuses = 'CREATED' | 'CANCELED';
+  export type Statuses = 'CREATED' | 'CANCELED' | 'DONE' | 'HAPPENING';
 
   export type ItemEmail = {
     id: number;
@@ -31,12 +32,21 @@ export namespace Event {
     verificationStatus: string;
   };
 
+  export type EventKid = {
+    eventId: number;
+    kid: Child.Item;
+    kidId: number;
+    role: 'HOST' | 'GUEST';
+    status: 'NO_REPLY' | 'COMING';
+  };
+
   export type Item = {
     id: number;
-    type: Types;
+    type: HomeScreenTabs;
 
     hostKids: Child.Item[];
     guestKids: Child.Item[];
+    eventKids: EventKid[];
 
     startDate: string;
     endDate: string;

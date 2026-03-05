@@ -15,6 +15,7 @@ import ArrowIcon from '@/assets/icons/dropdown-arrow.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 
 import { useAnimation } from './useAnimation';
+import { OPACITY } from '@/constants';
 
 export interface Props<Item extends Object> extends ViewProps {
   onChange: (item: Item) => void;
@@ -84,7 +85,7 @@ export const PrimarySelect = <Item extends Object>({
               ]}
               key={item[idKey] as string}>
               <TouchableOpacity
-                activeOpacity={0.6}
+                activeOpacity={OPACITY.ACTIVE}
                 style={styles.button}
                 onPress={onSelect(item)}>
                 {renderItem(item)}

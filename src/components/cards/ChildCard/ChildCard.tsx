@@ -10,7 +10,7 @@ import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { Child } from '@/bus/child';
 import { getAge } from '@/helpers';
-import { boolean } from 'yup';
+import { OPACITY } from '@/constants';
 
 interface Props {
   child: Child.Item;
@@ -38,11 +38,16 @@ export const ChildCard = ({
   return (
     <View style={wrapperStyle}>
       <TouchableOpacity
-        activeOpacity={0.6}
+        activeOpacity={OPACITY.ACTIVE}
         onPress={onPress}
         disabled={!onPress}>
         <View style={styles.wrapper}>
-          <Avatar variation={child.avatar} height={40} width={40} type={child.type} />
+          <Avatar
+            variation={child.avatar}
+            height={40}
+            width={40}
+            type={child.type}
+          />
           <View style={styles.content}>
             <Typography
               type="subHeadline"
@@ -75,7 +80,7 @@ export const ChildCard = ({
 
       {withTags && (
         <View style={styles.tags}>
-          {child.tags?.map(tag => (
+          {child.tags?.map((tag) => (
             <Tag
               isSmallText
               style={styles.tag}

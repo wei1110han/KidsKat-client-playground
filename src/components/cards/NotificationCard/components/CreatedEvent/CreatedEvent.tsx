@@ -1,69 +1,60 @@
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import { Layout } from '../Layout';
 import { Notification } from '@/bus/notification';
 import { Typography } from '@/components/base';
-
 import CloseIcon from '@/assets/icons/close.svg';
 import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
-import { styles } from './styles';
-import { EVENT_COLORS, Event } from '@/bus/event';
-import { useMemo } from 'react';
-import { EventDate } from '../components';
+import { commonStyles as styles } from '../commonStyles';
+import { EventDate, NotificationIcon } from '../components';
+import { displayJoinedName } from '../helpers';
+import { formatDateMonth } from '@/helpers';
 
 interface Props {
   notification: Notification.Item;
   onPress: () => void;
-
   onRemove: () => void;
 }
 
-export const CreatedEvent = ({ notification, onPress, onRemove }: Props) => {
-  // const { date } = useDateFormatted({
-  //   startDate: notification.event?.startDate,
-  //   endDate: notification.event?.endDate,
-  // });
-
-  const name = useMemo(() => {
-    if (!notification.event) return;
-
-    return (
-      <>
-        {notification.event.hostKids?.[0]?.name}
-        {notification.event.hostKids?.length > 1 ? <Text>...</Text> : ''}
-      </>
-    );
-  }, [notification]);
+export const CreatedEvent = ({
+  notification = {} as Notification.Item,
+  onPress,
+  onRemove,
+}: Props) => {
+  const joinedNames = displayJoinedName(notification.event?.hostKids);
+  const { createdAt, updatedAt, event } = notification;
 
   return (
     <Layout onPress={onPress}>
       <View style={styles.wrapper}>
-        <Typography
-          numberOfLines={1}
-          style={[
-            styles.title,
-            { color: EVENT_COLORS[notification.event?.type as Event.Types] },
-          ]}
-          type="headline">
-          {name}
-        </Typography>
+        <NotificationIcon type={event?.type} status={event?.status} />
 
-        <Typography
-          style={styles.subTitle}
-          type="smallCaption"
-          color="tertiary">
-          сreated an event
-        </Typography>
+        <View style={styles.subTitle}>
+          <Typography type="smallCaption" color="tertiary">
+            {'from '}
+          </Typography>
+          {joinedNames ? (
+            <Typography
+              numberOfLines={1}
+              selectable={false}
+              type="footnoteMedium"
+              style={styles.name}>
+              {joinedNames}
+            </Typography>
+          ) : null}
+        </View>
 
-        <IconButton onPress={onRemove}>
+        <IconButton style={styles.close} onPress={onRemove}>
           <CloseIcon height={16} width={16} color={palette.text.hints} />
         </IconButton>
       </View>
 
-      <EventDate
-        startDate={notification.event?.startDate}
-        endDate={notification.event?.endDate}
-      />
+      <View style={styles.date}>
+        <EventDate startDate={event?.startDate} endDate={event?.endDate} />
+        <Typography type="smallCaption" color="darkDisabled">
+          {formatDateMonth(updatedAt || createdAt)}
+        </Typography>
+      </View>
     </Layout>
   );
 };

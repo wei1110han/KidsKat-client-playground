@@ -1,5 +1,6 @@
 import { Text, TouchableOpacity, TouchableOpacityProps } from 'react-native';
 import { getStyles } from './styles';
+import { OPACITY } from '@/constants';
 
 type PaddingKeys = 'big' | 'small';
 type Paddings = {
@@ -38,7 +39,7 @@ export const Tag = ({
       {...rest}
       disabled={disabled}
       style={[styles.wrapper, { paddingVertical, paddingHorizontal }, style]}
-      activeOpacity={pressable ? 0.6 : 1}>
+      activeOpacity={pressable ? OPACITY.ACTIVE : OPACITY.NONE}>
       <Text style={[styles.text, isSmallText && styles.smallText]}>
         {children}
       </Text>

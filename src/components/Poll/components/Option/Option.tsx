@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import PersonIcon from '@/assets/icons/person.svg';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
+import { OPACITY } from '@/constants';
 
 interface Props {
   option: Poll.Option;
@@ -29,7 +30,7 @@ export const Option = ({
         isFirst && styles.first,
         selected && styles.active,
       ]}
-      activeOpacity={1}
+      activeOpacity={OPACITY.NONE}
       onPress={() => onPress?.(option)}
       disabled={!onPress}>
       <Text>

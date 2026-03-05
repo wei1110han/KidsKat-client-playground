@@ -10,6 +10,7 @@ import moment from 'moment-timezone';
 import { familySelectors } from '@/bus/family';
 import { userSelectors } from '@/bus/user';
 import { useActionMiddleware } from './useActionMiddleware';
+import { UNKNOWN } from '@/constants';
 
 export const useSubscription = () => {
   const dispatch = useAppDispatch();
@@ -39,7 +40,7 @@ export const useSubscription = () => {
     }
 
     if (!subscription) {
-      return { price: 'unknown', offer: { token: '' } };
+      return { price: UNKNOWN, offer: { token: '' } };
     }
 
     const { subscriptionOfferDetails } = subscription as SubscriptionAndroid;

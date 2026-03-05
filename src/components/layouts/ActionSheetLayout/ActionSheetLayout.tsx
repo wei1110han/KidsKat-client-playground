@@ -18,6 +18,7 @@ import { ReactNode } from 'react';
 import { ToastLayout } from '@/layouts';
 import { useKeyboardContext } from '@/hooks';
 import { KeyboardAvoidingView } from '@/components';
+import { OPACITY } from '@/constants';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
@@ -75,9 +76,10 @@ export const ActionSheetLayout = ({
           <View style={[styles.content, contentStyle]}>
             <Container
               gap="small"
-              style={[styles.header, !title && { paddingVertical: 12 }]}>
+              style={[styles.header, !title && styles.additionalHeaderStyle]}>
               <TouchableOpacity
-                activeOpacity={0.6}
+                style={styles.titleArea}
+                activeOpacity={OPACITY.ACTIVE}
                 onPress={onTitlePress}
                 disabled={!onTitlePress}>
                 <View style={styles.titleWrapper}>

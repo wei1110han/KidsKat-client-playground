@@ -7,7 +7,7 @@ export const getStyles = (isActive: boolean) =>
       gap: 4,
     },
     guestNoteWrapper: {
-      paddingVertical: 12,
+      paddingVertical: 8,
       alignItems: 'center',
     },
   });

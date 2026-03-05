@@ -18,6 +18,7 @@ interface Props {
   single?: boolean;
   withTags?: boolean;
   withGroups?: boolean;
+  isInvite?: boolean;
   children: Child.Item[];
   setChildren: (children: Child.Item[]) => void;
   onSubmit: () => void;
@@ -27,12 +28,14 @@ interface Props {
   setSelectedItem: (item: SelectedItemState) => void;
   savedEmails: string;
   items: any[];
+  singleSelect?: boolean;
 }
 
 export const FriendsTab: FC<Props> = ({
   single,
   withTags,
   withGroups,
+  isInvite,
   children,
   setChildren,
   onSubmit,
@@ -42,6 +45,7 @@ export const FriendsTab: FC<Props> = ({
   setSelectedItem,
   savedEmails,
   items,
+  singleSelect,
 }) => {
   const { height } = useWindowDimensions();
 
@@ -69,6 +73,7 @@ export const FriendsTab: FC<Props> = ({
     setChildren,
     withTags,
     withGroups,
+    singleSelect,
   });
 
   const ListEmptyComponent = useCallback(
@@ -88,9 +93,10 @@ export const FriendsTab: FC<Props> = ({
           isSavedEmails={!!savedEmails}
           addGuest={() => setActiveIndex(1)}
           onSubmit={onSubmit}
+          isInvite={isInvite}
         />
       ),
-    [isGroupsSelected, savedEmails, setActiveIndex, onSubmit],
+    [isGroupsSelected, isInvite, savedEmails, setActiveIndex, onSubmit],
   );
 
   return (
@@ -103,7 +109,7 @@ export const FriendsTab: FC<Props> = ({
               selected={selectedItem}
               groups={groups}
               onSelectGroup={onSelectTag('group')}
-              onFocus={focus => (focusRef.current = focus)}
+              onFocus={(focus) => (focusRef.current = focus)}
               containerStyle={styles.tagsContainer}
               size="small"
             />
@@ -139,7 +145,7 @@ export const FriendsTab: FC<Props> = ({
           ) : (
             <FamilySelect
               selected={children}
-              onPress={child => onSelectItem(child)}
+              onPress={(child) => onSelectItem(child)}
               family={item}
               ownerId={ownerId}
             />

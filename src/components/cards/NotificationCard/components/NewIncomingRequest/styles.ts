@@ -5,9 +5,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-  },
-  title: {
-    flex: 1,
+    justifyContent: 'space-between',
   },
   footer: {
     flexDirection: 'row',
@@ -16,5 +14,10 @@ export const styles = StyleSheet.create({
   },
   button: {
     flex: 1,
+  },
+  name: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
 });

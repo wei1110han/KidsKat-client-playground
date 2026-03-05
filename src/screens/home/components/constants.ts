@@ -3,7 +3,7 @@ import HeadingIcon from '@/assets/icons/navigation/heading.svg';
 import CampIcon from '@/assets/icons/navigation/camp.svg';
 import InvitesIcon from '@/assets/icons/navigation/invites.svg';
 import palette from '@/themes/palettes/light.palette';
-import { HomeScreenTabs } from '../constants';
+import { HomeScreenTabs } from '@/types';
 import { SvgProps } from 'react-native-svg';
 
 export interface TabConfig {

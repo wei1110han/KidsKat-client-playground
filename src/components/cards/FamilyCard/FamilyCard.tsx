@@ -11,6 +11,7 @@ import ChevronIcon from '@/assets/icons/chevron.svg';
 
 import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
+import { OPACITY } from '@/constants';
 
 interface Props {
   family: Family.Item;
@@ -61,7 +62,10 @@ export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
   const icon = Icons[`${family.friendshipStatus || 'REJECTED'}` as keyof Icon];
 
   return (
-    <TouchableOpacity activeOpacity={0.6} disabled={!onPress} onPress={onPress}>
+    <TouchableOpacity
+      activeOpacity={OPACITY.ACTIVE}
+      disabled={!onPress}
+      onPress={onPress}>
       <Container gap="small" isMargin style={styles.wrapper}>
         <View style={styles.content}>
           <Typography numberOfLines={1} type="subHeadlineSemiBold">
