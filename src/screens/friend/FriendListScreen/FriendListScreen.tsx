@@ -1,8 +1,4 @@
-import {
-  FlatList,
-  View,
-  useWindowDimensions,
-} from 'react-native';
+import { FlatList, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import React, { useCallback, useMemo, useState } from 'react';
 
@@ -21,16 +17,15 @@ import {
   Typography,
 } from '@/components';
 
+import { SvgProps } from 'react-native-svg';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
-import ClockIcon from '@/assets/icons/clock.svg';
-import PlusIcon from '@/assets/icons/plus.svg';
 import SearchIcon from '@/assets/icons/search.svg';
-import SadDogIcon from '@/assets/icons/sad-dog.svg';
+import { Avatars } from '@/assets/icons/avatars';
+import PlusBoldIcon from '@/assets/icons/plus-bold.svg';
 
 import { FriendScreenProps } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation/helpers/Routes';
 
-import { badgeStyles } from '@/themes/badgeStyles';
 import palette from '@/themes/palettes/light.palette';
 
 import { useActionMiddleware, useModalState } from '@/hooks';
@@ -70,7 +65,6 @@ export const FriendListScreen = ({
     groups,
     selectedItem,
     setSelectedItem,
-    friendshipNotifications,
     fullItems,
     isMine,
     onLeave,
@@ -80,14 +74,6 @@ export const FriendListScreen = ({
 
   const { height } = useWindowDimensions();
   const styles = getStyles(height);
-
-  const count = useMemo(
-    () =>
-      friendshipNotifications.length > 99
-        ? '99+'
-        : friendshipNotifications.length,
-    [friendshipNotifications],
-  );
 
   const selectedGroup = useMemo(
     () =>
@@ -107,6 +93,21 @@ export const FriendListScreen = ({
     setGroupModalState({ visible: true, id: findItem.id });
   }, [selectedItem, groups]);
 
+  const handleNavigateToFriendSearch = useActionMiddleware(() =>
+    navigation.navigate(Routes.AUTH_FRIEND_LIST),
+  );
+
+  const DefaultIcon = Avatars.KID[0];
+
+  const leftIcon = (props: SvgProps) => (
+    <PlusBoldIcon
+      width={16}
+      height={16}
+      {...props}
+      style={[props.style, styles.iconIndent]}
+    />
+  );
+
   return (
     <>
       <Loader visible={isLoading} />
@@ -114,36 +115,14 @@ export const FriendListScreen = ({
         <Container gap="small">
           <Header
             leftIcon={
-              <IconButton onPress={navigation.goBack}>
+              <IconButton padding={0} onPress={navigation.goBack}>
                 <BackArrowIcon color={palette.text.default} />
               </IconButton>
             }
             rightIcon={
               <View style={styles.icons}>
-                <IconButton
-                  padding={0}
-                  onPress={useActionMiddleware(() =>
-                    navigation.navigate(Routes.AUTH_FRIEND_LIST),
-                  )}>
-                  <PlusIcon color={palette.text.hints} />
-                </IconButton>
-                <IconButton
-                  padding={4}
-                  onPress={() => navigation.navigate(Routes.FRIEND_INVITE_LIST)}
-                  style={badgeStyles.wrapper}>
-                  <View style={badgeStyles.content}>
-                    <ClockIcon color={palette.text.hints} />
-                    {!!count && (
-                      <View style={badgeStyles.badge}>
-                        <Typography
-                          type="badge"
-                          color="white"
-                          style={{ lineHeight: 16.5 }}>
-                          {count}
-                        </Typography>
-                      </View>
-                    )}
-                  </View>
+                <IconButton padding={0} onPress={handleNavigateToFriendSearch}>
+                  <SearchIcon color={palette.text.default} />
                 </IconButton>
               </View>
             }>
@@ -151,51 +130,53 @@ export const FriendListScreen = ({
           </Header>
         </Container>
 
-        <View style={hasContent ? styles.hasContent : styles.hasNoContent}>
-          <Groups
-            isEditable
-            isMine={isMine}
-            isShownAllBtn={hasFriends}
-            selected={selectedItem}
-            groups={groups}
-            containerStyle={styles.itemContent}
-            onFocus={focus => (focusRef.current = focus)}
-            onPreselect={preselect => (preselectRef.current = preselect)}
-            onPressAddGroup={() =>
-              setGroupModalState({ visible: true, id: null })
-            }
-            onSelectGroup={group =>
-              setSelectedItem(group ? { id: group.id, type: 'group' } : null)
-            }
-          />
-
-          {groups?.length ? <View style={styles.itemOffset} /> : null}
-
-          {fullItems.length ? (
-            <Tags
+        {(hasFriends || !!groups?.length) && (
+          <View style={hasContent ? styles.hasContent : styles.hasNoContent}>
+            <Groups
               isEditable
-              hasFriends={!!fullItems.length}
+              isMine={isMine}
+              isShownAllBtn={hasFriends}
               selected={selectedItem}
+              groups={groups}
               containerStyle={styles.itemContent}
-              tags={tags}
-              onPressAddTag={() => setModalState({ visible: true, id: null })}
-              onSelectTag={tag =>
-                setSelectedItem(tag ? { id: tag.id, type: 'tag' } : null)
+              onFocus={(focus) => (focusRef.current = focus)}
+              onPreselect={(preselect) => (preselectRef.current = preselect)}
+              onPressAddGroup={() =>
+                setGroupModalState({ visible: true, id: null })
               }
-              onUnFocus={() => handleOnFocus(null)}
+              onSelectGroup={(group) =>
+                setSelectedItem(group ? { id: group.id, type: 'group' } : null)
+              }
             />
-          ) : null}
 
-          <EditButtonsBlock
-            isMine={isMine}
-            selectedItem={selectedItem?.type}
-            onTapOnTag={handleTapOnTag}
-            onTapOnGroup={handleTapOnGroup}
-            onTapOnLeaveGroup={() => setModalType('confirm')}
-          />
+            {!!groups?.length && <View style={styles.itemOffset} />}
 
-          {selectedGroup && <ShareGroupCard groupToShare={selectedGroup} />}
-        </View>
+            {!!fullItems.length && (
+              <Tags
+                isEditable
+                hasFriends={!!fullItems.length}
+                selected={selectedItem}
+                containerStyle={styles.itemContent}
+                tags={tags}
+                onPressAddTag={() => setModalState({ visible: true, id: null })}
+                onSelectTag={(tag) =>
+                  setSelectedItem(tag ? { id: tag.id, type: 'tag' } : null)
+                }
+                onUnFocus={() => handleOnFocus(null)}
+              />
+            )}
+
+            <EditButtonsBlock
+              isMine={isMine}
+              selectedItem={selectedItem?.type}
+              onTapOnTag={handleTapOnTag}
+              onTapOnGroup={handleTapOnGroup}
+              onTapOnLeaveGroup={() => setModalType('confirm')}
+            />
+
+            {selectedGroup && <ShareGroupCard groupToShare={selectedGroup} />}
+          </View>
+        )}
 
         <FlatList
           contentContainerStyle={styles.listContainer}
@@ -213,20 +194,48 @@ export const FriendListScreen = ({
             />
           )}
           ListEmptyComponent={
-            isLoading ? null : (
+            isLoading || hasContent ? null : (
               <View style={styles.empty}>
-                <SadDogIcon style={styles.emptyIcon} />
-                <Typography type="bodySmall" color="secondary">
-                  No friends yet!
+                <Typography
+                  type="bodySmall"
+                  color="secondary"
+                  style={styles.title}>
+                  No friends yet
                 </Typography>
 
                 <View style={styles.emptyButtons}>
+                  <DefaultIcon
+                    style={styles.icon}
+                    color={palette.colors.yellow}
+                  />
+
+                  <View style={styles.tip}>
+                    <Typography type="poorStoryRegular">
+                      Tip: Connect with friends using their phone numbers or a
+                      group code.
+                    </Typography>
+                  </View>
+
                   <PrimaryButton
                     rightIcon={SearchIcon}
+                    onPress={handleNavigateToFriendSearch}
+                  />
+                </View>
+
+                <View style={styles.emptyButtons}>
+                  <View style={styles.tip}>
+                    <Typography type="poorStoryRegular">
+                      Tip: You can also create a new group and invite your
+                      friends to join.
+                    </Typography>
+                  </View>
+
+                  <PrimaryButton
                     onPress={() =>
-                      navigation.navigate(Routes.AUTH_FRIEND_LIST)
-                    }>
-                    Search friend
+                      setGroupModalState({ visible: true, id: null })
+                    }
+                    leftIcon={leftIcon}>
+                    Group
                   </PrimaryButton>
                 </View>
               </View>
@@ -258,6 +267,7 @@ export const FriendListScreen = ({
           onClose={() => setModalType('')}
           title="Leave group?"
           onSubmit={onLeave}
+          isLastInStack={false}
         />
       </SafeAreaView>
     </>

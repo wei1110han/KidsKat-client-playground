@@ -1,5 +1,5 @@
 import { Child } from '@/bus/child';
-import { ChildCard, Container, FamilyCard } from '@/components';
+import { ChildCard, FamilyCard } from '@/components';
 import { Routes } from '@/navigation/helpers/Routes';
 import { FamilyGroupCard } from '../FamilyGroupCard';
 import { FriendStackParamList } from '@/navigation/navigators/client/navigators';
@@ -29,28 +29,24 @@ export const RenderItem = ({
 }: Props) => {
   if (selectedItem?.type === 'tag') {
     return (
-      <Container gap="small">
-        <ChildCard
-          onPress={() =>
-            navigation.navigate(Routes.FAMILY_NAVIGATOR, {
-              id: (item as unknown as Child.Item)?.familyId || 0,
-            })
-          }
-          child={item as unknown as Child.Item}
-          isGoNext
-        />
-      </Container>
+      <ChildCard
+        onPress={() =>
+          navigation.navigate(Routes.FAMILY_NAVIGATOR, {
+            id: (item as unknown as Child.Item)?.familyId || 0,
+          })
+        }
+        child={item as unknown as Child.Item}
+        isGoNext
+      />
     );
   } else if (selectedItem?.type === 'group') {
     return (
-      <Container gap="small">
-        <FamilyGroupCard
-          isMe={myFamilyId === item.id}
-          family={item}
-          onPress={() => setFamilyId(item.id || 0)}
-          ownerId={ownerId}
-        />
-      </Container>
+      <FamilyGroupCard
+        isMe={myFamilyId === item.id}
+        family={item}
+        onPress={() => setFamilyId(item.id || 0)}
+        ownerId={ownerId}
+      />
     );
   } else {
     return (

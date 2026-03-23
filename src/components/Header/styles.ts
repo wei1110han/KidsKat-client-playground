@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     paddingTop: Platform.OS === 'ios' ? 0 : 10,
-
     paddingBottom: 16,
   },
   title: {
@@ -17,5 +16,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
+    marginLeft: 12,
   },
 });

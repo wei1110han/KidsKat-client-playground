@@ -54,7 +54,7 @@ export const useEventDetails: UseEventDetails = ({
     event.type === 'INVITE' && myFamilyIsComing && !isMine,
   );
 
-  const inviteIcon = INVITE_EVENT_ICONS[event?.eventIcon ?? 1];
+  const inviteIcon = INVITE_EVENT_ICONS[event?.eventIcon] ?? INVITE_EVENT_ICONS[1];
 
   const hostKids = useMemo(
     () => [...(event?.hostKids ?? [])].sort((prev, curr) => prev.id - curr.id),

@@ -31,6 +31,7 @@ import {
 } from '@/components/buttons';
 import { ShortChildCard } from '@/components/cards';
 import { ConfirmModal } from '@/components/modals/ConfirmModal';
+import ExcitedFaceIcon from '@/assets/icons/toast/excited-face.svg';
 import moment from 'moment-timezone';
 import { INVITE_EVENT_ICONS } from '@/bus/event/constants';
 import { PickFriendsModal, CancelEventModal } from '@/components/modals';
@@ -56,6 +57,9 @@ interface Props {
   isLoading?: boolean;
   setConfirmModalState: Dispatch<SetStateAction<ConfirmModalState | undefined>>;
   confirmModalState: ConfirmModalState | undefined;
+  notifyModalVisible: boolean;
+  onNotifyChoice: (notifyFriends: boolean) => void;
+  onNotifyDismiss: () => void;
   watch: UseFormWatch<Event.Form>;
   getValues: UseFormGetValues<Event.Form>;
   trigger?: UseFormTrigger<Event.Form>;
@@ -90,6 +94,9 @@ export const BaseInfoForm = ({
   isLoading,
   confirmModalState,
   setConfirmModalState,
+  notifyModalVisible,
+  onNotifyChoice,
+  onNotifyDismiss,
   watch,
   getValues,
   trigger,
@@ -118,7 +125,7 @@ export const BaseInfoForm = ({
 
   const Icon =
     type === 'INVITE'
-      ? INVITE_EVENT_ICONS[watch('eventIcon') ?? 1]
+      ? INVITE_EVENT_ICONS[watch('eventIcon') ?? 0]
       : EVENT_ICONS[type];
 
   const _onSubmit =
@@ -437,6 +444,18 @@ export const BaseInfoForm = ({
         date={eventDate}
         id={id}
         type={eventType}
+      />
+
+      <ConfirmModal
+        visible={notifyModalVisible}
+        onClose={onNotifyDismiss}
+        onSubmit={() => onNotifyChoice(true)}
+        onSecondarySubmit={() => onNotifyChoice(false)}
+        title=""
+        subTitle="Do you want to notify your friends?"
+        buttonTitle="Yes"
+        secondaryButtonTitle="No, share silently"
+        Icon={ExcitedFaceIcon}
       />
     </ActionSheetLayout>
   );

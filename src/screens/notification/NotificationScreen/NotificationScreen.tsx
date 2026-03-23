@@ -1,10 +1,13 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { TabView } from 'react-native-tab-view';
 import { useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSelector } from 'react-redux';
+import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
+import { ClientTabParamList, ClientScreenProps } from '@/navigation/navigators/client';
+import { Routes } from '@/navigation/helpers/Routes';
 
-import { ConfirmModal, IconButton, TabBar } from '@/components';
+import { ConfirmModal, EventDetailModal, IconButton, TabBar } from '@/components';
 import TrashIcon from '@/assets/icons/trash.svg';
 import { NotificationListTab } from '../NotificationListTab';
 
@@ -46,6 +49,8 @@ const NOTIFICATIONS_TAB_BAR_OPTIONS: RNTabBarProps['options'] =
 export const NotificationScreen = () => {
   const { width } = useWindowDimensions();
   const dispatch = useAppDispatch();
+  const navigation =
+    useNavigation<ClientScreenProps<Routes.NOTIFICATIONS>['navigation']>();
   const mainNotifications = useSelector(notificationSelectors.getGeneralItems);
   const friendshipNotifications = useSelector(
     notificationSelectors.getFriendshipItems,
@@ -59,7 +64,33 @@ export const NotificationScreen = () => {
     close: () => false,
   });
 
-  const [activeTabIndex, setActiveTabIndex] = useState<number>(0);
+  const [isEventModalVisible, setIsEventModalVisible] = useState(false);
+  const [eventDetailId, setEventDetailId] = useState(0);
+
+  const { params } =
+    useRoute<RouteProp<ClientTabParamList, Routes.NOTIFICATIONS>>();
+  const [activeTabIndex, setActiveTabIndex] = useState<number>(
+    params?.tab === NotificationScreenTabs.FRIENDS ? 1 : 0,
+  );
+
+  useEffect(() => {
+    const eventId = params?.eventId;
+    if (eventId) {
+      setEventDetailId(eventId);
+      setIsEventModalVisible(true);
+    }
+  }, [params?.eventId]);
+
+  const openEventModal = (id: number) => {
+    setEventDetailId(id);
+    setIsEventModalVisible(true);
+  };
+
+  const closeEventModal = () => {
+    setIsEventModalVisible(false);
+    setEventDetailId(0);
+    navigation.setParams({ eventId: undefined });
+  };
 
   const handleTrashPress = useActionMiddleware(() => setIsOpenedWarning(true));
 
@@ -104,7 +135,13 @@ export const NotificationScreen = () => {
           ? friendshipNotifications
           : mainNotifications;
 
-      return <NotificationListTab items={items} isLoading={isLoading} />;
+      return (
+        <NotificationListTab
+          items={items}
+          isLoading={isLoading}
+          onOpenEventModal={openEventModal}
+        />
+      );
     },
     [friendshipNotifications, isLoading, mainNotifications],
   );
@@ -128,6 +165,12 @@ export const NotificationScreen = () => {
         onClose={() => setIsOpenedWarning(false)}
         onSubmit={onClearAll}
         title="Clear all notifications?"
+      />
+
+      <EventDetailModal
+        visible={isEventModalVisible}
+        id={eventDetailId}
+        onClose={closeEventModal}
       />
     </SafeAreaView>
   );

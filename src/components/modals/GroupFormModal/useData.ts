@@ -10,6 +10,7 @@ import { uiSelectors } from '@/bus/ui';
 import { Group, groupActions, groupSelectors } from '@/bus/group';
 import { isApiError } from '@/guards';
 import { showToast } from '@/helpers';
+import { CLOSE_MODAL_TIMEOUT } from '@/constants';
 
 interface Args {
   visible: boolean;
@@ -59,8 +60,8 @@ export const useData = ({
   const handleClose = useCallback(() => {
     setIsOpenedSuccess(false);
     handleFocusOnCreate();
-    onClose();
-  }, [successData?.code, onClose, handleFocusOnCreate, setIsOpenedSuccess]);
+    setTimeout(onClose, 300);
+  }, [onClose, handleFocusOnCreate, setIsOpenedSuccess]);
 
   const { onCreate } = useCreate({ openSuccess: handleSuccess });
   const { onUpdate, defaultValues } = useUpdate({
@@ -76,8 +77,8 @@ export const useData = ({
   ) => {
     if (!value?.includes(familyId)) {
       onChange([...(value || []), familyId]);
-      setGroupFamilies(prevFamilies =>
-        prevFamilies.filter(family => family.id !== familyId),
+      setGroupFamilies((prevFamilies) =>
+        prevFamilies.filter((family) => family.id !== familyId),
       );
     }
   };
@@ -115,29 +116,40 @@ export const useData = ({
 
   const onRemove = useActionMiddleware(async () => {
     if (id) {
-      const response = await dispatch(
-        groupActions.removeItemAsync({ id }),
-      ).unwrap();
+      try {
+        const response = await dispatch(
+          groupActions.removeItemAsync({ id }),
+        ).unwrap();
 
-      if (isApiError(response)) {
-        return showToast({
-          title: response.error.message,
+        if (isApiError(response)) {
+          return showToast({
+            title: response.error.message,
+            type: 'error',
+            position: 'top',
+          });
+        }
+
+        onClose();
+
+        setTimeout(() => {
+          onFocus(null);
+
+          setTimeout(() => {
+            showToast({
+              title: 'Group deleted.',
+              type: 'info',
+              props: {
+                icon: 'funny_face',
+              },
+            });
+          }, CLOSE_MODAL_TIMEOUT);
+        }, CLOSE_MODAL_TIMEOUT);
+      } catch (e) {
+        showToast({
+          title: 'Something went wrong. Please try again.',
           type: 'error',
-          position: 'top',
         });
       }
-
-      onClose();
-
-      showToast({
-        title: 'Group deleted.',
-        type: 'info',
-        props: {
-          icon: 'funny_face',
-        },
-      });
-
-      onFocus(null);
     }
   });
 

@@ -1,15 +1,10 @@
-import { Subscription } from '../subscription';
-
 export namespace User {
-  export type ReminderSettings = {
-    eventReminderOneDayBefore: boolean;
+  export type NotificationSettings = {
+    friendRequestsEnabled: boolean;
+    eventsEnabled: boolean;
     eventReminderOneHourBefore: boolean;
+    eventReminderOneDayBefore: boolean;
     eventReminderOneWeekBefore: boolean;
-  };
-
-  export type NotificationSettings = ReminderSettings & {
-    eventInvitationReceived: boolean;
-    eventReplyReceived: boolean;
   };
 
   export type Detail = {
@@ -57,13 +52,7 @@ export namespace User {
     token: string;
   };
 
-  export type UpdateSettingsForm = {
-    eventReminderOneDayBefore: boolean;
-    eventReminderOneHourBefore: boolean;
-    eventReminderOneWeekBefore: boolean;
-    eventInvitationReceived: boolean;
-    eventReplyReceived: boolean;
-  };
-  export type ReqUpdateSettings = UpdateSettingsForm;
+  export type UpdateSettingsForm = NotificationSettings;
+  export type ReqUpdateSettings = Partial<UpdateSettingsForm>;
   export type ReqUpdateShowQuickTour = { hasCompletedOnboarding: boolean };
 }

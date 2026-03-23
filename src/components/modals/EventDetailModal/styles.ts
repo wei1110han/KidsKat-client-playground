@@ -5,9 +5,7 @@ export const styles = StyleSheet.create({
     // minHeight: 320,
   },
   children: {
-    marginVertical: 16,
-    marginTop: 36,
-
+    marginTop: 32,
     minHeight: 80,
   },
 
@@ -19,7 +17,7 @@ export const styles = StyleSheet.create({
     gap: 16,
   },
   footer: {
-    marginTop: 28,
+    marginTop: 24,
     marginBottom: Platform.OS === 'ios' ? 16 : 32,
   },
   buttons: {

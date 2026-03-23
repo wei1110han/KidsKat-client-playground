@@ -19,6 +19,7 @@ import { useData } from './useData';
 import { styles } from './styles';
 
 import Config from 'react-native-config';
+import DeviceInfo from 'react-native-device-info';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useActionMiddleware, useModalState, useSubscription } from '@/hooks';
 import { OPACITY } from '@/constants';
@@ -102,6 +103,10 @@ export const ProfileSettingsScreen = ({
             </Typography>
           </TouchableOpacity>
         </View>
+
+        <Typography type="smallCaption" color="tertiary" style={styles.version}>
+          v{DeviceInfo.getVersion()} ({DeviceInfo.getBuildNumber()})
+        </Typography>
       </Container>
 
       <ConfirmModal

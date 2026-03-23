@@ -32,12 +32,7 @@ export const EmptyFriends: FC<Props> = ({
         </Typography>
         <LeftIcon />
         <Container gap="small" style={styles.emptyButtons}>
-          <PrimaryButton
-            wrapperStyle={[
-              styles.button,
-              !isSavedEmails && styles.buttonPadding,
-            ]}
-            onPress={addGuest}>
+          <PrimaryButton wrapperStyle={styles.button} onPress={addGuest}>
             <Typography type="caption" color="blue">
               Send this invite via email
             </Typography>

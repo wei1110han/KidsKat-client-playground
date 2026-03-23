@@ -43,7 +43,7 @@ export const apiUser = {
     }),
   updateSettings: (data: User.ReqUpdateSettings) =>
     axios({
-      url: '/parents/settings',
+      url: '/notification-settings',
       method: 'patch',
       data,
     }),

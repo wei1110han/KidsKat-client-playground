@@ -19,7 +19,7 @@ const slice = createSlice({
       state.items = [action.payload, ...state.items];
     },
   },
-  extraReducers: builder => {
+  extraReducers: (builder) => {
     builder.addCase(fetchItems.fulfilled, (state, action) => {
       const data = action.payload;
 

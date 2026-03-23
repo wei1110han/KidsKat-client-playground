@@ -33,6 +33,9 @@ export const EventFormModal = ({
     isLoading,
     confirmModalState,
     setConfirmModalState,
+    notifyModalVisible,
+    onNotifyChoice,
+    onNotifyDismiss,
     reset,
     step,
     setStep,
@@ -43,6 +46,7 @@ export const EventFormModal = ({
     isDirty,
   } = useData({
     onClose,
+    onGlobalClose,
     visible,
     id,
     initialType,
@@ -81,7 +85,7 @@ export const EventFormModal = ({
         render={({ field: { onChange, value } }) => (
           <>
             <TypePickerForm
-              onNext={type => {
+              onNext={(type) => {
                 onChange(type);
                 setStep(2);
               }}
@@ -103,6 +107,9 @@ export const EventFormModal = ({
                 isLoading={isLoading}
                 confirmModalState={confirmModalState}
                 setConfirmModalState={setConfirmModalState}
+                notifyModalVisible={notifyModalVisible}
+                onNotifyChoice={onNotifyChoice}
+                onNotifyDismiss={onNotifyDismiss}
                 watch={watch}
                 getValues={getValues}
                 trigger={trigger}

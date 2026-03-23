@@ -24,7 +24,11 @@ export const DateView: FC<Props> = ({
   });
 
   return (
-    <Typography type={type} color={color} style={styles.shrink}>
+    <Typography
+      type={type}
+      color={color}
+      style={styles.shrink}
+      numberOfLines={1}>
       {showOnlyMonths ? fullTimeRangeInMonths : fullTimeRange}
     </Typography>
   );

@@ -2,7 +2,7 @@ import { Child } from '@/bus/child';
 import { EVENT_COLORS, Event } from '@/bus/event';
 import { familySelectors } from '@/bus/family';
 import { ShortChildCard } from '@/components/cards';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { styles } from './styles';
@@ -55,7 +55,7 @@ export const IncomingChildrenView = ({
         ({ id, status }) =>
           !myChildren.find((child) => child.id === id) && status === 'COMING',
       ),
-    [],
+    [detail, myChildren],
   );
 
   return (

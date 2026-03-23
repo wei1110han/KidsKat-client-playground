@@ -10,9 +10,9 @@ export const createPersistReducer = (
 ): typeof reducer =>
   persistReducer(
     {
-      ...config,
-      key: `${key}_v2`,
+      key: `${key}_v3`,
       storage: AsyncStorage,
+      ...config,
     },
     reducer,
   );

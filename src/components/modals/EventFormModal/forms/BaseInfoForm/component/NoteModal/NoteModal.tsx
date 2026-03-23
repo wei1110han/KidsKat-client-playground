@@ -23,6 +23,7 @@ export const NoteModal = (props: Props) => {
     value,
     title,
     buttonTitle,
+    isSubmitDisabled,
     setValue,
     handleSubmitNote,
     modalType,
@@ -52,7 +53,7 @@ export const NoteModal = (props: Props) => {
             value={value}
             placeholder={title}
             onChangeText={setValue}
-            maxChars={500}
+            maxChars={200}
             shouldNotDisplayError
           />
         </Container>
@@ -62,7 +63,7 @@ export const NoteModal = (props: Props) => {
         <PrimaryButton
           rightIcon={(props) => <CheckMark {...props} width={12} height={12} />}
           onPress={handleSubmitNote}
-          disabled={!!value?.length && !value?.trim()?.length}>
+          disabled={isSubmitDisabled}>
           {buttonTitle}
         </PrimaryButton>
 

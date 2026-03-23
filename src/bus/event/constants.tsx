@@ -19,6 +19,7 @@ import DisabledActivitiesIcon from '@/assets/icons/events/activities-disabled.sv
 import DisabledPartyIcon from '@/assets/icons/events/party-disabled.svg';
 import DisabledHangoutIcon from '@/assets/icons/events/hangout-disabled.svg';
 import DisabledSleepoverIcon from '@/assets/icons/events/sleepover-disabled.svg';
+import OccasionsIcon from '@/assets/icons/events/occasions.svg';
 import { ReactNode } from 'react';
 
 export interface EventIcons {
@@ -36,10 +37,10 @@ export const EVENT_COLORS = {
 };
 
 export const EVENT_ICONS: EventIcons = {
-  HEADING_TO: <HeadingIcon color={EVENT_COLORS.HEADING_TO} />,
-  AVAILABLE: <SunIcon color={EVENT_COLORS.AVAILABLE} />,
-  INVITE: <InvitesIcon color={EVENT_COLORS.INVITE} />,
-  CAMP: <CampIcon color={EVENT_COLORS.CAMP} />,
+  HEADING_TO: <HeadingIcon color={EVENT_COLORS.HEADING_TO} height={24} />,
+  AVAILABLE: <SunIcon color={EVENT_COLORS.AVAILABLE} height={24} />,
+  INVITE: <InvitesIcon color={EVENT_COLORS.INVITE} height={24} />,
+  CAMP: <CampIcon color={EVENT_COLORS.CAMP} height={24} />,
 };
 
 export const DISABLED_EVENT_ICONS: EventIcons = {
@@ -49,21 +50,22 @@ export const DISABLED_EVENT_ICONS: EventIcons = {
 };
 
 export const INVITE_EVENT_ICONS: EventIcons = {
-  1: <InvitesIcon color={EVENT_COLORS.INVITE} height={32} width={30} />,
-  2: <BirthdayIcon />,
-  3: <ActivitiesIcon />,
-  4: <SleepoverIcon />,
-  5: <PartyIcon />,
-  6: <HangoutIcon />,
+  0: <InvitesIcon color={EVENT_COLORS.INVITE} height={24} />,
+  1: <OccasionsIcon color={EVENT_COLORS.INVITE} height={24} />,
+  2: <BirthdayIcon height={24} />,
+  3: <ActivitiesIcon height={24} />,
+  4: <SleepoverIcon height={24} />,
+  5: <PartyIcon height={24} />,
+  6: <HangoutIcon height={24} />,
 };
 
 export const DISABLED_INVITE_EVENT_ICONS: EventIcons = {
-  1: <InvitesIcon color={EVENT_COLORS.DISABLED} height={30} width={30} />,
-  2: <DisabledBirthdayIcon />,
-  3: <DisabledActivitiesIcon />,
-  4: <DisabledSleepoverIcon />,
-  5: <DisabledPartyIcon />,
-  6: <DisabledHangoutIcon />,
+  1: <OccasionsIcon color={EVENT_COLORS.DISABLED} height={40} />,
+  2: <DisabledBirthdayIcon height={30} />,
+  3: <DisabledActivitiesIcon height={30} />,
+  4: <DisabledSleepoverIcon height={30} />,
+  5: <DisabledPartyIcon height={30} />,
+  6: <DisabledHangoutIcon height={30} />,
 };
 
 export const EVENT_TITLES = {

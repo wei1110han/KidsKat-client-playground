@@ -116,6 +116,7 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
             visible={modalType === 'unfriend'}
             onSubmit={onUnfriend}
             title="Unfriend?"
+            isLastInStack={false}
           />
         </View>
       </SafeAreaView>

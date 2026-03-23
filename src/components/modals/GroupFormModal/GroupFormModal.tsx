@@ -48,7 +48,7 @@ export const GroupFormModal = ({
   });
 
   const groups = useSelector(groupSelectors.getItems);
-  const selectedGroup = groups.find(group => group.id === id);
+  const selectedGroup = groups.find((group) => group.id === id);
 
   const {
     control,
@@ -89,7 +89,7 @@ export const GroupFormModal = ({
             <Typography color="default" type="bodySmall">
               Group code:
               <Typography color="pink" type="bodySmall">
-                {''} {formatCode(Number(selectedGroup?.code))}
+                {''} {formatCode(Number(selectedGroup?.code)) || ''}
               </Typography>
             </Typography>
           </View>
@@ -122,7 +122,7 @@ export const GroupFormModal = ({
                   value={String(value)}
                   error={error?.message}
                   placeholder={'Pass code*'}
-                  onChangeText={text => handleChangeText(text, onChange)}
+                  onChangeText={(text) => handleChangeText(text, onChange)}
                   keyboardType="numeric"
                   maxChars={MAX_NUM_LENGTH}
                 />
@@ -137,7 +137,7 @@ export const GroupFormModal = ({
                 name="deletedFamiliesIds"
                 render={({ field: { value, onChange } }) => (
                   <View style={styles.childrenList}>
-                    {groupFamilies.map(family => (
+                    {groupFamilies.map((family) => (
                       <FamilyGroupCard
                         key={family.id}
                         family={family}
@@ -156,7 +156,7 @@ export const GroupFormModal = ({
         </View>
 
         <PrimaryButton
-          rightIcon={props => (
+          rightIcon={(props) => (
             <CheckMarkIcon {...props} height={15} width={15} />
           )}
           disabled={!isValid || !isDirty}
@@ -175,7 +175,9 @@ export const GroupFormModal = ({
         {!id && (
           <TertiaryButton
             onPress={() => setIsOpenedHints(true)}
-            rightIcon={props => <InfoIcon {...props} width={20} height={20} />}>
+            rightIcon={(props) => (
+              <InfoIcon {...props} width={20} height={20} />
+            )}>
             When to use a group?
           </TertiaryButton>
         )}
@@ -192,6 +194,7 @@ export const GroupFormModal = ({
         title="Delete group?"
         subTitle="This will not remove the existing connections between group members."
         onSubmit={onRemove}
+        isLastInStack={false}
       />
 
       <ConfirmModal
@@ -205,7 +208,7 @@ export const GroupFormModal = ({
         onSubmit={onConfirmRemoveFamily}
       />
 
-      {isOpenedSuccess && successData && (
+      {!!successData && (
         <SuccessModal
           visible={isOpenedSuccess}
           onClose={handleClose}

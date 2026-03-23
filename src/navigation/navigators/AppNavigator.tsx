@@ -1,8 +1,6 @@
 import React, { useEffect } from 'react';
 
-import { DefaultTheme, LinkingOptions } from '@react-navigation/native';
-
-import { NavigationContainer } from '@react-navigation/native';
+import { DefaultTheme, LinkingOptions, NavigationContainer } from '@react-navigation/native';
 import { useAppDispatch, useModalCommandsContext } from '@/hooks';
 import { OPTIONS, navigationRef } from '../helpers';
 import {
@@ -40,8 +38,8 @@ export type AppStackParamList = {
   [Routes.AUTH_FRIEND_LIST]: undefined;
 };
 
-export interface AppScreenProps<Route extends keyof AppStackParamList>
-  extends StackScreenProps<AppStackParamList, Route> {}
+export type AppScreenProps<Route extends keyof AppStackParamList> =
+  StackScreenProps<AppStackParamList, Route>;
 
 const AppStack = createStackNavigator<AppStackParamList>();
 
@@ -66,7 +64,7 @@ const Navigator = () => {
     return () => {
       clearInterval(interval);
     };
-  }, []);
+  }, [dispatch]);
 
   return (
     <AppStack.Navigator
@@ -109,7 +107,7 @@ const Navigator = () => {
 export const AppNavigator = () => {
   const { setShouldBeClosed } = useModalCommandsContext();
 
-  const linking: LinkingOptions<any> = {
+  const linking: LinkingOptions<AppStackParamList> = {
     prefixes: ['kidskat://'],
     subscribe: (listener) => {
       const onReceiveURL = ({ url }: { url: string }) => {
@@ -123,6 +121,17 @@ export const AppNavigator = () => {
     },
     config: {
       screens: {
+        [Routes.FRIEND_NAVIGATOR]: {
+          path: 'friends',
+          screens: {
+            [Routes.FRIEND_LIST]: {
+              path: 'list/:connectedGroupCode',
+              parse: {
+                connectedGroupCode: (param: string) => Number(param),
+              },
+            },
+          },
+        },
         [Routes.CLIENT_NAVIGATOR]: {
           path: 'client',
           screens: {

@@ -4,7 +4,6 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { apiUser } from '../api';
 import { User } from '../namespace';
 import { familyActions } from '@/bus/family';
-import { userSelectors } from '..';
 import { RootState } from '@/store/rootReducer';
 
 import { authActions } from '@/bus/auth';

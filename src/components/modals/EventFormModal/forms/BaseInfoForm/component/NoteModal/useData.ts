@@ -1,8 +1,8 @@
-import { useKeyboardContext } from '@/hooks';
 import { useRef, useState, useCallback, useEffect } from 'react';
 import { TextInput } from 'react-native';
 import { ModalType, Props } from './types';
 import { NOTE_CONFIG } from './constants';
+import { useCloseWithKeyboard } from '@/hooks';
 
 export const useData = ({
   note,
@@ -16,15 +16,17 @@ export const useData = ({
   const [modalType, setModalType] = useState<ModalType>(ModalType.None);
 
   const handleCloseModal = () => setModalType(ModalType.None);
-
-  const { isOpened } = useKeyboardContext();
+  const closeWithKeyboard = useCloseWithKeyboard(onClose);
 
   const { title, buttonTitle } = NOTE_CONFIG[type];
 
+  const hasChanged = value?.trim() !== (note ?? '').trim();
+  const isSubmitDisabled = !hasChanged || !value?.trim().length;
+
   const handleSubmitNote = useCallback(() => {
     onChange(value);
-    onClose();
-  }, [onChange, onClose, value]);
+    closeWithKeyboard();
+  }, [onChange, closeWithKeyboard, value]);
 
   useEffect(() => {
     setValue(note);
@@ -36,17 +38,12 @@ export const useData = ({
     }
   }, [visible]);
 
-  useEffect(() => {
-    if (!isOpened) {
-      onClose();
-    }
-  }, [isOpened]);
-
   return {
     ref,
     value,
     title,
     buttonTitle,
+    isSubmitDisabled,
     setValue,
     handleSubmitNote,
     modalType,

@@ -1,19 +1,20 @@
+import { isIos } from '@/constants';
 import palette from '@/themes/palettes/light.palette';
 import { Platform, StyleSheet } from 'react-native';
+import { ANDROID_SPACING } from '@/constants';
 
 interface Props {
   bottom: number;
   top: number;
   height: number;
-  keyboardHeight: number;
 }
 
-export const getStyles = ({ bottom, height, keyboardHeight, top }: Props) =>
+export const getStyles = ({ bottom, height, top }: Props) =>
   StyleSheet.create({
     safeAreaView: {
       flex: 1,
       zIndex: 3,
-      paddingBottom: bottom,
+      paddingBottom: Math.max(bottom, isIos ? 0 : ANDROID_SPACING),
       paddingTop: top,
     },
     blur: {
@@ -26,10 +27,6 @@ export const getStyles = ({ bottom, height, keyboardHeight, top }: Props) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: 8,
-    },
-    title: {
-      verticalAlign: 'middle',
-      marginTop: 4,
     },
     avoiding: {
       justifyContent: 'flex-end',
@@ -45,8 +42,7 @@ export const getStyles = ({ bottom, height, keyboardHeight, top }: Props) =>
 
       paddingBottom: 8,
 
-      maxHeight:
-        height - keyboardHeight - (bottom + 16 + (keyboardHeight ? 32 : top)),
+      maxHeight: height - Math.max(bottom, ANDROID_SPACING) - top - 16,
 
       marginTop: top,
     },
@@ -69,7 +65,8 @@ export const getStyles = ({ bottom, height, keyboardHeight, top }: Props) =>
       left: 0,
       right: 0,
 
-      height: Platform.OS === 'ios' ? bottom : 32,
+      height:
+        Platform.OS === 'ios' ? bottom : Math.max(bottom, ANDROID_SPACING),
       zIndex: 2,
     },
   });

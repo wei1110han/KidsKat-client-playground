@@ -43,7 +43,6 @@ export const useData = (id: number) => {
         type: 'info',
         props: {
           icon: 'excited_face',
-          hasAdditionalMargin: true,
         },
       });
 

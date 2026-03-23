@@ -66,7 +66,7 @@ export const FamilyCard = ({ family, onAdd, onPress, isMine }: Props) => {
       activeOpacity={OPACITY.ACTIVE}
       disabled={!onPress}
       onPress={onPress}>
-      <Container gap="small" isMargin style={styles.wrapper}>
+      <Container gap="small" style={styles.wrapper}>
         <View style={styles.content}>
           <Typography numberOfLines={1} type="subHeadlineSemiBold">
             {family.nickname}

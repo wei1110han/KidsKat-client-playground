@@ -3,6 +3,7 @@ import { Layout } from '../Layout';
 import { Notification } from '@/bus/notification';
 import { Typography } from '@/components/base';
 import CloseIcon from '@/assets/icons/close.svg';
+import ReplyIcon from '@/assets/icons/reply.svg';
 import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
@@ -38,7 +39,10 @@ export const NoteUpdating = ({
   return (
     <Layout onPress={onPress}>
       <View style={commonStyles.wrapper}>
-        <NotificationIcon type={event?.type} status={event?.status} />
+        {isGuestNote
+          ? <ReplyIcon color={palette.text.default} />
+          : <NotificationIcon type={event?.type} status={event?.status} />
+        }
 
         <Typography
           numberOfLines={1}
@@ -46,9 +50,7 @@ export const NoteUpdating = ({
           style={commonStyles.subTitle}
           type="smallCaption"
           color="tertiary">
-          {isGuestNote
-            ? `sent a guest note from ${name}`
-            : `sent a host note ${name}`}
+          {isGuestNote ? `Guest note from ${name}` : `Host note from ${name}`}
         </Typography>
 
         <IconButton style={commonStyles.close} onPress={onRemove}>

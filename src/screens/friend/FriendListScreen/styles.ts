@@ -1,3 +1,4 @@
+import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
 export const getStyles = (height: number) =>
@@ -9,20 +10,20 @@ export const getStyles = (height: number) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: 4,
+      marginRight: 16,
     },
     list: {
       flex: 1,
     },
     listContainer: {
       gap: 8,
+      paddingHorizontal: 16,
     },
     empty: {
-      paddingTop: 64,
-
+      paddingTop: 40,
       justifyContent: 'center',
       alignItems: 'center',
-
-      gap: 8,
+      gap: 12,
     },
     emptySubTitle: {
       textAlign: 'center',
@@ -31,12 +32,12 @@ export const getStyles = (height: number) =>
       marginTop: 25,
     },
     emptyButtons: {
-      width: '100%',
-
-      paddingHorizontal: 68,
-      marginTop: 90,
-
-      gap: 16,
+      width: '85%',
+      borderRadius: 30,
+      borderWidth: 1,
+      borderColor: palette.border.default,
+      paddingHorizontal: 28,
+      paddingVertical: 32,
     },
     footer: {
       marginBottom: 16,
@@ -54,5 +55,19 @@ export const getStyles = (height: number) =>
     },
     itemContent: {
       marginBottom: 8,
+    },
+    icon: {
+      alignSelf: 'center',
+      marginBottom: 24,
+    },
+    tip: {
+      marginHorizontal: 16,
+      marginBottom: 12,
+    },
+    title: {
+      marginBottom: 36,
+    },
+    iconIndent: {
+      marginRight: -6,
     },
   });

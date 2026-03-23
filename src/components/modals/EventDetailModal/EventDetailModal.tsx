@@ -86,6 +86,7 @@ export const EventDetailModal = ({ onClose, visible, id }: Props) => {
             type: 'INVITE' as Event.Types,
             hostKids: [],
             guestKids: detail.hostKids,
+            note: '',
           }
         : undefined,
     [detail],

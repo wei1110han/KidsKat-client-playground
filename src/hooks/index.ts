@@ -9,4 +9,5 @@ export { useActionMiddleware } from './useActionMiddleware';
 export { useModalState } from './useModalState';
 export { useUpdateEventView } from './useUpdateEventView';
 export { useAppStateListener } from './useAppStateListener';
+export { useCloseWithKeyboard } from './useCloseWithKeyboard';
 export * from './context';

@@ -5,12 +5,10 @@ export const styles = StyleSheet.create({
   wrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-
+    gap: 10,
     borderWidth: 1,
     borderRadius: 48,
     borderColor: palette.icon.stroke,
-
     padding: 16,
   },
   title: {

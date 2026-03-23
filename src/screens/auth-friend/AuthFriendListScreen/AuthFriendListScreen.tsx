@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Container,
-  GroupFormModal,
   Header,
   IconButton,
   Input,
@@ -11,11 +10,7 @@ import {
   SecondaryButton,
   Typography,
 } from '@/components';
-import {
-  FlatList,
-  View,
-  useWindowDimensions,
-} from 'react-native';
+import { FlatList, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
@@ -29,7 +24,6 @@ import { getStyles } from './styles';
 import { useData } from './useData';
 import { Routes } from '@/navigation/helpers/Routes';
 import { useDebounce } from '@/hooks';
-import { useModalState } from '@/hooks';
 import { ItemCard } from './components';
 
 interface Props extends AuthFriendScreenProps<Routes.AUTH_FRIEND_LIST> {

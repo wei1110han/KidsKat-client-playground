@@ -11,7 +11,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
-import { Options } from './components';
 import { useData } from './useData';
 
 import { ProfileScreenProps } from '@/navigation/navigators/client/navigators';
@@ -19,18 +18,12 @@ import { Routes } from '@/navigation/helpers/Routes';
 import { useActionMiddleware } from '@/hooks';
 import { NotificationOpenSettingsModal } from './components/NotificationOpenSettingsModal/NotificationOpenSettingsModal';
 import { NotificationCard } from './components/NotificationCard';
+import { Options } from './components';
 
 export const NotificationSettingsScreen = ({
   navigation,
 }: ProfileScreenProps<Routes.NOTIFICATION_SETTINGS>) => {
-  const {
-    form,
-    onChange,
-    isOpenReminder,
-    onChangeReminderSwitch,
-    isOpenModal,
-    onCloseModal,
-  } = useData();
+  const { form, onChange, isOpenReminder, onChangeReminderSwitch, onSelectReminder, isOpenModal, onCloseModal } = useData();
 
   return (
     <SafeAreaView style={styles.wrapper}>
@@ -38,7 +31,7 @@ export const NotificationSettingsScreen = ({
         visible={isOpenModal}
         onClose={onCloseModal}
       />
-      <Container gap="small">
+      <Container gap="small" style={styles.wrapper}>
         <Header
           leftIcon={
             <IconButton onPress={navigation.goBack}>
@@ -50,27 +43,23 @@ export const NotificationSettingsScreen = ({
 
         <View style={styles.fields}>
           <View style={styles.field}>
-            <Typography type="subHeadlineSemiBold">
-              Event invitations
-            </Typography>
+            <Typography type="subHeadlineSemiBold">Friend requests</Typography>
             <Switch
-              onChange={useActionMiddleware(
-                onChange('eventInvitationReceived'),
-              )}
-              value={form.eventInvitationReceived}
+              onChange={useActionMiddleware(onChange('friendRequestsEnabled'))}
+              value={form.friendRequestsEnabled}
             />
           </View>
 
           <View style={styles.field}>
-            <Typography type="subHeadlineSemiBold">Event replies</Typography>
+            <Typography type="subHeadlineSemiBold">Events</Typography>
             <Switch
-              onChange={useActionMiddleware(onChange('eventReplyReceived'))}
-              value={form.eventReplyReceived}
+              onChange={useActionMiddleware(onChange('eventsEnabled'))}
+              value={form.eventsEnabled}
             />
           </View>
 
           <View style={styles.field}>
-            <Typography type="subHeadlineSemiBold">Event reminders</Typography>
+            <Typography type="subHeadlineSemiBold">Reminders</Typography>
             <Switch
               onChange={useActionMiddleware(onChangeReminderSwitch)}
               value={isOpenReminder}
@@ -80,11 +69,13 @@ export const NotificationSettingsScreen = ({
 
         <Options
           state={form}
-          onToggle={useActionMiddleware(onChange)}
+          onSelect={onSelectReminder}
           isActive={isOpenReminder}
         />
 
-        <NotificationCard isOpenReminder={isOpenReminder} />
+        <View style={styles.card}>
+          <NotificationCard />
+        </View>
       </Container>
     </SafeAreaView>
   );

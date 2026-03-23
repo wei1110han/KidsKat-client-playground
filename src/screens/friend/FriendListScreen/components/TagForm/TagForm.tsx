@@ -139,6 +139,7 @@ export const TagForm = ({ id, onClose, visible }: Props) => {
             <SecondaryButton
               wrapperStyle={styles.button}
               rightIcon={PlusIcon}
+              disabled={isLoading}
               onPress={() => setModalType('friends')}>
               Tag friends
             </SecondaryButton>

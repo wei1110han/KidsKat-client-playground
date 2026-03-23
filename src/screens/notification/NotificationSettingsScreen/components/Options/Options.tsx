@@ -12,14 +12,18 @@ import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import palette from '@/themes/palettes/light.palette';
 import { OPACITY } from '@/constants';
 
+type ReminderKey =
+  | 'eventReminderOneHourBefore'
+  | 'eventReminderOneDayBefore'
+  | 'eventReminderOneWeekBefore';
+
 interface Props {
   isActive: boolean;
-
   state: User.UpdateSettingsForm;
-  onToggle: (key: keyof User.UpdateSettingsForm) => (value: boolean) => void;
+  onSelect: (key: ReminderKey) => void;
 }
 
-export const Options = ({ isActive, state, onToggle }: Props) => {
+export const Options = ({ isActive, state, onSelect }: Props) => {
   const animation = useAnimatedValue(isActive ? 1 : 0);
 
   useEffect(() => {
@@ -41,11 +45,7 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
         <TouchableOpacity
           style={styles.button}
           activeOpacity={OPACITY.ACTIVE}
-          onPress={() =>
-            onToggle('eventReminderOneHourBefore')(
-              !state.eventReminderOneHourBefore,
-            )
-          }>
+          onPress={() => onSelect('eventReminderOneHourBefore')}>
           <Typography type="bodySmall">1 hour before</Typography>
           <View style={styles.circleBasis}>
             {state.eventReminderOneHourBefore && (
@@ -63,11 +63,7 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
           <TouchableOpacity
             style={styles.button}
             activeOpacity={OPACITY.ACTIVE}
-            onPress={() =>
-              onToggle('eventReminderOneDayBefore')(
-                !state.eventReminderOneDayBefore,
-              )
-            }>
+            onPress={() => onSelect('eventReminderOneDayBefore')}>
             <Typography type="bodySmall">1 day before</Typography>
             <View style={styles.circleBasis}>
               {state.eventReminderOneDayBefore && (
@@ -85,11 +81,7 @@ export const Options = ({ isActive, state, onToggle }: Props) => {
         <TouchableOpacity
           style={styles.button}
           activeOpacity={OPACITY.ACTIVE}
-          onPress={() =>
-            onToggle('eventReminderOneWeekBefore')(
-              !state.eventReminderOneWeekBefore,
-            )
-          }>
+          onPress={() => onSelect('eventReminderOneWeekBefore')}>
           <Typography type="bodySmall">1 week before</Typography>
           <View style={styles.circleBasis}>
             {state.eventReminderOneWeekBefore && (

@@ -1,9 +1,9 @@
 import { Event, eventActions } from '@/bus/event';
 import { CLOSE_MODAL_TIMEOUT } from '@/constants';
 import { isApiError } from '@/guards';
-import { showToast } from '@/helpers';
+import { showToast, sleep } from '@/helpers';
 import { useActionMiddleware, useAppDispatch } from '@/hooks';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 interface Args {
   id?: number;
@@ -24,58 +24,72 @@ export const useData = ({
 }: Args) => {
   const dispatch = useAppDispatch();
   const [note, setNote] = useState('');
+  const [pendingCancelData, setPendingCancelData] =
+    useState<Event.ReqCancelItem | null>(null);
 
-  const timeoutRefs = useRef<number[]>([]);
+  const onCancel = useActionMiddleware(async (data: Event.ReqCancelItem) => {
+    const response = await dispatch(
+      eventActions.cancelItemAsync(data),
+    ).unwrap();
 
-  const clearAllTimeouts = () => {
-    timeoutRefs.current.forEach(clearTimeout);
-    timeoutRefs.current = [];
-  };
+    if (isApiError(response)) {
+      return showToast({
+        title: response.error.message,
+        type: 'error',
+        position: 'top',
+      });
+    }
 
-  useEffect(() => {
-    clearAllTimeouts();
-  }, []);
+    onClose();
+    setNote('');
 
-  const onSubmit = useActionMiddleware(async () => {
+    await sleep(CLOSE_MODAL_TIMEOUT);
+    onCloseParent();
+
+    await sleep(CLOSE_MODAL_TIMEOUT);
+    onGlobalClose();
+
+    await sleep(100);
+
+    showToast({
+      title: 'Cancelation sent to your friends',
+      type: 'info',
+      props: { icon: 'funny_face', hasAdditionalMargin: true },
+    });
+  });
+
+  const onPreCancel = useActionMiddleware(() => {
     if (id && date && type) {
-      const response = await dispatch(
-        eventActions.cancelItemAsync({ id, cancelNote: note, date, type }),
-      ).unwrap();
-
-      if (isApiError(response)) {
-        return showToast({
-          title: response.error.message,
-          type: 'error',
-          position: 'top',
-        });
+      if (type === 'INVITE') {
+        onCancel({ id, cancelNote: note, date, type });
+        return;
       }
-
-      onClose();
-      setNote('');
-
-      const t1 = setTimeout(() => {
-        onCloseParent();
-
-        const t2 = setTimeout(() => {
-          onGlobalClose();
-
-          const t3 = setTimeout(() => {
-            showToast({
-              title: 'Cancelation sent to your friends',
-              type: 'info',
-              props: { icon: 'funny_face', hasAdditionalMargin: true },
-            });
-          }, 100);
-
-          timeoutRefs.current.push(t3);
-        }, CLOSE_MODAL_TIMEOUT);
-
-        timeoutRefs.current.push(t2);
-      }, CLOSE_MODAL_TIMEOUT);
-
-      timeoutRefs.current.push(t1);
+      setPendingCancelData({ id, cancelNote: note, date, type });
     }
   });
 
-  return { onSubmit, note, setNote };
+  const onCancelNotifyChoice = useCallback(
+    (notifyFriends: boolean) => {
+      if (!pendingCancelData) return;
+
+      const data = notifyFriends
+        ? pendingCancelData
+        : { ...pendingCancelData, notifyFriends: false };
+
+      setPendingCancelData(null);
+      onCancel(data);
+    },
+    [pendingCancelData, onCancel],
+  );
+
+  const onCancelNotifyDismiss = () => setPendingCancelData(null);
+
+  return {
+    onPreCancel,
+    pendingCancelData,
+    onCancelNotifyChoice,
+    onCancelNotifyDismiss,
+    note,
+    setNote,
+  };
 };

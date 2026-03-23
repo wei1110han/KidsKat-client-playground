@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
   },
   button: {
     flex: 1,
+    maxWidth: '60%',
   },
   emptyButtons: {
     gap: 8,
@@ -19,8 +20,10 @@ export const styles = StyleSheet.create({
     paddingBottom: 64,
     flexDirection: 'row',
   },
-  buttonPadding: {
-    paddingHorizontal: 68,
+  inviteButton: {
+    alignSelf: 'center',
+    width: '60%',
+    paddingBottom: 78,
   },
   inviteButton: {
     alignSelf: 'center',

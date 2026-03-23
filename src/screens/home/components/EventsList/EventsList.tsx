@@ -15,7 +15,7 @@ interface Props {
 export const EventsList: FC<Props> = ({ viewMode, activeTab }) => {
   const [openedEventId, setOpenedEventId] = useState<number | null>(null);
 
-  const { data, title, showBadge } = useData({
+  const { data, title, showBadge, isLoading } = useData({
     viewMode,
     type: activeTab,
   });
@@ -45,7 +45,9 @@ export const EventsList: FC<Props> = ({ viewMode, activeTab }) => {
           </Typography>
         }
         ListEmptyComponent={
-          <EmptyState viewMode={viewMode} activeTab={activeTab} />
+          isLoading ? null : (
+            <EmptyState viewMode={viewMode} activeTab={activeTab} />
+          )
         }
         renderItem={renderItem}
       />

@@ -3,7 +3,8 @@ import { Tag } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiTag } from '../api';
 import { getTypedError } from '@/helpers';
-import { tagActions, tagSelectors } from '..';
+import { tagActions } from '../slice';
+import * as tagSelectors from '../selectors';
 import { RootState } from '@/store/rootReducer';
 import { appSelectors } from '@/bus/app';
 

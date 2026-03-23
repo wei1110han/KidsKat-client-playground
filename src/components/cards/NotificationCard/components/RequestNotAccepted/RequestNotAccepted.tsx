@@ -24,7 +24,9 @@ export const RequestNotAccepted = ({
   return (
     <Layout>
       <View style={styles.wrapper}>
-        <Typography type="headline">{nickname}</Typography>
+        <Typography numberOfLines={1} type="headline" style={styles.nickname} selectable={false}>
+          {nickname}
+        </Typography>
         <Typography
           style={styles.subTitle}
           type="smallCaption"

@@ -1,10 +1,6 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  wrapper: {
-    paddingTop: 16,
-    paddingBottom: 20,
-  },
   note: {
     flex: 1,
   },

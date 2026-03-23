@@ -24,7 +24,7 @@ export const RequestAccepted = ({
   return (
     <Layout>
       <View style={styles.wrapper}>
-        <Typography numberOfLines={1} type="headline">
+        <Typography numberOfLines={1} type="headline" style={styles.nickname} selectable={false}>
           {nickname}
         </Typography>
         <Typography

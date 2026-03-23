@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
   smallTitle: {
     fontSize: 20,
     fontWeight: '500',
-    lineHeight: 24,
+    lineHeight: 28,
     fontFamily: Fonts.medium,
   },
   titleRegular: {
@@ -59,6 +59,7 @@ export const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '400',
     fontFamily: Fonts.medium,
+    lineHeight: 24,
   },
 
   subHeadlineRegular: { fontSize: 15, fontWeight: '400' },
@@ -111,6 +112,7 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '700',
     fontFamily: Fonts.bold,
+    lineHeight: 20,
   },
   footnoteBold2: {
     fontSize: 14,
@@ -165,6 +167,7 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '400',
     fontFamily: Fonts.regular,
+    lineHeight: 20,
   },
 
   button: {

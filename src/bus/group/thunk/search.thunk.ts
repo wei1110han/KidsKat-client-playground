@@ -3,7 +3,8 @@ import { Group } from '../namespace';
 import { uiActions } from '@/bus/ui';
 import { apiGroup } from '../api';
 import { getTypedError } from '@/helpers';
-import { groupActions, groupSelectors } from '..';
+import { groupActions } from '../slice';
+import * as groupSelectors from '../selectors';
 import { RootState } from '@/store/rootReducer';
 import { appSelectors } from '@/bus/app';
 

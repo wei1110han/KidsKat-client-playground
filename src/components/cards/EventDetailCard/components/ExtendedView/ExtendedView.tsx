@@ -37,7 +37,7 @@ export const ExtendedView: FC<Props> = ({
   const title = getTitle(event.type, hostName);
 
   return (
-    <View style={[styles.container, !event.note && styles.bottomGap]}>
+    <View style={styles.container}>
       <View style={styles.infoRow}>
         <View style={styles.iconWrapper}>
           {event.type === 'INVITE' ? (
@@ -66,7 +66,7 @@ export const ExtendedView: FC<Props> = ({
       </View>
 
       <View style={styles.rowsWrapper}>
-        <View style={styles.infoRow}>
+        <View style={styles.field}>
           <InfoIcon name="date" />
           <DateView
             showOnlyMonths={event.type === 'CAMP'}
@@ -78,7 +78,7 @@ export const ExtendedView: FC<Props> = ({
         </View>
 
         {location && (
-          <View style={styles.infoRow}>
+          <View style={styles.field}>
             <InfoIcon name="location" />
             <Typography
               onPress={onOpenLocationModal}
@@ -92,7 +92,7 @@ export const ExtendedView: FC<Props> = ({
           </View>
         )}
 
-        <View style={styles.infoRow}>
+        <View style={styles.field}>
           <InfoIcon name="phone" />
           <Typography type={textType} color={textColor} style={styles.shrink}>
             {phoneInfo}

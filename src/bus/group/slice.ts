@@ -61,6 +61,10 @@ const slice = createSlice({
         if (index !== -1) {
           state.items[index] = updatedItem;
         }
+
+        if (state.detail?.id === updatedItem.id) {
+          state.detail = updatedItem;
+        }
       }
     });
 

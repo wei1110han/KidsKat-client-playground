@@ -16,9 +16,9 @@ import { IconButton } from '../../buttons';
 import CloseIcon from '@/assets/icons/close.svg';
 import { ReactNode } from 'react';
 import { ToastLayout } from '@/layouts';
-import { useKeyboardContext } from '@/hooks';
 import { KeyboardAvoidingView } from '@/components';
 import { OPACITY } from '@/constants';
+import { useCloseWithKeyboard } from '@/hooks';
 
 type Excluded = 'onRequestClose' | 'animationType' | 'transparent';
 
@@ -52,9 +52,9 @@ export const ActionSheetLayout = ({
 }: Props) => {
   const { bottom, top } = useSafeAreaInsets();
   const { height } = useWindowDimensions();
-  const { height: keyboardHeight } = useKeyboardContext();
+  const handleClose = useCloseWithKeyboard(onClose);
 
-  const styles = getStyles({ bottom, height, top, keyboardHeight });
+  const styles = getStyles({ bottom, height, top });
 
   return (
     <Modal
@@ -72,7 +72,7 @@ export const ActionSheetLayout = ({
       <View style={styles.footer} />
       <View style={styles.safeAreaView}>
         <Loader visible={isLoading} />
-        <KeyboardAvoidingView style={styles.avoiding}>
+        <KeyboardAvoidingView style={styles.avoiding} enabled={isLastInStack}>
           <View style={[styles.content, contentStyle]}>
             <Container
               gap="small"
@@ -88,10 +88,7 @@ export const ActionSheetLayout = ({
                     (typeof title === 'string' ? (
                       <Typography
                         type="smallTitle"
-                        style={[
-                          styles.title,
-                          !!titleColor && { color: titleColor },
-                        ]}>
+                        style={[!!titleColor && { color: titleColor }]}>
                         {title}
                       </Typography>
                     ) : (
@@ -101,7 +98,7 @@ export const ActionSheetLayout = ({
                 </View>
               </TouchableOpacity>
 
-              <IconButton onPress={onClose}>
+              <IconButton onPress={handleClose}>
                 <CloseIcon width={16} height={16} color={palette.text.hints} />
               </IconButton>
             </Container>

@@ -6,7 +6,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import { getStyles } from './styles';
-import { OPACITY } from '@/constants';
+import { HIT_SLOP, OPACITY } from '@/constants';
 
 interface Props extends TouchableOpacityProps {
   disabled?: boolean;
@@ -29,6 +29,7 @@ export const IconButton = ({
     <View style={contentContainerStyle}>
       <TouchableOpacity
         {...rest}
+        hitSlop={HIT_SLOP}
         activeOpacity={OPACITY.ACTIVE}
         disabled={!pressable}
         style={[styles.wrapper, rest.style]}>

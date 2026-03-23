@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getToken } from '@/bus/auth/selectors';
 import { userActions } from '@/bus/user';
 import { RootState } from '@/store/rootReducer';
@@ -15,6 +16,12 @@ export const bootstrap = createAsyncThunk(
   'app/bootstrap',
   async (_, { dispatch, getState }) => {
     try {
+      const allKeys = await AsyncStorage.getAllKeys();
+      const legacyKeys = allKeys.filter(key => key.endsWith('_v2'));
+      if (legacyKeys.length) {
+        await AsyncStorage.multiRemove(legacyKeys);
+      }
+
       const token = getToken(getState() as RootState);
 
       await Promise.allSettled([
@@ -24,9 +31,10 @@ export const bootstrap = createAsyncThunk(
 
       dispatch(subscriptionActions.fetchItemsAsync({}));
 
-      token && dispatch(tagActions.fetchItemsAsync({}));
-      token && dispatch(notificationActions.fetchItemsAsync({}));
-      if (!token) {
+      if (token) {
+        dispatch(tagActions.fetchItemsAsync({}));
+        dispatch(notificationActions.fetchItemsAsync({}));
+      } else {
         reset({ routes: [{ name: Routes.AUTH_NAVIGATOR }] });
         dispatch(resetAction());
       }

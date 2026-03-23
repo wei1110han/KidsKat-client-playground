@@ -28,8 +28,8 @@ export const CompactView = ({
     });
 
   return (
-    <>
-      <View style={[styles.wrapper, !event.note && styles.additionalIndents]}>
+    <View style={styles.container}>
+      <View style={styles.wrapper}>
         <View style={styles.iconWrapper}>
           {event.type === 'INVITE' ? (
             <View>
@@ -49,16 +49,20 @@ export const CompactView = ({
         </View>
 
         <View style={styles.fullStretch}>
-          <Typography type="hintMedium" color="secondary">
+          <View style={styles.nameTitle}>
             <Typography
               onPress={onExpandHosts}
               numberOfLines={1}
+              style={styles.name}
               type="footnoteBold">
               {hostName}
               {hostKids?.length > 1 && '...'}
-            </Typography>{' '}
-            {EVENT_DESCRIPTIONS[event.type]}
-          </Typography>
+            </Typography>
+            <Typography type="hintMedium" color="secondary">
+              {' '}
+              {EVENT_DESCRIPTIONS[event.type]}
+            </Typography>
+          </View>
 
           {location && (
             <Typography
@@ -82,6 +86,6 @@ export const CompactView = ({
       </View>
 
       {event?.note && <NoteField note={event.note} />}
-    </>
+    </View>
   );
 };

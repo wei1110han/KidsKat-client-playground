@@ -19,6 +19,7 @@ import { init } from '@/services/axios';
 import { withIAPContext } from 'react-native-iap';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { CopilotProvider } from '@/components/onboarding/quickTour/components';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 import React from 'react';
 
 init();
@@ -26,22 +27,24 @@ init();
 export const App = withIAPContext(() => {
   return (
     <SafeAreaProvider style={{ flex: 1 }}>
-      <Provider store={store}>
-        <PersistGate loading={null} persistor={persistor}>
-          <Initializer>
-            <StatusBarProvider>
-              <ModalCommandsProvider>
-                <KeyboardContextProvider>
-                  <CopilotProvider>
-                    <AppNavigator />
-                  </CopilotProvider>
-                </KeyboardContextProvider>
-              </ModalCommandsProvider>
-              <ToastLayout />
-            </StatusBarProvider>
-          </Initializer>
-        </PersistGate>
-      </Provider>
+      <KeyboardProvider>
+        <Provider store={store}>
+          <PersistGate loading={null} persistor={persistor}>
+            <Initializer>
+              <StatusBarProvider>
+                <ModalCommandsProvider>
+                  <KeyboardContextProvider>
+                    <CopilotProvider>
+                      <AppNavigator />
+                    </CopilotProvider>
+                  </KeyboardContextProvider>
+                </ModalCommandsProvider>
+                <ToastLayout />
+              </StatusBarProvider>
+            </Initializer>
+          </PersistGate>
+        </Provider>
+      </KeyboardProvider>
     </SafeAreaProvider>
   );
 });

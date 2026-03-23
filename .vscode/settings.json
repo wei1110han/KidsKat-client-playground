@@ -4,8 +4,7 @@
   },
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "typescript.suggest.autoImports": true,
-  "javascript.suggest.autoImports": true,
+  "js/ts.suggest.autoImports": true,
   "eslint.validate": [
     "javascript",
     "javascriptreact",

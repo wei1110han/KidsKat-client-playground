@@ -21,7 +21,7 @@ export const NoteField = ({ note, type = 'bodyLight' }: Props) => {
   });
 
   return (
-    <View style={styles.wrapper}>
+    <View>
       {!!note &&
         (note.length < 150 ? (
           <NoteAccordion note={note} type={type} />

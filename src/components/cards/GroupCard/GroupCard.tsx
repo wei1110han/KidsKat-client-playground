@@ -20,7 +20,7 @@ export const GroupCard = ({ group, onConnect, isMine }: Props) => {
   });
 
   return (
-    <Container gap="small" isMargin style={styles.wrapper}>
+    <Container gap="small" style={styles.wrapper}>
       <View style={styles.content}>
         <View style={styles.groupName}>
           <Typography numberOfLines={1} type="subHeadlineSemiBold">
@@ -43,7 +43,7 @@ export const GroupCard = ({ group, onConnect, isMine }: Props) => {
         </View>
         <Container gap="large">
           <PrimaryButton
-            rightIcon={props => (
+            rightIcon={(props) => (
               <CheckMarkIcon {...props} height={15} width={15} />
             )}
             disabled={!canResend || !isValid || !isDirty}

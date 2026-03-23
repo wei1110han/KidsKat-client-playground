@@ -1,14 +1,16 @@
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  container: { marginBottom: 20, marginTop: 36 },
+  container: {
+    paddingVertical: 40,
+  },
   infoRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
   rowsWrapper: {
-    gap: 16,
+    gap: 20,
   },
   iconWrapper: {
     alignItems: 'center',
@@ -21,7 +23,8 @@ export const styles = StyleSheet.create({
     marginBottom: 16,
     marginRight: 12,
   },
-  bottomGap: {
-    marginBottom: 32,
+  field: {
+    flexDirection: 'row',
+    gap: 8,
   },
 });

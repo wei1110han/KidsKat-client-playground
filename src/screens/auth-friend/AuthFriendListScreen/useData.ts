@@ -9,7 +9,7 @@ import { uiSelectors } from '@/bus/ui';
 import { isApiError } from '@/guards';
 import { share, showToast } from '@/helpers';
 import { useAppDispatch } from '@/hooks';
-import { COUNTRY_CODES } from '@/constants';
+import { CLOSE_MODAL_TIMEOUT, COUNTRY_CODES } from '@/constants';
 import { Group, groupActions, groupSelectors } from '@/bus/group';
 import { AuthFriendStackParamList } from '@/navigation';
 import { Routes } from '@/navigation/helpers/Routes';
@@ -116,14 +116,19 @@ export const useData = ({ navigation }: Args) => {
         return showErrorToast(response.error.message);
       }
 
-      showToast({
-        title: 'Request sent',
-        type: 'info',
-        props: {
-          icon: 'funny_face',
-        },
-      });
       setWasSent(true);
+      setTimeout(() => {
+        navigation.goBack();
+        setTimeout(() => {
+          showToast({
+            title: 'Request sent',
+            type: 'info',
+            props: {
+              icon: 'funny_face',
+            },
+          });
+        }, CLOSE_MODAL_TIMEOUT);
+      }, CLOSE_MODAL_TIMEOUT);
     }
   };
 

@@ -10,4 +10,7 @@ export const styles = StyleSheet.create({
   subTitle: {
     flex: 1,
   },
+  nickname: {
+    maxWidth: '35%',
+  },
 });

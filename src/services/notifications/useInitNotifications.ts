@@ -1,5 +1,8 @@
 import notifee, { AuthorizationStatus, EventType } from '@notifee/react-native';
-import { getMessaging, AuthorizationStatus as FirebaseAuthorizationStatus } from '@react-native-firebase/messaging';
+import {
+  getMessaging,
+  AuthorizationStatus as FirebaseAuthorizationStatus,
+} from '@react-native-firebase/messaging';
 
 import { useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
@@ -13,6 +16,7 @@ import { Notification } from '@/bus/notification';
 import { eventActions } from '@/bus/event';
 import { isApiError } from '@/guards';
 import { FRIENDSHIP_TYPES } from '@/bus/notification/constants';
+import { NotificationScreenTabs } from '@/types';
 import { showToast } from '@/helpers';
 import { isAndroid, isIos } from '@/constants';
 
@@ -78,8 +82,16 @@ export const useInitNotifications = () => {
 
           const payload: { eventId?: number } = {};
 
+          if (_notification.type === 'GROUP_JOINED') {
+            return Linking.openURL(
+              `kidskat://friends/list/${_notification.group?.id}`,
+            );
+          }
+
           if (FRIENDSHIP_TYPES.includes(_notification.type)) {
-            return Linking.openURL('kidskat://client/home/invites');
+            return Linking.openURL(
+              `kidskat://client/notifications/0?tab=${NotificationScreenTabs.FRIENDS}`,
+            );
           }
 
           if (['EVENT_CANCELED'].includes(_notification?.type)) {
@@ -106,7 +118,7 @@ export const useInitNotifications = () => {
               });
             }
 
-            payload['eventId'] = response.id;
+            payload.eventId = response.id;
           }
 
           if (_notification.event?.status !== 'CANCELED') {
@@ -124,7 +136,7 @@ export const useInitNotifications = () => {
   );
 
   useEffect(() => {
-    notifee.getInitialNotification().then(notification => {
+    notifee.getInitialNotification().then((notification) => {
       if (notification) {
         eventListener(notification.notification.data as Notification.Data);
       }
@@ -138,16 +150,18 @@ export const useInitNotifications = () => {
   }, [eventListener]);
 
   useEffect(() => {
-    setEvents();
+    if (isIos) {
+      setEvents();
+    }
 
-    notifee.onBackgroundEvent(async event => {
+    notifee.onBackgroundEvent(async (event) => {
       if (event.type === EventType.PRESS) {
         eventListener(
           (event.detail.notification?.data || {}) as Notification.Data,
         );
       }
     });
-    notifee.onForegroundEvent(async event => {
+    notifee.onForegroundEvent(async (event) => {
       if (event.type === EventType.PRESS) {
         eventListener(
           (event.detail.notification?.data || {}) as Notification.Data,

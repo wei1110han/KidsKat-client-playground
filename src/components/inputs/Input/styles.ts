@@ -19,11 +19,11 @@ export const getStyles = (props: Partial<Props>) => {
       gap: 8,
     },
     input: {
-      height: 44,
-
       fontSize: 14,
       color: palette.text.default,
-
+      textAlignVertical: 'center',
+      includeFontPadding: false,
+      paddingVertical: 0,
       flex: 1,
     },
     error: {

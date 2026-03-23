@@ -9,6 +9,7 @@ import { useAnimation } from './useAnimation';
 import { NotificationScreenTabs, RNTabBarProps } from '@/types';
 import { getStyles } from './styles';
 import { BadgeButton } from '@/navigation/navigators/client/components';
+import { NotificationCountType } from '@/types';
 
 interface Props extends RNTabBarProps {
   style?: ViewStyle;
@@ -59,11 +60,17 @@ export const TabBar: FC<Props> = ({
                   {renderIcon({ route, focused, color, size: ICON_SIZE })}
 
                   {route.key === NotificationScreenTabs.MESSAGES && (
-                    <BadgeButton type="general" style={styles.badge} />
+                    <BadgeButton
+                      type={NotificationCountType.GENERAL}
+                      style={styles.badge}
+                    />
                   )}
 
                   {route.key === NotificationScreenTabs.FRIENDS && (
-                    <BadgeButton type="friends" style={styles.badge} />
+                    <BadgeButton
+                      type={NotificationCountType.FRIENDS}
+                      style={styles.badge}
+                    />
                   )}
                 </View>
               )}

@@ -50,8 +50,8 @@ export const useUpdate = ({ onClose, id }: Args) => {
   };
 
   const defaultValues = useMemo(
-    () => detail && { title: detail.title, kids: detail.kids },
-    [detail],
+    () => detail?.id === id ? { title: detail.title, kids: detail.kids } : null,
+    [detail, id],
   );
 
   return { onUpdate, defaultValues };

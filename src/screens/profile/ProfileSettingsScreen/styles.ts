@@ -24,10 +24,13 @@ export const styles = StyleSheet.create({
   signOut: {
     marginLeft: 16,
   },
+  version: {
+    textAlign: 'center',
+    marginBottom: 12,
+  },
   footer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-
     paddingHorizontal: 16,
   },
 });

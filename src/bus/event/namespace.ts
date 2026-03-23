@@ -100,6 +100,7 @@ export namespace Event {
     endDate: string;
     eventIcon: number;
     invitationEmails: string[];
+    notifyFriends?: boolean;
   };
   export type ResCreateItem = Item;
 
@@ -125,6 +126,7 @@ export namespace Event {
         eventIcon: number;
         viewed: boolean;
         invitationEmails: string[];
+        notifyFriends: boolean;
       }
     >;
   };
@@ -136,6 +138,7 @@ export namespace Event {
 
     date: string;
     type: Types;
+    notifyFriends?: boolean;
   };
   export type ResCancelItem = {};
 

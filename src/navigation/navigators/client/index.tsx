@@ -31,6 +31,7 @@ export type ClientTabParamList = {
   [Routes.EVENT_CREATE_NAVIGATOR]: undefined;
   [Routes.NOTIFICATIONS]: {
     eventId?: number;
+    tab?: string;
   };
   [COPILOT_STEPS.MENU]: undefined;
 };

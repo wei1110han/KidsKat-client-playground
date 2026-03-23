@@ -26,7 +26,11 @@ export const NewIncomingRequest = ({
     <Layout>
       <View style={styles.wrapper}>
         <View style={styles.name}>
-          <Typography numberOfLines={1} type="headline">
+          <Typography
+            numberOfLines={1}
+            type="headline"
+            style={styles.nickname}
+            selectable={false}>
             {nickname}
           </Typography>
           <Typography type="smallCaption" color="tertiary">

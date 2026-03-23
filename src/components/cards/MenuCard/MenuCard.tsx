@@ -1,5 +1,7 @@
 import { Typography } from '@/components/base';
 import { TouchableOpacity } from 'react-native';
+import { FC } from 'react';
+import { SvgProps } from 'react-native-svg';
 
 import ChevronIcon from '@/assets/icons/chevron.svg';
 import palette from '@/themes/palettes/light.palette';
@@ -13,15 +15,26 @@ interface Props {
   onPress: () => void;
   successful?: boolean;
   disabled?: boolean;
+  Icon?: FC<SvgProps>;
+  color?: string;
 }
 
-export const MenuCard = ({ onPress, title, successful, disabled }: Props) => {
+export const MenuCard = ({
+  onPress,
+  title,
+  successful,
+  disabled,
+  Icon,
+  color,
+}: Props) => {
   return (
     <TouchableOpacity
       onPress={onPress}
       activeOpacity={OPACITY.ACTIVE}
       disabled={disabled || successful}
       style={styles.wrapper}>
+      {Icon && <Icon color={color} />}
+
       <Typography style={styles.title} type="footnoteMedium">
         {title}
       </Typography>

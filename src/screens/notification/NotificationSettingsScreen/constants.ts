@@ -1,22 +1,22 @@
 import { User } from '@/bus/user';
 
 export const DEFAULT_VALUES: User.UpdateSettingsForm = {
-  eventInvitationReceived: false,
-  eventReplyReceived: false,
+  friendRequestsEnabled: false,
+  eventsEnabled: false,
   eventReminderOneHourBefore: false,
   eventReminderOneDayBefore: false,
   eventReminderOneWeekBefore: false,
 };
 
 export const DEFAULT_ENABLED_VALUES: User.UpdateSettingsForm = {
-  eventInvitationReceived: true,
-  eventReplyReceived: true,
+  friendRequestsEnabled: true,
+  eventsEnabled: true,
   eventReminderOneHourBefore: true,
   eventReminderOneDayBefore: true,
   eventReminderOneWeekBefore: true,
 };
 
-export const REMINDER_SETTINGS_KEYS: (keyof User.ReminderSettings)[] = [
+export const REMINDER_SETTINGS_KEYS: (keyof User.UpdateSettingsForm)[] = [
   'eventReminderOneHourBefore',
   'eventReminderOneDayBefore',
   'eventReminderOneWeekBefore',

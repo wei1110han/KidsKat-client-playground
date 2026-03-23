@@ -1,5 +1,7 @@
 import { getTimeRange } from '@/helpers';
+import { getDateLabel } from '../../helpers';
 import moment from 'moment';
+import { DATE_FORMAT } from './constants';
 
 interface Props {
   startDate: string;
@@ -7,10 +9,12 @@ interface Props {
 }
 
 export const useData = ({ startDate, endDate }: Props) => {
-  const start = moment(startDate).format('YYYY-MM-DD');
-  const end = moment(endDate).format('YYYY-MM-DD');
+  const start = moment(startDate);
+  const end = moment(endDate);
+  const today = moment().startOf('day');
+  const tomorrow = today.clone().add(1, 'day');
 
-  const isDifferentDays = start !== end;
+  const isDifferentDays = !start.isSame(end, 'day');
 
   const [startTime, endTime] = getTimeRange(startDate, endDate).split(' - ');
 
@@ -20,15 +24,25 @@ export const useData = ({ startDate, endDate }: Props) => {
     true,
   ).split(' - ');
 
-  const fullTimeRange = `${startDateFormatted} ${startTime} - ${
-    isDifferentDays ? endDateFormatted + ' ' : ''
-  }${endTime}`;
+  const daysDiff = end
+    .clone()
+    .startOf('day')
+    .diff(start.clone().startOf('day'), 'days');
+  const relativeLabels =
+    daysDiff <= 1 &&
+    (start.isSame(today, 'day') || start.isSame(tomorrow, 'day'));
 
-  const startMonth = moment(startDate).format('ddd M/D');
+  const startLabel = relativeLabels
+    ? getDateLabel(start, startDateFormatted, today, tomorrow)
+    : startDateFormatted;
+  const endLabel = relativeLabels
+    ? getDateLabel(end, endDateFormatted, today, tomorrow)
+    : endDateFormatted;
 
-  const endMonth = moment(endDate).format('ddd M/D');
+  const fullTimeRangeEndPart = isDifferentDays ? `${endLabel} ` : '';
+  const fullTimeRange = `${startLabel} ${startTime} - ${fullTimeRangeEndPart}${endTime}`;
 
-  const fullTimeRangeInMonths = `${startMonth} - ${endMonth}`;
+  const fullTimeRangeInMonths = `${start.format(DATE_FORMAT)} - ${end.format(DATE_FORMAT)}`;
 
   return { fullTimeRangeInMonths, fullTimeRange };
 };

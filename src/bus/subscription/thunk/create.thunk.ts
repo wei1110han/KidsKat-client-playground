@@ -13,7 +13,7 @@ import { isIAPError } from '@/guards';
 import { Platform } from 'react-native';
 import { apiSubscription } from '../api';
 import { familyActions, familySelectors } from '@/bus/family';
-import { subscriptionSelectors } from '..';
+import { subscriptionSelectors } from '@/bus/subscription';
 import { RootState } from '@/store/rootReducer';
 
 const IS_SUBSCRIPTION_HOLDER_ERROR_KEY = 'IS_HOLDER_OF_ANOTHER_FAMILY';

@@ -266,7 +266,7 @@ export const notificationListenerService = new (class Listener {
   backgroundListener = async (
     message: FirebaseMessagingTypes.RemoteMessage,
   ) => {
-    this.showNotification(message);
+    await this.showNotification(message);
   };
   frontListener = async (message: FirebaseMessagingTypes.RemoteMessage) => {
     this.showNotification(message);

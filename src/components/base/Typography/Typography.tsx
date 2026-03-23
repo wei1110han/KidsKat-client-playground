@@ -17,7 +17,7 @@ export const Typography = ({
   children,
   style,
   color = 'default',
-  selectable = true,
+  selectable = false,
   isUnderline = false,
   ...rest
 }: TypographyProps) => {

@@ -1,6 +1,6 @@
 import { Event } from '@/bus/event';
 import { Typography, TouchableButton, Avatar } from '@/components';
-import { View, ViewStyle, FlatList, ListRenderItem } from 'react-native';
+import { View, ViewStyle, ListRenderItem, FlatList } from 'react-native';
 import { useCallback } from 'react';
 import { Child } from '@/bus/child';
 
@@ -34,11 +34,12 @@ export const EventDetailCard = ({
 
   const styles = getStyles({ isMine, isPreviouslyAccepted });
 
-  const showSharedGuests =
-    isMine &&
-    !!event.guestKids?.length &&
-    withSharedKids &&
-    event.type !== 'INVITE';
+  // const showSharedGuests =
+  //   isMine &&
+  //   !!event.guestKids?.length &&
+  //   withSharedKids &&
+  //   event.type !== 'INVITE';
+  const showSharedGuests = false; // Temporary commented before change request will be approved
 
   const renderGuestKid: ListRenderItem<Child.Item> = useCallback(
     ({ item: kid }) => (

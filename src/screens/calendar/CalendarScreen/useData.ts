@@ -34,7 +34,6 @@ export const useData = () => {
   const isLoading = isLoadingEvent || isLoadingEventByDate;
   const events = useSelector(eventSelectors.getMainItems);
   const user = useSelector(getMe);
-  const eventsByDate = useSelector(eventSelectors.getEventsByDate);
 
   const [currentDate, setCurrentDate] = useState(moment().local());
   const [active, setActive] = useState(today);
@@ -86,11 +85,8 @@ export const useData = () => {
   );
 
   const filteredEventsByFriends = useMemo(() => {
-    const sourceEvents =
-      switchMode === CalendarViewMode.Week ? eventsByDate : eventsObject;
-
-    return filterEventsByFriendIds(sourceEvents, selectedFriendIds);
-  }, [eventsByDate, eventsObject, selectedFriendIds, switchMode]);
+    return filterEventsByFriendIds(eventsObject, selectedFriendIds);
+  }, [eventsObject, selectedFriendIds]);
 
   return {
     isLoading,

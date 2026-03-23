@@ -131,6 +131,8 @@ export const ICON_MAP = {
   },
 };
 
+export const ANDROID_SPACING = 32;
+
 // export const COUNTRY_CODES = [
 //   { name: 'Afghanistan', code: '+93' },
 //   { name: 'Albania', code: '+355' },

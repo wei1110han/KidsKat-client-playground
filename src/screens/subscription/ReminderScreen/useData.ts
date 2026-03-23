@@ -23,29 +23,36 @@ export const useData = () => {
 
   const trialDateRef = useRef(family?.subscription?.nextTrialReminderDate);
   trialDateRef.current = family?.subscription?.nextTrialReminderDate;
+  const reminderAlreadyShownRef = useRef(false);
 
   useEffect(() => {
     if (!family) {
       return;
     }
 
-    const open = (stop: () => void = () => {}) => {
-      if (!trialDateRef.current) {
+    const open = async (stop: () => void = () => {}) => {
+      if (!trialDateRef.current || reminderAlreadyShownRef.current) {
         return stop();
       }
 
       if (moment(trialDateRef.current).isBefore() && !isSubscribed) {
-        if (!trialDateRef.current) {
-          return;
-        }
-        dispatch(subscriptionActions.updateTrialAsync());
+        reminderAlreadyShownRef.current = true;
+        stop();
+        await dispatch(subscriptionActions.updateTrialAsync());
+        await dispatch(
+          familyActions.fetchDetailAsync({ withoutLoading: true }),
+        );
         setIsOpened(true);
       }
     };
 
     open();
 
-    if (!moment(trialDateRef.current).isBefore() && !isSubscribed) {
+    if (
+      trialDateRef.current &&
+      !moment(trialDateRef.current).isBefore() &&
+      !isSubscribed
+    ) {
       const interval = setInterval(() => {
         open(() => clearInterval(interval));
       }, 1000);
@@ -58,8 +65,6 @@ export const useData = () => {
 
   const onClose = () => {
     setIsOpened(false);
-
-    dispatch(familyActions.fetchDetailAsync({ withoutLoading: true }));
   };
 
   const _onSubscribe = async () => {

@@ -34,11 +34,12 @@ const getDate = (selectedDate: string) => {
 interface Args {
   visible: boolean;
   onClose: (id: number) => void;
+  onGlobalClose?: () => void;
   id?: number;
   initialType?: Event.Types;
 }
 
-export const useData = ({ onClose, visible, id, initialType }: Args) => {
+export const useData = ({ onClose, onGlobalClose, visible, id, initialType }: Args) => {
   const dispatch = useAppDispatch();
   const [step, setStep] = useState(0);
   const today = useSelector(refreshSelectors.getDate);
@@ -52,9 +53,21 @@ export const useData = ({ onClose, visible, id, initialType }: Args) => {
 
   const children = useMemo(() => family?.kids || [], [family]);
 
-  const { onCreate } = useCreate(onClose);
-  const { onUpdate, defaultValues, confirmModalState, setConfirmModalState } =
-    useUpdate({ onClose, id });
+  const {
+    onPreCreate,
+    pendingCreateData,
+    onCreateNotifyChoice,
+    onCreateNotifyDismiss,
+  } = useCreate(onClose, onGlobalClose);
+  const {
+    onPreUpdate,
+    defaultValues,
+    confirmModalState,
+    setConfirmModalState,
+    pendingUpdateData,
+    onUpdateNotifyChoice,
+    onUpdateNotifyDismiss,
+  } = useUpdate({ onClose, onGlobalClose, id });
 
   const DEFAULT_VALUES: Event.Form = {
     type: initialType || '',
@@ -64,7 +77,7 @@ export const useData = ({ onClose, visible, id, initialType }: Args) => {
     note: '',
     hostKids: children[0] ? [children[0].id] : [],
     guestKids: [],
-    eventIcon: 1,
+    eventIcon: 0,
     emails: [],
   };
 
@@ -92,19 +105,37 @@ export const useData = ({ onClose, visible, id, initialType }: Args) => {
     } else {
       dispatch(dateActions.saveCalendar(today));
     }
-  }, [visible, defaultValues, id]);
+  }, [visible, defaultValues]);
 
   useEffect(() => {
     setStep(visible ? (id || initialType ? 2 : 1) : 0);
   }, [visible, id, initialType]);
 
+  const notifyModalVisible = !!pendingCreateData || !!pendingUpdateData;
+  const onNotifyChoice = (notifyFriends: boolean) => {
+    if (pendingCreateData) {
+      onCreateNotifyChoice(notifyFriends);
+      return;
+    }
+    if (pendingUpdateData) {
+      onUpdateNotifyChoice(notifyFriends);
+    }
+  };
+  const onNotifyDismiss = () => {
+    onCreateNotifyDismiss();
+    onUpdateNotifyDismiss();
+  };
+
   return {
     isLoading,
     control,
-    onSubmit: handleSubmit(useActionMiddleware(id ? onUpdate : onCreate)),
+    onSubmit: handleSubmit(useActionMiddleware(id ? onPreUpdate : onPreCreate)),
     isValid,
     confirmModalState,
     setConfirmModalState,
+    notifyModalVisible,
+    onNotifyChoice,
+    onNotifyDismiss,
     reset,
     step,
     setStep,

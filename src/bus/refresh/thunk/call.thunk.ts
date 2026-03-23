@@ -1,6 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Refresh } from '../namespace';
-import { refreshSelectors } from '..';
+import { refreshSelectors } from '@/bus/refresh';
 import { RootState } from '@/store/rootReducer';
 
 export const callActions = createAsyncThunk(

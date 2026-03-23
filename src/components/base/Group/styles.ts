@@ -21,7 +21,7 @@ export const getStyles = ({ isActive, disabled }: Partial<Props>) =>
       fontFamily: Fonts.medium,
       fontWeight: '600',
       fontSize: 13,
-
+      lineHeight: 18,
       marginHorizontal: 16,
     },
     smallText: {

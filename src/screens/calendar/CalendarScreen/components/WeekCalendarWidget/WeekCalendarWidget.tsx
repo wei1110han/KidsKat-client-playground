@@ -8,6 +8,8 @@ import { generateWeekDays } from './helpers';
 import { getStyles } from './styles';
 import { Event } from '@/bus/event';
 import { refreshSelectors } from '@/bus/refresh';
+import { dateActions } from '@/bus/date';
+import { useAppDispatch } from '@/hooks';
 
 interface Props {
   setActive: Dispatch<SetStateAction<string>>;
@@ -17,6 +19,7 @@ interface Props {
 
 export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
   const styles = getStyles();
+  const dispatch = useAppDispatch();
   const today = useSelector(refreshSelectors.getDate);
 
   const { days } = useMemo(() => {
@@ -29,14 +32,17 @@ export const WeekCalendarWidget = ({ active, setActive, events }: Props) => {
       <DayCard
         index={index}
         key={item}
-        onPress={() => setActive(item)}
+        onPress={() => {
+            setActive(item);
+            dispatch(dateActions.saveCalendar(item));
+          }}
         timestamp={item}
         isActive={item === active}
         hasEvents={!!events?.[item]?.length}
         disabled={false}
       />
     ),
-    [active, events, setActive],
+    [active, dispatch, events, setActive],
   );
 
   return (

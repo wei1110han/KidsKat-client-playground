@@ -14,3 +14,8 @@ export const TEXT_TYPE_CONFIG = {
   [EventDetailCardVariants.Compact]: 'hintMedium',
   [EventDetailCardVariants.Extended]: 'headlineSmall',
 } as const;
+
+export const RELATIVE_DATE_LABELS = {
+  TODAY: 'Today',
+  TOMORROW: 'Tomorrow',
+} as const;

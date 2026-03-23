@@ -5,16 +5,25 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 24,
     alignItems: 'center',
-    paddingTop: 28,
   },
   fullStretch: {
     flex: 1,
   },
   iconWrapper: {
+    width: 56,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  additionalIndents: {
-    paddingBottom: 24,
+  container: {
+    paddingVertical: 22,
+    gap: 16,
+  },
+  nameTitle: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+  },
+  name: {
+    maxWidth: '50%',
   },
 });

@@ -16,4 +16,9 @@ export const styles = StyleSheet.create({
     paddingLeft: 16,
     paddingRight: 10,
   },
+  card: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingBottom: 120,
+  },
 });

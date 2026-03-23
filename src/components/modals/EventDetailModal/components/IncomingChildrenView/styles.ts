@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
     marginTop: 16,
   },
   container: {
-    gap: 8,
+    gap: 16,
   },
   divider: {
     borderLeftColor: palette.icon.stroke,

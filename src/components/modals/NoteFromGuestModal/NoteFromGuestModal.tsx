@@ -39,7 +39,7 @@ export const NoteFromGuestModal = ({ note, familyId, ...rest }: Props) => {
             style={styles.input}
             wrapperStyle={styles.inputWrapper}
             value={note}
-            maxChars={500}
+            maxChars={200}
           />
         </Container>
       </ExtendedScrollView>

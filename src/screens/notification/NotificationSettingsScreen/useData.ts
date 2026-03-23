@@ -1,25 +1,23 @@
 import { User, userActions, userSelectors } from '@/bus/user';
-import { useAppDispatch, useDebounce } from '@/hooks';
-import { useEffect, useMemo, useState } from 'react';
-import { useAppStateListener } from '@/hooks';
+import { useAppDispatch, useAppStateListener } from '@/hooks';
+import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { checkNotificationPermissions } from '@/helpers';
-import {
-  DEFAULT_VALUES,
-  DEFAULT_ENABLED_VALUES,
-  REMINDER_SETTINGS_KEYS,
-} from './constants';
-import {
-  getForm,
-  calculateIsOpenedReminders,
-  areReminderSettingsDisabled,
-} from './helpers';
+import { checkNotificationPermissions, showToast } from '@/helpers';
+import { isApiError } from '@/guards';
+import { DEFAULT_VALUES } from './constants';
+import { getForm, calculateIsOpenedReminders } from './helpers';
+
+type ReminderSettings = Pick<
+  User.UpdateSettingsForm,
+  | 'eventReminderOneHourBefore'
+  | 'eventReminderOneDayBefore'
+  | 'eventReminderOneWeekBefore'
+>;
 
 export const useData = () => {
   const dispatch = useAppDispatch();
 
   const user = useSelector(userSelectors.getMe);
-  const [didInit, setDidInit] = useState(false);
 
   const [form, setForm] = useState<User.UpdateSettingsForm>({
     ...DEFAULT_VALUES,
@@ -27,163 +25,134 @@ export const useData = () => {
   });
 
   const [isPermissionsGranted, setPermissionsGranted] = useState(false);
-
-  const [isOpenReminder, setIsOpenReminder] = useState(
-    calculateIsOpenedReminders(form),
-  );
-
   const [isOpenModal, setIsOpenModal] = useState(false);
 
-  const wasUpdated = useMemo(() => {
-    const initialForm = getForm(user);
+  const previousReminderRef = useRef<ReminderSettings | null>(null);
 
-    try {
-      return JSON.stringify(initialForm) !== JSON.stringify(form);
-    } catch (e) {
-      console.log('stringify error', e);
-    }
-
-    return false;
-  }, [user, form]);
-
-  const debouncedForm = useDebounce(form, 1);
-
-  useEffect(() => {
-    if (!wasUpdated) return;
-
-    dispatch(userActions.updateSettingsAsync(debouncedForm));
-  }, [debouncedForm]);
+  const isOpenReminder = calculateIsOpenedReminders(form);
 
   useEffect(() => {
     initialCheckAndUpdatePermissions();
   }, []);
 
   useEffect(() => {
-    const hasOpenReminder = calculateIsOpenedReminders(form);
-    if (!hasOpenReminder && isOpenReminder) {
-      saveCurrentReminderSettings();
+    if (isPermissionsGranted) {
+      setForm(getForm(user));
     }
-    setIsOpenReminder(hasOpenReminder);
-  }, [form, isOpenReminder]);
+  }, [user, isPermissionsGranted]);
 
-  const onChange = (key: keyof User.UpdateSettingsForm) => (value: boolean) => {
-    if (!isPermissionsGranted) {
-      onOpenModal();
-      return;
-    }
-    setForm(prev => ({ ...prev, [key]: value }));
-  };
-
-  const onChangeReminderSwitch = () => {
-    if (!isPermissionsGranted) {
-      onOpenModal();
-      return;
-    }
-
-    toggleReminderState();
-  };
-
-  const toggleReminderState = () => {
-    setIsOpenReminder(prevState => {
-      if (prevState) {
-        saveCurrentReminderSettings();
-        disableAllReminders();
-      } else {
-        restorePreviousReminderSettings();
+  const onChange =
+    (key: keyof User.UpdateSettingsForm) => async (value: boolean) => {
+      if (!isPermissionsGranted) {
+        setIsOpenModal(true);
+        return;
       }
-      return !prevState;
-    });
-  };
 
-  const saveCurrentReminderSettings = () => {
-    dispatch(
-      userActions.savePreviousReminderSettings({
-        eventReminderOneDayBefore: form.eventReminderOneDayBefore,
-        eventReminderOneHourBefore: form.eventReminderOneHourBefore,
-        eventReminderOneWeekBefore: form.eventReminderOneWeekBefore,
-      }),
-    );
-  };
+      const prevForm = form;
+      setForm((prev) => ({ ...prev, [key]: value }));
 
-  const disableAllReminders = () => {
-    onChange('eventReminderOneWeekBefore')(false);
-    onChange('eventReminderOneDayBefore')(false);
-    onChange('eventReminderOneHourBefore')(false);
-  };
+      const response = await dispatch(
+        userActions.updateSettingsAsync({ [key]: value }),
+      ).unwrap();
 
-  const restorePreviousReminderSettings = () => {
-    if (!user?.previousReminderSettings) {
-      setForm(prev => ({
-        ...prev,
-        eventReminderOneDayBefore: true,
-        eventReminderOneHourBefore: true,
-        eventReminderOneWeekBefore: true,
-      }));
+      if (isApiError(response)) {
+        setForm(prevForm);
+        showToast({
+          title: response.error?.message,
+          type: 'error',
+          position: 'bottom',
+        });
+      }
+    };
+
+  const onSelectReminder = async (key: keyof ReminderSettings) => {
+    if (!isPermissionsGranted) {
+      setIsOpenModal(true);
       return;
     }
 
-    const allDisabledInReminderSettings = areReminderSettingsDisabled(
-      user.previousReminderSettings,
-    );
+    const updates: ReminderSettings = {
+      eventReminderOneHourBefore: form.eventReminderOneHourBefore,
+      eventReminderOneDayBefore: form.eventReminderOneDayBefore,
+      eventReminderOneWeekBefore: form.eventReminderOneWeekBefore,
+      [key]: !form[key],
+    };
 
-    const updatedForm = { ...form };
+    const allDisabled = Object.values(updates).every(update => !update);
 
-    REMINDER_SETTINGS_KEYS.forEach(key => {
-      updatedForm[key] = allDisabledInReminderSettings
-        ? true
-        : user.previousReminderSettings?.[key] ?? false;
-    });
+    if (allDisabled) {
+      previousReminderRef.current = {
+        eventReminderOneHourBefore: form.eventReminderOneHourBefore,
+        eventReminderOneDayBefore: form.eventReminderOneDayBefore,
+        eventReminderOneWeekBefore: form.eventReminderOneWeekBefore,
+      };
+    }
 
-    setForm(updatedForm);
+    setForm((prev) => ({ ...prev, ...updates }));
+    await dispatch(userActions.updateSettingsAsync(updates)).unwrap();
+  };
+
+  const onChangeReminderSwitch = async () => {
+    if (!isPermissionsGranted) {
+      setIsOpenModal(true);
+      return;
+    }
+
+    if (isOpenReminder) {
+      previousReminderRef.current = {
+        eventReminderOneHourBefore: form.eventReminderOneHourBefore,
+        eventReminderOneDayBefore: form.eventReminderOneDayBefore,
+        eventReminderOneWeekBefore: form.eventReminderOneWeekBefore,
+      };
+
+      const updates: ReminderSettings = {
+        eventReminderOneHourBefore: false,
+        eventReminderOneDayBefore: false,
+        eventReminderOneWeekBefore: false,
+      };
+
+      setForm((prev) => ({ ...prev, ...updates }));
+      await dispatch(userActions.updateSettingsAsync(updates)).unwrap();
+    } else {
+      const restored: ReminderSettings = previousReminderRef.current ?? {
+        eventReminderOneHourBefore: true,
+        eventReminderOneDayBefore: false,
+        eventReminderOneWeekBefore: false,
+      };
+
+      setForm((prev) => ({ ...prev, ...restored }));
+      await dispatch(userActions.updateSettingsAsync(restored)).unwrap();
+    }
   };
 
   const initialCheckAndUpdatePermissions = async () => {
-    const isPermissionsGrantedCheck = await checkNotificationPermissions();
-    setPermissionsGranted(isPermissionsGrantedCheck);
-    setDidInit(true);
-    if (!isPermissionsGrantedCheck) {
-      onOpenModal();
+    const granted = await checkNotificationPermissions();
+    setPermissionsGranted(granted);
+    if (!granted) {
+      setIsOpenModal(true);
       setForm({ ...DEFAULT_VALUES });
     }
   };
 
   const retryCheckAndUpdatePermission = async () => {
-    onCloseModal();
-    const isPermissionsGrantedCheck = await checkNotificationPermissions();
-
-    if ((isPermissionsGranted && isPermissionsGrantedCheck) || !didInit) {
-      return;
-    }
-
-    setPermissionsGranted(isPermissionsGrantedCheck);
-
-    if (!isPermissionsGrantedCheck) {
-      onOpenModal();
-      setForm({ ...DEFAULT_VALUES });
-      return;
-    }
-
-    setForm({ ...DEFAULT_ENABLED_VALUES });
-  };
-
-  const onCloseModal = () => {
     setIsOpenModal(false);
-  };
-
-  const onOpenModal = () => {
-    setIsOpenModal(true);
+    const granted = await checkNotificationPermissions();
+    setPermissionsGranted(granted);
+    if (!granted) {
+      setIsOpenModal(true);
+      setForm({ ...DEFAULT_VALUES });
+    }
   };
 
   useAppStateListener(retryCheckAndUpdatePermission);
 
   return {
-    onChange,
-    onChangeReminderSwitch,
-    isOpenReminder,
-    setIsOpenReminder,
     form,
-    setForm,
+    onChange,
+    isOpenReminder,
+    onChangeReminderSwitch,
+    onSelectReminder,
     isOpenModal,
-    onCloseModal,
+    onCloseModal: () => setIsOpenModal(false),
   };
 };

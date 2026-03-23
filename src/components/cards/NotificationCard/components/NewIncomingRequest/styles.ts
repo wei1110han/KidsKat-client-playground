@@ -19,5 +19,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    flex: 1,
+    overflow: 'hidden',
+  },
+  nickname: {
+    maxWidth: '35%',
   },
 });

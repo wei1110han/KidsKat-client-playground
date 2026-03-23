@@ -5,6 +5,8 @@ import {
   ActionSheetLayout,
   PrimaryButton,
 } from '@/components';
+import { ConfirmModal } from '@/components';
+import ExcitedFaceIcon from '@/assets/icons/toast/excited-face.svg';
 
 import { useData } from './useData';
 
@@ -30,7 +32,7 @@ export const CancelEventModal = ({
   date,
   type,
 }: Props) => {
-  const { onSubmit, note, setNote } = useData({
+  const { onPreCancel, pendingCancelData, onCancelNotifyChoice, onCancelNotifyDismiss, note, setNote } = useData({
     onClose,
     id,
     date,
@@ -54,8 +56,20 @@ export const CancelEventModal = ({
         </Container>
       </ExtendedScrollView>
       <Container gap="small">
-        <PrimaryButton onPress={onSubmit}>Yes</PrimaryButton>
+        <PrimaryButton onPress={onPreCancel}>Yes</PrimaryButton>
       </Container>
+
+      <ConfirmModal
+        visible={!!pendingCancelData}
+        onClose={onCancelNotifyDismiss}
+        onSubmit={() => onCancelNotifyChoice(true)}
+        onSecondarySubmit={() => onCancelNotifyChoice(false)}
+        title=""
+        subTitle="Do you want to notify your friends?"
+        buttonTitle="Yes"
+        secondaryButtonTitle="No, share silently"
+        Icon={ExcitedFaceIcon}
+      />
     </ActionSheetLayout>
   );
 };

@@ -1,16 +1,13 @@
 import { FC } from 'react';
 import {
-  KeyboardAvoidingViewProps as RNKeyboardAvoidingViewProps,
-  KeyboardAvoidingView as RNKeyboardAvoidingView,
-  View,
-} from 'react-native';
+  KeyboardAvoidingView as KCKeyboardAvoidingView,
+  KeyboardAvoidingViewProps,
+} from 'react-native-keyboard-controller';
 
-import { BEHAVIOR, isAndroid } from '@/constants';
+import { BEHAVIOR } from '@/constants';
 
-const Component = isAndroid ? View : RNKeyboardAvoidingView;
-
-type Props = Omit<RNKeyboardAvoidingViewProps, 'behavior'>;
+type Props = Omit<KeyboardAvoidingViewProps, 'behavior'>;
 
 export const KeyboardAvoidingView: FC<Props> = props => {
-  return <Component {...props} behavior={BEHAVIOR} />;
+  return <KCKeyboardAvoidingView {...props} behavior={BEHAVIOR} />;
 };
