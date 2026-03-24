@@ -36,7 +36,7 @@ export const useUpdate = ({ onClose, onGlobalClose, id }: Args) => {
       date: getFormDate(detail.startDate, detail.endDate),
       guestKids: detail?.guestKids || [],
       hostKids: detail?.hostKids?.map(({ id: itemId }) => itemId) || [],
-      location: detail.location,
+      location: detail.location?.trim(),
       note: detail.note,
       type: detail.type,
       capacity: detail.capacity || 0,

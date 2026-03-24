@@ -20,8 +20,6 @@ export const styles = StyleSheet.create({
   },
   nameTitle: {
     flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
   },
   name: {
     maxWidth: '50%',

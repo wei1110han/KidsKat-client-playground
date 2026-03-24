@@ -7,7 +7,6 @@ export const styles = StyleSheet.create({
   noteWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    marginTop: 28,
+    gap: 8,
   },
 });

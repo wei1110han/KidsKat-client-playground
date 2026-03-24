@@ -10,12 +10,13 @@ import {
   Groups,
   Header,
   IconButton,
-  Loader,
   PrimaryButton,
   ShareGroupCard,
   Tags,
   Typography,
 } from '@/components';
+import { SuccessModal } from '@/components/modals/GroupFormModal/components';
+import { Group } from '@/bus/group';
 
 import { SvgProps } from 'react-native-svg';
 import BackArrowIcon from '@/assets/icons/back-arrow.svg';
@@ -47,6 +48,7 @@ export const FriendListScreen = ({
   });
 
   const [modalType, setModalType] = useState<ModalTypes | ''>('');
+  const [successGroup, setSuccessGroup] = useState<Group.Item | null>(null);
 
   const {
     myFamilyId,
@@ -109,167 +111,176 @@ export const FriendListScreen = ({
   );
 
   return (
-    <>
-      <Loader visible={isLoading} />
-      <SafeAreaView style={styles.wrapper}>
-        <Container gap="small">
-          <Header
-            leftIcon={
-              <IconButton padding={0} onPress={navigation.goBack}>
-                <BackArrowIcon color={palette.text.default} />
+    <SafeAreaView style={styles.wrapper}>
+      <Container gap="small">
+        <Header
+          leftIcon={
+            <IconButton padding={0} onPress={navigation.goBack}>
+              <BackArrowIcon color={palette.text.default} />
+            </IconButton>
+          }
+          rightIcon={
+            <View style={styles.icons}>
+              <IconButton padding={0} onPress={handleNavigateToFriendSearch}>
+                <SearchIcon color={palette.text.default} />
               </IconButton>
+            </View>
+          }>
+          Friends
+        </Header>
+      </Container>
+
+      {(hasFriends || !!groups?.length) && (
+        <View style={hasContent ? styles.hasContent : styles.hasNoContent}>
+          <Groups
+            isEditable
+            isMine={isMine}
+            isShownAllBtn={hasFriends}
+            selected={selectedItem}
+            groups={groups}
+            containerStyle={styles.itemContent}
+            onFocus={(focus) => (focusRef.current = focus)}
+            onPreselect={(preselect) => (preselectRef.current = preselect)}
+            onPressAddGroup={() =>
+              setGroupModalState({ visible: true, id: null })
             }
-            rightIcon={
-              <View style={styles.icons}>
-                <IconButton padding={0} onPress={handleNavigateToFriendSearch}>
-                  <SearchIcon color={palette.text.default} />
-                </IconButton>
-              </View>
-            }>
-            Friends
-          </Header>
-        </Container>
+            onSelectGroup={(group) =>
+              setSelectedItem(group ? { id: group.id, type: 'group' } : null)
+            }
+          />
 
-        {(hasFriends || !!groups?.length) && (
-          <View style={hasContent ? styles.hasContent : styles.hasNoContent}>
-            <Groups
+          {!!groups?.length && <View style={styles.itemOffset} />}
+
+          {!!fullItems.length && (
+            <Tags
               isEditable
-              isMine={isMine}
-              isShownAllBtn={hasFriends}
+              hasFriends={!!fullItems.length}
               selected={selectedItem}
-              groups={groups}
               containerStyle={styles.itemContent}
-              onFocus={(focus) => (focusRef.current = focus)}
-              onPreselect={(preselect) => (preselectRef.current = preselect)}
-              onPressAddGroup={() =>
-                setGroupModalState({ visible: true, id: null })
+              tags={tags}
+              onPressAddTag={() => setModalState({ visible: true, id: null })}
+              onSelectTag={(tag) =>
+                setSelectedItem(tag ? { id: tag.id, type: 'tag' } : null)
               }
-              onSelectGroup={(group) =>
-                setSelectedItem(group ? { id: group.id, type: 'group' } : null)
-              }
-            />
-
-            {!!groups?.length && <View style={styles.itemOffset} />}
-
-            {!!fullItems.length && (
-              <Tags
-                isEditable
-                hasFriends={!!fullItems.length}
-                selected={selectedItem}
-                containerStyle={styles.itemContent}
-                tags={tags}
-                onPressAddTag={() => setModalState({ visible: true, id: null })}
-                onSelectTag={(tag) =>
-                  setSelectedItem(tag ? { id: tag.id, type: 'tag' } : null)
-                }
-                onUnFocus={() => handleOnFocus(null)}
-              />
-            )}
-
-            <EditButtonsBlock
-              isMine={isMine}
-              selectedItem={selectedItem?.type}
-              onTapOnTag={handleTapOnTag}
-              onTapOnGroup={handleTapOnGroup}
-              onTapOnLeaveGroup={() => setModalType('confirm')}
-            />
-
-            {selectedGroup && <ShareGroupCard groupToShare={selectedGroup} />}
-          </View>
-        )}
-
-        <FlatList
-          contentContainerStyle={styles.listContainer}
-          style={styles.list}
-          data={items as any[]}
-          keyExtractor={({ id }, i) => `${id}-${i}`}
-          renderItem={({ item }) => (
-            <RenderItem
-              item={item}
-              myFamilyId={myFamilyId}
-              selectedItem={selectedItem}
-              navigation={navigation}
-              setFamilyId={setFamilyId}
-              ownerId={ownerId}
+              onUnFocus={() => handleOnFocus(null)}
             />
           )}
-          ListEmptyComponent={
-            isLoading || hasContent ? null : (
-              <View style={styles.empty}>
-                <Typography
-                  type="bodySmall"
-                  color="secondary"
-                  style={styles.title}>
-                  No friends yet
-                </Typography>
 
-                <View style={styles.emptyButtons}>
-                  <DefaultIcon
-                    style={styles.icon}
-                    color={palette.colors.yellow}
-                  />
+          <EditButtonsBlock
+            isMine={isMine}
+            selectedItem={selectedItem?.type}
+            onTapOnTag={handleTapOnTag}
+            onTapOnGroup={handleTapOnGroup}
+            onTapOnLeaveGroup={() => setModalType('confirm')}
+          />
 
-                  <View style={styles.tip}>
-                    <Typography type="poorStoryRegular">
-                      Tip: Connect with friends using their phone numbers or a
-                      group code.
-                    </Typography>
-                  </View>
+          {selectedGroup && <ShareGroupCard groupToShare={selectedGroup} />}
+        </View>
+      )}
 
-                  <PrimaryButton
-                    rightIcon={SearchIcon}
-                    onPress={handleNavigateToFriendSearch}
-                  />
+      <FlatList
+        contentContainerStyle={styles.listContainer}
+        style={styles.list}
+        data={items}
+        keyExtractor={({ id }, i) => `${id}-${i}`}
+        renderItem={({ item }) => (
+          <RenderItem
+            item={item}
+            myFamilyId={myFamilyId}
+            selectedItem={selectedItem}
+            navigation={navigation}
+            setFamilyId={setFamilyId}
+            ownerId={ownerId}
+          />
+        )}
+        ListEmptyComponent={
+          isLoading || hasContent ? null : (
+            <View style={styles.empty}>
+              <Typography
+                type="bodySmall"
+                color="secondary"
+                style={styles.title}>
+                No friends yet
+              </Typography>
+
+              <View style={styles.emptyButtons}>
+                <DefaultIcon
+                  style={styles.icon}
+                  color={palette.colors.yellow}
+                />
+
+                <View style={styles.tip}>
+                  <Typography type="poorStoryRegular">
+                    Tip: Connect with friends using their phone numbers or a
+                    group code.
+                  </Typography>
                 </View>
 
-                <View style={styles.emptyButtons}>
-                  <View style={styles.tip}>
-                    <Typography type="poorStoryRegular">
-                      Tip: You can also create a new group and invite your
-                      friends to join.
-                    </Typography>
-                  </View>
-
-                  <PrimaryButton
-                    onPress={() =>
-                      setGroupModalState({ visible: true, id: null })
-                    }
-                    leftIcon={leftIcon}>
-                    Group
-                  </PrimaryButton>
-                </View>
+                <PrimaryButton
+                  rightIcon={SearchIcon}
+                  onPress={handleNavigateToFriendSearch}
+                />
               </View>
-            )
-          }
-        />
 
-        <TagForm
-          {...modalState}
-          onClose={() => setModalState({ visible: false, id: null })}
-        />
+              <View style={styles.emptyButtons}>
+                <View style={styles.tip}>
+                  <Typography type="poorStoryRegular">
+                    Tip: You can also create a new group and invite your friends
+                    to join.
+                  </Typography>
+                </View>
 
-        <GroupFormModal
-          {...groupModalState}
-          onFocus={handleOnFocus}
-          onPreselect={handleOnPreselect}
-          onClose={() => setGroupModalState({ visible: false, id: null })}
-        />
+                <PrimaryButton
+                  onPress={() =>
+                    setGroupModalState({ visible: true, id: null })
+                  }
+                  leftIcon={leftIcon}>
+                  Group
+                </PrimaryButton>
+              </View>
+            </View>
+          )
+        }
+      />
 
-        <FamilyDetailModal
-          id={familyId}
-          onClose={() => setFamilyId(0)}
-          visible={!!familyId}
-        />
+      <TagForm
+        {...modalState}
+        onClose={() => setModalState({ visible: false, id: null })}
+      />
 
-        <ConfirmModal
-          visible={modalType === 'confirm'}
-          subTitle="You will keep the existing friends of this group, but new members of this group won’t be connected with you."
-          onClose={() => setModalType('')}
-          title="Leave group?"
-          onSubmit={onLeave}
-          isLastInStack={false}
+      <GroupFormModal
+        {...groupModalState}
+        onFocus={handleOnFocus}
+        onPreselect={handleOnPreselect}
+        onClose={() => setGroupModalState({ visible: false, id: null })}
+        onSuccess={(group) => setSuccessGroup(group)}
+      />
+
+      {!!successGroup && (
+        <SuccessModal
+          visible={!!successGroup}
+          createdGroup={successGroup}
+          onClose={() => {
+            handleOnPreselect(successGroup.code);
+            setSuccessGroup(null);
+          }}
         />
-      </SafeAreaView>
-    </>
+      )}
+
+      <FamilyDetailModal
+        id={familyId}
+        onClose={() => setFamilyId(0)}
+        visible={!!familyId}
+      />
+
+      <ConfirmModal
+        visible={modalType === 'confirm'}
+        subTitle="You will keep the existing friends of this group, but new members of this group won’t be connected with you."
+        onClose={() => setModalType('')}
+        title="Leave group?"
+        onSubmit={onLeave}
+        isLastInStack={false}
+      />
+    </SafeAreaView>
   );
 };

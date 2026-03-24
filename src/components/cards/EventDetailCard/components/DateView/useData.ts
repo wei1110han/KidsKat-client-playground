@@ -42,7 +42,9 @@ export const useData = ({ startDate, endDate }: Props) => {
   const fullTimeRangeEndPart = isDifferentDays ? `${endLabel} ` : '';
   const fullTimeRange = `${startLabel} ${startTime} - ${fullTimeRangeEndPart}${endTime}`;
 
-  const fullTimeRangeInMonths = `${start.format(DATE_FORMAT)} - ${end.format(DATE_FORMAT)}`;
+  const startMonthLabel = getDateLabel(start, start.format(DATE_FORMAT), today, tomorrow);
+  const endMonthLabel = getDateLabel(end, end.format(DATE_FORMAT), today, tomorrow);
+  const fullTimeRangeInMonths = `${startMonthLabel} - ${endMonthLabel}`;
 
   return { fullTimeRangeInMonths, fullTimeRange };
 };

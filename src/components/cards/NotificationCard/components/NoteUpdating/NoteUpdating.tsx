@@ -39,19 +39,24 @@ export const NoteUpdating = ({
   return (
     <Layout onPress={onPress}>
       <View style={commonStyles.wrapper}>
-        {isGuestNote
-          ? <ReplyIcon color={palette.text.default} />
-          : <NotificationIcon type={event?.type} status={event?.status} />
-        }
+        {isGuestNote ? (
+          <ReplyIcon color={palette.text.default} />
+        ) : (
+          <NotificationIcon type={event?.type} status={event?.status} />
+        )}
 
-        <Typography
-          numberOfLines={1}
-          selectable={false}
-          style={commonStyles.subTitle}
-          type="smallCaption"
-          color="tertiary">
-          {isGuestNote ? `Guest note from ${name}` : `Host note from ${name}`}
-        </Typography>
+        <View style={commonStyles.subTitle}>
+          <Typography type="smallCaption" color="tertiary">
+            {isGuestNote ? 'Guest note from ' : 'Host note from '}
+          </Typography>
+
+          <Typography
+            numberOfLines={1}
+            type="footnoteMedium"
+            style={commonStyles.name}>
+            {name}
+          </Typography>
+        </View>
 
         <IconButton style={commonStyles.close} onPress={onRemove}>
           <CloseIcon height={16} width={16} color={palette.text.hints} />

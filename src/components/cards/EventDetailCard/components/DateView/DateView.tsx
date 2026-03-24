@@ -9,6 +9,7 @@ interface Props {
   showOnlyMonths?: boolean;
   type?: TypographyProps['type'];
   color?: TypographyProps['color'];
+  numberOfLines?: number;
 }
 
 export const DateView: FC<Props> = ({
@@ -17,6 +18,7 @@ export const DateView: FC<Props> = ({
   showOnlyMonths,
   type = 'hintMedium',
   color = 'secondary',
+  numberOfLines = 1,
 }) => {
   const { fullTimeRangeInMonths, fullTimeRange } = useData({
     endDate,
@@ -28,7 +30,7 @@ export const DateView: FC<Props> = ({
       type={type}
       color={color}
       style={styles.shrink}
-      numberOfLines={1}>
+      numberOfLines={numberOfLines}>
       {showOnlyMonths ? fullTimeRangeInMonths : fullTimeRange}
     </Typography>
   );

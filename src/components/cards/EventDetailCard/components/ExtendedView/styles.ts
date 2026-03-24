@@ -16,15 +16,22 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  titleWrapper: {
+    flex: 1,
+    marginBottom: 24,
+  },
   shrink: {
     flexShrink: 1,
   },
   heading: {
-    marginBottom: 16,
-    marginRight: 12,
+    marginBottom: 24,
   },
   field: {
     flexDirection: 'row',
     gap: 8,
+  },
+  fieldIcon: {
+    height: 24,
+    justifyContent: 'center',
   },
 });

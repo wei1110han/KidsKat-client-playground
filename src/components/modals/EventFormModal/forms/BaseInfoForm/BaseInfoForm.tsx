@@ -326,9 +326,9 @@ export const BaseInfoForm = ({
             />
 
             <View style={styles.emails}>
-              {fields.map(({ id }, index) => (
+              {fields.map(({ id: fieldId }, index) => (
                 <Controller
-                  key={id}
+                  key={fieldId}
                   name={`emails.${index}.value`}
                   control={control}
                   render={({

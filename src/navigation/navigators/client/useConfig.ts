@@ -62,11 +62,11 @@ export const useConfig = (): BottomTabNavigationOptions => {
       },
       elevation: 4,
 
-      display: SKIP_TAB_BAR.includes(
+      opacity: SKIP_TAB_BAR.includes(
         getCurrentRoute() as (typeof SKIP_TAB_BAR)[0],
       )
-        ? 'none'
-        : undefined,
+        ? 0
+        : 1,
     },
   };
 };

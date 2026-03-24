@@ -4,7 +4,6 @@ import {
   FamilyDetail,
   Header,
   IconButton,
-  Loader,
   Typography,
 } from '@/components';
 
@@ -46,80 +45,76 @@ export const FamilyDetailScreen = ({ id, navigation }: Props) => {
   });
 
   return (
-    <>
-      <Loader visible={isLoading} />
-
-      <SafeAreaView style={styles.wrapper}>
-        <View style={styles.container}>
-          <Container gap="small">
-            <Header
-              leftIcon={
-                <IconButton onPress={navigation.goBack}>
-                  <BackArrowIcon color={palette.text.default} />
+    <SafeAreaView style={styles.wrapper}>
+      <View style={styles.container}>
+        <Container gap="small">
+          <Header
+            leftIcon={
+              <IconButton onPress={navigation.goBack}>
+                <BackArrowIcon color={palette.text.default} />
+              </IconButton>
+            }
+            rightIcon={
+              !id && (
+                <IconButton
+                  padding={0}
+                  onPress={() => onOpenModal('new_member')}>
+                  <PlusIcon color={palette.text.default} />
                 </IconButton>
-              }
-              rightIcon={
-                !id && (
-                  <IconButton
-                    padding={0}
-                    onPress={() => onOpenModal('new_member')}>
-                    <PlusIcon color={palette.text.default} />
-                  </IconButton>
-                )
-              }>
-              {id ? family?.nickname : 'Profile'}
-            </Header>
-          </Container>
+              )
+            }>
+            {id ? family?.nickname : 'Profile'}
+          </Header>
+        </Container>
 
-          <FamilyDetail
-            id={id}
-            renderNickname={
-              !id &&
-              family?.nickname !== undefined && (
+        <FamilyDetail
+          id={id}
+          renderNickname={
+            !id &&
+            !!family?.nickname && (
+              <TouchableOpacity
+                style={styles.nickname}
+                activeOpacity={OPACITY.ACTIVE}
+                onPress={onOpenNicknameEditForm}>
+                <Typography type="subHeadlineSemiBold">
+                  {family?.nickname}
+                </Typography>
+                <EditIcon color={palette.text.hints} />
+              </TouchableOpacity>
+            )
+          }
+          renderUnfriend={
+            !!id && (
+              <View style={styles.footer}>
                 <TouchableOpacity
-                  style={styles.nickname}
                   activeOpacity={OPACITY.ACTIVE}
-                  onPress={onOpenNicknameEditForm}>
-                  <Typography type="subHeadlineSemiBold">
-                    {family?.nickname}
-                  </Typography>
-                  <EditIcon color={palette.text.hints} />
+                  style={styles.unfriend}
+                  onPress={() => onOpenModal('unfriend')}>
+                  <Typography type="button">Unfriend</Typography>
+                  <TrashIcon color={palette.text.default} />
                 </TouchableOpacity>
-              )
-            }
-            renderUnfriend={
-              !!id && (
-                <View style={styles.footer}>
-                  <TouchableOpacity
-                    activeOpacity={OPACITY.ACTIVE}
-                    style={styles.unfriend}
-                    onPress={() => onOpenModal('unfriend')}>
-                    <Typography type="button">Unfriend</Typography>
-                    <TrashIcon color={palette.text.default} />
-                  </TouchableOpacity>
-                </View>
-              )
-            }
-          />
+              </View>
+            )
+          }
+        />
 
-          <NewMemberTypeModal
-            onAddKid={() => navigation.navigate(Routes.CHILD_FORM, { id: 0 })}
-            onAddParent={() =>
-              navigation.navigate(Routes.USER_NAVIGATOR, { id: 0 })
-            }
-            onClose={() => setModalType('')}
-            visible={modalType === 'new_member'}
-          />
+        <NewMemberTypeModal
+          onAddKid={() => navigation.navigate(Routes.CHILD_FORM, { id: 0 })}
+          onAddParent={() =>
+            navigation.navigate(Routes.USER_NAVIGATOR, { id: 0 })
+          }
+          onClose={() => setModalType('')}
+          visible={modalType === 'new_member'}
+        />
 
-          <ConfirmModal
-            onClose={() => setModalType('')}
-            visible={modalType === 'unfriend'}
-            onSubmit={onUnfriend}
-            title="Unfriend?"
-            isLastInStack={false}
-          />
-        </View>
-      </SafeAreaView>
-    </>
+        <ConfirmModal
+          onClose={() => setModalType('')}
+          visible={modalType === 'unfriend'}
+          onSubmit={onUnfriend}
+          title="Unfriend?"
+          isLastInStack={false}
+        />
+      </View>
+    </SafeAreaView>
   );
 };

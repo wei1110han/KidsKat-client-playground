@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { schema } from './validate';
 import { useCreate } from './useCreate';
-import { useActionMiddleware, useAppDispatch, useModalState } from '@/hooks';
+import { useActionMiddleware, useAppDispatch } from '@/hooks';
 import { useUpdate } from './useUpdate';
 import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
@@ -15,17 +15,17 @@ import { CLOSE_MODAL_TIMEOUT } from '@/constants';
 interface Args {
   visible: boolean;
   onClose: () => void;
+  onSuccess?: (group: Group.Item) => void;
   id?: number | null;
   onFocus?: (code: number | null) => void;
-  onPreselect?: (code: number | null) => void;
 }
 
 export const useData = ({
   id,
   visible,
   onClose,
+  onSuccess,
   onFocus = (_: number | null) => {},
-  onPreselect = (_: number | null) => {},
 }: Args) => {
   const dispatch = useAppDispatch();
   const removalFamilyAction = useRef<(() => void) | null>();
@@ -35,33 +35,17 @@ export const useData = ({
     detail?.participatedFamilies || [],
   );
 
-  const [isOpenedSuccess, setIsOpenedSuccess] = useModalState<boolean>({
-    defaultValue: false,
-    close: () => false,
-  });
-  const [successData, setSuccessData] = useState<Group.Item | null>(null);
-
   const handleSuccess = useCallback(
     (group: Group.Item) => {
-      setIsOpenedSuccess(true);
-      setSuccessData(group);
+      onClose();
+      setTimeout(() => onSuccess?.(group), CLOSE_MODAL_TIMEOUT);
     },
-    [setIsOpenedSuccess],
+    [onClose, onSuccess],
   );
-
-  const handleFocusOnCreate = useCallback(() => {
-    onPreselect(successData?.code || null);
-  }, [successData?.code]);
 
   const handleFocusOnUpdate = useCallback(() => {
     onFocus(detail?.code || null);
   }, [detail?.code]);
-
-  const handleClose = useCallback(() => {
-    setIsOpenedSuccess(false);
-    handleFocusOnCreate();
-    setTimeout(onClose, 300);
-  }, [onClose, handleFocusOnCreate, setIsOpenedSuccess]);
 
   const { onCreate } = useCreate({ openSuccess: handleSuccess });
   const { onUpdate, defaultValues } = useUpdate({
@@ -169,11 +153,8 @@ export const useData = ({
     isDirty,
     isLoading,
     onRemove,
-    successData,
     groupFamilies,
-    isOpenedSuccess,
     removalFamilyAction,
-    handleClose,
     handleRemoveFamily,
     onConfirmRemoveFamily,
     onSubmit: handleSubmit(useActionMiddleware(id ? onUpdate : onCreate)),

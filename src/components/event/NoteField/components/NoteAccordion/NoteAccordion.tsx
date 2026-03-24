@@ -29,8 +29,10 @@ export const NoteAccordion = ({ note, type = 'bodyLight' }: Props) => {
       <TouchableOpacity
         onPress={() => hasMoreThanOneLine && setIsOpened(!isOpened)}
         activeOpacity={activeOpacity}
-        style={styles.header}>
-        <NoteIcon color={palette.text.tertiary} />
+        style={[styles.header, isOpened && styles.headerExpanded]}>
+        <View style={styles.iconWrapper}>
+          <NoteIcon color={palette.text.tertiary} />
+        </View>
 
         <View style={styles.text}>
           <Typography
@@ -42,7 +44,7 @@ export const NoteAccordion = ({ note, type = 'bodyLight' }: Props) => {
         </View>
 
         {hasMoreThanOneLine && (
-          <View style={isOpened ? { transform: [{ rotate: '180deg' }] } : null}>
+          <View style={[styles.iconWrapper, isOpened ? { transform: [{ rotate: '180deg' }] } : null]}>
             <ArrowIcon color={palette.text.secondary} />
           </View>
         )}

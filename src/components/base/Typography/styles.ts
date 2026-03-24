@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '400',
     fontFamily: Fonts.regular,
-    lineHeight: 19.6,
+    lineHeight: 22,
   },
   headlineMedium: {
     fontSize: 17,
@@ -96,7 +96,12 @@ export const styles = StyleSheet.create({
   bodyBold: { fontSize: 16, fontWeight: '600', fontFamily: Fonts.bold },
 
   bodySemiBold: { fontSize: 16, fontWeight: '500', fontFamily: Fonts.medium },
-  bodyLight: { fontSize: 16, fontWeight: '300', fontFamily: Fonts.light },
+  bodyLight: {
+    fontSize: 16,
+    fontWeight: '300',
+    fontFamily: Fonts.light,
+    lineHeight: 22,
+  },
 
   bodySmall: { fontSize: 14, lineHeight: 20 },
   bodySmallBold: { fontSize: 14, fontWeight: '700', fontFamily: Fonts.bold },

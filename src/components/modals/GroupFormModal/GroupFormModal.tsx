@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { Controller } from 'react-hook-form';
 import { useSelector } from 'react-redux';
-import { groupSelectors } from '@/bus/group';
+import { Group, groupSelectors } from '@/bus/group';
 import { formatCode } from '@/helpers/formatCode';
 import { ActionSheetLayout } from '@/components/layouts';
 import { Container, Typography } from '@/components/base';
@@ -16,13 +16,14 @@ import InfoIcon from '@/assets/icons/info.svg';
 import CheckMarkIcon from '@/assets/icons/check-mark.svg';
 import TrashIcon from '@/assets/icons/trash.svg';
 
-import { HintModal, SuccessModal } from './components';
+import { HintModal } from './components';
 import { styles } from './styles';
 import { useData } from './useData';
 
 interface Props {
   visible: boolean;
   onClose: () => void;
+  onSuccess?: (group: Group.Item) => void;
   id?: number | null;
   onFocus?: (code: number | null) => void;
   onPreselect?: (code: number | null) => void;
@@ -36,6 +37,7 @@ export const GroupFormModal = ({
   id,
   visible,
   onClose,
+  onSuccess,
   onFocus,
   onPreselect,
   ...rest
@@ -57,17 +59,15 @@ export const GroupFormModal = ({
     isDirty,
     isLoading,
     onRemove,
-    successData,
     groupFamilies,
-    isOpenedSuccess,
     removalFamilyAction,
-    handleClose,
     handleRemoveFamily,
     onConfirmRemoveFamily,
   } = useData({
     id,
     visible,
     onClose,
+    onSuccess,
     onFocus,
     onPreselect,
   });
@@ -208,13 +208,6 @@ export const GroupFormModal = ({
         onSubmit={onConfirmRemoveFamily}
       />
 
-      {!!successData && (
-        <SuccessModal
-          visible={isOpenedSuccess}
-          onClose={handleClose}
-          createdGroup={successData}
-        />
-      )}
     </ActionSheetLayout>
   );
 };

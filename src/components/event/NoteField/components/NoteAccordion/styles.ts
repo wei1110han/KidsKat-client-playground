@@ -11,6 +11,13 @@ export const styles = StyleSheet.create({
 
     gap: 8,
   },
+  headerExpanded: {
+    alignItems: 'flex-start',
+  },
+  iconWrapper: {
+    height: 24,
+    justifyContent: 'center',
+  },
   text: {
     flex: 1,
   },

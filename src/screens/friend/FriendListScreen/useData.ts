@@ -4,8 +4,9 @@ import { RouteProp } from '@react-navigation/native';
 import { FriendStackParamList } from '@/navigation/navigators/client/navigators';
 import { Routes } from '@/navigation/helpers/Routes';
 import { familySelectors } from '@/bus/family';
-import { friendActions, friendSelectors } from '@/bus/friend';
-import { groupActions, groupSelectors } from '@/bus/group';
+import { Friend, friendActions, friendSelectors } from '@/bus/friend';
+import { Group, groupActions, groupSelectors } from '@/bus/group';
+import { Child } from '@/bus/child';
 import { Invite, inviteActions } from '@/bus/invite';
 import { notificationSelectors } from '@/bus/notification';
 import { tagActions, tagSelectors } from '@/bus/tag';
@@ -118,7 +119,7 @@ export const useData = ({ route }: Args) => {
         setTimeout(() => focusRef.current?.(FIRST_INDEX), 500);
       }
 
-      const group = groups.find(group => group.code === code);
+      const group = groups.find((item) => item.code === code);
 
       if (group && focusRef?.current) {
         const index = group ? groups.indexOf(group) : 1;
@@ -135,7 +136,7 @@ export const useData = ({ route }: Args) => {
 
   const handleOnPreselect = useCallback(
     (code: number | null, delay = 500) => {
-      const group = groups.find(group => group.code === code);
+      const group = groups.find((item) => item.code === code);
 
       if (group && preselectRef?.current) {
         const index = group ? groups.indexOf(group) : 1;
@@ -151,7 +152,7 @@ export const useData = ({ route }: Args) => {
     [groups],
   );
 
-  const items = useMemo(() => {
+  const items = useMemo((): (Friend.Item | Child.Item | Group.OwnerFamily)[] => {
     if (!selectedItem) {
       return fullItems;
     }
@@ -177,7 +178,7 @@ export const useData = ({ route }: Args) => {
     }
 
     return [];
-  }, [user?.family?.id, selectedItem, fullItems, tags, groups]);
+  }, [selectedItem, fullItems, tags, groups]);
 
   const hasFriends = useMemo(() => !!fullItems?.length, [fullItems]);
 
@@ -195,6 +196,7 @@ export const useData = ({ route }: Args) => {
         });
       }
 
+      setSelectedItem({ id: null, type: null });
       showToast({
         title: 'You have left the group. ',
         type: 'info',

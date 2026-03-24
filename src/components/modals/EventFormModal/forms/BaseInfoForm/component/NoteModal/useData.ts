@@ -21,7 +21,8 @@ export const useData = ({
   const { title, buttonTitle } = NOTE_CONFIG[type];
 
   const hasChanged = value?.trim() !== (note ?? '').trim();
-  const isSubmitDisabled = !hasChanged || !value?.trim().length;
+  const isSubmitDisabled =
+    !hasChanged || (!value?.trim().length && !note?.trim().length);
 
   const handleSubmitNote = useCallback(() => {
     onChange(value);

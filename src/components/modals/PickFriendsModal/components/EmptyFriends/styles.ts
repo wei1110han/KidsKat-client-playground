@@ -12,22 +12,16 @@ export const styles = StyleSheet.create({
   },
   button: {
     flex: 1,
-    maxWidth: '60%',
   },
   emptyButtons: {
-    gap: 8,
+    gap: 16,
     marginTop: 16,
     paddingBottom: 64,
-    flexDirection: 'row',
+    width: '65%',
   },
   inviteButton: {
     alignSelf: 'center',
-    width: '60%',
-    paddingBottom: 78,
-  },
-  inviteButton: {
-    alignSelf: 'center',
-    width: '60%',
+    width: '65%',
     paddingBottom: 78,
   },
 });

@@ -58,8 +58,8 @@ export const ExtendedView: FC<Props> = ({
             </View>
           )}
         </View>
-        <View>
-          <Typography type="subTitle" style={[styles.shrink, styles.heading]}>
+        <View style={styles.titleWrapper}>
+          <Typography type="subTitle" style={styles.shrink}>
             {title}
           </Typography>
         </View>
@@ -67,19 +67,24 @@ export const ExtendedView: FC<Props> = ({
 
       <View style={styles.rowsWrapper}>
         <View style={styles.field}>
-          <InfoIcon name="date" />
+          <View style={styles.fieldIcon}>
+            <InfoIcon name="date" />
+          </View>
           <DateView
             showOnlyMonths={event.type === 'CAMP'}
             startDate={event.startDate}
             endDate={event.endDate}
             type={textType}
             color={textColor}
+            numberOfLines={2}
           />
         </View>
 
         {location && (
           <View style={styles.field}>
-            <InfoIcon name="location" />
+            <View style={styles.fieldIcon}>
+              <InfoIcon name="location" />
+            </View>
             <Typography
               onPress={onOpenLocationModal}
               disabled={event?.location?.length <= LOCATION_LENGTH}
@@ -93,7 +98,9 @@ export const ExtendedView: FC<Props> = ({
         )}
 
         <View style={styles.field}>
-          <InfoIcon name="phone" />
+          <View style={styles.fieldIcon}>
+            <InfoIcon name="phone" />
+          </View>
           <Typography type={textType} color={textColor} style={styles.shrink}>
             {phoneInfo}
           </Typography>
