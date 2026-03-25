@@ -72,6 +72,7 @@ export const ExtendedView: FC<Props> = ({
           </View>
           <DateView
             showOnlyMonths={event.type === 'CAMP'}
+            showRelativeLabels={false}
             startDate={event.startDate}
             endDate={event.endDate}
             type={textType}

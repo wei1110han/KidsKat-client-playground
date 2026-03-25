@@ -3,5 +3,6 @@ import { Child } from '@/bus/child';
 export const displayJoinedName = (kids: Child.Item[] | undefined) => {
   if (!kids?.length) return '';
 
-  return kids.map((kid) => kid.name).join(', ');
+  const firstName = kids[0].name;
+  return kids.length > 1 ? `${firstName}...` : firstName;
 };

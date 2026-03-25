@@ -7,6 +7,7 @@ interface Props {
   startDate: string;
   endDate: string;
   showOnlyMonths?: boolean;
+  showRelativeLabels?: boolean;
   type?: TypographyProps['type'];
   color?: TypographyProps['color'];
   numberOfLines?: number;
@@ -16,6 +17,7 @@ export const DateView: FC<Props> = ({
   endDate,
   startDate,
   showOnlyMonths,
+  showRelativeLabels = true,
   type = 'hintMedium',
   color = 'secondary',
   numberOfLines = 1,
@@ -23,6 +25,7 @@ export const DateView: FC<Props> = ({
   const { fullTimeRangeInMonths, fullTimeRange } = useData({
     endDate,
     startDate,
+    showRelativeLabels,
   });
 
   return (

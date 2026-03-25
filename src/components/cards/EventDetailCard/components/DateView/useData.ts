@@ -6,9 +6,10 @@ import { DATE_FORMAT } from './constants';
 interface Props {
   startDate: string;
   endDate: string;
+  showRelativeLabels?: boolean;
 }
 
-export const useData = ({ startDate, endDate }: Props) => {
+export const useData = ({ startDate, endDate, showRelativeLabels = true }: Props) => {
   const start = moment(startDate);
   const end = moment(endDate);
   const today = moment().startOf('day');
@@ -29,6 +30,7 @@ export const useData = ({ startDate, endDate }: Props) => {
     .startOf('day')
     .diff(start.clone().startOf('day'), 'days');
   const relativeLabels =
+    showRelativeLabels &&
     daysDiff <= 1 &&
     (start.isSame(today, 'day') || start.isSame(tomorrow, 'day'));
 
@@ -42,8 +44,12 @@ export const useData = ({ startDate, endDate }: Props) => {
   const fullTimeRangeEndPart = isDifferentDays ? `${endLabel} ` : '';
   const fullTimeRange = `${startLabel} ${startTime} - ${fullTimeRangeEndPart}${endTime}`;
 
-  const startMonthLabel = getDateLabel(start, start.format(DATE_FORMAT), today, tomorrow);
-  const endMonthLabel = getDateLabel(end, end.format(DATE_FORMAT), today, tomorrow);
+  const startMonthLabel = showRelativeLabels
+    ? getDateLabel(start, start.format(DATE_FORMAT), today, tomorrow)
+    : start.format(DATE_FORMAT);
+  const endMonthLabel = showRelativeLabels
+    ? getDateLabel(end, end.format(DATE_FORMAT), today, tomorrow)
+    : end.format(DATE_FORMAT);
   const fullTimeRangeInMonths = `${startMonthLabel} - ${endMonthLabel}`;
 
   return { fullTimeRangeInMonths, fullTimeRange };

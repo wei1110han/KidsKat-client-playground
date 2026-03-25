@@ -208,7 +208,7 @@ export const BaseInfoForm = ({
                     value={value}
                     error={error?.message}
                     placeholder={LOCATION_PLACEHOLDERS[type]}
-                    onChangeText={onChange}
+                    onChangeText={(text) => onChange(text.trim())}
                     maxChars={MAX_LOCATION_CHARS}
                     parseLinks
                   />

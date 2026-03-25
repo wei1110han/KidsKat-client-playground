@@ -3,7 +3,6 @@ import { Layout } from '../Layout';
 import { Notification } from '@/bus/notification';
 import { Typography } from '@/components/base';
 import CloseIcon from '@/assets/icons/close.svg';
-import ReplyIcon from '@/assets/icons/reply.svg';
 import { IconButton } from '@/components/buttons';
 import palette from '@/themes/palettes/light.palette';
 import { styles } from './styles';
@@ -39,11 +38,7 @@ export const NoteUpdating = ({
   return (
     <Layout onPress={onPress}>
       <View style={commonStyles.wrapper}>
-        {isGuestNote ? (
-          <ReplyIcon color={palette.text.default} />
-        ) : (
-          <NotificationIcon type={event?.type} status={event?.status} />
-        )}
+        <NotificationIcon type={event?.type} status={event?.status} />
 
         <View style={commonStyles.subTitle}>
           <Typography type="smallCaption" color="tertiary">
