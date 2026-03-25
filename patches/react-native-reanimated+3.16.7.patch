@@ -1,0 +1,22 @@
+diff --git a/node_modules/react-native-reanimated/android/src/main/cpp/reanimated/CMakeLists.txt b/node_modules/react-native-reanimated/android/src/main/cpp/reanimated/CMakeLists.txt
+index e8267fe..01ca6dd 100644
+--- a/node_modules/react-native-reanimated/android/src/main/cpp/reanimated/CMakeLists.txt
++++ b/node_modules/react-native-reanimated/android/src/main/cpp/reanimated/CMakeLists.txt
+@@ -55,3 +55,6 @@ else()
+         ReactAndroid::react_nativemodule_core
+     )
+ endif()
++
++# 16KB page size support (Android 15+)
++target_link_options(reanimated PRIVATE "-Wl,-z,max-page-size=16384")
+diff --git a/node_modules/react-native-reanimated/android/src/main/cpp/worklets/CMakeLists.txt b/node_modules/react-native-reanimated/android/src/main/cpp/worklets/CMakeLists.txt
+index 61508ef..6a7440f 100644
+--- a/node_modules/react-native-reanimated/android/src/main/cpp/worklets/CMakeLists.txt
++++ b/node_modules/react-native-reanimated/android/src/main/cpp/worklets/CMakeLists.txt
+@@ -131,3 +131,6 @@ elseif(${JS_RUNTIME} STREQUAL "v8")
+         ${V8EXECUTOR_LIB}
+     )
+ endif()
++
++# 16KB page size support (Android 15+)
++target_link_options(worklets PRIVATE "-Wl,-z,max-page-size=16384")
