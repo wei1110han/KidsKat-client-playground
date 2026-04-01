@@ -1,8 +1,12 @@
-import { Typography, EventTypeButton, ActionSheetLayout } from '@/components';
+import {
+  Typography,
+  EventTypeButton,
+  ActionSheetLayout,
+  HintModal,
+} from '@/components';
 
 import { styles } from './styles';
 
-import { HintModal } from './components';
 import { View } from 'react-native';
 import { useModalState } from '@/hooks';
 import { TYPES } from './constants';

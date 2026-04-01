@@ -1,4 +1,9 @@
-import { TabBar } from '@/components';
+import {
+  TabBar,
+  CopilotSteps,
+  WalkthroughableView,
+  COPILOT_STEPS_ORDER,
+} from '@/components';
 import { useCallback } from 'react';
 import { useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,6 +16,8 @@ import { RNTabBarProps, RNTabViewProps, IconProps } from '@/types';
 import { ROUTES, TAB_COMPONENTS } from './constants';
 import { ICON_MAP } from '@/constants';
 import { EVENT_COLORS } from '@/bus/event';
+import { QuickTourModal } from './components';
+import { CopilotStep } from 'react-native-copilot';
 
 const TAB_BAR_OPTIONS: RNTabBarProps['options'] = Object.fromEntries(
   Object.entries(ICON_MAP).map(([key, { Icon, color }]) => [
@@ -31,21 +38,25 @@ export const HomeScreen = () => {
   const { width } = useWindowDimensions();
 
   const {
+    isQuickTourModalVisible,
+    startTour,
+    activeTab,
     activeTabIndex,
     setActiveTabIndex,
     viewMode,
     setViewMode,
-    activeTab,
   } = useData();
 
-  const renderTabBar: RNTabViewProps['renderTabBar'] = (
-    props: RNTabBarProps,
-  ) => (
-    <TabBar
-      {...props}
-      options={TAB_BAR_OPTIONS}
-      hideTitle
-      style={styles.tabBar}
+  const renderTabBar = (props: RNTabBarProps) => (
+    <CopilotStep
+      name={CopilotSteps.TABS}
+      text={CopilotSteps.TABS}
+      order={COPILOT_STEPS_ORDER[CopilotSteps.TABS]}
+      children={
+        <WalkthroughableView style={styles.tabBar}>
+          <TabBar {...props} options={TAB_BAR_OPTIONS} hideTitle />
+        </WalkthroughableView>
+      }
     />
   );
 
@@ -73,6 +84,11 @@ export const HomeScreen = () => {
         activeTab={activeTab}
         viewMode={viewMode}
         onToggle={setViewMode}
+      />
+
+      <QuickTourModal
+        visible={isQuickTourModalVisible}
+        onStartTour={startTour}
       />
     </SafeAreaView>
   );

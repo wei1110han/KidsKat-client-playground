@@ -35,8 +35,6 @@ export const getStyles = (props: Args) => {
     },
     text: {
       fontSize: SIZES.small === props.height ? 12 : 14,
-      fontWeight: '600',
-
       opacity: props.disabled ? 0.8 : 1,
       color: props.pressed ? palette.text.white : palette.text.default,
       ...styles.text,

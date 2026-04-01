@@ -10,7 +10,6 @@ import NotificationIcon from '@/assets/icons/navigation/notification.svg';
 import { CalendarNavigator, HomeNavigator } from './navigators';
 import { NotificationScreen } from '@/screens';
 import { Routes } from '@/navigation/helpers/Routes';
-import { COPILOT_STEPS } from '@/components/onboarding/quickTour/types';
 
 const Empty = () => <></>;
 
@@ -21,7 +20,7 @@ interface Tab {
   isAdd?: boolean;
   hasBadge?: boolean;
   isMenu?: boolean;
-  mainScreen?: any;
+  mainScreen?: Routes;
 }
 
 export const TABS: Tab[] = [
@@ -50,7 +49,7 @@ export const TABS: Tab[] = [
     hasBadge: true,
   },
   {
-    name: COPILOT_STEPS.MENU,
+    name: Routes.MENU,
     component: Empty,
     icon: BurgerIcon,
     isMenu: true,

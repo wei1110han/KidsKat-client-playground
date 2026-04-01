@@ -11,7 +11,11 @@ export const BackdropModal = ({
   children,
 }: PropsWithChildren<Props>) => {
   return (
-    <Modal visible={visible} animationType="fade" transparent>
+    <Modal
+      visible={visible}
+      animationType="fade"
+      transparent
+      statusBarTranslucent>
       <View style={styles.wrapper}>{children}</View>
     </Modal>
   );

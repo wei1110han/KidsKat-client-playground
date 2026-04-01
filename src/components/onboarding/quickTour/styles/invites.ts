@@ -1,12 +1,8 @@
-import { StyleSheet } from 'react-native';
+import { CopilotStepStyles } from '../types';
 
-export const stylesInvites = StyleSheet.create({
-  arrowContainer: {
-    alignItems: 'flex-end',
-    marginBottom: 45,
-    marginTop: 15,
-  },
+export const inviteStepStyles: CopilotStepStyles = {
+  arrowContainer: { marginTop: 12, alignSelf: 'center', marginRight: '30%' },
   arrowIcon: {
-    marginRight: '24%',
+    transform: [{ rotate: '160deg' }, { scaleX: -1 }],
   },
-});
+};

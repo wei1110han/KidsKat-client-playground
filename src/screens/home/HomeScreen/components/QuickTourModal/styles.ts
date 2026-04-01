@@ -1,11 +1,23 @@
-import palette from '@/themes/palettes/light.palette';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  container: {
-    top: '40%',
+  wrapper: {
+    flex: 1,
+    justifyContent: 'center',
   },
-  skipButton: {
-    color: palette.text.tertiary,
+  hint: {
+    alignSelf: 'center',
+    padding: 8,
+  },
+  card: {
+    paddingVertical: 32,
+  },
+  content: {
+    gap: 25,
+    paddingTop: 24,
+    width: '100%',
+  },
+  title: {
+    marginLeft: 16,
   },
 });

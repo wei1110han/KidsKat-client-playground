@@ -51,12 +51,12 @@ export const HintModal = ({ onClose, visible }: Props) => {
               <Typography type="headlineSmall">{step.description}</Typography>
 
               <View style={styles.col5}>
-                {step.list.map(({ Icon, content }, index) => (
-                  <View key={index} style={styles.row10}>
+                {step.list.map(({ Icon, content }, outerIndex) => (
+                  <View key={outerIndex} style={styles.row10}>
                     <Icon color={palette.text.default} width={20} height={20} />
                     <Typography style={styles.shrink}>
-                      {content.map(({ type, value }, index) => (
-                        <Typography key={index} type={type}>
+                      {content.map(({ type, value }, innerIndex) => (
+                        <Typography key={innerIndex} type={type}>
                           {value}
                         </Typography>
                       ))}

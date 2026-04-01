@@ -19,9 +19,6 @@ import { Routes } from '@/navigation/helpers/Routes';
 import { notificationActions } from '@/bus/notification';
 
 import { ReminderScreen } from '@/screens';
-import { CopilotStep } from 'react-native-copilot';
-import { COPILOT_STEPS } from '@/components/onboarding/quickTour/types';
-import { WalkthroughableView } from '@/components/onboarding/quickTour/components';
 import { OPACITY } from '@/constants';
 
 export type ClientTabParamList = {
@@ -33,7 +30,7 @@ export type ClientTabParamList = {
     eventId?: number;
     tab?: string;
   };
-  [COPILOT_STEPS.MENU]: undefined;
+  [Routes.MENU]: undefined;
 };
 
 export type ClientScreenProps<Route extends keyof ClientTabParamList> =
@@ -86,14 +83,7 @@ export const ClientNavigator = () => {
                 tabBarIcon: ({ color }) => <Icon color={color} />,
                 tabBarButton: (props) =>
                   isAdd ? (
-                    <CopilotStep
-                      text="Invites step"
-                      order={2}
-                      name={COPILOT_STEPS.INVITES}>
-                      <WalkthroughableView style={{ flex: 1 }}>
-                        <PlusButton {...props} />
-                      </WalkthroughableView>
-                    </CopilotStep>
+                    <PlusButton {...props} />
                   ) : hasBadge && !props.accessibilityState?.selected ? (
                     <BadgeButton {...props} />
                   ) : isMenu ? (

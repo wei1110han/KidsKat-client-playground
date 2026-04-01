@@ -1,10 +1,8 @@
-import { StyleSheet } from 'react-native';
+import { CopilotStepStyles } from '../types';
 
-export const stylesMenu = StyleSheet.create({
-  arrowContainer: {
-    marginBottom: 10,
-  },
+export const menuStepStyles: CopilotStepStyles = {
+  arrowContainer: { alignSelf: 'flex-end', marginRight: '15%', marginTop: 12 },
   arrowIcon: {
-    marginLeft: 40,
+    transform: [{ rotate: '160deg' }, { scaleX: -1 }],
   },
-});
+};

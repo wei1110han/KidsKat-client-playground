@@ -1,3 +1,3 @@
-export { stylesProfile } from './profile';
-export { stylesInvites } from './invites';
-export { stylesMenu } from './menu';
+export { tabsStepStyles } from './tabs';
+export { inviteStepStyles } from './invites';
+export { menuStepStyles } from './menu';

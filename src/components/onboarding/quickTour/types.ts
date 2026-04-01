@@ -1,7 +1,7 @@
 import { type ViewStyle } from 'react-native';
 
-export enum COPILOT_STEPS {
-  PROFILE = 'Profile',
+export enum CopilotSteps {
+  TABS = 'Tabs',
   MENU = 'Menu',
   INVITES = 'Invites',
 }
@@ -13,7 +13,7 @@ export interface CopilotStepStyles {
 
 export interface CopilotStepData {
   buttonText: string;
-  text: string[];
+  text: string;
 }
 
 export interface CopilotStep extends CopilotStepData {

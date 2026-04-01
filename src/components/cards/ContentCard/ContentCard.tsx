@@ -16,33 +16,25 @@ export const ContentCard = ({
   withBorder,
   buttons = [],
   style,
+  children,
   ...props
 }: Props & ViewProps) => {
   return (
     <View
       {...props}
-      style={[
-        styles.container,
-        style,
-        { ...(withBorder ? styles.borderDefaults : {}) },
-      ]}>
+      style={[styles.container, style, withBorder && styles.borderDefaults]}>
       <View
         style={[
           styles.wrapper,
-          { ...(alignment === 'horizontal' ? styles.horizontalWrapper : {}) },
+          alignment === 'horizontal' && styles.horizontalWrapper,
         ]}>
         <Avatar height={60} width={60} type="KID" />
-        {Array.isArray(text) ? (
-          <View>
-            {text.map(t => (
-              <Typography key={t} type="poorStoryRegular">
-                {t}
-              </Typography>
-            ))}
-          </View>
-        ) : (
-          <Typography type="poorStoryRegular">{text}</Typography>
-        )}
+
+        <Typography type="poorStoryRegular" style={styles.text}>
+          {text}
+        </Typography>
+
+        {children}
       </View>
       {!!buttons.length && (
         <View style={styles.buttonContainer}>

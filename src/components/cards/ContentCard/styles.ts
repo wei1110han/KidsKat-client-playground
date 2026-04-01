@@ -3,30 +3,31 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 23,
     paddingVertical: 24,
-    backgroundColor: 'white',
+    backgroundColor: palette.background.light,
     borderRadius: 30,
+    gap: 40,
   },
   wrapper: {
-    width: '100%',
     alignItems: 'center',
-    justifyContent: 'center',
+    paddingHorizontal: 24,
     gap: 22,
+    width: '100%',
   },
   horizontalWrapper: {
     flexDirection: 'row',
-    justifyContent: 'flex-start',
+    paddingLeft: 24,
+    paddingRight: 16,
   },
   buttonContainer: {
-    width: '100%',
     gap: 10,
-    marginTop: 40,
+    paddingHorizontal: 24,
   },
   borderDefaults: {
     borderWidth: 1,
     borderColor: palette.icon.strokeLight,
+  },
+  text: {
+    flexShrink: 1,
   },
 });

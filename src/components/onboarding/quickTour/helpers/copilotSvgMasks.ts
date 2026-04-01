@@ -1,25 +1,33 @@
 import { CopilotProps } from 'react-native-copilot';
-import { COPILOT_STEPS } from '../types';
+import { Animated } from 'react-native';
+import { CopilotSteps } from '../types';
 
-const MASK_SIZES = {
-  width: 56,
-  height: 61,
-} as const;
+const MASK_RADIUS = 30;
 
-const MASK_RADIUS = 20;
+interface AnimatedWithValue extends Animated.Value {
+  _value: number;
+}
 
-const CIRCLE_MASK_RADIUS = 40;
+interface AnimatedValueXYWithValue extends Animated.ValueXY {
+  x: AnimatedWithValue;
+  y: AnimatedWithValue;
+}
 
-export const circleSvgPath: CopilotProps['svgMaskPath'] = ({
+type SvgMaskPathFunction = CopilotProps['svgMaskPath'];
+
+export const circleSvgPath: SvgMaskPathFunction = ({
   position,
   canvasSize,
   size,
 }) => {
-  const initialX = (position.x as any)._value as number;
-  const initialY = (position.y as any)._value as number;
+  const pos = position as AnimatedValueXYWithValue;
+  const sz = size as AnimatedValueXYWithValue;
 
-  const sizeX = (size.x as any)._value as number;
-  const sizeY = (size.y as any)._value as number;
+  const initialX = pos.x._value;
+  const initialY = pos.y._value;
+
+  const sizeX = sz.x._value;
+  const sizeY = sz.y._value;
 
   const centerX = initialX + sizeX / 2;
   const centerY = initialY + sizeY / 2;
@@ -32,13 +40,9 @@ export const circleSvgPath: CopilotProps['svgMaskPath'] = ({
     V0
     Z
     M${centerX},${centerY}
-    m-${CIRCLE_MASK_RADIUS},0
-    a${CIRCLE_MASK_RADIUS},${CIRCLE_MASK_RADIUS} 0 1,0 ${
-    CIRCLE_MASK_RADIUS * 2
-  },0
-    a${CIRCLE_MASK_RADIUS},${CIRCLE_MASK_RADIUS} 0 1,0 -${
-    CIRCLE_MASK_RADIUS * 2
-  },0
+    m-${MASK_RADIUS},0
+    a${MASK_RADIUS},${MASK_RADIUS} 0 1,0 ${MASK_RADIUS * 2},0
+    a${MASK_RADIUS},${MASK_RADIUS} 0 1,0 -${MASK_RADIUS * 2},0
   `;
 };
 
@@ -47,48 +51,41 @@ export const roundedRectSvgPath: CopilotProps['svgMaskPath'] = ({
   size,
   canvasSize,
 }) => {
-  const initialX = (position.x as any)._value as number;
-  const initialY = (position.y as any)._value as number;
+  const pos = position as AnimatedValueXYWithValue;
+  const sz = size as AnimatedValueXYWithValue;
 
-  const sizeX = (size.x as any)._value as number;
-  const sizeY = (size.y as any)._value as number;
+  const initialX = pos.x._value;
+  const initialY = pos.y._value;
 
-  const centerX = initialX + sizeX / 2;
-  const centerY = initialY + sizeY / 2;
-
-  const x = centerX - MASK_SIZES.width / 2;
-  const y = centerY - MASK_SIZES.height / 2;
+  const sizeX = sz.x._value;
+  const sizeY = sz.y._value;
 
   return `
     M0,0H${canvasSize.x}V${canvasSize.y}H0V0Z
-    M${x + MASK_RADIUS},${y}
-    H${x + MASK_SIZES.width - MASK_RADIUS}
-    A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${x + MASK_SIZES.width},${
-    y + MASK_RADIUS
+    M${initialX + MASK_RADIUS},${initialY}
+    H${initialX + sizeX - MASK_RADIUS}
+    A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${initialX + sizeX},${
+    initialY + MASK_RADIUS
   }
-    V${y + MASK_SIZES.height - MASK_RADIUS}
-    A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${
-    x + MASK_SIZES.width - MASK_RADIUS
-  },${y + MASK_SIZES.height}
-    H${x + MASK_RADIUS}
-    A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${x},${
-    y + MASK_SIZES.height - MASK_RADIUS
+    V${initialY + sizeY - MASK_RADIUS}
+    A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${initialX + sizeX - MASK_RADIUS},${
+    initialY + sizeY
   }
-    V${y + MASK_RADIUS}
-    A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${x + MASK_RADIUS},${y}
+    H${initialX + MASK_RADIUS}
+    A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${initialX},${
+    initialY + sizeY - MASK_RADIUS
+  }
+    V${initialY + MASK_RADIUS}
+    A${MASK_RADIUS},${MASK_RADIUS} 0 0 1 ${initialX + MASK_RADIUS},${initialY}
     Z
   `;
 };
 
-export const customSvgPath: CopilotProps['svgMaskPath'] = ({
-  position,
-  canvasSize,
-  size,
-  step,
-}) => {
-  if (step.name === COPILOT_STEPS.INVITES) {
-    return circleSvgPath({ position, canvasSize, step, size });
-  } else {
-    return roundedRectSvgPath({ position, canvasSize, step, size });
+export const customSvgPath: SvgMaskPathFunction = (args) => {
+  switch (args.step.name) {
+    case CopilotSteps.TABS:
+      return roundedRectSvgPath(args);
+    default:
+      return circleSvgPath(args);
   }
 };

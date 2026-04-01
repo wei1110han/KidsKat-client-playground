@@ -1,6 +1,10 @@
 import React, { useEffect } from 'react';
 
-import { DefaultTheme, LinkingOptions, NavigationContainer } from '@react-navigation/native';
+import {
+  DefaultTheme,
+  LinkingOptions,
+  NavigationContainer,
+} from '@react-navigation/native';
 import { useAppDispatch, useModalCommandsContext } from '@/hooks';
 import { OPTIONS, navigationRef } from '../helpers';
 import {
@@ -33,7 +37,7 @@ export type AppStackParamList = {
   [Routes.ONBOARDING]: undefined;
   [Routes.CLIENT_NAVIGATOR]: undefined;
   [Routes.FAMILY_NAVIGATOR]: { id: number; isChildFirst?: boolean };
-  [Routes.PROFILE_NAVIGATOR]: undefined;
+  [Routes.PROFILE_NAVIGATOR]: { screen?: Routes } | undefined;
   [Routes.FRIEND_NAVIGATOR]: undefined;
   [Routes.AUTH_FRIEND_LIST]: undefined;
 };

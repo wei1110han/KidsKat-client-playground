@@ -17,3 +17,4 @@ export * from './RemindGuestsModal';
 export * from './NoteToHostInfoModal';
 export * from './NoteFromGuestModal';
 export * from './PhoneActionsModal';
+export * from './HintModal';

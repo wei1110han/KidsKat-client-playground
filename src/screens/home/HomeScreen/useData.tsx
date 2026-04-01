@@ -1,19 +1,11 @@
 import { dateActions } from '@/bus/date';
-import { eventActions, eventSelectors } from '@/bus/event';
-import { familyActions, familySelectors } from '@/bus/family';
+import { eventActions } from '@/bus/event';
+import { familyActions } from '@/bus/family';
 import { Invite, inviteActions } from '@/bus/invite';
-import { notificationSelectors } from '@/bus/notification';
 import { refreshSelectors } from '@/bus/refresh';
-import { uiSelectors } from '@/bus/ui';
 import { userActions, userSelectors } from '@/bus/user';
 import { StatusBarBackgroundColor } from '@/contexts';
-import { groupEventsByDate } from '@/helpers';
-import {
-  useAppDispatch,
-  useModalState,
-  useQueryRefresh,
-  useStatusBar,
-} from '@/hooks';
+import { useAppDispatch, useQueryRefresh, useStatusBar } from '@/hooks';
 import moment from 'moment-timezone';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useCopilot } from 'react-native-copilot';
@@ -24,11 +16,17 @@ import { HomeScreenTabs, ViewMode } from '@/types';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
-  const { start, copilotEvents } = useCopilot();
   const { setStatusBar } = useStatusBar();
 
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [isEventsInView, setIsEventsInView] = useState(false);
+  const { start, copilotEvents } = useCopilot();
+
+  const today = useSelector(refreshSelectors.getDate);
+
+  const shouldShowQuickTour = useSelector(
+    userSelectors.getHasCompletedOnboarding,
+  );
+
+  const [active, setActive] = useState(today);
   const [isQuickTourModalVisible, setIsQuickTourModalVisible] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>(ViewMode.Friends);
   const [activeTabIndex, setActiveTabIndex] = useState(0);
@@ -48,49 +46,18 @@ export const useData = () => {
     }
   }, [activeTabIndex]);
 
-  const isLoading = useSelector(
-    uiSelectors.getLoadings(['event_by_day', 'new_event']),
-  );
-
-  const today = useSelector(refreshSelectors.getDate);
-  const subItems = useSelector(eventSelectors.getSubItems);
-
-  const newEvents = useSelector(eventSelectors.getNewItems);
-  const myFamily = useSelector(familySelectors.getMyDetail);
-
-  const [active, setActive] = useState(today);
-  const [isOpenedMenu, setIsOpenedMenu] = useModalState({
-    defaultValue: false,
-    close: () => false,
-  });
-
-  const friendshipNotifications = useSelector(
-    notificationSelectors.getFriendshipItems,
-  );
-
-  const shouldShowQuickTour = useSelector(
-    userSelectors.getHasCompletedOnboarding,
-  );
-
-  const eventsByDate = useMemo(() => groupEventsByDate(subItems), [subItems]);
-
   const updateTourCompletionStatus = useCallback(() => {
     dispatch(userActions.updateShowQuickTour(true));
   }, [dispatch]);
 
   const startTour = useCallback(() => {
     setIsQuickTourModalVisible(false);
-    void start();
-  }, [start]);
-
-  const skipTour = useCallback(() => {
-    setIsQuickTourModalVisible(false);
     setStatusBar({
       backgroundColor: StatusBarBackgroundColor.Transparent,
       statusBarStyle: 'dark-content',
     });
-    updateTourCompletionStatus();
-  }, [setStatusBar, updateTourCompletionStatus]);
+    start();
+  }, [start, setStatusBar]);
 
   useEffect(() => {
     setIsQuickTourModalVisible(shouldShowQuickTour);
@@ -149,40 +116,14 @@ export const useData = () => {
     dispatch(dateActions.saveHome(active));
   }, [active]);
 
-  const _newEvents = useMemo(
-    () =>
-      newEvents
-        ?.filter((event) => !moment(new Date(event.endDate)).isBefore())
-        .sort(
-          (prev, curr) =>
-            new Date(prev.startDate).getTime() -
-            new Date(curr.startDate).getTime(),
-        ),
-    [newEvents],
-  );
-
   useQueryRefresh({
     fetcher: eventActions.fetchMainItemsAsync,
     params: EVENTS_FETCH_PARAMS,
   });
 
   return {
-    active,
-    setActive,
-    isOpenedMenu,
-    setIsOpenedMenu,
-    newEvents: _newEvents,
-    eventsByDate,
-    isLoading,
-    myFamily,
-    friendshipNotifications,
-    isExpanded,
-    setIsExpanded,
-    isEventsInView,
-    setIsEventsInView,
     isQuickTourModalVisible,
     startTour,
-    skipTour,
     activeTab,
     activeTabIndex,
     setActiveTabIndex,

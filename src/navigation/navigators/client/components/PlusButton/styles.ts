@@ -3,7 +3,9 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   wrapper: {
-    // paddingTop: 4,
+    flex: 1,
+  },
+  container: {
     alignItems: 'center',
     justifyContent: 'center',
   },

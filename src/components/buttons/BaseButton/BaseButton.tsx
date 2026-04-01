@@ -1,9 +1,10 @@
-import { Animated, Text, View } from 'react-native';
+import { Animated, View } from 'react-native';
 import { BaseProps, Styles } from '../types';
 import { SIZES } from '../constants';
 import { getStyles } from './styles';
 import { pressable } from '@/hoc/pressable';
 import { useAnimation } from './useAnimation';
+import { Typography } from '@/components';
 
 export interface Props extends BaseProps {
   getStyles: (props: Partial<BaseProps>) => Styles;
@@ -25,6 +26,7 @@ export const Component = ({
   pressedBackground,
   getStyles: _getStyles,
   isTouchableOpacity,
+  typographyType = 'subHeadline',
   ...rest
 }: Props) => {
   const { backgroundColor, opacity } = useAnimation({
@@ -56,7 +58,9 @@ export const Component = ({
           style: disabled ? { opacity: 0.6 } : {},
         })}
         {children && (
-          <Animated.Text style={[styles.text]}>{children}</Animated.Text>
+          <Typography type={typographyType} style={styles.text}>
+            {children}
+          </Typography>
         )}
         {rightIcon?.({
           color: styles.text.color,

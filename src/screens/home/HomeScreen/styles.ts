@@ -7,6 +7,10 @@ export const styles = StyleSheet.create({
     backgroundColor: palette.colors.white,
   },
   tabBar: {
-    margin: 16,
+    margin: 12,
+    padding: 4,
+  },
+  walkthroughContainer: {
+    flex: 1,
   },
 });

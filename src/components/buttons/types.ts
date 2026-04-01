@@ -1,5 +1,6 @@
 import { PressableProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
 import { SvgProps } from 'react-native-svg';
+import { TypographyProps } from '../base';
 
 type IconRenderer = (props: SvgProps) => React.ReactNode;
 
@@ -16,6 +17,7 @@ export interface BaseProps extends ViewProps {
   rightIcon?: IconRenderer;
   size?: SizeKeys;
   wrapperStyle?: PressableProps['style'];
+  typographyType?: TypographyProps['type'];
 }
 
 export interface Styles {
