@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   icon: {
-    height: 30,
+    height: 40,
     alignItems: 'center',
     justifyContent: 'center',
   },

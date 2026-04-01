@@ -8,6 +8,7 @@ import { CompactView, ExtendedView } from './components';
 import { getStyles } from './styles';
 import { useEventDetails } from './useEventDetails';
 import { EventDetailCardVariants } from './constants';
+import { useData } from './useData';
 
 interface Props {
   event: Event.Detail;
@@ -30,6 +31,8 @@ export const EventDetailCard = ({
   withSharedKids = false,
   variant = EventDetailCardVariants.Compact,
 }: Props) => {
+  const { hostFamily } = useData({ event });
+
   const { isPreviouslyAccepted } = useEventDetails({ event, isMine, variant });
 
   const styles = getStyles({ isMine, isPreviouslyAccepted });
@@ -65,17 +68,14 @@ export const EventDetailCard = ({
         onPress={onPress}
         style={styles.wrapper}>
         {variant === EventDetailCardVariants.Extended ? (
-          <ExtendedView
-            event={event}
-            isMine={isMine}
-            onOpenLocationModal={onOpenLocationModal}
-          />
+          <ExtendedView event={event} isMine={isMine} hostFamily={hostFamily} />
         ) : (
           <CompactView
             event={event}
             isMine={isMine}
             onOpenLocationModal={onOpenLocationModal}
             onExpandHosts={onExpandHosts}
+            hostFamily={hostFamily}
           />
         )}
 

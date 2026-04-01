@@ -1,4 +1,9 @@
-import { Event, eventActions, eventSelectors } from '@/bus/event';
+import {
+  Event,
+  eventActions,
+  eventSelectors,
+  InviteEventIcons,
+} from '@/bus/event';
 import { CLOSE_MODAL_TIMEOUT } from '@/constants';
 import { useAppDispatch } from '@/hooks';
 import { getDateObject, getFormDate } from './helpers';
@@ -40,7 +45,7 @@ export const useUpdate = ({ onClose, onGlobalClose, id }: Args) => {
       note: detail.note,
       type: detail.type,
       capacity: detail.capacity || 0,
-      eventIcon: detail?.eventIcon ?? 1,
+      eventIcon: detail?.eventIcon || InviteEventIcons.Occasions,
       emails: detail.eventEmailInvitations?.map(({ email, id: itemId }) => ({
         value: email,
         id: itemId,
@@ -136,16 +141,22 @@ export const useUpdate = ({ onClose, onGlobalClose, id }: Args) => {
 
       const _data = capacity ? { ...newData, capacity: +capacity } : newData;
 
-      if (_data.type === 'INVITE') {
-        return onUpdate(_data);
-      }
+      const onSubmit = async () => {
+        if (data.type === 'INVITE') {
+          await onUpdate(_data);
+          return;
+        }
+
+        setPendingUpdateData(_data);
+      };
 
       if (!isDifferent && defaultValues.location === newData.location) {
-        return setPendingUpdateData(_data);
+        onSubmit();
+        return;
       }
 
       setConfirmModalState({
-        onSubmit: async () => setPendingUpdateData(_data),
+        onSubmit,
         type: ['location', 'date'].filter((key) => {
           if (key === 'location') {
             return defaultValues.location !== newData.location;

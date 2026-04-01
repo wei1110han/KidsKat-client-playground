@@ -3,14 +3,17 @@ import { StyleSheet } from 'react-native';
 import { Props } from './MultilineInput';
 import { getBorderColor } from '../../helpers';
 
+const MAX_HEIGHT = 120;
+
 export const getStyles = (props: Partial<Props>) => {
   const borderColor = getBorderColor(props);
+  const maxHeight = props.editable ? MAX_HEIGHT : undefined;
 
   return StyleSheet.create({
     inputContainer: {
       paddingHorizontal: 16,
       minHeight: 44,
-      maxHeight: 88,
+      maxHeight,
       borderRadius: 24,
 
       borderWidth: 1,
@@ -21,7 +24,7 @@ export const getStyles = (props: Partial<Props>) => {
       paddingVertical: 7,
     },
     input: {
-      maxHeight: 88,
+      maxHeight,
 
       fontSize: 14,
       color: palette.text.default,
@@ -37,6 +40,9 @@ export const getStyles = (props: Partial<Props>) => {
       color: palette.system.error,
       fontSize: 11,
       lineHeight: 16,
+    },
+    placeholder: {
+      color: palette.text.hints,
     },
   });
 };

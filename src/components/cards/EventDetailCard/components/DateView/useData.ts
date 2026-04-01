@@ -9,7 +9,11 @@ interface Props {
   showRelativeLabels?: boolean;
 }
 
-export const useData = ({ startDate, endDate, showRelativeLabels = true }: Props) => {
+export const useData = ({
+  startDate,
+  endDate,
+  showRelativeLabels = true,
+}: Props) => {
   const start = moment(startDate);
   const end = moment(endDate);
   const today = moment().startOf('day');
@@ -19,37 +23,35 @@ export const useData = ({ startDate, endDate, showRelativeLabels = true }: Props
 
   const [startTime, endTime] = getTimeRange(startDate, endDate).split(' - ');
 
+  const modifiedStartTime = isDifferentDays
+    ? startTime
+    : startTime.replace(/am|pm/i, '');
+
   const [startDateFormatted, endDateFormatted] = getTimeRange(
     startDate,
     endDate,
     true,
   ).split(' - ');
 
-  const daysDiff = end
-    .clone()
-    .startOf('day')
-    .diff(start.clone().startOf('day'), 'days');
-  const relativeLabels =
-    showRelativeLabels &&
-    daysDiff <= 1 &&
-    (start.isSame(today, 'day') || start.isSame(tomorrow, 'day'));
-
-  const startLabel = relativeLabels
+  const startLabel = showRelativeLabels
     ? getDateLabel(start, startDateFormatted, today, tomorrow)
     : startDateFormatted;
-  const endLabel = relativeLabels
+
+  const endLabel = showRelativeLabels
     ? getDateLabel(end, endDateFormatted, today, tomorrow)
     : endDateFormatted;
 
   const fullTimeRangeEndPart = isDifferentDays ? `${endLabel} ` : '';
-  const fullTimeRange = `${startLabel} ${startTime} - ${fullTimeRangeEndPart}${endTime}`;
+  const fullTimeRange = `${startLabel} ${modifiedStartTime} - ${fullTimeRangeEndPart}${endTime}`;
 
   const startMonthLabel = showRelativeLabels
     ? getDateLabel(start, start.format(DATE_FORMAT), today, tomorrow)
     : start.format(DATE_FORMAT);
+
   const endMonthLabel = showRelativeLabels
     ? getDateLabel(end, end.format(DATE_FORMAT), today, tomorrow)
     : end.format(DATE_FORMAT);
+
   const fullTimeRangeInMonths = `${startMonthLabel} - ${endMonthLabel}`;
 
   return { fullTimeRangeInMonths, fullTimeRange };

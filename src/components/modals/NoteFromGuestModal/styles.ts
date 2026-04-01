@@ -8,15 +8,7 @@ export const styles = StyleSheet.create({
   listContainer: {
     gap: 16,
   },
-  input: {
-    height: 64,
-    maxHeight: 64,
-  },
   inputWrapper: {
     marginBottom: 12,
-  },
-  inputContainer: {
-    height: 80,
-    maxHeight: 80,
   },
 });

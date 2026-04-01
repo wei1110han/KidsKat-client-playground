@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { ActionSheetLayout } from '@/components/layouts';
 import { styles } from './styles';
 import { InviteIconButton } from './components';
+import { InviteEventIcons } from '@/bus/event';
 
 interface Props {
   onClose: () => void;
@@ -12,12 +13,12 @@ interface Props {
 }
 
 const iconsData = [
-  { iconName: 2, label: 'Birthday' },
-  { iconName: 1, label: 'All occasions' },
-  { iconName: 5, label: 'Party' },
-  { iconName: 3, label: 'Activities' },
-  { iconName: 4, label: 'Sleepover' },
-  { iconName: 6, label: 'Hangout' },
+  { iconName: InviteEventIcons.Birthday, label: 'Birthday' },
+  { iconName: InviteEventIcons.Occasions, label: 'All occasions' },
+  { iconName: InviteEventIcons.Party, label: 'Party' },
+  { iconName: InviteEventIcons.Activities, label: 'Activities' },
+  { iconName: InviteEventIcons.Sleepover, label: 'Sleepover' },
+  { iconName: InviteEventIcons.Hangout, label: 'Hangout' },
 ];
 
 export const InviteIconModal = ({

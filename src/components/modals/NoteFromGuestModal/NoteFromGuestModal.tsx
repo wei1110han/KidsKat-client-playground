@@ -35,8 +35,6 @@ export const NoteFromGuestModal = ({ note, familyId, ...rest }: Props) => {
         <Container gap="small">
           <MultilineInput
             editable={false}
-            containerStyle={styles.inputContainer}
-            style={styles.input}
             wrapperStyle={styles.inputWrapper}
             value={note}
             maxChars={200}

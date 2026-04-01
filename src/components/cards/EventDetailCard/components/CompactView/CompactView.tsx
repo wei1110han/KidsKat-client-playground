@@ -5,13 +5,14 @@ import { EventDetailCardVariants, LOCATION_LENGTH } from '../../constants';
 import { DateView } from '../DateView';
 import { styles } from './styles';
 import { useEventDetails } from '../../useEventDetails';
-import { cloneElement, ReactElement } from 'react';
+import { HostFamily } from '../../types';
 
 interface Props {
   event: Event.Detail;
   isMine: boolean;
   onExpandHosts?: () => void;
   onOpenLocationModal?: () => void;
+  hostFamily: HostFamily;
 }
 
 export const CompactView = ({
@@ -19,12 +20,14 @@ export const CompactView = ({
   isMine,
   onExpandHosts,
   onOpenLocationModal,
+  hostFamily,
 }: Props) => {
   const { textColor, textType, inviteIcon, hostName, location, hostKids } =
     useEventDetails({
       event,
       isMine,
       variant: EventDetailCardVariants.Compact,
+      hostFamily,
     });
 
   return (
@@ -32,12 +35,7 @@ export const CompactView = ({
       <View style={styles.wrapper}>
         <View style={styles.iconWrapper}>
           {event.type === 'INVITE' ? (
-            <View>
-              {cloneElement(inviteIcon as ReactElement, {
-                width: 36,
-                height: 36,
-              })}
-            </View>
+            inviteIcon
           ) : (
             <ShortChildCard
               isActive={true}
@@ -49,11 +47,11 @@ export const CompactView = ({
         </View>
 
         <View style={styles.fullStretch}>
-          <View style={styles.nameTitle}>
+          <View style={[styles.nameTitle, styles.shrink]}>
             <Typography
               onPress={onExpandHosts}
               numberOfLines={1}
-              style={styles.name}
+              style={styles.shrink}
               type="footnoteBold">
               {hostName}
               {hostKids?.length > 1 && '...'}
@@ -66,6 +64,7 @@ export const CompactView = ({
 
           {location && (
             <Typography
+              style={styles.shrink}
               onPress={onOpenLocationModal}
               disabled={event?.location?.length <= LOCATION_LENGTH}
               type="hintMedium"
@@ -85,7 +84,7 @@ export const CompactView = ({
         </View>
       </View>
 
-      {event?.note && <NoteField note={event.note} />}
+      {event?.note && <NoteField note={event.note} style={styles.note} />}
     </View>
   );
 };

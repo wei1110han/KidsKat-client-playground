@@ -27,7 +27,8 @@ export const NoteAccordion = ({ note, type = 'bodyLight' }: Props) => {
   return (
     <View style={styles.wrapper}>
       <TouchableOpacity
-        onPress={() => hasMoreThanOneLine && setIsOpened(!isOpened)}
+        disabled={!hasMoreThanOneLine}
+        onPress={() => setIsOpened(!isOpened)}
         activeOpacity={activeOpacity}
         style={[styles.header, isOpened && styles.headerExpanded]}>
         <View style={styles.iconWrapper}>
@@ -44,7 +45,11 @@ export const NoteAccordion = ({ note, type = 'bodyLight' }: Props) => {
         </View>
 
         {hasMoreThanOneLine && (
-          <View style={[styles.iconWrapper, isOpened ? { transform: [{ rotate: '180deg' }] } : null]}>
+          <View
+            style={[
+              styles.iconWrapper,
+              isOpened ? { transform: [{ rotate: '180deg' }] } : null,
+            ]}>
             <ArrowIcon color={palette.text.secondary} />
           </View>
         )}

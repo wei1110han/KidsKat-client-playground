@@ -3,6 +3,8 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   container: {
     paddingVertical: 40,
+    paddingRight: 16,
+    gap: 20,
   },
   infoRow: {
     flexDirection: 'row',
@@ -10,21 +12,17 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   rowsWrapper: {
+    paddingLeft: 10,
     gap: 20,
   },
   iconWrapper: {
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  titleWrapper: {
-    flex: 1,
-    marginBottom: 24,
+    minHeight: 54,
+    minWidth: 54,
   },
   shrink: {
     flexShrink: 1,
-  },
-  heading: {
-    marginBottom: 24,
   },
   field: {
     flexDirection: 'row',

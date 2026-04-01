@@ -6,17 +6,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import EditIcon from '@/assets/icons/edit.svg';
 
 import DotsIcon from '@/assets/icons/dots.svg';
-import { useMemo } from 'react';
 import palette from '@/themes/palettes/light.palette';
 import { Day as DayInterface } from '@/helpers';
 
-import { useSelector } from 'react-redux';
-import { familySelectors } from '@/bus/family';
-import { dateActions, dateSelectors } from '@/bus/date';
-import { useAppDispatch } from '@/hooks';
-import { dateHandler } from '@/lib';
-import { refreshSelectors } from '@/bus/refresh';
 import { OPACITY } from '@/constants';
+import { useData } from './useData';
+import { MAX_EVENTS_TO_DISPLAY } from './constants';
 
 interface Props {
   day: DayInterface;
@@ -37,22 +32,20 @@ export const Day = ({
   onOpenFullSchedule,
   onPressOnEvent,
 }: Props) => {
-  const dispatch = useAppDispatch();
-  const today = useSelector(refreshSelectors.getDate);
-
-  const family = useSelector(familySelectors.getMyDetail);
-  const selectedDate = useSelector(dateSelectors.getCalendar);
-
-  const checkIsActive = (date: string) => selectedDate === date;
-  const checkThatEventIsReplied = (event: Event.Detail) =>
-    (event?.guestKids ?? []).some(
-      ({ familyId, status }) => familyId === family?.id && status === 'COMING',
-    );
-
   const { height } = useWindowDimensions();
   const { bottom, top } = useSafeAreaInsets();
 
-  const isActive = checkIsActive(day.date);
+  const {
+    checkThatEventIsReplied,
+    isActive,
+    isMyEvent,
+    isToday,
+    isPast,
+    cutEvents,
+    handleDayPress,
+    dateToDisplay,
+  } = useData({ events, day, onOpenFullSchedule, onPressOnEvent });
+
   const styles = getStyles({
     isActive,
     isOutFromMonth: day.isOutFromMonth || false,
@@ -62,37 +55,10 @@ export const Day = ({
     subtrahend,
   });
 
-  const cutEvents = useMemo(
-    () =>
-      [...events]
-        .sort(
-          (prev, current) =>
-            new Date(prev.startDate).getTime() -
-            new Date(current.startDate).getTime(),
-        )
-        .slice(0, 3),
-    [events],
-  );
-
-  const isMyEvent = (event: Event.Item) => event.hostFamily === family?.id;
-  const isToday = today === day.date;
-
-  const isPast = dateHandler.isPast(
-    `${day.date}T23:59:59Z`,
-    `${today}T00:00:00Z`,
-  );
-
   return (
     <TouchableOpacity
       activeOpacity={OPACITY.ACTIVE}
-      onPress={() => {
-        !isPast && dispatch(dateActions.saveCalendar(day.date));
-        if (cutEvents.length) {
-          cutEvents.length > 1
-            ? onOpenFullSchedule()
-            : onPressOnEvent(cutEvents[0].id);
-        }
-      }}
+      onPress={handleDayPress}
       disabled={!cutEvents.length && isPast}
       style={styles.wrapper}>
       <View style={styles.content}>
@@ -100,7 +66,7 @@ export const Day = ({
           style={styles.label}
           color={isToday ? 'pink' : 'default'}
           type={isToday ? 'tagLabel' : 'caption'}>
-          {isToday ? 'Today' : dateHandler.format(`${day.date}T00:00:00`, 'DD')}
+          {dateToDisplay}
         </Typography>
 
         <View style={styles.events}>
@@ -118,13 +84,13 @@ export const Day = ({
                     ],
                 },
               ]}>
-              {family?.id === event.hostFamily && (
+              {isMyEvent(event) && (
                 <EditIcon height={12} width={12} color={palette.text.white} />
               )}
             </View>
           ))}
 
-          {events.length > 3 && (
+          {events.length > MAX_EVENTS_TO_DISPLAY && (
             <View style={styles.dots}>
               <DotsIcon />
             </View>

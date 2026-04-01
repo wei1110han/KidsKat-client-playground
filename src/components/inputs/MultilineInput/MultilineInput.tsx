@@ -2,7 +2,6 @@ import React, { ReactNode, RefObject } from 'react';
 import { View, TextInput, TextInputProps, Text, ViewStyle } from 'react-native';
 
 import { getStyles } from './styles';
-import palette from '@/themes/palettes/light.palette';
 
 export interface Props extends TextInputProps {
   error?: string;
@@ -28,22 +27,18 @@ export const MultilineInput = ({
 }: Props) => {
   const styles = getStyles({ error, editable, value: rest.value });
 
-  const onChangeText = (value: string) => {
-    const newValue = maxChars !== undefined ? value.slice(0, maxChars) : value;
-    rest.onChangeText?.(newValue);
-  };
-
   return (
     <View style={wrapperStyle}>
       <View style={[styles.inputContainer, containerStyle]}>
         <TextInput
           {...rest}
           ref={inputRef}
-          placeholderTextColor={palette.text.hints}
+          placeholderTextColor={styles.placeholder.color}
           multiline
           style={[styles.input, style]}
           editable={editable}
-          onChangeText={onChangeText}
+          scrollEnabled={editable}
+          maxLength={maxChars}
         />
         {rightIcon}
       </View>

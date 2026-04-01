@@ -1,4 +1,10 @@
-import { EVENT_COLORS, EVENT_ICONS, EVENT_TITLES, Event } from '@/bus/event';
+import {
+  EVENT_COLORS,
+  EVENT_ICONS,
+  EVENT_TITLES,
+  Event,
+  InviteEventIcons,
+} from '@/bus/event';
 import { Dispatch, SetStateAction, useCallback, useState } from 'react';
 import {
   Control,
@@ -125,7 +131,7 @@ export const BaseInfoForm = ({
 
   const Icon =
     type === 'INVITE'
-      ? INVITE_EVENT_ICONS[watch('eventIcon') ?? 0]
+      ? INVITE_EVENT_ICONS[watch('eventIcon') || InviteEventIcons.Occasions]
       : EVENT_ICONS[type];
 
   const _onSubmit =
@@ -410,7 +416,7 @@ export const BaseInfoForm = ({
         render={({ field: { value, onChange } }) => (
           <InviteIconModal
             onClose={() => setModalType('')}
-            activeIcon={value ?? 1}
+            activeIcon={value || InviteEventIcons.Occasions}
             onChange={onChange}
             visible={modalType === 'invite-icon-modal'}
           />

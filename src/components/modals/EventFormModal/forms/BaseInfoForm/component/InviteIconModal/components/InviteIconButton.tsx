@@ -1,10 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { Typography } from '@/components/base';
-import {
-  INVITE_EVENT_ICONS,
-  DISABLED_INVITE_EVENT_ICONS,
-} from '@/bus/event/constants';
+import { INVITE_EVENT_ICONS, DISABLED_INVITE_EVENT_ICONS } from '@/bus/event';
 import { styles } from './styles';
 
 interface IconProps {

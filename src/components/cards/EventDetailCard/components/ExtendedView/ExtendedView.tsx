@@ -2,24 +2,21 @@ import { Event } from '@/bus/event';
 import { Typography, NoteField, ShortChildCard } from '@/components';
 import { styles } from './styles';
 import { View } from 'react-native';
-import { EventDetailCardVariants, LOCATION_LENGTH } from '../../constants';
+import { EventDetailCardVariants } from '../../constants';
 import { DateView } from '../DateView';
-import { cloneElement, FC, ReactElement } from 'react';
+import { FC } from 'react';
 import { useEventDetails } from '../../useEventDetails';
 import { getTitle } from './helpers';
 import { InfoIcon } from './components';
+import { HostFamily } from '../../types';
 
 interface Props {
   event: Event.Detail;
   isMine: boolean;
-  onOpenLocationModal?: () => void;
+  hostFamily: HostFamily;
 }
 
-export const ExtendedView: FC<Props> = ({
-  event,
-  isMine,
-  onOpenLocationModal,
-}) => {
+export const ExtendedView: FC<Props> = ({ event, isMine, hostFamily }) => {
   const {
     textColor,
     textType,
@@ -32,6 +29,7 @@ export const ExtendedView: FC<Props> = ({
     event,
     isMine,
     variant: EventDetailCardVariants.Extended,
+    hostFamily,
   });
 
   const title = getTitle(event.type, hostName);
@@ -41,28 +39,19 @@ export const ExtendedView: FC<Props> = ({
       <View style={styles.infoRow}>
         <View style={styles.iconWrapper}>
           {event.type === 'INVITE' ? (
-            <View style={styles.heading}>
-              {cloneElement(inviteIcon as ReactElement, {
-                width: 36,
-                height: 36,
-              })}
-            </View>
+            inviteIcon
           ) : (
-            <View style={styles.heading}>
-              <ShortChildCard
-                isActive={true}
-                child={hostKids?.[0]}
-                nameShown={false}
-                size={56}
-              />
-            </View>
+            <ShortChildCard
+              isActive={true}
+              child={hostKids?.[0]}
+              nameShown={false}
+              size={56}
+            />
           )}
         </View>
-        <View style={styles.titleWrapper}>
-          <Typography type="subTitle" style={styles.shrink}>
-            {title}
-          </Typography>
-        </View>
+        <Typography type="subTitle" style={styles.shrink}>
+          {title}
+        </Typography>
       </View>
 
       <View style={styles.rowsWrapper}>
@@ -86,26 +75,26 @@ export const ExtendedView: FC<Props> = ({
             <View style={styles.fieldIcon}>
               <InfoIcon name="location" />
             </View>
-            <Typography
-              onPress={onOpenLocationModal}
-              disabled={event?.location?.length <= LOCATION_LENGTH}
-              type={textType}
-              color={textColor}
-              numberOfLines={1}
-              style={styles.shrink}>
+            <Typography type={textType} color={textColor} style={styles.shrink}>
               {location}
             </Typography>
           </View>
         )}
 
-        <View style={styles.field}>
-          <View style={styles.fieldIcon}>
-            <InfoIcon name="phone" />
+        {phoneInfo && (
+          <View style={styles.field}>
+            <View style={styles.fieldIcon}>
+              <InfoIcon name="phone" />
+            </View>
+            <Typography
+              selectable
+              type={textType}
+              color={textColor}
+              style={styles.shrink}>
+              {phoneInfo}
+            </Typography>
           </View>
-          <Typography type={textType} color={textColor} style={styles.shrink}>
-            {phoneInfo}
-          </Typography>
-        </View>
+        )}
 
         {event?.note && <NoteField note={event?.note} type={textType} />}
       </View>

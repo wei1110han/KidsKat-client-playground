@@ -1,4 +1,4 @@
-import { EVENT_ICONS, Event } from '@/bus/event';
+import { EVENT_ICONS, Event, InviteEventIcons } from '@/bus/event';
 import {
   Text,
   TouchableOpacity,
@@ -35,7 +35,8 @@ export const EventCard = ({
     isNotReacted: !viewed || !event.isReacted,
   });
 
-  const inviteIcon = INVITE_EVENT_ICONS[event?.eventIcon ?? 1];
+  const inviteIcon =
+    INVITE_EVENT_ICONS[event?.eventIcon || InviteEventIcons.Occasions];
 
   const eventIcon = EVENT_ICONS[event.type];
   const icon = event.type === 'INVITE' ? inviteIcon : eventIcon;

@@ -26,7 +26,7 @@ export const getStyles = ({ bottom, height, top }: Props) =>
     titleWrapper: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 8,
+      gap: 12,
     },
     avoiding: {
       justifyContent: 'flex-end',

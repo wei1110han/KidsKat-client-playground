@@ -1,4 +1,4 @@
-import { Event } from '@/bus/event';
+import { Event, InviteEventIcons } from '@/bus/event';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -9,13 +9,12 @@ import { useUpdate } from './useUpdate';
 
 import { useSelector } from 'react-redux';
 import { uiSelectors } from '@/bus/ui';
-import { dateActions, dateSelectors } from '@/bus/date';
+import { dateSelectors } from '@/bus/date';
 import { Routes } from '@/navigation/helpers/Routes';
 import { getCurrentRoute } from '@/navigation/helpers/RootNavigator';
 import moment from 'moment';
 import { familySelectors } from '@/bus/family';
-import { refreshSelectors } from '@/bus/refresh';
-import { useActionMiddleware, useAppDispatch } from '@/hooks';
+import { useActionMiddleware } from '@/hooks';
 
 const START_TIME = '13:00:00';
 const END_TIME = '15:00:00';
@@ -39,10 +38,14 @@ interface Args {
   initialType?: Event.Types;
 }
 
-export const useData = ({ onClose, onGlobalClose, visible, id, initialType }: Args) => {
-  const dispatch = useAppDispatch();
+export const useData = ({
+  onClose,
+  onGlobalClose,
+  visible,
+  id,
+  initialType,
+}: Args) => {
   const [step, setStep] = useState(0);
-  const today = useSelector(refreshSelectors.getDate);
   const family = useSelector(familySelectors.getMyDetail);
   const currentRoute = getCurrentRoute();
   const selectedDate = useSelector(
@@ -77,7 +80,7 @@ export const useData = ({ onClose, onGlobalClose, visible, id, initialType }: Ar
     note: '',
     hostKids: children[0] ? [children[0].id] : [],
     guestKids: [],
-    eventIcon: 0,
+    eventIcon: InviteEventIcons.Occasions,
     emails: [],
   };
 
@@ -102,8 +105,6 @@ export const useData = ({ onClose, onGlobalClose, visible, id, initialType }: Ar
   useEffect(() => {
     if (visible) {
       setDefault();
-    } else {
-      dispatch(dateActions.saveCalendar(today));
     }
   }, [visible, defaultValues]);
 

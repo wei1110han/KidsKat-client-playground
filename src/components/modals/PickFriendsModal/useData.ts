@@ -12,6 +12,7 @@ import { Child } from '@/bus/child';
 interface Args {
   onClose: () => void;
   visible: boolean;
+  single?: boolean;
   onChange: (children: Child.Item[]) => void;
   onEmailsChange?: (emails: string) => void;
   emailsString?: string;
@@ -25,6 +26,7 @@ export const useData = ({
   onEmailsChange,
   emailsString,
   value,
+  single,
 }: Args) => {
   const tags = useSelector(tagSelectors.getItems);
   const fullItems = useSelector(friendSelectors.getFullItems);
@@ -36,17 +38,23 @@ export const useData = ({
     type: null,
   });
 
-  const [savedEmails, setSavedEmails] = useState<string>('');
+  const isGroupsSelected = selectedItem?.type === 'group';
+  const isTagsSelected = selectedItem?.type === 'tag';
 
-  const [children, setChildren] = useState<Child.Item[]>([]);
+  const tagId = isTagsSelected ? selectedItem?.id : undefined;
+
+  const tagParams = useMemo(() => (tagId ? { tagId } : {}), [tagId]);
+
   const [activeIndex, setActiveIndex] = useState(0);
+  const [savedEmails, setSavedEmails] = useState<string>('');
+  const [children, setChildren] = useState<Child.Item[]>([]);
 
   useEffect(() => {
     if (visible) {
       setChildren(value);
       setSavedEmails(emailsString || '');
     }
-  }, [visible, emailsString]);
+  }, [visible, emailsString, value]);
 
   const handleClose = useCallback(() => {
     setSelectedItem(null);
@@ -55,16 +63,13 @@ export const useData = ({
 
   const onSubmit = useCallback(() => {
     onChange(children);
-    onEmailsChange && onEmailsChange(savedEmails);
+    onEmailsChange?.(savedEmails);
     handleClose();
   }, [onChange, onEmailsChange, handleClose, children, savedEmails]);
 
   const onSingleSubmit = (child: Child.Item) => {
     onChange([child]);
   };
-
-  const isGroupsSelected = selectedItem?.type === 'group';
-  const isTagsSelected = selectedItem?.type === 'tag';
 
   useQueryRefresh({
     fetcher: groupActions.fetchItemsAsync,
@@ -73,13 +78,7 @@ export const useData = ({
 
   useQueryRefresh({
     fetcher: friendActions.fetchItemsAsync,
-    params: useMemo(
-      () =>
-        selectedItem && isTagsSelected && selectedItem.id
-          ? { tagId: selectedItem.id }
-          : {},
-      [selectedItem],
-    ),
+    params: tagParams,
   });
 
   const items = useMemo(() => {
@@ -119,6 +118,13 @@ export const useData = ({
     isGroupsSelected,
   ]);
 
+  const hasItems = !!items.length;
+
+  const showSaveButtonInFriends =
+    (!single && hasItems) || (!hasItems && isGroupsSelected);
+
+  const showSaveButton = activeIndex === 0 ? showSaveButtonInFriends : true;
+
   return {
     items,
     children,
@@ -132,6 +138,6 @@ export const useData = ({
     handleClose,
     onSingleSubmit,
     onSubmit,
-    isGroupsSelected,
+    showSaveButton,
   };
 };

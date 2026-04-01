@@ -12,3 +12,12 @@ export type EventState = {
   subItems: Event.Item[]; // Home screen by date
   friendsItems: Event.Item[]; // See friend schedule
 };
+
+export enum InviteEventIcons {
+  Occasions = 1,
+  Birthday = 2,
+  Activities = 3,
+  Sleepover = 4,
+  Party = 5,
+  Hangout = 6,
+}

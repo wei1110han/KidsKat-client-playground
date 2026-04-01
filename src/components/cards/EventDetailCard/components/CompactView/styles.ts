@@ -10,18 +10,22 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   iconWrapper: {
-    width: 56,
+    width: 75,
     alignItems: 'center',
     justifyContent: 'center',
   },
   container: {
     paddingVertical: 22,
+    paddingRight: 16,
     gap: 16,
   },
   nameTitle: {
     flexDirection: 'row',
   },
-  name: {
-    maxWidth: '50%',
+  shrink: {
+    flexShrink: 1,
+  },
+  note: {
+    marginLeft: 8,
   },
 });

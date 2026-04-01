@@ -16,6 +16,7 @@ import { Pressable } from 'react-native';
 import palette from '@/themes/palettes/light.palette';
 import { useData } from './useData';
 import { ModalType, Props } from './types';
+import { IconRenderer } from '@/types';
 
 export const NoteModal = (props: Props) => {
   const {
@@ -30,6 +31,10 @@ export const NoteModal = (props: Props) => {
     setModalType,
     handleCloseModal,
   } = useData(props);
+
+  const renderIcon: IconRenderer = (iconProps) => (
+    <CheckMark {...iconProps} width={12} height={12} />
+  );
 
   return (
     <ActionSheetLayout
@@ -47,8 +52,6 @@ export const NoteModal = (props: Props) => {
         <Container>
           <MultilineInput
             inputRef={ref}
-            containerStyle={styles.inputContainer}
-            style={styles.input}
             wrapperStyle={styles.inputWrapper}
             value={value}
             placeholder={title}
@@ -61,7 +64,7 @@ export const NoteModal = (props: Props) => {
 
       <Container style={styles.footer}>
         <PrimaryButton
-          rightIcon={(props) => <CheckMark {...props} width={12} height={12} />}
+          rightIcon={renderIcon}
           onPress={handleSubmitNote}
           disabled={isSubmitDisabled}>
           {buttonTitle}

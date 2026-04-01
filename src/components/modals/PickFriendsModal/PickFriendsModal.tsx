@@ -58,7 +58,7 @@ export const PickFriendsModal = ({
     handleClose,
     onSingleSubmit,
     onSubmit,
-    isGroupsSelected,
+    showSaveButton,
   } = useData({
     onClose,
     visible,
@@ -66,6 +66,7 @@ export const PickFriendsModal = ({
     onEmailsChange,
     emailsString,
     value,
+    single,
   });
 
   const renderFriendsTab = useCallback(
@@ -107,25 +108,15 @@ export const PickFriendsModal = ({
     ],
   );
 
-  const showSaveButtonInEmail = !items?.length;
-
   const renderEmailsTab = useCallback(
     () => (
-      <EmailsTab
-        savedEmails={savedEmails}
-        setSavedEmails={setSavedEmails}
-        showSaveButton={showSaveButtonInEmail}
-        onSubmit={onSubmit}
-      />
+      <EmailsTab savedEmails={savedEmails} setSavedEmails={setSavedEmails} />
     ),
-    [savedEmails, setSavedEmails, showSaveButtonInEmail, onSubmit],
+    [savedEmails, setSavedEmails],
   );
 
   const renderScene: RNTabViewProps['renderScene'] = ({ route }) =>
     route.key === 'friends' ? renderFriendsTab() : renderEmailsTab();
-
-  const showSaveButton =
-    (!single && !!items?.length) || (!items?.length && isGroupsSelected);
 
   const titleContent = title || (
     <TabBar
