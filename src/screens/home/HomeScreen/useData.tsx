@@ -4,8 +4,7 @@ import { familyActions } from '@/bus/family';
 import { Invite, inviteActions } from '@/bus/invite';
 import { refreshSelectors } from '@/bus/refresh';
 import { userActions, userSelectors } from '@/bus/user';
-import { StatusBarBackgroundColor } from '@/contexts';
-import { useAppDispatch, useQueryRefresh, useStatusBar } from '@/hooks';
+import { useAppDispatch, useQueryRefresh } from '@/hooks';
 import moment from 'moment-timezone';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useCopilot } from 'react-native-copilot';
@@ -16,7 +15,6 @@ import { HomeScreenTabs, ViewMode } from '@/types';
 
 export const useData = () => {
   const dispatch = useAppDispatch();
-  const { setStatusBar } = useStatusBar();
 
   const { start, copilotEvents } = useCopilot();
 
@@ -52,12 +50,8 @@ export const useData = () => {
 
   const startTour = useCallback(() => {
     setIsQuickTourModalVisible(false);
-    setStatusBar({
-      backgroundColor: StatusBarBackgroundColor.Transparent,
-      statusBarStyle: 'dark-content',
-    });
     start();
-  }, [start, setStatusBar]);
+  }, [start]);
 
   useEffect(() => {
     setIsQuickTourModalVisible(shouldShowQuickTour);
@@ -71,15 +65,6 @@ export const useData = () => {
   useEffect(() => {
     setActive(today);
   }, [today]);
-
-  useEffect(() => {
-    if (!shouldShowQuickTour) {
-      setStatusBar({
-        statusBarStyle: 'dark-content',
-        backgroundColor: StatusBarBackgroundColor.Backdrop,
-      });
-    }
-  }, [!shouldShowQuickTour]);
 
   useQueryRefresh({
     fetcher: eventActions.fetchNewItemsAsync,

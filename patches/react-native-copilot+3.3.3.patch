@@ -1,0 +1,16 @@
+diff --git a/node_modules/react-native-copilot/.DS_Store b/node_modules/react-native-copilot/.DS_Store
+new file mode 100644
+index 0000000..c88a062
+Binary files /dev/null and b/node_modules/react-native-copilot/.DS_Store differ
+diff --git a/node_modules/react-native-copilot/dist/index.js b/node_modules/react-native-copilot/dist/index.js
+index 3aff2e2..505beb8 100644
+--- a/node_modules/react-native-copilot/dist/index.js
++++ b/node_modules/react-native-copilot/dist/index.js
+@@ -686,6 +686,7 @@ var CopilotModal = (0, import_react5.forwardRef)(
+         visible: true,
+         onRequestClose: noop,
+         transparent: true,
++        statusBarTranslucent: true,
+         supportedOrientations: ["portrait", "landscape"]
+       },
+       /* @__PURE__ */ import_react5.default.createElement(import_react_native6.View, { style: styles.container, onLayout: handleLayoutChange }, contentVisible && renderMask(), contentVisible && renderTooltip())

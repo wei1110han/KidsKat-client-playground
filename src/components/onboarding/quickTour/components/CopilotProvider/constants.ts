@@ -12,4 +12,5 @@ export const copilotProviderProps: CopilotProps = {
   stepNumberComponent: () => null,
   backdropColor: palette.background.backdrop,
   arrowSize: 0,
+  androidStatusBarVisible: true,
 };
