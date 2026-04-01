@@ -46,17 +46,7 @@ export const IncomingChildrenView = ({
     [detail],
   );
 
-  const hasUnknown = useMemo(
-    () =>
-      !![...(detail?.eventEmailInvitations ?? [])].filter(
-        ({ status }) => status === 'ACCEPTED',
-      ).length ||
-      [...(detail?.guestKids ?? [])].some(
-        ({ id, status }) =>
-          !myChildren.find((child) => child.id === id) && status === 'COMING',
-      ),
-    [detail, myChildren],
-  );
+  const hasOthers = !!restChildren.length;
 
   return (
     <ScrollView
@@ -72,9 +62,9 @@ export const IncomingChildrenView = ({
           onPress={isInPast ? undefined : () => onSelectChild(child)}
         />
       ))}
-      {hasUnknown && <View style={styles.divider} />}
+      {hasOthers && <View style={styles.divider} />}
 
-      {hasUnknown && (
+      {hasOthers && (
         <TouchableOpacity
           onPress={() => setIsOpenedUnknownModal(true)}
           activeOpacity={OPACITY.ACTIVE}
